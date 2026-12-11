@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Koutavoo – Everything your dog needs</title>
+<meta name="claude:search" content="Koutavoo is an all-in-one dog platform with an e-shop, service booking for grooming, vet, training and walking, a dog adoption corner and a care blog. It includes a password-protected admin dashboard for managing products, orders, bookings and adoptions. Warm cream and amber design. Similar to a pet store plus booking marketplace.">
+<style>
+:root{--bg:#FAFAFA;--card:#fff;--text:#1E293B;--muted:#64748B;--amber:#F59E0B;--amber-d:#D97706;--sky:#E0F2FE;--mint:#D1FAE5;--line:#E2E8F0;--shadow:0 6px 24px rgba(30,41,59,.08);--r:16px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F172A;--card:#1E293B;--text:#F1F5F9;--muted:#94A3B8;--sky:#0C4A6E;--mint:#064E3B;--line:#334155;--shadow:0 6px 24px rgba(0,0,0,.4);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F172A;--card:#1E293B;--text:#F1F5F9;--muted:#94A3B8;--sky:#0C4A6E;--mint:#064E3B;--line:#334155;--shadow:0 6px 24px rgba(0,0,0,.4);color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;line-height:1.55}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;margin:0 0 .4em;line-height:1.15}
+a{color:inherit;text-decoration:none}.wrap{max-width:1150px;margin:auto;padding:0 20px}
+section{padding:64px 0}.sec-h{text-align:center;margin-bottom:32px}.sec-h h2{font-size:2.1rem}.sec-h p{color:var(--muted);margin:0}
+.btn{background:var(--amber);color:#1E293B;border:0;padding:12px 22px;border-radius:999px;font-weight:700;cursor:pointer;font-size:.95rem;transition:.2s;font-family:inherit}
+.btn:hover{background:var(--amber-d);transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn.alt{background:var(--card);border:2px solid var(--line);color:var(--text)}.btn.sm{padding:7px 14px;font-size:.82rem}.btn.red{background:#FEE2E2;color:#B91C1C}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;transition:.25s}.card:hover{transform:translateY(-4px)}
+header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;height:68px}.logo{display:flex;align-items:center;gap:8px;font:700 1.5rem Georgia,serif}
+.logo svg{width:30px;height:30px;fill:var(--amber)}.links{display:flex;gap:22px;margin-left:auto;font-weight:600;font-size:.93rem}.links a:hover{color:var(--amber-d)}
+.ib{background:var(--card);border:1px solid var(--line);border-radius:12px;height:42px;padding:0 14px;cursor:pointer;font-size:1.05rem;position:relative;color:var(--text)}
+.badge{position:absolute;top:-7px;right:-7px;background:var(--amber);color:#1E293B;font-size:.7rem;font-weight:800;border-radius:99px;min-width:20px;height:20px;display:grid;place-items:center}
+.hero{padding:70px 0 50px;background:radial-gradient(circle at 85% 20%,var(--sky),transparent 45%),radial-gradient(circle at 10% 90%,var(--mint),transparent 40%)}
+.hero-g{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}.hero h1{font-size:clamp(2.2rem,5vw,3.6rem)}
+.hero p{font-size:1.1rem;color:var(--muted);max-width:540px}.search{display:flex;gap:8px;background:var(--card);padding:8px;border-radius:999px;box-shadow:var(--shadow);max-width:540px;margin:22px 0}
+.search input{flex:1;border:0;background:transparent;padding:0 14px;font-size:1rem;color:var(--text);outline:0;min-width:0}.cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero-art{aspect-ratio:1;border-radius:50%;background:var(--card);box-shadow:var(--shadow);display:grid;place-items:center;font-size:7rem;border:10px solid var(--mint);max-width:360px;margin:auto}
+.chips{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:28px}.chip{border:1px solid var(--line);background:var(--card);color:var(--text);padding:9px 18px;border-radius:99px;cursor:pointer;font-weight:600;font-family:inherit}
+.chip.on{background:var(--text);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px}
+.ph{height:190px;display:grid;place-items:center;font-size:3.5rem;background:linear-gradient(135deg,var(--sky),var(--mint));position:relative}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pb{padding:16px}.pb h3{font-size:1.1rem;font-family:inherit;font-weight:700}.tag{display:inline-block;background:var(--mint);color:var(--text);font-size:.74rem;font-weight:700;padding:3px 10px;border-radius:99px}
+.tag.sky{background:var(--sky)}.stars{color:var(--amber);font-size:.9rem}.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}.price{font-weight:800;font-size:1.15rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:30px}.panel{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:26px}
+label{display:block;font-size:.83rem;font-weight:700;margin:12px 0 4px}input,select,textarea{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);font:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--amber);border-color:transparent}.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:12px}.svc div{background:var(--sky);border-radius:var(--r);padding:18px}.svc div:nth-child(even){background:var(--mint)}.svc b{display:block;font-size:1.8rem}
+#blog{background:linear-gradient(var(--sky),transparent)}footer{background:#1E293B;color:#CBD5E1;padding:50px 0 24px}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}footer h3{color:#fff;font-family:inherit;font-size:1rem}footer a:hover{color:var(--amber)}
+.nl{display:flex;gap:8px;margin-top:10px}.nl input{background:#334155;border-color:#334155;color:#fff}
+.ov{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:60;display:none;align-items:center;justify-content:center;padding:20px}.ov.open{display:flex}
+.modal{background:var(--card);border-radius:var(--r);padding:26px;width:100%;max-width:420px;max-height:90vh;overflow:auto;position:relative}
+.x{position:absolute;top:12px;right:14px;background:none;border:0;font-size:1.4rem;cursor:pointer;color:var(--text)}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--card);z-index:70;transform:translateX(105%);transition:.3s;display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,.2);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.drawer.open{transform:none}.dh{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.db{flex:1;overflow:auto;padding:14px 20px}.df{padding:16px 20px;border-top:1px solid var(--line)}
+.ci{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.ci .e{font-size:1.8rem;background:var(--sky);border-radius:12px;width:46px;height:46px;display:grid;place-items:center}
+.q{display:flex;gap:6px;align-items:center}.q button{width:26px;height:26px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer}
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:#1E293B;color:#fff;padding:12px 22px;border-radius:99px;z-index:99;opacity:0;pointer-events:none;transition:.3s}.toast.on{opacity:1}
+/* admin */
+#admin{display:none;min-height:100vh}.ah{background:#1E293B;color:#fff;padding:14px 0}.ah .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.ah .logo{font-size:1.2rem}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}.tabs .chip.on{background:var(--amber);color:#1E293B;border-color:var(--amber)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}.stat{padding:22px;border-radius:var(--r);background:var(--sky)}.stat:nth-child(even){background:var(--mint)}.stat b{font-size:2rem;display:block;font-family:Georgia,serif}
+.tw{overflow-x:auto;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);margin:16px 0}table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:600px}th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line)}th{background:var(--bg);font-size:.76rem;text-transform:uppercase;color:var(--muted)}
+td input,td select{padding:6px 8px;width:auto}.empty{padding:26px;text-align:center;color:var(--muted)}.hint{font-size:.78rem;color:var(--muted);margin-top:10px}
+@media(max-width:820px){.links{display:none}.nav .ib.hide-m{display:none}.hero-g,.two,.fg{grid-template-columns:1fr}.hero-art{max-width:220px;font-size:4.5rem}.nav{gap:10px}.logo{margin-right:auto}section{padding:46px 0}}
+</style>
+</head>
+<body>
+<div id="site">
+<header><div class="wrap nav">
+<a class="logo" href="#top"><svg viewBox="0 0 64 64"><ellipse cx="32" cy="42" rx="15" ry="13"/><ellipse cx="13" cy="28" rx="7" ry="9"/><ellipse cx="25" cy="14" rx="7" ry="9.5"/><ellipse cx="39" cy="14" rx="7" ry="9.5"/><ellipse cx="51" cy="28" rx="7" ry="9"/></svg>Koutavoo</a>
+<nav class="links"><a href="#shop">E-Shop</a><a href="#book">Services &amp; Booking</a><a href="#adopt">Adoptions</a><a href="#blog">Care Guide &amp; Blog</a></nav>
+<button class="ib hide-m" onclick="openLogin()">⚙ Admin</button>
+<button class="ib" onclick="toggleCart(1)" aria-label="Cart">🛒<span class="badge" id="cb">0</span></button>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap hero-g"><div>
+<span class="tag sky">🐾 Made for dogs &amp; their people</span>
+<h1 style="margin-top:14px">Everything your dog needs, all in one place.</h1>
+<p>Premium food and treats, toys and accessories, grooming and vet bookings, and loving dogs waiting for a home — all under one roof.</p>
+<form class="search" onsubmit="heroSearch(event)"><input id="hs" placeholder="Search food, toys, leashes…"><button class="btn sm">Search</button></form>
+<div class="cta"><a class="btn" href="#shop">Explore E-Shop</a><a class="btn alt" href="#book">Book a Service</a></div>
+</div><div class="hero-art">🐕</div></div></div>
+
+<section id="shop"><div class="wrap"><div class="sec-h"><h2>E-Shop</h2><p>Hand-picked essentials your dog will love.</p></div>
+<div class="chips" id="chips"></div><div class="grid" id="pgrid"></div></div></section>
+
+<section id="book" style="background:var(--card)"><div class="wrap"><div class="sec-h"><h2>Services &amp; Booking</h2><p>Trusted professionals, booked in under a minute.</p></div>
+<div class="two"><div class="svc"><div><b>✂️</b>Pet Grooming<br><small>Baths, trims &amp; spa</small></div><div><b>🩺</b>Veterinarian<br><small>Checkups &amp; vaccines</small></div><div><b>🎓</b>Dog Trainer<br><small>Puppy to advanced</small></div><div><b>🦮</b>Dog Walking<br><small>Daily happy miles</small></div></div>
+<form class="panel" onsubmit="submitBooking(event)"><h3>Book an appointment</h3>
+<label>Service</label><select id="bs"><option>Pet Grooming</option><option>Veterinarian</option><option>Dog Trainer</option><option>Dog Walking</option></select>
+<div class="f2"><div><label>Date</label><input type="date" id="bd" required></div><div><label>Time</label><input type="time" id="bt" required></div></div>
+<div class="f2"><div><label>Dog name</label><input id="bdog" required></div><div><label>Owner name</label><input id="bo" required></div></div>
+<label>Phone</label><input id="bp" type="tel" required><br><button class="btn" style="width:100%;margin-top:6px">Confirm booking</button></form></div></div></section>
+
+<section id="adopt"><div class="wrap"><div class="sec-h"><h2>Adopt, Don’t Shop</h2><p>These friends are ready for their forever homes.</p></div><div class="grid" id="agrid"></div></div></section>
+
+<section id="blog"><div class="wrap"><div class="sec-h"><h2>Care Guide &amp; Blog</h2><p>Tips from our vets and trainers.</p></div><div class="grid">
+<div class="card"><div class="ph">🦴</div><div class="pb"><span class="tag">Nutrition</span><h3 style="margin-top:8px">How to choose the right food</h3><p style="color:var(--muted);font-size:.9rem">Age, size and activity all matter. Learn to read labels and spot quality protein.</p></div></div>
+<div class="card"><div class="ph">🛁</div><div class="pb"><span class="tag sky">Grooming</span><h3 style="margin-top:8px">Bath day without the drama</h3><p style="color:var(--muted);font-size:.9rem">Simple steps, the right water temperature and treats to make baths stress-free.</p></div></div>
+<div class="card"><div class="ph">🎾</div><div class="pb"><span class="tag">Training</span><h3 style="margin-top:8px">5 minutes a day to a better-behaved dog</h3><p style="color:var(--muted);font-size:.9rem">Short, positive sessions beat long ones. Start with sit, stay and recall.</p></div></div>
+</div></div></section>
+</main>
+
+<footer><div class="wrap fg"><div><div class="logo" style="color:#fff"><svg viewBox="0 0 64 64"><ellipse cx="32" cy="42" rx="15" ry="13"/><ellipse cx="13" cy="28" rx="7" ry="9"/><ellipse cx="25" cy="14" rx="7" ry="9.5"/><ellipse cx="39" cy="14" rx="7" ry="9.5"/><ellipse cx="51" cy="28" rx="7" ry="9"/></svg>Koutavoo</div>
+<p>Join our newsletter for tips and offers.</p><form class="nl" onsubmit="event.preventDefault();this.reset();toast('Thanks for subscribing! 🐾')"><input type="email" placeholder="you@email.com" required><button class="btn sm">Join</button></form></div>
+<div><h3>Contact</h3><p>📍 12 Ermou St, Athens<br>📞 +30 210 000 0000<br>✉️ hello@koutavoo.example</p></div>
+<div><h3>Follow</h3><p><a href="#top">Instagram</a> · <a href="#top">Facebook</a> · <a href="#top">TikTok</a></p><button class="btn sm" onclick="openLogin()">Admin</button></div></div>
+<div class="wrap" style="margin-top:28px;text-align:center;font-size:.85rem">© 2026 Koutavoo</div></footer>
+</div>
+
+<!-- Admin -->
+<div id="admin"><div class="ah"><div class="wrap"><div class="logo">🐾 Koutavoo Admin</div><button class="btn sm" style="margin-left:auto" onclick="showSite()">View Live Website</button><button class="btn sm alt" onclick="logout()">Log out</button></div></div>
+<div class="wrap"><div class="tabs" id="tabs"></div><div id="apane" style="padding-bottom:50px"></div></div></div>
+
+<!-- Overlays -->
+<div class="drawer" id="drawer"><div class="dh"><h3 style="margin:0">Your cart</h3><button class="x" style="position:static" onclick="toggleCart(0)">×</button></div><div class="db" id="cbody"></div>
+<div class="df" id="cfoot"></div></div>
+<div class="ov" id="ovl" onclick="if(event.target===this)closeOv()"><div class="modal" id="mod"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY='koutavoo_v1',CATS=['Food & Treats','Toys','Accessories & Leashes','Grooming Care'],EM={'Food & Treats':'🍖','Toys':'🎾','Accessories & Leashes':'🦮','Grooming Care':'🧴'};
+const U=id=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=600&q=70`;
+const seed={products:[
+{id:1,title:'Grain-Free Salmon Kibble 2kg',cat:CATS[0],price:24.9,rating:5,img:U('1589924691995-400dc9ecc119')},
+{id:2,title:'Natural Chicken Training Treats',cat:CATS[0],price:7.5,rating:4,img:U('1601758125946-6ec2ef64daf8')},
+{id:3,title:'Durable Rope Tug Toy',cat:CATS[1],price:9.9,rating:5,img:U('1535294435445-d7249524ef2e')},
+{id:4,title:'Squeaky Tennis Ball Set (3)',cat:CATS[1],price:6.5,rating:4,img:U('1576201836106-db1758fd1c97')},
+{id:5,title:'Adjustable Reflective Leash',cat:CATS[2],price:15,rating:5,img:U('1601758228041-f3b2795255f1')},
+{id:6,title:'Soft Leather Collar',cat:CATS[2],price:18.5,rating:4,img:U('1583511655857-d19b40a7a54e')},
+{id:7,title:'Oatmeal Soothing Shampoo',cat:CATS[3],price:11.9,rating:5,img:U('1516734212186-a967f81ad0d7')},
+{id:8,title:'Deshedding Grooming Brush',cat:CATS[3],price:13.2,rating:4,img:U('1450778869180-41d0601e046e')}],
+adoptions:[
+{id:1,name:'Bella',age:'2 years',size:'Medium',loc:'Athens',bio:'Gentle, loves cuddles and car rides. Great with kids.',img:U('1517849845537-4d257902454a'),adopted:false},
+{id:2,name:'Max',age:'4 months',size:'Small',loc:'Thessaloniki',bio:'Playful puppy full of energy, already learning to sit.',img:U('1543466835-00a7907e9de1'),adopted:false},
+{id:3,name:'Rocky',age:'5 years',size:'Large',loc:'Patras',bio:'A calm gentleman who enjoys long walks and naps.',img:U('1552053831-71594a27632d'),adopted:false},
+{id:4,name:'Luna',age:'1 year',size:'Medium',loc:'Athens',bio:'Curious and clever. Looking for an active family.',img:U('1561037404-61cd46aa615b'),adopted:false}],
+orders:[],bookings:[],inquiries:[],nid:100};
+let D,cart=[],cat='All',q='',tab='Dashboard',authed=false;
+try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!D||!D.products)D=JSON.parse(JSON.stringify(seed));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'€'+Number(n).toFixed(2),nid=()=>++D.nid,today=()=>new Date().toLocaleDateString();
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2400)}
+function pic(src,em){return `<div class="ph">${em}${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.remove()">`:''}</div>`}
+const stars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+
+/* Shop */
+function renderShop(){
+ $('chips').innerHTML=['All',...CATS].map(c=>`<button class="chip ${c===cat?'on':''}" onclick="cat='${c.replace("'","\\'")}';renderShop()">${esc(c)}</button>`).join('');
+ const l=D.products.filter(p=>(cat==='All'||p.cat===cat)&&p.title.toLowerCase().includes(q.toLowerCase()));
+ $('pgrid').innerHTML=l.length?l.map(p=>`<div class="card">${pic(p.img,EM[p.cat]||'🐾')}<div class="pb"><span class="tag">${esc(p.cat)}</span><h3 style="margin-top:8px">${esc(p.title)}</h3><div class="stars">${stars(p.rating||4)}</div><div class="row"><span class="price">${money(p.price)}</span><button class="btn sm" onclick="addCart(${p.id})">Add to Cart</button></div></div></div>`).join(''):'<p class="empty" style="grid-column:1/-1">No products found.</p>';
+}
+function heroSearch(e){e.preventDefault();q=$('hs').value;cat='All';renderShop();$('shop').scrollIntoView()}
+/* Cart */
+function addCart(id){const i=cart.find(c=>c.id===id);i?i.n++:cart.push({id,n:1});renderCart();toast('Added to cart 🛒')}
+function qty(id,d){const i=cart.find(c=>c.id===id);i.n+=d;if(i.n<1)cart=cart.filter(c=>c.id!==id);renderCart()}
+function toggleCart(o){$('drawer').classList.toggle('open',!!o)}
+function renderCart(){
+ cart=cart.filter(c=>D.products.some(p=>p.id===c.id));
+ $('cb').textContent=cart.reduce((a,c)=>a+c.n,0);
+ const items=cart.map(c=>({...D.products.find(p=>p.id===c.id),n:c.n}));
+ const total=items.reduce((a,i)=>a+i.price*i.n,0);
+ $('cbody').innerHTML=items.length?items.map(i=>`<div class="ci"><div class="e">${EM[i.cat]||'🐾'}</div><div style="flex:1"><b style="font-size:.9rem">${esc(i.title)}</b><div class="q"><button onclick="qty(${i.id},-1)">−</button>${i.n}<button onclick="qty(${i.id},1)">+</button></div></div><b>${money(i.price*i.n)}</b></div>`).join(''):'<p class="empty">Your cart is empty 🐶</p>';
+ $('cfoot').innerHTML=items.length?`<div class="row" style="margin:0 0 8px"><b>Total</b><span class="price">${money(total)}</span></div><button class="btn" style="width:100%" onclick="checkoutForm()">Checkout</button>`:'';
+}
+function checkoutForm(){
+ openOv(`<button class="x" onclick="closeOv()">×</button><h3>Checkout</h3><form onsubmit="placeOrder(event)"><label>Full name</label><input id="on" required><label>Email</label><input id="oe" type="email" required><label>Delivery address</label><input id="oa" required><br><button class="btn" style="width:100%;margin-top:8px">Place order</button><p class="hint">Demo checkout – no payment is taken.</p></form>`)}
+function placeOrder(e){e.preventDefault();
+ const items=cart.map(c=>{const p=D.products.find(x=>x.id===c.id);return{title:p.title,n:c.n,price:p.price}});
+ D.orders.unshift({id:nid(),date:today(),customer:$('on').value,email:$('oe').value,address:$('oa').value,items,total:items.reduce((a,i)=>a+i.price*i.n,0)});
+ save();cart=[];renderCart();toggleCart(0);closeOv();toast('Order placed! Thank you 🎉')}
+/* Booking */
+function submitBooking(e){e.preventDefault();
+ D.bookings.unshift({id:nid(),service:$('bs').value,date:$('bd').value,time:$('bt').value,dog:$('bdog').value,owner:$('bo').value,phone:$('bp').value,status:'Pending'});
+ save();e.target.reset();toast('Booking received! We’ll confirm shortly ✅')}
+/* Adoption */
+function renderAdopt(){
+ const l=D.adoptions.filter(a=>!a.adopted);
+ $('agrid').innerHTML=l.length?l.map(a=>`<div class="card">${pic(a.img,'🐕')}<div class="pb"><h3 style="font-size:1.3rem;font-family:Georgia,serif">${esc(a.name)}</h3><span class="tag">${esc(a.age)}</span> <span class="tag sky">${esc(a.size)}</span> <span class="tag">📍 ${esc(a.loc)}</span><p style="color:var(--muted);font-size:.9rem">${esc(a.bio)}</p><button class="btn sm" style="width:100%" onclick="inquire(${a.id})">Inquire to Adopt</button></div></div>`).join(''):'<p class="empty" style="grid-column:1/-1">All our dogs found homes! Check back soon 💛</p>';
+}
+function inquire(id){const a=D.adoptions.find(x=>x.id===id);
+ openOv(`<button class="x" onclick="closeOv()">×</button><h3>Adopt ${esc(a.name)}</h3><form onsubmit="sendInq(event,${id})"><label>Your name</label><input id="in" required><label>Email or phone</label><input id="ic" required><label>Message</label><textarea id="im" rows="3" placeholder="Tell us about your home…"></textarea><br><button class="btn" style="width:100%;margin-top:8px">Send inquiry</button></form>`)}
+function sendInq(e,id){e.preventDefault();const a=D.adoptions.find(x=>x.id===id);
+ D.inquiries.unshift({id:nid(),date:today(),dog:a.name,name:$('in').value,contact:$('ic').value,msg:$('im').value});save();closeOv();toast('Inquiry sent! 🐾')}
+/* Overlay */
+function openOv(h){$('mod').innerHTML=h;$('ovl').classList.add('open')}function closeOv(){$('ovl').classList.remove('open')}
+/* Admin */
+function openLogin(){if(authed)return showAdmin();
+ openOv(`<button class="x" onclick="closeOv()">×</button><h3>Admin login</h3><form onsubmit="login(event)"><label>Password</label><input type="password" id="pw" autofocus required><p class="hint" id="pe">Demo password: <b>admin123</b></p><button class="btn" style="width:100%;margin-top:8px">Log in</button></form>`)}
+function login(e){e.preventDefault();if($('pw').value==='admin123'){authed=true;closeOv();showAdmin()}else{$('pe').innerHTML='<span style="color:#DC2626">Incorrect password.</span> Demo password: <b>admin123</b>'}}
+function logout(){authed=false;showSite()}
+function showAdmin(){$('site').style.display='none';$('admin').style.display='block';scrollTo(0,0);renderAdmin()}
+function showSite(){$('admin').style.display='none';$('site').style.display='block';renderShop();renderAdopt();renderCart()}
+const TABS=['Dashboard','Products','Bookings','Orders','Adoptions','Inquiries'];
+const tbl=(h,rows)=>rows.length?`<div class="tw"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.join('')}</table></div>`:'<div class="tw empty">Nothing here yet.</div>';
+function renderAdmin(){
+ $('tabs').innerHTML=TABS.map(t=>`<button class="chip ${t===tab?'on':''}" onclick="tab='${t}';renderAdmin()">${t}</button>`).join('');
+ let h='';
+ if(tab==='Dashboard'){
+  const rev=D.orders.reduce((a,o)=>a+o.total,0),act=D.bookings.filter(b=>b.status!=='Completed').length,av=D.adoptions.filter(a=>!a.adopted).length;
+  h=`<div class="stats"><div class="stat">Total Revenue<b>${money(rev)}</b></div><div class="stat">Total Orders<b>${D.orders.length}</b></div><div class="stat">Active Bookings<b>${act}</b></div><div class="stat">Dogs Available<b>${av}</b></div></div><p class="hint">Changes you make here update the public site instantly and are saved in this browser.</p>`}
+ if(tab==='Products'){
+  h=`<form class="panel" onsubmit="addProd(event)"><h3>Add product</h3><div class="f2"><div><label>Title</label><input id="pt" required></div><div><label>Category</label><select id="pc">${CATS.map(c=>`<option>${esc(c)}</option>`).join('')}</select></div><div><label>Price (€)</label><input id="pp" type="number" step="0.01" min="0" required></div><div><label>Image URL</label><input id="pi" placeholder="https://…"></div></div><br><button class="btn">Add product</button></form>`+
+  tbl(['Product','Category','Price €',''],D.products.map(p=>`<tr><td>${esc(p.title)}</td><td>${esc(p.cat)}</td><td><input type="number" step="0.01" min="0" value="${p.price}" style="width:90px" onchange="setPrice(${p.id},this.value)"></td><td><button class="btn red sm" onclick="delProd(${p.id})">Delete</button></td></tr>`))}
+ if(tab==='Bookings')h=tbl(['Service','Date','Time','Dog','Owner','Phone','Status',''],D.bookings.map(b=>`<tr><td>${esc(b.service)}</td><td>${esc(b.date)}</td><td>${esc(b.time)}</td><td>${esc(b.dog)}</td><td>${esc(b.owner)}</td><td>${esc(b.phone)}</td><td><select onchange="setStatus(${b.id},this.value)">${['Pending','Confirmed','Completed'].map(s=>`<option ${s===b.status?'selected':''}>${s}</option>`).join('')}</select></td><td><button class="btn red sm" onclick="delItem('bookings',${b.id})">Delete</button></td></tr>`));
+ if(tab==='Orders')h=tbl(['#','Date','Customer','Items','Total'],D.orders.map(o=>`<tr><td>${o.id}</td><td>${esc(o.date)}</td><td>${esc(o.customer)}<br><small>${esc(o.email)}<br>${esc(o.address)}</small></td><td>${o.items.map(i=>`${i.n}× ${esc(i.title)}`).join('<br>')}</td><td><b>${money(o.total)}</b></td></tr>`));
+ if(tab==='Adoptions'){
+  h=`<form class="panel" onsubmit="addDog(event)"><h3>Add dog for adoption</h3><div class="f2"><div><label>Name</label><input id="dn" required></div><div><label>Age</label><input id="da" placeholder="e.g. 3 years" required></div><div><label>Size</label><select id="ds"><option>Small</option><option>Medium</option><option>Large</option></select></div><div><label>Location</label><input id="dl" required></div></div><label>Image URL (optional)</label><input id="di"><label>Short bio</label><textarea id="db" rows="2" required></textarea><br><button class="btn">Add dog</button></form>`+
+  tbl(['Dog','Age','Size','Location','Status',''],D.adoptions.map(a=>`<tr><td><b>${esc(a.name)}</b></td><td>${esc(a.age)}</td><td>${esc(a.size)}</td><td>${esc(a.loc)}</td><td><span class="tag ${a.adopted?'sky':''}">${a.adopted?'Adopted':'Available'}</span></td><td><button class="btn sm alt" onclick="toggleAdopt(${a.id})">${a.adopted?'Make available':'Mark Adopted'}</button> <button class="btn red sm" onclick="delItem('adoptions',${a.id})">Remove</button></td></tr>`))}
+ if(tab==='Inquiries')h=tbl(['Date','Dog','Name','Contact','Message',''],D.inquiries.map(i=>`<tr><td>${esc(i.date)}</td><td>${esc(i.dog)}</td><td>${esc(i.name)}</td><td>${esc(i.contact)}</td><td>${esc(i.msg||'—')}</td><td><button class="btn red sm" onclick="delItem('inquiries',${i.id})">Delete</button></td></tr>`));
+ $('apane').innerHTML=h}
+function addProd(e){e.preventDefault();D.products.push({id:nid(),title:$('pt').value,cat:$('pc').value,price:parseFloat($('pp').value),rating:5,img:$('pi').value.trim()});save();renderAdmin();toast('Product added')}
+function setPrice(id,v){const p=D.products.find(x=>x.id===id);p.price=Math.max(0,parseFloat(v)||0);save();toast('Price updated')}
+function delProd(id){D.products=D.products.filter(p=>p.id!==id);save();renderAdmin()}
+function setStatus(id,s){D.bookings.find(b=>b.id===id).status=s;save();toast('Status: '+s)}
+function delItem(k,id){D[k]=D[k].filter(x=>x.id!==id);save();renderAdmin()}
+function addDog(e){e.preventDefault();D.adoptions.push({id:nid(),name:$('dn').value,age:$('da').value,size:$('ds').value,loc:$('dl').value,bio:$('db').value,img:$('di').value.trim(),adopted:false});save();renderAdmin();toast('Dog listed')}
+function toggleAdopt(id){const a=D.adoptions.find(x=>x.id===id);a.adopted=!a.adopted;save();renderAdmin()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeOv();toggleCart(0)}});
+$('bd').min=new Date().toISOString().split('T')[0];
+renderShop();renderAdopt();renderCart();
+</script>
+</body>
+</html>
