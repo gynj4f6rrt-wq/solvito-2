@@ -152,6 +152,15 @@ input,select,textarea{background:var(--ui)}
 .pvp{position:sticky;top:0;z-index:3;order:-1;background:var(--cream);padding-bottom:8px}.pvt{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
 .pvp .frame iframe{height:44vh;min-height:300px}
 @media(min-width:1000px){.sp{grid-template-columns:minmax(320px,400px) 1fr;align-items:start}.pvp{order:0}.ctl{max-height:calc(100vh - 130px);overflow:auto;padding-right:6px}.pvp .frame iframe{height:calc(100vh - 200px)}}
+
+/* More balanced sizing for the hero and inquiry form. */
+.hero h1{font-size:calc(clamp(2.25rem,6.4vw,4.3rem)*var(--hs));max-width:12em}
+#idea{padding:52px 0}
+#idea .head{margin-bottom:24px}
+#idea .head h2{font-size:clamp(1.65rem,4vw,2.7rem);max-width:15em}
+#idea form.f{max-width:600px;padding:24px;gap:12px}
+#idea form.f textarea{min-height:84px}
+@media(min-width:900px){#idea{padding:72px 0}#idea form.f{padding:28px}}
 </style>
 </head>
 <body>
