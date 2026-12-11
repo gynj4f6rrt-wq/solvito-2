@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maison Olive — Μεσογειακό Εστιατόριο & Café</title>
+<meta name="claude:search" content="Ιστοσελίδα εστιατορίου Maison Olive με δημόσιο site (μενού, κρατήσεις, κριτικές) και κλειδωμένο Admin Panel ιδιοκτήτη για διαχείριση κρατήσεων, μενού, τραπεζιών, κριτικών και ρυθμίσεων. Τα δεδομένα αποθηκεύονται στο localStorage. Εκρού, λαδί και μπρονζέ αισθητική.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF8F5;--sf:#fff;--ol:#3B4D3B;--ink:#1E1E1E;--gold:#B89B6A;--mut:#6b6b63;--ln:rgba(30,30,30,.13);--ok:#4d7a4d;--warn:#b8832f;--bad:#b4452f;--se:'Cormorant Garamond',Georgia,serif;--sa:'Plus Jakarta Sans',system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171a16;--sf:#20241f;--ol:#4d634d;--ink:#f1ede4;--mut:#a9a89c;--ln:rgba(241,237,228,.15)}}
+:root[data-theme="dark"]{--bg:#171a16;--sf:#20241f;--ol:#4d634d;--ink:#f1ede4;--mut:#a9a89c;--ln:rgba(241,237,228,.15)}
+html{scroll-behavior:smooth;scroll-padding-top:calc(90px + env(safe-area-inset-top,0px))}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--sa);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:90;background:var(--bg)}
+[hidden]{display:none!important}
+h1,h2,h3{font-family:var(--se);font-weight:500;line-height:1.1;margin:0}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+section{padding:100px 0}
+.eb{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:600;display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.eb::before{content:"";width:34px;height:1px;background:var(--gold)}
+h2{font-size:clamp(2.1rem,5vw,3.4rem)}
+.btn{display:inline-block;padding:13px 28px;border:1px solid var(--ol);background:var(--ol);color:#FAF8F5;font:600 .76rem var(--sa);letter-spacing:.13em;text-transform:uppercase;cursor:pointer;transition:.3s;border-radius:2px}
+.btn:hover{background:transparent;color:var(--ink)}
+.btn.g{background:var(--gold);border-color:var(--gold);color:#1E1E1E}.btn.g:hover{background:transparent;color:var(--gold)}
+.btn.gh{background:transparent;border-color:rgba(250,248,245,.7);color:#FAF8F5}.btn.gh:hover{background:#FAF8F5;color:#1E1E1E}
+.btn.sm{padding:7px 13px;font-size:.68rem}.btn.rd{background:var(--bad);border-color:var(--bad);color:#fff}
+#ann{background:var(--ol);color:#FAF8F5;text-align:center;padding:9px 16px;font-size:.82rem;letter-spacing:.04em}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--ln)}
+.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:76px}
+.logo{font-family:var(--se);font-size:1.7rem;font-weight:600}.logo span{color:var(--gold);font-style:italic}
+.links{display:flex;gap:32px;font-size:.85rem;font-weight:500}
+.links a{position:relative}.links a::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:1px;background:var(--gold);transition:.3s}.links a:hover::after{width:100%}
+.nav .cta{justify-self:end;padding:10px 20px}
+.burger{display:none;justify-self:end;background:none;border:0;width:44px;height:44px;cursor:pointer}.burger i{display:block;width:24px;height:1.5px;background:var(--ink);margin:6px auto}
+.hero{min-height:calc(100svh - 76px);display:grid;align-items:center;color:#FAF8F5;padding:90px 0;background:linear-gradient(180deg,rgba(15,20,15,.55),rgba(15,20,15,.75)),radial-gradient(ellipse at 75% 20%,#8a7a52,transparent 55%),radial-gradient(ellipse at 15% 85%,#5d7254,transparent 55%),#2a362a}
+.hero h1{font-size:clamp(2.7rem,8vw,6rem);max-width:12ch;margin-bottom:24px}.hero em{color:var(--gold)}
+.hero p{max-width:520px;font-weight:300;opacity:.9;margin:0 0 36px}.row{display:flex;gap:14px;flex-wrap:wrap}
+.about{display:grid;grid-template-columns:1.05fr .95fr;gap:80px;align-items:center}.about p{color:var(--mut);max-width:50ch}
+.col{position:relative;height:500px}.ph{position:absolute;box-shadow:0 30px 60px -30px rgba(0,0,0,.4)}
+.ph.a{inset:0 22% 18% 0;background:linear-gradient(160deg,#c9b98f,#6c7d5a 70%,#3B4D3B)}
+.ph.b{right:0;bottom:0;width:48%;height:52%;background:linear-gradient(200deg,#e6d9bd,#B89B6A 60%,#7a6339);border:8px solid var(--bg)}
+.menu{background:var(--sf)}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--ln);margin:40px 0;overflow-x:auto}
+.tab{background:none;border:0;padding:13px 20px;font:500 .9rem var(--sa);color:var(--mut);cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab[aria-selected="true"]{color:var(--ink);border-color:var(--gold)}
+.dishes{display:grid;grid-template-columns:1fr 1fr;gap:0 72px}
+.dish{padding:24px 0;border-bottom:1px solid var(--ln);animation:up .5s both}
+.dish .top{display:flex;align-items:baseline;gap:12px}.dish h3{font-size:1.5rem}.dots{flex:1;border-bottom:1px dotted var(--ln)}
+.price{font:600 1.05rem var(--se);color:var(--gold)}.dish p{margin:5px 0 9px;color:var(--mut);font-size:.9rem;max-width:44ch}
+.dish.out{opacity:.5}.dish.out h3{text-decoration:line-through}
+.tag{display:inline-block;font-size:.64rem;letter-spacing:.13em;text-transform:uppercase;font-weight:600;padding:2px 10px;border:1px solid var(--ln);border-radius:20px;margin:0 6px 4px 0;color:var(--gold)}
+.tag.chef{background:var(--gold);border-color:var(--gold);color:#1E1E1E}.tag.x{background:var(--bad);border-color:var(--bad);color:#fff}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.resv{background:var(--ol);color:#FAF8F5}.resv .eb{color:#d8c293}.resv .eb::before{background:#d8c293}
+.rg{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:start}.resv p{opacity:.8;font-weight:300}
+.fm{background:var(--bg);color:var(--ink);padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:20px;border-radius:2px}
+.f{display:flex;flex-direction:column;gap:5px}.f.full{grid-column:1/-1}
+label,legend{font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;font-weight:600;color:var(--mut);padding:0}
+input,select,textarea{font:400 1rem var(--sa);color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ln);padding:9px 0;border-radius:0;outline:0;width:100%;color-scheme:light dark}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}select option{background:var(--sf);color:var(--ink)}
+textarea{resize:vertical;min-height:64px}fieldset{border:0;margin:0;padding:0}
+.seg{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.seg label{flex:1;min-width:110px;text-transform:none;letter-spacing:0;font-size:.86rem;font-weight:500;color:var(--ink);cursor:pointer}
+.seg input{position:absolute;opacity:0;width:0}.seg span{display:block;text-align:center;padding:11px 6px;border:1px solid var(--ln)}
+.seg input:checked+span{background:var(--ol);color:#FAF8F5;border-color:var(--ol)}.seg input:focus-visible+span{outline:2px solid var(--gold)}
+.err{color:var(--bad);font-size:.8rem}
+.cf{background:var(--bg);color:var(--ink);padding:48px 36px;text-align:center}
+.chk{width:60px;height:60px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;margin:0 auto 18px;color:var(--gold);font-size:1.7rem}
+.sum{margin:26px auto;max-width:380px;text-align:left;border-top:1px solid var(--ln)}.sum div{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--ln);font-size:.9rem}.sum span{color:var(--mut)}.sum b{text-align:right}
+.pz{background:var(--bg);color:var(--ink);padding:44px 32px;text-align:center}
+.rev{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:50px}
+.card{padding:34px 28px;background:var(--sf);border:1px solid var(--ln);transition:.4s}.card:hover{transform:translateY(-5px);border-color:var(--gold)}
+.stars{color:var(--gold);letter-spacing:4px;margin-bottom:14px}.card q{font:italic 1.3rem/1.45 var(--se);quotes:none;display:block}
+.card cite{display:block;margin-top:18px;font:600 .76rem var(--sa);letter-spacing:.13em;text-transform:uppercase;font-style:normal}.card cite small{display:block;color:var(--mut);letter-spacing:0;text-transform:none;font-weight:400}
+footer{background:#1b231b;color:#e9e4d8;padding:80px 0 0}
+.foot{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:50px}
+footer h4{font:600 .72rem var(--sa);letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin:0 0 18px}
+footer p{margin:0 0 6px;font-size:.92rem;opacity:.85}footer ul{list-style:none;padding:0;margin:0}
+footer li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:.9rem}
+.map{position:relative;height:220px;border:1px solid rgba(255,255,255,.12);overflow:hidden}.map svg{width:100%;height:100%;display:block}
+.map a{position:absolute;right:10px;bottom:10px;background:var(--gold);color:#1E1E1E;padding:7px 13px;font:600 .68rem var(--sa);letter-spacing:.12em;text-transform:uppercase}
+.bar{margin-top:60px;border-top:1px solid rgba(255,255,255,.1);padding:22px 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.78rem;opacity:.75}.bar b{color:var(--gold);font-weight:500}
+/* ===== ADMIN ===== */
+#adm{min-height:100vh;background:var(--bg)}
+.lg{min-height:100vh;display:grid;place-items:center;padding:24px}
+.lgb{background:var(--sf);border:1px solid var(--ln);padding:44px 36px;width:100%;max-width:400px;text-align:center}
+.lgb .logo{margin-bottom:6px}.lgb form{display:grid;gap:18px;margin-top:26px;text-align:left}
+.shell{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+.sb{background:#1b231b;color:#e9e4d8;padding:26px 16px;display:flex;flex-direction:column;gap:4px;position:sticky;top:env(safe-area-inset-top,0px);height:100vh;align-self:start}
+.sb .logo{padding:0 12px 22px;color:#fff}
+.sb button{background:none;border:0;color:inherit;font:500 .9rem var(--sa);text-align:left;padding:11px 12px;cursor:pointer;border-left:2px solid transparent;opacity:.8}
+.sb button:hover{opacity:1;background:rgba(255,255,255,.05)}.sb button.on{border-color:var(--gold);color:var(--gold);opacity:1;background:rgba(255,255,255,.06)}
+.sb .sp{flex:1}
+.mn{padding:36px 40px 70px;min-width:0}.mn h1{font-size:2.4rem;margin-bottom:26px}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:30px}
+.kpi{background:var(--sf);border:1px solid var(--ln);padding:22px}.kpi b{font:500 2.6rem/1 var(--se);color:var(--gold);display:block}.kpi span{font-size:.78rem;color:var(--mut)}
+.pn{background:var(--sf);border:1px solid var(--ln);padding:24px;margin-bottom:24px}.pn h3{font-size:1.5rem;margin-bottom:14px}
+.tb{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-bottom:18px}.tb .f{min-width:150px;flex:1}.tb .f input,.tb .f select{border:1px solid var(--ln);padding:9px 10px}
+.ov{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:760px}
+th{text-align:left;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);padding:10px;border-bottom:1px solid var(--ln)}
+td{padding:12px 10px;border-bottom:1px solid var(--ln);vertical-align:middle}td small{display:block;color:var(--mut)}
+td select{border:1px solid var(--ln);padding:6px;font-size:.82rem;width:auto}
+.st{font-weight:600}.st0{color:var(--warn)}.st1{color:var(--ok)}.st2{color:var(--mut)}.st3{color:var(--bad)}
+.acts{display:flex;gap:6px;flex-wrap:wrap}.empty{color:var(--mut);padding:20px 0}
+.mi{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--ln);flex-wrap:wrap}.mi .nm{flex:1;min-width:200px}.mi .nm small{display:block;color:var(--mut)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;align-items:center}.chip{border:1px solid var(--ln);padding:5px 12px;border-radius:20px;font-size:.82rem;display:flex;gap:8px;align-items:center}.chip button{background:none;border:0;color:var(--bad);cursor:pointer;font-size:1rem;padding:0}
+.zn{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-bottom:26px}
+.tbl{border:1.5px solid var(--ln);padding:18px 12px;text-align:center;cursor:pointer;background:var(--bg);color:var(--ink);font:inherit;transition:.25s}
+.tbl b{font:500 1.7rem var(--se);display:block}.tbl small{display:block;color:var(--mut)}.tbl em{font-style:normal;font-weight:600;font-size:.76rem;display:block;margin-top:6px}
+.tbl.s0{border-color:var(--ok)}.tbl.s0 em{color:var(--ok)}.tbl.s1{border-color:var(--warn)}.tbl.s1 em{color:var(--warn)}.tbl.s2{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--bg))}.tbl.s2 em{color:var(--bad)}
+.sw{display:inline-flex;align-items:center;gap:10px;cursor:pointer;text-transform:none;letter-spacing:0;font-size:.9rem;font-weight:500;color:var(--ink)}
+.sw input{appearance:none;-webkit-appearance:none;width:42px;height:24px;border-radius:12px;background:var(--ln);position:relative;border:0;padding:0;transition:.25s;cursor:pointer;flex:none}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.25s}.sw input:checked{background:var(--ok)}.sw input:checked::after{left:21px}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:18px}.sg .f input,.sg .f textarea{border:1px solid var(--ln);padding:9px 10px}
+.md{position:fixed;inset:0;background:rgba(10,14,10,.6);z-index:100;display:grid;place-items:center;padding:16px;overflow:auto}
+.mb{background:var(--sf);width:100%;max-width:560px;padding:32px;max-height:92vh;overflow:auto}.mb h3{font-size:1.8rem;margin-bottom:18px}
+.mb form{display:grid;grid-template-columns:1fr 1fr;gap:16px}.mb .f input,.mb .f select,.mb .f textarea{border:1px solid var(--ln);padding:9px 10px}
+.ck{display:flex;gap:14px;flex-wrap:wrap;text-transform:none;letter-spacing:0;font-size:.9rem;color:var(--ink);font-weight:400}.ck label{display:flex;gap:6px;align-items:center;cursor:pointer;text-transform:none;letter-spacing:0;font-weight:400;font-size:.9rem;color:var(--ink)}.ck input{width:auto}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 20px;font-size:.85rem;z-index:120}
+@media (max-width:980px){
+.nav{grid-template-columns:1fr auto auto}.nav .cta{display:none}.burger{display:block}
+.links{position:absolute;top:76px;left:0;right:0;background:var(--bg);flex-direction:column;gap:0;padding:6px 24px 20px;border-bottom:1px solid var(--ln);display:none}.links.open{display:flex}.links a{padding:15px 0;border-bottom:1px solid var(--ln)}
+.about,.rg{grid-template-columns:1fr;gap:50px}.col{height:400px}.dishes{grid-template-columns:1fr}.rev,.foot{grid-template-columns:1fr}section{padding:76px 0}
+.shell{grid-template-columns:1fr}.sb{position:static;height:auto;flex-direction:row;overflow-x:auto;padding:12px;gap:2px}.sb .logo,.sb .sp{display:none}.sb button{white-space:nowrap;border-left:0;border-bottom:2px solid transparent}.sb button.on{border-bottom-color:var(--gold)}
+.mn{padding:24px 16px 60px}.kp{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.fm,.mb form,.sg{grid-template-columns:1fr;padding:26px 20px}.mb form,.sg{padding:0}.mb{padding:24px 18px}}
+.demo-note{position:relative;z-index:50;padding:9px 16px;text-align:center;background:#e8dfcb;color:#334233;font:500 13px/1.45 "Plus Jakarta Sans",sans-serif;letter-spacing:.01em}.demo-note b{font-weight:700}
+</style>
+</head>
+<body>
+<div class="demo-note"><b>Προεπισκόπηση από τη Solvito.</b> Ενδεικτικά στοιχεία και μενού — οι κρατήσεις δεν αποστέλλονται.</div>
+<div id="pub">
+<div id="ann" hidden></div>
+<header><div class="wrap nav">
+ <a href="#top" class="logo">Maison <span>Olive</span></a>
+ <nav class="links" id="links" aria-label="Κύρια πλοήγηση"><a href="#filosofia">Η Φιλοσοφία μας</a><a href="#menu">Μενού</a><a href="#kratisi">Κρατήσεις</a><a href="#epikoinonia">Επικοινωνία</a></nav>
+ <a href="#kratisi" class="btn cta">Κράτηση Τραπεζιού</a>
+ <button class="burger" id="burger" aria-label="Μενού" aria-expanded="false"><i></i><i></i></button>
+</div></header>
+<main id="top">
+<section class="hero"><div class="wrap">
+ <div class="eb" style="color:#d8c293">Εστιατόριο · All-day Café</div>
+ <h1>Γεύσεις Μεσογείου, φτιαγμένες με <em>μεράκι</em></h1>
+ <p>Από τον πρώτο specialty καφέ της ημέρας έως το τελευταίο ποτήρι κρασί το βράδυ — μια εμπειρία που ακολουθεί το φως του ήλιου.</p>
+ <div class="row"><a href="#menu" class="btn g">Δείτε το Μενού</a><a href="#kratisi" class="btn gh">Κλείστε Τραπέζι</a></div>
+</div></section>
+<section id="filosofia"><div class="wrap about">
+ <div><div class="eb">Η Φιλοσοφία μας</div><h2>Λιγότερα υλικά, <em style="color:var(--gold)">περισσότερη αλήθεια</em></h2>
+ <p style="margin:24px 0 14px">Η κουζίνα μας ξεκινά από το χωράφι. Συνεργαζόμαστε με μικρούς παραγωγούς για εποχιακά λαχανικά, ψάρια της ημέρας και τυριά από τοπικά τυροκομεία.</p>
+ <p>Κάθε πιάτο ολοκληρώνεται με εξαιρετικό παρθένο ελαιόλαδο από τους ελαιώνες της Καλαμάτας — και με φιλοξενία πάντα ζεστή, σαν στο σπίτι.</p></div>
+ <div class="col"><div class="ph a"></div><div class="ph b"></div></div>
+</div></section>
+<section class="menu" id="menu"><div class="wrap">
+ <div class="eb">Το Μενού</div><h2>Από το πρωί έως το βράδυ</h2>
+ <div class="tabs" role="tablist" id="tabs"></div><div class="dishes" id="dishes" aria-live="polite"></div>
+</div></section>
+<section class="resv" id="kratisi"><div class="wrap rg">
+ <div><div class="eb">Κρατήσεις</div><h2>Κρατήστε το τραπέζι σας</h2><p style="margin-top:20px">Επιλέξτε την εσωτερική σάλα, την αυλή με τις ελιές ή τη VIP γωνιά μας.</p></div>
+ <div>
+  <form class="fm" id="form" novalidate>
+   <div class="f"><label for="rd">Ημερομηνία</label><input type="date" id="rd" required></div>
+   <div class="f"><label for="rt">Ώρα</label><select id="rt"></select></div>
+   <div class="f"><label for="rg">Άτομα</label><select id="rg"></select></div>
+   <fieldset class="f"><legend>Χώρος</legend><div class="seg" id="rz"></div></fieldset>
+   <div class="f"><label for="rn">Ονοματεπώνυμο</label><input id="rn" autocomplete="name"><div class="err" id="en"></div></div>
+   <div class="f"><label for="rp">Τηλέφωνο</label><input id="rp" type="tel" autocomplete="tel"><div class="err" id="ep"></div></div>
+   <div class="f full"><label for="re">Email</label><input id="re" type="email" autocomplete="email"><div class="err" id="ee"></div></div>
+   <div class="f full"><label for="rx">Ειδικές Σημειώσεις</label><textarea id="rx" placeholder="Αλλεργίες, γενέθλια…"></textarea></div>
+   <div class="f full"><button class="btn" type="submit">Επιβεβαίωση Κράτησης</button></div>
+  </form>
+  <div class="pz" id="pz" hidden><h3 style="font-size:2rem;margin-bottom:10px">Οι online κρατήσεις είναι προσωρινά σε παύση</h3><p style="color:var(--mut)">Είμαστε πλήρεις αυτή τη στιγμή. Καλέστε μας στο <b id="pzp"></b>.</p></div>
+  <div class="cf" id="cf" hidden><div class="chk">✓</div><h3 style="font-size:2.1rem">Η κράτησή σας ελήφθη</h3><p style="color:var(--mut);margin:8px 0 0">Θα επιβεβαιωθεί σύντομα από την ομάδα μας.</p><div class="sum" id="sum"></div><button class="btn" id="again" type="button">Νέα Κράτηση</button></div>
+ </div>
+</div></section>
+<section><div class="wrap"><div style="text-align:center"><div class="eb" style="justify-content:center">Κριτικές</div><h2>Τα λόγια των επισκεπτών μας</h2></div><div class="rev" id="rev"></div></div></section>
+</main>
+<footer id="epikoinonia"><div class="wrap">
+ <div class="foot">
+  <div><h4>Επικοινωνία</h4><p class="logo" style="font-size:1.8rem;margin-bottom:12px">Maison <span>Olive</span></p><p id="fa"></p><p id="fc" style="margin-top:12px"></p></div>
+  <div><h4>Ωράριο</h4><ul id="fh"></ul></div>
+  <div><h4>Χάρτης</h4><div class="map"><svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-label="Χάρτης"><rect width="400" height="220" fill="#232d23"/><g stroke="#3a473a" stroke-width="10" fill="none"><path d="M-10 70L420 120M120 -10L170 240M-10 190L420 160M300 -10L260 240"/></g><rect x="185" y="125" width="60" height="40" fill="#2c382c"/><g transform="translate(205 98)"><path d="M0 0C-14-22-14-34 0-34S14-22 0 0Z" fill="#B89B6A"/><circle cy="-24" r="5" fill="#1b231b"/></g></svg><a id="fm" href="https://www.google.com/maps" target="_blank" rel="noopener">Άνοιγμα στους Χάρτες</a></div></div>
+ </div>
+ <div class="bar"><span>© <span id="yr"></span> Maison Olive · <span>Προεπισκόπηση από τη Solvito</span></span><span>Provided by <b>Solvito</b></span></div>
+</div></footer>
+</div>
+
+<div id="adm" hidden></div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const e=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const iso=x=>new Date(x.getTime()-x.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const dn=n=>iso(new Date(Date.now()+n*864e5)),uid=()=>Math.random().toString(36).slice(2,9);
+const fd=d=>d?new Date(d+'T00:00').toLocaleDateString('el-GR',{weekday:'short',day:'numeric',month:'short'}):'';
+const ST=['Εκκρεμεί','Επιβεβαιωμένη','Ολοκληρώθηκε','Ακυρώθηκε'],ZN=['Εσωτερική Σάλα','Αυλή','VIP Γωνιά'],TS=['Ελεύθερο','Κρατημένο','Κατειλημμένο'],TG=['Vegan','Χωρίς Γλουτένη','Chef’s Choice'];
+const K='mo_db_v2';
+function seed(){
+ const D=(c,n,d,p,t=[],a=1)=>({id:uid(),cat:c,name:n,desc:d,price:p,tags:t,avail:a});
+ return{pw:'',
+ settings:{phone:'+30 210 123 4567',email:'hello@maisonolive.gr',addr:'Λεωφ. Βασιλίσσης Σοφίας 25, 106 74 Αθήνα',paused:false,ann:{on:true,text:'Ανοιχτά και την Καθαρά Δευτέρα — με νηστίσιμο μενού!'},
+  hours:[['Δευτέρα','08:00 – 00:00'],['Τρίτη','08:00 – 00:00'],['Τετάρτη','08:00 – 00:00'],['Πέμπτη','08:00 – 00:00'],['Παρασκευή','08:00 – 01:00'],['Σάββατο','09:00 – 01:00'],['Κυριακή','09:00 – 23:00']]},
+ cats:['Brunch & Καφές','Ορεκτικά','Κυρίως Πιάτα','Επιδόρπια & Κρασί'],
+ dishes:[
+  D('Brunch & Καφές','Shakshuka Μεσογείου','Αυγά ποσέ, ψητή ντομάτα, πιπεριά, φέτα, ψωμί προζυμιού',12.5,['Chef’s Choice']),
+  D('Brunch & Καφές','Αβοκάντο Τοστ','Προζύμι, αβοκάντο, λεμόνι, σπόροι, ελαιόλαδο',10.5,['Vegan']),
+  D('Brunch & Καφές','Γιαούρτι & Μέλι Θυμαριού','Στραγγιστό γιαούρτι, καρύδια, φρέσκα σύκα',8.5,['Χωρίς Γλουτένη']),
+  D('Brunch & Καφές','Specialty Flat White','Διπλό espresso μονοποικιλιακού, βελούδινο γάλα',4.2),
+  D('Ορεκτικά','Φάβα Σαντορίνης','Κρεμμύδι, κάπαρη, ελιές, ελαιόλαδο',8.5,['Vegan','Χωρίς Γλουτένη']),
+  D('Ορεκτικά','Καρπάτσιο Λαβράκι','Λεπτές φέτες, εσπεριδοειδή, ροζ πιπέρι',14.5,['Chef’s Choice','Χωρίς Γλουτένη']),
+  D('Ορεκτικά','Κολοκυθοκεφτέδες','Φέτα, δυόσμος, γιαούρτι με σκόρδο',9.5),
+  D('Ορεκτικά','Μανιτάρια Πλευρώτους','Σχάρας, σκόρδο, λεμόνι, μαϊντανός',10,['Vegan'],0),
+  D('Κυρίως Πιάτα','Λαβράκι στο Φούρνο','Ψητά λαχανικά, σάλτσα λεμονιού και κάπαρης',24,['Chef’s Choice','Χωρίς Γλουτένη']),
+  D('Κυρίως Πιάτα','Ριζότο Θαλασσινών','Γαρίδες, καλαμάρι, μύδια, ζωμός ψαριού',21),
+  D('Κυρίως Πιάτα','Αρνάκι Κλέφτικο','Αργομαγειρεμένο, πατάτες λεμονάτες, μυρωδικά',23.5,['Χωρίς Γλουτένη']),
+  D('Κυρίως Πιάτα','Μουσακάς Λαχανικών','Μελιτζάνα, κολοκύθι, μπεσαμέλ φυτικής βάσης',15,['Vegan']),
+  D('Επιδόρπια & Κρασί','Γαλακτομπούρεκο Deconstructed','Κρέμα σιμιγδαλιού, φύλλο, σιρόπι πορτοκαλιού',8.5,['Chef’s Choice']),
+  D('Επιδόρπια & Κρασί','Ταρτ Ελιάς & Σοκολάτας','Μαύρη σοκολάτα, ελαιόλαδο, θαλασσινό αλάτι',9,['Vegan']),
+  D('Επιδόρπια & Κρασί','Assyrtiko Σαντορίνης','Ποτήρι · ορυκτό, δροσερό, με ωραία οξύτητα',9.5,['Vegan']),
+  D('Επιδόρπια & Κρασί','Ξινόμαυρο Νάουσας','Ποτήρι · κόκκινα φρούτα, μπαχαρικά',8.5,['Vegan'])],
+ tables:[[1,0,2],[2,0,2],[3,0,4],[4,0,4],[5,0,6],[6,0,8],[7,1,2],[8,1,4],[9,1,4],[10,1,6],[11,2,2],[12,2,4]].map(t=>({id:t[0],zone:ZN[t[1]],cap:t[2],state:0})),
+ res:[
+  ['Μαρία Παπαδοπούλου','6944 123 456',0,'13:00',2,1,'Επιβεβαιωμένη',4,'Γενέθλια — τούρτα'],
+  ['Γιώργος Νικολάου','6977 654 321',0,'14:30',4,0,'Εκκρεμεί','',''],
+  ['Ελένη Καραγιάννη','6931 222 111',0,'20:00',6,1,'Επιβεβαιωμένη',10,'Παιδικό καρεκλάκι'],
+  ['Δημήτρης Αλεξίου','6985 777 888',0,'21:00',2,2,'Εκκρεμεί','','Επέτειος γάμου'],
+  ['Σοφία Μαυρίδου','6908 333 444',1,'20:30',4,0,'Επιβεβαιωμένη',3,''],
+  ['Νίκος Οικονόμου','6945 999 000',1,'13:30',3,1,'Εκκρεμεί','','Αλλεργία σε ξηρούς καρπούς'],
+  ['Άννα Κωνσταντίνου','6972 101 202',-1,'19:30',2,0,'Ολοκληρώθηκε',1,'']
+ ].map(r=>({id:uid(),name:r[0],phone:r[1],email:'',date:dn(r[2]),time:r[3],guests:r[4],zone:ZN[r[5]],status:r[6],table:r[7],notes:r[8],src:'site'})),
+ reviews:[
+  {id:uid(),name:'Ελένη Κ.',sub:'Brunch, Σάββατο',text:'Το καλύτερο brunch της πόλης. Το ελαιόλαδο και το φρέσκο ψωμί και μόνο αξίζουν τη διαδρομή.',show:1},
+  {id:uid(),name:'Marc D.',sub:'Επισκέπτης από Λυών',text:'Δείπνο στην αυλή με κρασί στο ηλιοβασίλεμα. Άψογη εξυπηρέτηση και πιάτα που θυμάσαι μετά από μέρες.',show:1},
+  {id:uid(),name:'Νίκος Π.',sub:'Τακτικός πελάτης',text:'Ο καλύτερος flat white της Αθήνας και οι πιο ζεστοί άνθρωποι πίσω από τον πάγκο.',show:1}]};
+}
+let db;const load=()=>{try{const s=localStorage.getItem(K);if(s)return JSON.parse(s)}catch(_){}return seed()};
+db=load();
+function save(){try{localStorage.setItem(K,JSON.stringify(db))}catch(_){}render()}
+window.addEventListener('storage',ev=>{if(ev.key===K){db=load();render()}});
+let cur=null,cfShown=false,view='dash',F={q:'',d:'',s:''},authed=false;
+try{authed=sessionStorage.getItem('mo_auth')==='1'}catch(_){}
+const render=()=>{pub();if(isAdm())adm()};
+const isAdm=()=>location.hash==='#admin';
+/* ---------- PUBLIC ---------- */
+function pub(){
+ const s=db.settings;
+ $('#ann').hidden=!s.ann.on||!s.ann.text;$('#ann').textContent=s.ann.text;
+ if(!db.cats.includes(cur))cur=db.cats[0];
+ $('#tabs').innerHTML=db.cats.map(c=>`<button class="tab" role="tab" data-c="${e(c)}" aria-selected="${c===cur}">${e(c)}</button>`).join('');
+ const L=db.dishes.filter(d=>d.cat===cur);
+ $('#dishes').innerHTML=L.length?L.map((d,i)=>`<article class="dish${d.avail?'':' out'}" style="animation-delay:${i*50}ms"><div class="top"><h3>${e(d.name)}</h3><span class="dots"></span><span class="price">€${Number(d.price).toFixed(2).replace('.',',')}</span></div><p>${e(d.desc)}</p>${d.avail?'':'<span class="tag x">Εξαντλημένο</span>'}${d.tags.map(t=>`<span class="tag${t.startsWith('Chef')?' chef':''}">${e(t)}</span>`).join('')}</article>`).join(''):'<p style="color:var(--mut)">Σύντομα νέα πιάτα.</p>';
+ $('#rev').innerHTML=db.reviews.filter(r=>r.show).map(r=>`<div class="card"><div class="stars" aria-label="5 αστέρια">★★★★★</div><q>${e(r.text)}</q><cite>${e(r.name)}<small>${e(r.sub)}</small></cite></div>`).join('');
+ $('#fa').textContent=s.addr;$('#fc').textContent=s.phone+' · '+s.email;
+ $('#fh').innerHTML=s.hours.map(h=>`<li>${e(h[0])}<span>${e(h[1])}</span></li>`).join('');
+ $('#fm').href='#epikoinonia';$('#fm').removeAttribute('target');$('#fm').textContent='Χάρτης επίδειξης';
+ $('#pzp').textContent=s.phone;
+ $('#pz').hidden=!s.paused||cfShown;$('#form').hidden=s.paused||cfShown;$('#cf').hidden=!cfShown;
+}
+(function init(){
+ const d=$('#rd');d.min=dn(0);d.value=dn(1);
+ let t='';for(let h=8;h<=23;h++)for(const m of['00','30']){if(h===23&&m==='30')continue;const v=String(h).padStart(2,'0')+':'+m;t+=`<option${v==='20:00'?' selected':''}>${v}</option>`}
+ $('#rt').innerHTML=t;
+ $('#rg').innerHTML=Array.from({length:12},(_,i)=>`<option value="${i+1}"${i==1?' selected':''}>${i+1} ${i?'άτομα':'άτομο'}</option>`).join('');
+ $('#rz').innerHTML=ZN.map((z,i)=>`<label><input type="radio" name="z" value="${z}"${i?'':' checked'}><span>${z}</span></label>`).join('');
+ $('#yr').textContent=new Date().getFullYear();
+})();
+$('#tabs').onclick=ev=>{const b=ev.target.closest('.tab');if(b){cur=b.dataset.c;pub()}};
+$('#burger').onclick=()=>{const o=$('#links').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)};
+$('#links').onclick=()=>{$('#links').classList.remove('open')};
+$('#form').addEventListener('submit',ev=>{
+ ev.preventDefault();
+ toast('Προεπισκόπηση μόνο — οι κρατήσεις δεν αποστέλλονται.');
+ return;let ok=true;
+ const n=$('#rn').value.trim(),p=$('#rp').value.trim(),m=$('#re').value.trim();
+ $('#en').textContent=n.length<3?(ok=false,'Συμπληρώστε το ονοματεπώνυμο.'):'';
+ $('#ep').textContent=p.replace(/\D/g,'').length<10?(ok=false,'Εισάγετε έγκυρο τηλέφωνο.'):'';
+ $('#ee').textContent=!/^\S+@\S+\.\S+$/.test(m)?(ok=false,'Εισάγετε έγκυρο email.'):'';
+ if(!$('#rd').value)ok=false;if(!ok)return;
+ const r={id:uid(),name:n,phone:p,email:m,date:$('#rd').value,time:$('#rt').value,guests:+$('#rg').value,zone:$('#form').z.value,notes:$('#rx').value.trim(),status:'Εκκρεμεί',table:'',src:'site'};
+ db.res.push(r);cfShown=true;
+ const rows=[['Όνομα',r.name],['Ημερομηνία',fd(r.date)],['Ώρα',r.time],['Άτομα',r.guests],['Χώρος',r.zone],['Τηλέφωνο',r.phone]];if(r.notes)rows.push(['Σημειώσεις',r.notes]);
+ $('#sum').innerHTML=rows.map(x=>`<div><span>${x[0]}</span><b>${e(x[1])}</b></div>`).join('');
+ save();$('#cf').scrollIntoView({behavior:'smooth',block:'center'});
+});
+$('#again').onclick=()=>{cfShown=false;$('#form').reset();$('#rd').value=dn(1);pub()};
+/* ---------- ADMIN ---------- */
+const VW=[['dash','Επισκόπηση'],['res','Κρατήσεις'],['menu','Μενού'],['tables','Τραπέζια'],['rev','Κριτικές'],['set','Ρυθμίσεις']];
+function adm(){
+ const A=$('#adm');
+ if(!authed){A.innerHTML=`<div class="lg"><div class="lgb"><div class="logo">Maison <span>Olive</span></div><p style="color:var(--mut);margin:0">Πίνακας Ιδιοκτήτη</p><form id="lf"><div class="f"><label for="pw">Κωδικός</label><input id="pw" type="password" autocomplete="current-password" style="border:1px solid var(--ln);padding:11px" autofocus><div class="err" id="le"></div></div><button class="btn" type="submit">Είσοδος</button><a href="#top" style="text-align:center;font-size:.85rem;color:var(--mut)">← Επιστροφή στο Site</a></form></div></div>`;return}
+ A.innerHTML=`<div class="shell"><aside class="sb"><div class="logo">Maison <span>Olive</span></div>${VW.map(v=>`<button data-v="${v[0]}" class="${view===v[0]?'on':''}">${v[1]}</button>`).join('')}<div class="sp"></div><button data-a="site">← Επιστροφή στο Site</button><button data-a="out">Αποσύνδεση</button></aside><main class="mn" id="mn"></main></div>`;
+ $('#mn').innerHTML=({dash:vDash,res:vRes,menu:vMenu,tables:vTables,rev:vRev,set:vSet})[view]();
+}
+const kpi=(l,v)=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`;
+const price=p=>'€'+Number(p).toFixed(2).replace('.',',');
+function vDash(){
+ const t=dn(0),R=db.res.filter(r=>r.date===t&&r.status!=='Ακυρώθηκε'),up=R.filter(r=>r.status!=='Ολοκληρώθηκε').sort((a,b)=>a.time.localeCompare(b.time));
+ return `<h1>Επισκόπηση</h1><div class="kp">${kpi('Σημερινές Κρατήσεις',R.length)}${kpi('Άτομα (Κουβέρ) Σήμερα',R.reduce((s,r)=>s+r.guests,0))}${kpi('Εκκρεμείς προς Έγκριση',db.res.filter(r=>r.status==='Εκκρεμεί').length)}${kpi('Ενεργά Πιάτα Μενού',db.dishes.filter(d=>d.avail).length)}</div>
+ <div class="pn"><h3>Επόμενες κρατήσεις σήμερα</h3>${up.length?`<div class="ov"><table><tr><th>Ώρα</th><th>Όνομα</th><th>Άτομα</th><th>Χώρος</th><th>Τραπέζι</th><th>Κατάσταση</th></tr>${up.map(r=>`<tr><td><b>${r.time}</b></td><td>${e(r.name)}<small>${e(r.phone)}</small></td><td>${r.guests}</td><td>${r.zone}</td><td>${r.table?'#'+r.table:'—'}</td><td class="st st${ST.indexOf(r.status)}">${r.status}</td></tr>`).join('')}</table></div>`:'<div class="empty">Καμία κράτηση για σήμερα.</div>'}</div>
+ ${db.settings.paused?'<div class="pn" style="border-color:var(--bad)"><b style="color:var(--bad)">Οι online κρατήσεις είναι σε παύση.</b> Αλλαγή από την ενότητα «Τραπέζια».</div>':''}`;
+}
+function resRows(){
+ const q=F.q.toLowerCase(),L=db.res.filter(r=>(!q||r.name.toLowerCase().includes(q)||r.phone.replace(/\s/g,'').includes(q.replace(/\s/g,'')))&&(!F.d||r.date===F.d)&&(!F.s||r.status===F.s)).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+ return L.length?L.map(r=>`<tr><td>${e(r.name)}<small>${e(r.phone)}${r.src==='admin'?' · τηλεφωνική':''}</small>${r.notes?`<small>“${e(r.notes)}”</small>`:''}</td><td>${fd(r.date)}<small>${r.time}</small></td><td>${r.guests}</td><td>${r.zone}</td>
+ <td><select data-ch="tbl" data-id="${r.id}" aria-label="Τραπέζι"><option value="">—</option>${db.tables.map(t=>`<option value="${t.id}"${t.id==r.table?' selected':''}>Τραπέζι #${t.id}</option>`).join('')}</select></td>
+ <td><select data-ch="st" data-id="${r.id}" class="st st${ST.indexOf(r.status)}" aria-label="Κατάσταση">${ST.map(s=>`<option${s===r.status?' selected':''}>${s}</option>`).join('')}</select></td>
+ <td><div class="acts"><button class="btn sm" data-a="res-ed" data-id="${r.id}">Επεξ.</button><button class="btn sm rd" data-a="del" data-k="res" data-id="${r.id}">Διαγρ.</button></div></td></tr>`).join(''):'<tr><td colspan="7" class="empty">Δεν βρέθηκαν κρατήσεις.</td></tr>';
+}
+function vRes(){
+ return `<h1>Κρατήσεις</h1><div class="pn"><div class="tb"><div class="f"><label>Αναζήτηση</label><input id="fq" placeholder="Όνομα ή τηλέφωνο" value="${e(F.q)}"></div><div class="f"><label>Ημερομηνία</label><input type="date" id="fdt" value="${F.d}"></div><div class="f"><label>Κατάσταση</label><select id="fst"><option value="">Όλες</option>${ST.map(s=>`<option${F.s===s?' selected':''}>${s}</option>`).join('')}</select></div><button class="btn" data-a="res-new">+ Τηλεφωνική Κράτηση</button></div>
+ <div class="ov"><table><thead><tr><th>Πελάτης</th><th>Ημ/νία · Ώρα</th><th>Άτ.</th><th>Χώρος</th><th>Τραπέζι</th><th>Κατάσταση</th><th></th></tr></thead><tbody id="rb">${resRows()}</tbody></table></div></div>`;
+}
+function vMenu(){
+ return `<h1>Μενού & Τιμές</h1><div class="pn"><h3>Κατηγορίες</h3><div class="chips">${db.cats.map(c=>`<span class="chip">${e(c)} <button data-a="cat-del" data-id="${e(c)}" title="Διαγραφή κατηγορίας" aria-label="Διαγραφή ${e(c)}">×</button></span>`).join('')}<form id="cf2" style="display:flex;gap:8px"><input id="nc" placeholder="Νέα κατηγορία" style="border:1px solid var(--ln);padding:6px 10px;width:170px"><button class="btn sm" type="submit">Προσθήκη</button></form></div></div>
+ <div class="pn"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:10px;flex-wrap:wrap"><h3 style="margin:0">Πιάτα (${db.dishes.length})</h3><button class="btn" data-a="dish-new">+ Νέο Πιάτο</button></div>
+ ${db.cats.map(c=>`<div style="margin-top:20px"><div class="eb" style="margin:0">${e(c)}</div>${db.dishes.filter(d=>d.cat===c).map(d=>`<div class="mi"><div class="nm"><b>${e(d.name)}</b> <span class="price">${price(d.price)}</span><small>${e(d.desc)}</small>${d.tags.map(t=>`<span class="tag">${e(t)}</span>`).join('')}</div><label class="sw"><input type="checkbox" data-ch="av" data-id="${d.id}"${d.avail?' checked':''}>${d.avail?'Διαθέσιμο':'Εξαντλημένο'}</label><div class="acts"><button class="btn sm" data-a="dish-ed" data-id="${d.id}">Επεξ.</button><button class="btn sm rd" data-a="del" data-k="dishes" data-id="${d.id}">Διαγρ.</button></div></div>`).join('')||'<div class="empty">Κενή κατηγορία.</div>'}</div>`).join('')}</div>`;
+}
+function vTables(){
+ const s=db.settings;
+ return `<h1>Τραπέζια & Χωρητικότητα</h1><div class="pn"><label class="sw"><input type="checkbox" data-ch="pause"${s.paused?' checked':''}>Παύση Online Κρατήσεων (το μαγαζί είναι γεμάτο)</label></div>
+ ${ZN.map(z=>`<div class="pn"><h3>${z}</h3><div class="zn">${db.tables.filter(t=>t.zone===z).map(t=>`<button class="tbl s${t.state}" data-a="tbl" data-id="${t.id}" aria-label="Τραπέζι ${t.id}, ${TS[t.state]}"><b>#${t.id}</b><small>${t.cap} άτομα</small><em>${TS[t.state]}</em></button>`).join('')}</div></div>`).join('')}
+ <p style="color:var(--mut);font-size:.85rem">Κάντε κλικ σε τραπέζι για αλλαγή: Ελεύθερο → Κρατημένο → Κατειλημμένο.</p>`;
+}
+function vRev(){
+ return `<h1>Κριτικές</h1><div class="pn"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><h3 style="margin:0">Κριτικές επισκεπτών</h3><button class="btn" data-a="rev-new">+ Νέα Κριτική</button></div>${db.reviews.map(r=>`<div class="mi"><div class="nm"><b>${e(r.name)}</b> <span style="color:var(--gold)">★★★★★</span><small>${e(r.sub)}</small><i>“${e(r.text)}”</i></div><label class="sw"><input type="checkbox" data-ch="rv" data-id="${r.id}"${r.show?' checked':''}>${r.show?'Ορατή':'Κρυμμένη'}</label><div class="acts"><button class="btn sm" data-a="rev-ed" data-id="${r.id}">Επεξ.</button><button class="btn sm rd" data-a="del" data-k="reviews" data-id="${r.id}">Διαγρ.</button></div></div>`).join('')||'<div class="empty">Καμία κριτική.</div>'}</div>`;
+}
+function vSet(){
+ const s=db.settings;
+ return `<h1>Ρυθμίσεις</h1><form id="sf" class="pn"><h3>Στοιχεία επιχείρησης</h3><div class="sg"><div class="f"><label>Τηλέφωνο</label><input name="phone" value="${e(s.phone)}"></div><div class="f"><label>Email</label><input name="email" value="${e(s.email)}"></div><div class="f" style="grid-column:1/-1"><label>Διεύθυνση</label><input name="addr" value="${e(s.addr)}"></div></div>
+ <h3 style="margin-top:26px">Ωράριο ανά ημέρα</h3><div class="sg">${s.hours.map((h,i)=>`<div class="f"><label>${h[0]}</label><input name="h${i}" value="${e(h[1])}"></div>`).join('')}</div>
+ <h3 style="margin-top:26px">Ανακοίνωση κορυφής</h3><div class="f"><label class="sw"><input type="checkbox" name="annon"${s.ann.on?' checked':''}>Ενεργή</label><input name="anntx" value="${e(s.ann.text)}" style="border:1px solid var(--ln);padding:9px 10px;margin-top:10px"></div>
+ <div style="margin-top:22px"><button class="btn" type="submit">Αποθήκευση</button></div></form>
+ <form id="pf" class="pn"><h3>Αλλαγή κωδικού Admin</h3><div class="sg"><div class="f"><label>Νέος κωδικός (τουλάχιστον 6 χαρακτήρες)</label><input name="np" type="password" autocomplete="new-password"></div><div class="f" style="justify-content:end"><button class="btn" type="submit" style="align-self:start">Αλλαγή</button></div></div></form>
+ <div class="pn"><h3>Επίδειξη</h3><p style="color:var(--mut);margin-top:0">Επαναφέρει όλα τα δεδομένα (κρατήσεις, μενού, τραπέζια, ρυθμίσεις, κωδικό) στις αρχικές τιμές.</p><button class="btn rd" data-a="reset">Επαναφορά Αρχικών Δεδομένων</button></div>`;
+}
+/* modal */
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
+function form(title,fields,v,cb){
+ const o=(x,sel)=>(Array.isArray(x)?x:[x,x]).map(p=>`<option value="${e(p[0])}"${String(p[0])===String(sel)?' selected':''}>${e(p[1])}</option>`).join('');
+ const m=document.createElement('div');m.className='md';
+ m.innerHTML=`<div class="mb" role="dialog" aria-modal="true"><h3>${title}</h3><form>${fields.map(f=>`<div class="f${f.f?' full':''}" style="${f.f?'grid-column:1/-1':''}"><label>${f.l}</label>${f.t==='sel'?`<select name="${f.k}">${f.o.map(x=>o(x,v[f.k]).replace(/^/,'')).map(x=>x).join('')}</select>`.replace(/<option value/g,'<option value'):f.t==='ta'?`<textarea name="${f.k}">${e(v[f.k])}</textarea>`:f.t==='ck'?`<div class="ck">${f.o.map(x=>`<label><input type="checkbox" name="${f.k}" value="${e(x)}"${(v[f.k]||[]).includes(x)?' checked':''}>${e(x)}</label>`).join('')}</div>`:`<input name="${f.k}" type="${f.t||'text'}" ${f.t==='number'?'step="0.5" min="0"':''} value="${e(v[f.k])}">`}</div>`).join('')}<div class="acts" style="grid-column:1/-1"><button class="btn" type="submit">Αποθήκευση</button><button class="btn rd" type="button" data-x>Ακύρωση</button></div></form></div>`;
+ // select options rendering fix: build via o()
+ $$('select',m).forEach(s=>{const f=fields.find(x=>x.k===s.name);s.innerHTML=f.o.map(x=>o([x],v[f.k]).length&&(Array.isArray(x)?`<option value="${e(x[0])}"${String(x[0])===String(v[f.k])?' selected':''}>${e(x[1])}</option>`:`<option value="${e(x)}"${String(x)===String(v[f.k])?' selected':''}>${e(x)}</option>`)).join('')});
+ document.body.appendChild(m);
+ $('[data-x]',m).onclick=()=>m.remove();
+ $('form',m).onsubmit=ev=>{ev.preventDefault();const fm=ev.target,out={};
+  for(const f of fields)out[f.k]=f.t==='ck'?$$(`[name=${f.k}]:checked`,fm).map(i=>i.value):f.t==='number'?parseFloat(fm[f.k].value)||0:fm[f.k].value.trim();
+  if(cb(out)!==false)m.remove()};
+ const fi=$('input,select',m);fi&&fi.focus();
+}
+const TBO=[['','—']].concat([]);
+function resForm(r){
+ const v=r||{name:'',phone:'',email:'',date:dn(0),time:'20:00',guests:2,zone:ZN[0],table:'',status:'Επιβεβαιωμένη',notes:''};
+ form(r?'Επεξεργασία κράτησης':'Νέα τηλεφωνική κράτηση',[{k:'name',l:'Όνομα'},{k:'phone',l:'Τηλέφωνο',t:'tel'},{k:'date',l:'Ημερομηνία',t:'date'},{k:'time',l:'Ώρα',t:'time'},{k:'guests',l:'Άτομα',t:'number'},{k:'zone',l:'Χώρος',t:'sel',o:ZN},{k:'table',l:'Τραπέζι',t:'sel',o:[['','—']].concat(db.tables.map(t=>[t.id,'Τραπέζι #'+t.id]))},{k:'status',l:'Κατάσταση',t:'sel',o:ST},{k:'email',l:'Email',f:1},{k:'notes',l:'Σημειώσεις',t:'ta',f:1}],v,o=>{
+  if(o.name.length<2||!o.date){toast('Συμπληρώστε όνομα και ημερομηνία');return false}
+  o.guests=Math.max(1,Math.round(o.guests));
+  if(r)Object.assign(r,o);else db.res.push(Object.assign({id:uid(),src:'admin'},o));save();toast('Αποθηκεύτηκε')});
+}
+function dishForm(d){
+ const v=d||{name:'',cat:db.cats[0],desc:'',price:0,tags:[],avail:1};v.av=v.avail?'1':'0';
+ form(d?'Επεξεργασία πιάτου':'Νέο πιάτο',[{k:'name',l:'Όνομα',f:1},{k:'cat',l:'Κατηγορία',t:'sel',o:db.cats},{k:'price',l:'Τιμή (€)',t:'number'},{k:'desc',l:'Περιγραφή',t:'ta',f:1},{k:'tags',l:'Ετικέτες',t:'ck',o:TG,f:1},{k:'av',l:'Διαθεσιμότητα',t:'sel',o:[['1','Διαθέσιμο'],['0','Εξαντλημένο']]}],v,o=>{
+  if(!o.name||!db.cats.length){toast('Το όνομα είναι υποχρεωτικό');return false}
+  const n={name:o.name,cat:o.cat,price:o.price,desc:o.desc,tags:o.tags,avail:o.av==='1'?1:0};
+  if(d)Object.assign(d,n);else db.dishes.push(Object.assign({id:uid()},n));save();toast('Αποθηκεύτηκε')});
+}
+function revForm(r){
+ form(r?'Επεξεργασία κριτικής':'Νέα κριτική',[{k:'name',l:'Όνομα'},{k:'sub',l:'Υπότιτλος'},{k:'text',l:'Κείμενο',t:'ta',f:1}],r||{name:'',sub:'',text:''},o=>{
+  if(!o.name||!o.text){toast('Συμπληρώστε όνομα και κείμενο');return false}
+  if(r)Object.assign(r,o);else db.reviews.push(Object.assign({id:uid(),show:1},o));save();toast('Αποθηκεύτηκε')});
+}
+/* admin events */
+let armed=null;
+$('#adm').addEventListener('click',ev=>{
+ const vb=ev.target.closest('[data-v]');if(vb){view=vb.dataset.v;adm();return}
+ const b=ev.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=b.dataset.id,f=(k)=>db[k].find(x=>x.id===id);
+ if(a==='site'){location.hash='top';return}
+ if(a==='out'){authed=false;try{sessionStorage.removeItem('mo_auth')}catch(_){}adm();return}
+ if(a==='res-new')resForm();else if(a==='res-ed')resForm(f('res'));
+ else if(a==='dish-new')dishForm();else if(a==='dish-ed')dishForm(f('dishes'));
+ else if(a==='rev-new')revForm();else if(a==='rev-ed')revForm(f('reviews'));
+ else if(a==='tbl'){const t=db.tables.find(x=>x.id==id);t.state=(t.state+1)%3;save()}
+ else if(a==='cat-del'||a==='del'||a==='reset'){
+  const key=a+id;
+  if(armed!==key){armed=key;const o=b.textContent;b.textContent=a==='cat-del'?'?':'Σίγουρα;';setTimeout(()=>{if(armed===key){armed=null;if(b.isConnected)b.textContent=o}},3000);return}
+  armed=null;
+  if(a==='reset'){db=seed();save();toast('Τα δεδομένα επαναφέρθηκαν');return}
+  if(a==='cat-del'){if(db.dishes.some(d=>d.cat===id)){toast('Η κατηγορία έχει πιάτα — μετακινήστε/διαγράψτε τα πρώτα');return}db.cats=db.cats.filter(c=>c!==id)}
+  else db[b.dataset.k]=db[b.dataset.k].filter(x=>x.id!==id);
+  save();
+ }
+});
+$('#adm').addEventListener('change',ev=>{
+ const t=ev.target,c=t.dataset.ch;if(!c)return;const id=t.dataset.id;
+ if(c==='st'){db.res.find(x=>x.id===id).status=t.value}
+ else if(c==='tbl'){db.res.find(x=>x.id===id).table=t.value?+t.value:''}
+ else if(c==='av'){db.dishes.find(x=>x.id===id).avail=t.checked?1:0}
+ else if(c==='rv'){db.reviews.find(x=>x.id===id).show=t.checked?1:0}
+ else if(c==='pause'){db.settings.paused=t.checked}
+ save();
+});
+$('#adm').addEventListener('input',ev=>{
+ const t=ev.target;if(t.id==='fq')F.q=t.value;else if(t.id==='fdt')F.d=t.value;else if(t.id==='fst')F.s=t.value;else return;
+ $('#rb').innerHTML=resRows();
+});
+$('#adm').addEventListener('submit',ev=>{
+ ev.preventDefault();const f=ev.target;
+ if(f.id==='lf'){if(db.pw&&$('#pw').value===db.pw){authed=true;try{sessionStorage.setItem('mo_auth','1')}catch(_){}adm()}else{$('#le').textContent='Λανθασμένος κωδικός.'}}
+ else if(f.id==='cf2'){const n=$('#nc').value.trim();if(n&&!db.cats.includes(n)){db.cats.push(n);save()}}
+ else if(f.id==='sf'){const s=db.settings,g=n=>f.elements[n];s.phone=g('phone').value.trim();s.email=g('email').value.trim();s.addr=g('addr').value.trim();s.hours.forEach((h,i)=>h[1]=g('h'+i).value.trim());s.ann={on:g('annon').checked,text:g('anntx').value.trim()};save();toast('Οι ρυθμίσεις αποθηκεύτηκαν')}
+ else if(f.id==='pf'){const p=f.elements.np.value;if(p.length<6){toast('Τουλάχιστον 6 χαρακτήρες');return}db.pw=p;save();toast('Ο κωδικός άλλαξε')}
+});
+/* routing */
+function route(){if(isAdm()){location.hash='top';return}$('#pub').hidden=false;$('#adm').hidden=true}
+window.addEventListener('hashchange',route);
+render();route();
+</script>
+</body>
+</html>
