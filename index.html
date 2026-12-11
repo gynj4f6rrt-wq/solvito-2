@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<title>Solvito</title>
+<meta name="claude:search" content="Solvito is a bilingual (Greek/English) luxury web studio showcase and sales site. Visitors browse ready-made websites with a 15-day free trial, a portfolio with live desktop/mobile previews, partner logos and an idea inquiry form. A password-protected admin panel manages content, style, leads and analytics. Bold cyber-yellow and black glassmorphic liquid design.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@500;700&family=Playfair+Display:wght@400;500&family=Cormorant+Garamond:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFFFFF;--cream:#F8F6F2;--ink:#18181B;--gold:#C5A059;--mut:#6b6b70;--line:#e9e5dc;--serif:'Playfair Display',serif;--sans:'Plus Jakarta Sans',system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(70px + env(safe-area-inset-top,0px));scroll-behavior:smooth;font-size:16px}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 .95rem/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1.25}
+a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}.alt{background:var(--cream)}
+.head{text-align:center;max-width:560px;margin:0 auto 36px}
+.head h2{font-size:1.75rem}.head p{color:var(--mut);margin:10px 0 0}
+.head::after{content:"";display:block;width:40px;height:1px;background:var(--gold);margin:18px auto 0}
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:12px}
+.logo{font-family:var(--serif);font-size:1.3rem;letter-spacing:.14em}.logo i{color:var(--gold);font-style:normal}
+.links{display:none;gap:26px;font-size:.8rem}.links a{color:var(--mut);transition:color .2s}.links a:hover{color:var(--gold)}
+.tools{display:flex;gap:8px;align-items:center}
+.btn{font:500 .78rem var(--sans);letter-spacing:.04em;padding:11px 22px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;transition:all .25s;border-radius:0}
+.btn:hover{background:var(--gold);border-color:var(--gold)}
+.btn.ghost{background:transparent;color:var(--ink)}.btn.ghost:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.sm{padding:7px 12px;font-size:.72rem}
+.lang{display:flex;border:1px solid var(--line)}.lang button{background:none;border:0;padding:6px 9px;font:500 .72rem var(--sans);cursor:pointer;color:var(--mut)}.lang button.on{background:var(--ink);color:#fff}
+.hero{text-align:center;padding:84px 0 76px;background:linear-gradient(var(--cream),var(--bg))}
+.hero .eb{color:var(--gold);font-size:.78rem;letter-spacing:.2em;margin-bottom:18px}
+.hero h1{font-size:2rem;max-width:720px;margin:0 auto}
+.hero p{max-width:520px;margin:18px auto 30px;color:var(--mut)}
+.cta{display:flex;flex-direction:column;gap:12px;align-items:center}
+.grid{display:grid;gap:22px;grid-template-columns:1fr}
+.card{background:var(--bg);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s,border-color .3s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(24,24,27,.07);border-color:var(--gold)}
+.pv{aspect-ratio:16/10;background:linear-gradient(135deg,var(--cream),#efe6d2);display:grid;place-items:center;font:400 2.6rem var(--serif);color:var(--gold);position:relative;overflow:hidden}
+.pv img{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;top:12px;left:12px;background:var(--bg);border:1px solid var(--gold);color:var(--gold);font:500 .66rem var(--sans);letter-spacing:.06em;padding:4px 10px}
+.cb{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1;text-align:center}
+.cb h3{font-size:1.15rem}.cb p{margin:0;color:var(--mut);font-size:.85rem;flex:1}
+.price{font:500 1rem var(--serif);color:var(--gold)}
+.cb .row{display:flex;gap:8px;justify-content:center;margin-top:6px}
+.partners{display:flex;flex-wrap:wrap;justify-content:center;gap:20px}
+.pt{width:150px;text-align:center;padding:22px 12px;border:1px solid var(--line);background:var(--bg);transition:border-color .3s}.pt:hover{border-color:var(--gold)}
+.pt img{height:56px;margin:0 auto 12px;object-fit:contain}.pt span{font:400 .95rem var(--serif)}
+form.f{max-width:620px;margin:0 auto;background:var(--bg);border:1px solid var(--line);padding:26px;display:grid;gap:14px}
+label{display:grid;gap:6px;font-size:.74rem;color:var(--mut);letter-spacing:.04em}
+input,select,textarea{font:300 .9rem var(--sans);padding:11px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%;border-radius:0;transition:border-color .2s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--gold)}
+textarea{min-height:100px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{padding:8px 14px;border:1px solid var(--line);font-size:.78rem;cursor:pointer;transition:all .2s;background:var(--bg)}.chip.on,.chip:hover{border-color:var(--gold);color:var(--gold)}
+footer{background:var(--ink);color:#d8d5cc;padding:48px 0 28px;text-align:center;font-size:.85rem}
+footer .logo{color:#fff;margin-bottom:12px}footer p{margin:6px 0}footer .soc{display:flex;gap:20px;justify-content:center;margin:16px 0}footer a:hover{color:var(--gold)}
+.small{font-size:.74rem;color:#8d8a82;margin-top:22px;border-top:1px solid #333;padding-top:18px}
+.ov{position:fixed;inset:0;background:rgba(24,24,27,.55);z-index:50;display:none;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.ov.show{display:flex;animation:fi .25s}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.md{background:var(--bg);width:100%;max-width:440px;padding:28px;position:relative;display:grid;gap:14px;max-height:94vh;overflow:auto;border-top:2px solid var(--gold)}
+.md.big{max-width:900px}
+.x{position:absolute;top:10px;right:14px;background:none;border:0;font-size:1.5rem;cursor:pointer;color:var(--mut)}
+.frame{background:var(--cream);padding:14px;display:flex;justify-content:center}
+.frame iframe{border:1px solid var(--line);background:#fff;height:60vh;width:100%;transition:width .3s}.frame.m iframe{width:375px;max-width:100%}
+.rv{opacity:0;transform:translateY(10px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 22px;font-size:.82rem;z-index:99;display:none}
+/* admin */
+#adm{position:fixed;inset:0;background:var(--cream);z-index:60;display:none;flex-direction:column;overflow:hidden;font-size:.88rem}
+#adm.show{display:flex}
+.at{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
+.ab{display:flex;flex:1;min-height:0;flex-direction:column}
+.side{display:flex;overflow-x:auto;background:var(--bg);border-bottom:1px solid var(--line)}
+.side button{background:none;border:0;border-bottom:2px solid transparent;padding:12px 14px;font:400 .8rem var(--sans);white-space:nowrap;cursor:pointer;color:var(--mut)}
+.side button.on{color:var(--ink);border-color:var(--gold)}
+.main{flex:1;overflow:auto;padding:18px}
+.main h2{font-size:1.35rem;margin-bottom:16px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.stat{background:var(--bg);border:1px solid var(--line);padding:16px;text-align:center}.stat b{display:block;font:400 1.6rem var(--serif);color:var(--gold)}.stat span{font-size:.72rem;color:var(--mut)}
+.box{background:var(--bg);border:1px solid var(--line);padding:18px;margin-bottom:18px;display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:110px 1fr 36px;gap:10px;align-items:center;font-size:.78rem}.bar i{display:block;height:8px;background:var(--gold)}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;background:var(--bg);font-size:.78rem;min-width:640px}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:var(--cream);font-weight:500}
+.st{padding:3px 8px;border:1px solid;font-size:.7rem}.s-New{color:#b3261e}.s-Contacted{color:#9a7b2f}.s-Completed{color:#2e7d4f}
+.two{display:grid;gap:12px}
+@media(min-width:760px){
+.links{display:flex}.hero h1{font-size:2.6rem}.hero{padding:112px 0 100px}.cta{flex-direction:row;justify-content:center}
+.grid{grid-template-columns:repeat(2,1fr)}.head h2{font-size:2.1rem}section{padding:84px 0}
+.ab{flex-direction:row}.side{flex-direction:column;width:230px;border-right:1px solid var(--line);border-bottom:0}.side button{text-align:left;border-bottom:0;border-left:2px solid transparent;padding:14px 20px}.side button.on{border-left-color:var(--gold)}
+.stats{grid-template-columns:repeat(4,1fr)}.two{grid-template-columns:1fr 1fr}.main{padding:28px}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:root{--bg:#0A0A0A;--cream:#171717;--ink:#fff;--gold:#FDE047;--mut:#a3a3a3;--line:rgba(255,255,255,.14);--sans:'Inter',system-ui,sans-serif;--ease:cubic-bezier(.22,1,.36,1);color-scheme:dark}
+body{font:400 .875rem/1.7 var(--sans)}
+h1,h2{font-weight:700;letter-spacing:-.035em}h3{font-weight:600;letter-spacing:-.01em}
+nav{background:rgba(10,10,10,.7);backdrop-filter:blur(24px)}
+.logo{font:700 1.15rem var(--sans);letter-spacing:.02em}
+.btn{border-radius:999px;border:2px solid transparent;background:var(--gold);color:#000;font:600 .78rem var(--sans);padding:12px 24px;transition:transform .3s var(--ease),box-shadow .3s,background .2s}
+.btn:hover{transform:scale(1.05);box-shadow:0 10px 30px rgba(0,0,0,.35);background:var(--gold);border-color:transparent}
+.btn:active{transform:scale(.95)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:rgba(255,255,255,.22)}
+.btn.ghost:hover{background:rgba(255,255,255,.1);color:var(--ink);border-color:rgba(255,255,255,.4)}
+.btn.sm{padding:8px 16px;font-size:.72rem}
+.lang{border-radius:999px;overflow:hidden}.lang button.on{background:var(--gold);color:#000}
+.hero{background:var(--gold);color:#000;text-align:left;padding:72px 0 88px;border-radius:0 0 64px 24px}
+.hero .wrap{display:grid;gap:40px;align-items:end;max-width:1200px}
+.hero .eb{color:#000;font-size:.625rem;letter-spacing:.25em;text-transform:uppercase;font-weight:600;opacity:.7}
+.hero h1{font-size:clamp(2.4rem,8vw,5rem);line-height:1;max-width:11em;margin:0;text-wrap:balance}
+.hero p{color:rgba(0,0,0,.72);margin:24px 0 32px;max-width:440px}
+.cta{flex-direction:row;flex-wrap:wrap;justify-content:flex-start;align-items:center}
+.hero .btn{background:#000;color:#fff}.hero .btn:hover{background:#000}
+.hero .btn.ghost{background:transparent;color:#000;border-color:rgba(0,0,0,.2)}.hero .btn.ghost:hover{background:rgba(0,0,0,.08);color:#000;border-color:#000}
+.glass{position:relative;background:rgba(10,10,10,.82);backdrop-filter:blur(40px);border:1px solid rgba(255,255,255,.2);border-radius:32px;padding:60px 28px 28px;color:#fff;box-shadow:0 30px 60px rgba(0,0,0,.3);animation:fl 7s ease-in-out infinite;display:grid;gap:4px;max-width:340px}
+.glass b{font:700 3.5rem/1 var(--sans);letter-spacing:-.04em}.glass span{color:#d4d4d4}
+.pill{position:absolute;top:18px;right:18px;background:var(--gold);color:#000;border-radius:999px;padding:6px 14px;font-size:.625rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+@keyframes fl{50%{transform:translateY(-10px)}}
+section{padding:72px 0}
+.alt{background:var(--cream);border-radius:56px;margin:0 10px}
+.head{text-align:left;max-width:none;margin:0 0 40px}.head h2{font-size:clamp(1.9rem,5vw,3.4rem);line-height:1.05;max-width:14em}.head p{margin:14px 0 0;max-width:460px}.head::after{display:none}
+.card{background:rgba(255,255,255,.05);backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.14);border-radius:32px;overflow:hidden;transition:opacity .9s var(--ease),transform .5s var(--ease),border-color .3s,box-shadow .3s}
+.card:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.pv{background:#1f1f1f;color:var(--gold);font:700 4rem var(--sans);margin:10px;border-radius:24px}
+.badge{background:var(--gold);color:#000;border:0;border-radius:999px;font-weight:600;padding:5px 12px}
+.cb{text-align:left;padding:14px 24px 26px}.cb .row{justify-content:flex-start;flex-wrap:wrap}.price{color:var(--gold);font:600 1.1rem var(--sans)}
+.partners{gap:16px;justify-content:flex-start}.pt{border-radius:32px;background:rgba(255,255,255,.05);backdrop-filter:blur(20px);width:170px;padding:26px 14px}.pt img{filter:grayscale(1);opacity:.75;transition:opacity .3s}.pt:hover img{opacity:1}.pt span{font:500 .8rem var(--sans);color:var(--mut)}
+form.f{background:rgba(255,255,255,.05);backdrop-filter:blur(24px);border-radius:32px;padding:32px;max-width:680px;margin:0}
+label{font-size:.625rem;text-transform:uppercase;letter-spacing:.18em}
+input,select,textarea{border-radius:20px;background:rgba(255,255,255,.06);padding:13px 18px;font:400 .875rem var(--sans);color:var(--ink);text-transform:none;letter-spacing:0}
+textarea{border-radius:24px}input[type=color]{height:44px;padding:4px;cursor:pointer}input[type=range]{padding:0}input[type=checkbox]{width:auto}select option{background:#171717;color:#fff}
+.chip{border-radius:999px;background:rgba(255,255,255,.05);padding:9px 16px;text-transform:none;letter-spacing:0;font-size:.8rem;color:var(--ink)}.chip.on,.chip:hover{background:var(--gold);color:#000;border-color:var(--gold)}
+.ov{background:rgba(0,0,0,.72);backdrop-filter:blur(8px)}
+.md{background:rgba(23,23,23,.92);backdrop-filter:blur(30px);border:1px solid rgba(255,255,255,.2);border-radius:32px;padding:32px;animation:up .6s var(--ease)}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.frame{border-radius:24px;background:#171717}.frame iframe{border-radius:20px}.x{color:#fff}
+footer{background:#000;border-radius:64px 64px 0 0;text-align:left;margin-top:10px;padding:64px 0 32px;color:#a3a3a3}footer .logo{font-size:1.6rem;color:#fff}footer .soc{justify-content:flex-start}
+.rv{transform:translateY(40px);transition:opacity .9s var(--ease),transform .9s var(--ease)}.rv.in{transform:none}
+.toast{background:var(--gold);color:#000;border-radius:999px;font-weight:600}
+.box,.stat{border-radius:28px;background:rgba(255,255,255,.04)}.stat b{font:700 2rem var(--sans)}.main h2{font-size:1.8rem}.side button.on{color:var(--gold)}
+.tw{border-radius:20px}th{background:#1f1f1f}.st{border-radius:999px;padding:3px 10px}.s-New{color:#fb7185}.s-Contacted{color:var(--gold)}.s-Completed{color:#4ade80}.bar i{border-radius:999px}
+@media(min-width:900px){.hero .wrap{grid-template-columns:1.6fr 1fr}.hero{border-radius:0 0 120px 40px;padding:110px 0 120px}.glass{justify-self:end}.alt{border-radius:40px 140px 40px 140px;margin:0 24px}section{padding:104px 0}}
+.hero{color:var(--htx)}.hero .eb{color:var(--htx)}.hero p{color:var(--htx);opacity:.75}.pill{color:var(--htx)}
+.hero .btn,.hero .btn:hover{background:var(--htx);color:var(--gold)}
+.hero .btn.ghost{background:transparent;color:var(--htx);border-color:color-mix(in srgb,var(--htx) 25%,transparent)}.hero .btn.ghost:hover{background:color-mix(in srgb,var(--htx) 10%,transparent);color:var(--htx);border-color:var(--htx)}
+.hero h1{font-size:calc(clamp(2.4rem,8vw,5rem)*var(--hs))}
+.glass{background:color-mix(in srgb,var(--bg) 82%,transparent);border-radius:var(--r);backdrop-filter:blur(var(--gb))}
+.card,.pt,form.f{background:color-mix(in srgb,var(--ink) calc(var(--gl)*1%),transparent);backdrop-filter:blur(var(--gb));border-radius:var(--r)}
+.md{border-radius:var(--r);backdrop-filter:blur(var(--gb))}.pv{border-radius:calc(var(--r)*.75);background:var(--ui)}
+input,select,textarea{background:var(--ui)}
+.sp{display:grid;gap:18px}.ctl{display:grid;gap:14px;align-content:start}.sv{display:flex;gap:8px;flex-wrap:wrap}
+.cr{display:grid;grid-template-columns:1fr 52px 104px;gap:8px;align-items:center;font-size:.8rem}.cr input[type=color]{height:36px;padding:2px;border-radius:12px}
+.pre{display:flex;flex-wrap:wrap;gap:6px}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.pvp{position:sticky;top:0;z-index:3;order:-1;background:var(--cream);padding-bottom:8px}.pvt{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.pvp .frame iframe{height:44vh;min-height:300px}
+@media(min-width:1000px){.sp{grid-template-columns:minmax(320px,400px) 1fr;align-items:start}.pvp{order:0}.ctl{max-height:calc(100vh - 130px);overflow:auto;padding-right:6px}.pvp .frame iframe{height:calc(100vh - 200px)}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<a href="#top" class="logo">SOLVITO<i>.</i></a>
+<div class="links"><a href="#new" data-i="n1"></a><a href="#portfolio" data-i="n2"></a><a href="#partners" data-i="n3"></a><a href="#idea" data-i="n4"></a></div>
+<div class="tools"><div class="lang"><button data-l="gr">GR</button><button data-l="en">EN</button></div><button class="btn ghost sm" id="adminBtn" data-i="admin"></button></div>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+<div><div class="eb" data-i="eb"></div>
+<h1 id="hT"></h1><p id="hS"></p>
+<div class="cta"><a class="btn" href="#new" data-i="c1"></a><a class="btn ghost" href="#idea" data-i="c2"></a></div></div>
+<div class="glass"><a class="pill" href="#new" data-i="n1"></a><b>15</b><span data-i="trT"></span></div>
+</div></header>
+
+<section id="new"><div class="wrap"><div class="head rv"><h2 data-i="newT"></h2><p data-i="newS"></p></div><div class="grid" id="newG"></div></div></section>
+<section id="portfolio" class="alt"><div class="wrap"><div class="head rv"><h2 data-i="pT"></h2><p data-i="pS"></p></div><div class="grid" id="portG"></div></div></section>
+<section id="partners"><div class="wrap"><div class="head rv"><h2 data-i="paT"></h2><p data-i="paS"></p></div><div class="partners" id="partG"></div></div></section>
+<section id="idea" class="alt"><div class="wrap"><div class="head rv"><h2 data-i="iT"></h2><p data-i="iS"></p></div>
+<form class="f rv" id="ideaF">
+<label><span data-i="fType"></span><div class="chips" id="chips"></div></label>
+<label><span data-i="fVis"></span><textarea name="vision" required></textarea></label>
+<div class="two"><label><span data-i="fName"></span><input name="name" required></label><label><span data-i="fMail"></span><input name="email" type="email" required></label></div>
+<label><span data-i="fPhone"></span><input name="phone"></label>
+<button class="btn" data-i="send"></button>
+</form></div></section>
+
+<footer><div class="wrap">
+<div class="logo">SOLVITO<i>.</i></div>
+<p data-i="fTag"></p><p>hello@solvito.gr · +30 210 000 0000</p>
+<div class="soc"><a href="#">Instagram</a><a href="#">LinkedIn</a><a href="#">Facebook</a></div>
+<div class="small"><span data-i="prov"></span> · © 2026</div>
+</div></footer>
+
+<div class="ov" id="trialO"><form class="md" id="trialF"><button type="button" class="x" data-close>&times;</button>
+<h3 data-i="trT"></h3><p style="margin:0;color:var(--mut);font-size:.85rem" id="trSite"></p>
+<label><span data-i="fName"></span><input name="name" required></label>
+<label><span data-i="fBiz"></span><input name="biz" required></label>
+<label><span data-i="fMail"></span><input name="email" type="email" required></label>
+<button class="btn" data-i="trGo"></button></form></div>
+
+<div class="ov" id="pvO"><div class="md big"><button type="button" class="x" data-close>&times;</button>
+<h3 id="pvT"></h3>
+<div style="display:flex;gap:8px"><button class="btn sm" data-dev="d" data-i="desk"></button><button class="btn ghost sm" data-dev="m" data-i="mob"></button></div>
+<div class="frame" id="frame"><iframe id="pvF" title="Preview"></iframe></div></div></div>
+
+<div class="ov" id="loginO"><form class="md" id="loginF"><button type="button" class="x" data-close>&times;</button>
+<h3>Admin</h3><p style="margin:0;color:var(--mut)">Σύνδεση μόνο με τον λογαριασμό διαχειριστή.</p><button class="btn">Σύνδεση με Google</button></form></div>
+
+<div id="adm"><div class="at"><span class="logo">SOLVITO<i>.</i> <small style="font:300 .7rem var(--sans);letter-spacing:0;color:var(--mut)">Admin</small></span><button class="btn ghost sm" id="admX">Αποσύνδεση</button></div>
+<div class="ab"><div class="side" id="side"></div><div class="main" id="main"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js';
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut } from 'https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js';
+import { getFirestore, doc, getDoc, setDoc, collection, addDoc, getDocs, updateDoc, deleteDoc } from 'https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js';
+const firebaseApp = initializeApp({apiKey:'AIzaSyArs_XtPjd_Jrur2a1sMwqyjFCnzK1WxmM',authDomain:'solvito-admin.firebaseapp.com',projectId:'solvito-admin',storageBucket:'solvito-admin.firebasestorage.app',messagingSenderId:'733390887070',appId:'1:733390887070:web:fa24b6f21627cd78d1438f'});
+const auth=getAuth(firebaseApp),db=getFirestore(firebaseApp),OWNER_EMAIL='janicenolli602@gmail.com',siteRef=doc(db,'settings','site');
+let currentUser=null,cloudWrite=Promise.resolve();
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const logoSvg=(t)=>'data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#FDE047" stroke-width="2"/><text x="50" y="62" font-family="Arial,sans-serif" font-weight="700" font-size="32" text-anchor="middle" fill="#fff">${t}</text></svg>`);
+const T={
+gr:{n1:'Νέες Κυκλοφορίες',n2:'Χαρτοφυλάκιο',n3:'Συνεργάτες',n4:'Η Ιδέα σας',admin:'Διαχείριση',eb:'ΨΗΦΙΑΚΟ ΑΤΕΛΙΕ',c1:'Έτοιμες ιστοσελίδες',c2:'Υποβάλετε την ιδέα σας',newT:'Νέες Κυκλοφορίες · 15 Ημέρες Δωρεάν',newS:'Έτοιμες ιστοσελίδες για την επιχείρησή σας. Δοκιμάστε τες δωρεάν για 15 ημέρες.',try:'Δοκιμάστε Δωρεάν για 15 Ημέρες',pT:'Ιστοσελίδες που δημιούργησε η Solvito',pS:'Επιλεγμένα έργα, σχεδιασμένα με προσοχή στη λεπτομέρεια.',prev:'Ζωντανή προεπισκόπηση',partner:'Συνεργάτης της Solvito',paT:'Συνεργαζόμενες Επιχειρήσεις',paS:'Επιχειρήσεις που μας εμπιστεύονται.',iT:'Πείτε μας την ιδέα σας και θα την χτίσουμε',iS:'Περιγράψτε το όραμά σας και θα επικοινωνήσουμε μαζί σας.',fType:'Τύπος επιχείρησης',fVis:'Το όραμά σας',fName:'Ονοματεπώνυμο',fMail:'Email',fPhone:'Τηλέφωνο (προαιρετικά)',fBiz:'Επωνυμία επιχείρησης',send:'Αποστολή ιδέας',trT:'Δωρεάν δοκιμή 15 ημερών',trGo:'Ξεκινήστε τη δοκιμή',ok1:'Ευχαριστούμε! Θα επικοινωνήσουμε σύντομα.',ok2:'Το αίτημα στάλθηκε. Θα σας καλέσουμε σύντομα.',fTag:'Πολυτελείς ιστοσελίδες για επιχειρήσεις με προσωπικότητα.',prov:'Από τη Solvito',desk:'Υπολογιστής',mob:'Κινητό',none:'Δεν υπάρχουν ακόμη έργα.',types:['Εστίαση','Ομορφιά & Wellness','Ξενοδοχείο','Λιανική','Υπηρεσίες','Άλλο'],hT:'Ιστοσελίδες που κάνουν την επιχείρησή σας αξέχαστη',hS:'Η Solvito σχεδιάζει κομψές, γρήγορες και ολοκληρωμένες ιστοσελίδες για επιχειρήσεις που εκτιμούν την λεπτομέρεια.'},
+en:{n1:'New Releases',n2:'Portfolio',n3:'Partners',n4:'Your Idea',admin:'Admin',eb:'DIGITAL ATELIER',c1:'Explore ready-made websites',c2:'Submit your idea',newT:'New Releases · 15-Day Free Trial',newS:'Ready-made websites for your business. Try any of them free for 15 days.',try:'Try Free for 15 Days',pT:'Websites Created by Solvito',pS:'Selected work, designed with care for every detail.',prev:'Live preview',partner:'Partnered with Solvito',paT:'Partnered Businesses',paS:'The businesses that trust us with their brand.',iT:'Tell Us Your Idea & We Will Build It',iS:'Describe your vision and we will get back to you.',fType:'Business type',fVis:'Your vision',fName:'Full name',fMail:'Email',fPhone:'Phone (optional)',fBiz:'Business name',send:'Send my idea',trT:'15-day free trial',trGo:'Start free trial',ok1:'Thank you! We will contact you shortly.',ok2:'Request sent. We will be in touch shortly.',fTag:'Refined websites for businesses with character.',prov:'Provided by Solvito',desk:'Desktop',mob:'Mobile',none:'No projects yet.',types:['Restaurant','Beauty & Wellness','Hotel','Retail','Services','Other'],hT:'Websites that make your business unforgettable',hS:'Solvito designs elegant, fast, complete websites for businesses that value the finer details.'}};
+const DEF={sites:[
+{id:'s1',title:'Maison Olive',gr:'Κομψή ιστοσελίδα για εστιατόρια και καφέ, με μενού και κρατήσεις.',en:'An elegant site for restaurants and cafés, with menu and reservations.',img:'',url:'',price:'€490',type:'new'},
+{id:'s2',title:'Aura Studio',gr:'Ιστοσελίδα για κέντρα ομορφιάς και wellness, με online ραντεβού.',en:'A site for beauty and wellness studios, with online booking.',img:'',url:'',price:'€450',type:'new'},
+{id:'s3',title:'The Clippers',gr:'Ιστοσελίδα για barbershop με υπηρεσίες, τιμές και ραντεβού.',en:'A barbershop website with services, pricing and booking.',img:'',url:'',price:'',type:'portfolio',flag:true}],
+partners:[{id:'p1',name:'The Clippers',logo:logoSvg('TC')}],leads:[],
+views:{total:0,sites:{}},
+set:{v:2,bg:'#0A0A0A',gold:'#FDE047',ink:'#FFFFFF',font:"'Inter',sans-serif",scale:1,cream:'#171717',ui:'#262626',htx:'#0A0A0A',gl:5,gb:24,r:32,hs:1,b1:{gr:'',en:''},b2:{gr:'',en:''},hT:{gr:'',en:''},hS:{gr:'',en:''}}};
+let S;try{S=JSON.parse(localStorage.getItem('solvito')||'null')}catch(e){S=null}
+S=Object.assign(structuredClone(DEF),S||{});S.set=Object.assign({},DEF.set,S.set);if(S.set.v!==2){S.set=structuredClone(DEF.set);S.partners.forEach(p=>{if(p.id==='p1')p.logo=logoSvg('TC')})}
+const save=()=>{try{localStorage.setItem('solvito',JSON.stringify(S))}catch(e){toast('Storage full: use smaller images / URLs')}
+if(currentUser?.email===OWNER_EMAIL){const publicState={sites:S.sites,partners:S.partners,views:S.views,set:S.set};cloudWrite=cloudWrite.then(()=>setDoc(siteRef,publicState,{merge:true})).catch(e=>{console.error(e);toast('Δεν αποθηκεύτηκε στο cloud')})}};
+let lang=(()=>{try{return localStorage.getItem('sv_lang')}catch(e){}})()||'gr',ideaType='';
+const t=k=>T[lang][k];
+function toast(m){const e=$('#toast');e.textContent=m;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',3200)}
+const themeVars=s=>({'--bg':s.bg,'--cream':s.cream,'--ink':s.ink,'--gold':s.gold,'--ui':s.ui,'--htx':s.htx,'--gl':s.gl,'--gb':s.gb+'px','--r':s.r+'px','--hs':s.hs,'--serif':s.font,'--sans':s.font});
+function applyTheme(){const r=document.documentElement.style,v=themeVars(S.set);for(const k in v)r.setProperty(k,v[k]);r.fontSize=(16*S.set.scale)+'px'}
+function i18n(){
+$$('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+$$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
+document.documentElement.lang=lang==='gr'?'el':'en';
+$('#hT').textContent=S.set.hT[lang]||t('hT');$('#hS').textContent=S.set.hS[lang]||t('hS');$$('[data-i=c1]').forEach(e=>e.textContent=S.set.b1[lang]||t('c1'));$$('[data-i=c2]').forEach(e=>e.textContent=S.set.b2[lang]||t('c2'));
+$('#chips').innerHTML=t('types').map((x,i)=>`<span class="chip ${ideaType===i?'on':''}" data-t="${i}">${esc(x)}</span>`).join('');
+renderAll()}
+const pvHTML=s=>s.img?`<img src="${esc(s.img)}" alt="${esc(s.title)}">`:esc(s.title.trim()[0]||'S');
+function card(s){const b=s.type==='new';return `<article class="card rv"><div class="pv">${pvHTML(s)}${s.flag?`<span class="badge">${t('partner')}</span>`:''}</div><div class="cb"><h3>${esc(s.title)}</h3><p>${esc(s[lang]||s.en)}</p>${s.price?`<div class="price">${esc(s.price)}</div>`:''}<div class="row">${b?`<button class="btn sm" data-try="${s.id}">${t('try')}</button>`:''}<button class="btn ${b?'ghost ':''}sm" data-pv="${s.id}">${t('prev')}</button></div></div></article>`}
+function renderAll(){
+const n=S.sites.filter(s=>s.type==='new'),p=S.sites.filter(s=>s.type!=='new');
+$('#newG').innerHTML=n.map(card).join('')||`<p style="grid-column:1/-1;text-align:center;color:var(--mut)">${t('none')}</p>`;
+$('#portG').innerHTML=p.map(card).join('')||`<p style="grid-column:1/-1;text-align:center;color:var(--mut)">${t('none')}</p>`;
+$('#partG').innerHTML=S.partners.map(x=>`<div class="pt rv"><img src="${esc(x.logo)}" alt="${esc(x.name)}"><span>${esc(x.name)}</span></div>`).join('');
+reveal()}
+let io;function reveal(){io&&io.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});$$('.rv').forEach(e=>io.observe(e))}
+const open=id=>$(id).classList.add('show'),close=e=>e.closest('.ov').classList.remove('show');
+document.addEventListener('click',e=>{
+const g=a=>e.target.closest(a);let x;
+if(x=g('[data-l]')){lang=x.dataset.l;try{localStorage.setItem('sv_lang',lang)}catch(_){}i18n();if($('#adm.show'))tab(curTab)}
+else if(x=g('[data-close]'))close(x);
+else if(x=g('.ov')){if(e.target===x)x.classList.remove('show')}
+if(x=g('[data-t]')){ideaType=+x.dataset.t;$$('.chip').forEach(c=>c.classList.toggle('on',c===x))}
+if(x=g('[data-try]')){const s=S.sites.find(a=>a.id===x.dataset.try);trialSite=s;$('#trSite').textContent=s.title;open('#trialO')}
+if(x=g('[data-pv]')){const s=S.sites.find(a=>a.id===x.dataset.pv);S.views.sites[s.id]=(S.views.sites[s.id]||0)+1;save();$('#pvT').textContent=s.title;
+const f=$('#pvF');if(s.url){f.removeAttribute('srcdoc');f.src=s.url}else{f.removeAttribute('src');f.srcdoc=mock(s)}
+$('#frame').classList.remove('m');open('#pvO')}
+if(x=g('[data-dev]'))$('#frame').classList.toggle('m',x.dataset.dev==='m');
+});
+let trialSite=null;
+function mock(s){return `<body style="margin:0;font-family:Georgia,serif;background:#F8F6F2;color:#18181B;text-align:center"><div style="padding:18px;border-bottom:1px solid #e9e5dc;letter-spacing:.2em">${esc(s.title.toUpperCase())}</div><div style="padding:60px 20px"><h1 style="font-weight:400;font-size:28px;margin:0 0 12px">${esc(s.title)}</h1><p style="font:14px sans-serif;color:#777;max-width:380px;margin:0 auto 24px">${esc(s[lang]||s.en)}</p><span style="background:#18181B;color:#fff;padding:12px 24px;font:12px sans-serif">${lang==='gr'?'Κλείστε ραντεβού':'Book now'}</span></div><div style="display:flex;gap:10px;padding:0 20px 30px;justify-content:center"><div style="flex:1;max-width:120px;height:80px;background:#efe6d2"></div><div style="flex:1;max-width:120px;height:80px;background:#e6d9bb"></div><div style="flex:1;max-width:120px;height:80px;background:#efe6d2"></div></div></body>`}
+async function submitLead(data,form,success){try{const ref=await addDoc(collection(db,'leads'),data);S.leads.unshift({id:ref.id,...data});form.reset();$('#trialO').classList.remove('show');if(data.kind==='Idea'){ideaType='';i18n()}toast(success)}catch(err){console.error(err);toast('Δεν στάλθηκε. Δοκιμάστε ξανά.')}}
+$('#trialF').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);await submitLead({kind:'Trial',name:f.get('name'),biz:f.get('biz'),email:f.get('email'),phone:'',info:trialSite.title,date:new Date().toLocaleDateString(),status:'New',createdAt:Date.now()},e.target,t('ok2'))};
+$('#ideaF').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);await submitLead({kind:'Idea',name:f.get('name'),biz:T.en.types[ideaType]||'—',email:f.get('email'),phone:f.get('phone')||'',info:f.get('vision'),date:new Date().toLocaleDateString(),status:'New',createdAt:Date.now()},e.target,t('ok1'))};
+/* admin */
+async function openAdmin(user){if(user.email!==OWNER_EMAIL||!user.emailVerified){await signOut(auth);toast('Ο λογαριασμός δεν έχει δικαίωμα διαχείρισης');return}currentUser=user;try{const snap=await getDoc(siteRef);if(snap.exists()){const d=snap.data();S={...S,...d,leads:[]};S.set=Object.assign({},DEF.set,d.set||{});applyTheme();i18n()}else await setDoc(siteRef,{sites:S.sites,partners:S.partners,views:S.views,set:S.set});const leads=await getDocs(collection(db,'leads'));S.leads=leads.docs.map(x=>({id:x.id,...x.data()}))}catch(err){console.error(err);toast('Δεν φορτώθηκαν τα δεδομένα cloud');return}$('#loginO').classList.remove('show');$('#adm').classList.add('show');tab('an')}
+$('#adminBtn').onclick=()=>{if(currentUser)openAdmin(currentUser);else open('#loginO')};
+$('#loginF').onsubmit=async e=>{e.preventDefault();try{const result=await signInWithPopup(auth,new GoogleAuthProvider());await openAdmin(result.user)}catch(err){console.error(err);toast('Η σύνδεση Google απέτυχε')}};
+$('#admX').onclick=async()=>{await signOut(auth);currentUser=null;S.leads=[];$('#adm').classList.remove('show')};
+const TABS=[['an','Analytics'],['st','Style Editor'],['ws','Websites'],['pa','Partners'],['le','Leads & Trials']];
+let curTab='an',editId=null;
+$('#side').innerHTML=TABS.map(([k,v])=>`<button data-tab="${k}">${v}</button>`).join('');
+$('#side').onclick=e=>{const b=e.target.closest('[data-tab]');if(b){editId=null;tab(b.dataset.tab)}};
+const fileB64=(inp,cb)=>{const f=inp.files[0];if(!f)return cb('');const r=new FileReader();r.onload=()=>cb(r.result);r.readAsDataURL(f)};
+function tab(k){curTab=k;$$('#side button').forEach(b=>b.classList.toggle('on',b.dataset.tab===k));const m=$('#main');
+if(k==='an'){const tr=S.leads.filter(l=>l.kind==='Trial').length,id=S.leads.length-tr,mx=Math.max(1,...S.sites.map(s=>S.views.sites[s.id]||0));
+m.innerHTML=`<h2>Analytics & Performance</h2><div class="stats"><div class="stat"><b>${S.views.total}</b><span>Total page views</span></div><div class="stat"><b>${Object.values(S.views.sites).reduce((a,b)=>a+b,0)}</b><span>Website previews</span></div><div class="stat"><b>${tr}</b><span>15-day trial signups</span></div><div class="stat"><b>${id}</b><span>Idea submissions</span></div></div><div class="box"><b>Views per website</b>${S.sites.map(s=>{const v=S.views.sites[s.id]||0;return `<div class="bar"><span>${esc(s.title)}</span><div><i style="width:${v/mx*100}%"></i></div><span>${v}</span></div>`}).join('')||'—'}</div><div class="box"><b>Lead pipeline</b>${['New','Contacted','Completed'].map(q=>{const c=S.leads.filter(l=>l.status===q).length;return `<div class="bar"><span>${q}</span><div><i style="width:${S.leads.length?c/S.leads.length*100:0}%"></i></div><span>${c}</span></div>`}).join('')}</div>`}
+if(k==='st')return stEditor(m);if(false){const s=S.set;m.innerHTML=`<h2>Live Site & Style Editor</h2><form class="box" id="stF"><div class="two"><label>Background<input type="color" name="bg" value="${s.bg}"></label><label>Gold accent<input type="color" name="gold" value="${s.gold}"></label><label>Text<input type="color" name="ink" value="${s.ink}"></label>
+<label>Font<select name="font"><option value="'Inter',sans-serif">Inter</option><option value="'Playfair Display',serif">Playfair Display</option><option value="'Cormorant Garamond',serif">Cormorant Garamond</option></select></label></div>
+<label>Font scale (${s.scale})<input type="range" name="scale" min=".85" max="1.2" step=".05" value="${s.scale}"></label>
+<div class="two"><label>Hero title (GR)<input name="htg" value="${esc(s.hT.gr)}" placeholder="${esc(T.gr.hT)}"></label><label>Hero title (EN)<input name="hte" value="${esc(s.hT.en)}" placeholder="${esc(T.en.hT)}"></label>
+<label>Hero text (GR)<textarea name="hsg">${esc(s.hS.gr)}</textarea></label><label>Hero text (EN)<textarea name="hse">${esc(s.hS.en)}</textarea></label></div>
+<div style="display:flex;gap:8px"><button class="btn sm">Save</button><button type="button" class="btn ghost sm" id="stR">Reset</button></div></form>`;
+$('#stF').font.value=s.font;
+$('#stF').oninput=e=>{apply()};
+const apply=()=>{const f=$('#stF');Object.assign(S.set,{bg:f.bg.value,gold:f.gold.value,ink:f.ink.value,font:f.font.value,scale:+f.scale.value,hT:{gr:f.htg.value,en:f.hte.value},hS:{gr:f.hsg.value,en:f.hse.value}});applyTheme();i18n()};
+$('#stF').onsubmit=e=>{e.preventDefault();apply();save();toast('Saved')};
+$('#stR').onclick=()=>{S.set=structuredClone(DEF.set);save();applyTheme();i18n();tab('st')}}
+if(k==='ws'){const E=S.sites.find(x=>x.id===editId)||{};m.innerHTML=`<h2>Upload & Manage Websites</h2><form class="box" id="wF"><div class="two"><label>Title<input name="title" required value="${esc(E.title)}"></label><label>Price<input name="price" value="${esc(E.price)}" placeholder="€490"></label>
+<label>Description (GR)<textarea name="gr">${esc(E.gr)}</textarea></label><label>Description (EN)<textarea name="en">${esc(E.en)}</textarea></label>
+<label>Preview image URL<input name="img" value="${esc(E.img&&E.img.startsWith('data:')?'':E.img)}"></label><label>…or upload image<input type="file" name="file" accept="image/*"></label>
+<label>Live site URL (for preview)<input name="url" value="${esc(E.url)}"></label><label>Section<select name="type"><option value="new">New – 15-Day Free Trial</option><option value="portfolio">Portfolio</option></select></label></div>
+<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="flag" style="width:auto" ${E.flag?'checked':''}> Show "Partnered with Solvito" badge</label>
+<div style="display:flex;gap:8px"><button class="btn sm">${E.id?'Update':'Add'} website</button>${E.id?'<button type="button" class="btn ghost sm" id="wC">Cancel</button>':''}</div></form>
+<div class="tw"><table><tr><th>Title</th><th>Section</th><th>Price</th><th></th></tr>${S.sites.map(s=>`<tr><td>${esc(s.title)}</td><td>${s.type==='new'?'New / Trial':'Portfolio'}</td><td>${esc(s.price)}</td><td><button class="btn ghost sm" data-ed="${s.id}">Edit</button> <button class="btn ghost sm" data-del="${s.id}">Delete</button></td></tr>`).join('')}</table></div>`;
+$('#wF').type.value=E.type||'new';
+if($('#wC'))$('#wC').onclick=()=>{editId=null;tab('ws')};
+$('#wF').onsubmit=e=>{e.preventDefault();const f=e.target;fileB64(f.file,b64=>{const o={id:E.id||'s'+Date.now(),title:f.title.value,price:f.price.value,gr:f.gr.value,en:f.en.value,img:b64||f.img.value||E.img||'',url:f.url.value,type:f.type.value,flag:f.flag.checked};if(E.id)S.sites[S.sites.findIndex(x=>x.id===E.id)]=o;else S.sites.push(o);save();editId=null;renderAll();tab('ws');toast('Saved')})}}
+if(k==='pa'){m.innerHTML=`<h2>Partnered Businesses</h2><form class="box" id="pF"><div class="two"><label>Business name<input name="name" required></label><label>Logo URL<input name="url"></label></div><label>…or upload logo<input type="file" name="file" accept="image/*"></label><button class="btn sm">Add partner</button></form>
+<div class="tw"><table><tr><th>Logo</th><th>Name</th><th></th></tr>${S.partners.map(p=>`<tr><td><img src="${esc(p.logo)}" style="height:36px" alt=""></td><td>${esc(p.name)}</td><td><button class="btn ghost sm" data-delp="${p.id}">Delete</button></td></tr>`).join('')}</table></div>`;
+$('#pF').onsubmit=e=>{e.preventDefault();const f=e.target;fileB64(f.file,b64=>{S.partners.push({id:'p'+Date.now(),name:f.name.value,logo:b64||f.url.value||logoSvg(f.name.value.slice(0,2).toUpperCase())});save();renderAll();tab('pa')})}}
+if(k==='le'){m.innerHTML=`<h2>Client Leads & Trial Requests</h2><div class="tw"><table><tr><th>Date</th><th>Type</th><th>Client</th><th>Contact</th><th>Details</th><th>Status</th><th></th></tr>${S.leads.map(l=>`<tr><td>${esc(l.date)}</td><td>${l.kind==='Trial'?'15-day trial':'Idea'}</td><td>${esc(l.name)}<br><small>${esc(l.biz||'')}</small></td><td>${esc(l.email)}<br><small>${esc(l.phone||'')}</small></td><td>${esc(l.info)}</td><td><span class="st s-${l.status}">${l.status}</span><br><select data-st="${l.id}" style="margin-top:6px;padding:4px">${['New','Contacted','Completed'].map(q=>`<option ${q===l.status?'selected':''}>${q}</option>`).join('')}</select></td><td><button class="btn ghost sm" data-dell="${l.id}">Delete</button></td></tr>`).join('')||'<tr><td colspan="7">No leads yet.</td></tr>'}</table></div>`}}
+$('#main').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.ed){editId=d.ed;tab('ws')}
+if(d.del&&confirm('Delete this website?')){S.sites=S.sites.filter(x=>x.id!==d.del);save();renderAll();tab('ws')}
+if(d.delp&&confirm('Delete this partner?')){S.partners=S.partners.filter(x=>x.id!==d.delp);save();renderAll();tab('pa')}
+if(d.dell&&confirm('Delete this lead?')){deleteDoc(doc(db,'leads',d.dell)).then(()=>{S.leads=S.leads.filter(x=>x.id!==d.dell);tab('le')}).catch(e=>{console.error(e);toast('Δεν διαγράφηκε η εγγραφή')})}});
+$('#main').addEventListener('change',e=>{if(e.target.dataset.st){const lead=S.leads.find(l=>l.id===e.target.dataset.st);if(lead){lead.status=e.target.value;updateDoc(doc(db,'leads',lead.id),{status:lead.status}).then(()=>tab('le')).catch(err=>{console.error(err);toast('Δεν αποθηκεύτηκε η αλλαγή')})}}});
+/* live style editor */
+let draft=null;
+const PRE=[['Cyber Yellow','#FDE047','#0A0A0A'],['Neon Green','#39FF14','#0A0A0A'],['Electric Blue','#0066FF','#FFFFFF'],['Luxury Gold','#C5A059','#0A0A0A'],['Crimson Red','#DC143C','#FFFFFF']];
+const getP=p=>p.split('.').reduce((o,k)=>o[k],draft);
+function setP(p,v){const a=p.split('.');let o=draft;while(a.length>1)o=o[a.shift()];o[a[0]]=v}
+const PVCSS=`*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 13px/1.6 var(--sans)}h1,h2,h3{font-family:var(--serif);margin:0;letter-spacing:-.03em}nav{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}.lg{font-size:15px}.lg i{color:var(--gold);font-style:normal}.pl{background:var(--gold);color:var(--htx);border-radius:999px;padding:3px 10px;font-size:10px;font-weight:600}.hero{background:var(--gold);color:var(--htx);padding:36px 18px 44px;border-radius:0 0 calc(var(--r)*2) calc(var(--r)*.6);display:grid;gap:22px}.eb{font-size:9px;letter-spacing:.25em;text-transform:uppercase;opacity:.7;font-weight:600}h1{font-size:calc(clamp(30px,9vw,54px)*var(--hs));line-height:1;margin:10px 0}.hero p{margin:0 0 18px;opacity:.75;max-width:320px}.cta{display:flex;gap:8px;flex-wrap:wrap}.b{display:inline-block;border-radius:999px;padding:9px 16px;font-size:11px;font-weight:600;background:var(--gold);color:var(--htx)}.hero .b{background:var(--htx);color:var(--gold)}.hero .b.g{background:transparent;color:var(--htx);border:2px solid color-mix(in srgb,var(--htx) 25%,transparent)}.gl{position:relative;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(var(--gb));color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:var(--r);padding:44px 20px 18px;max-width:240px;display:grid}.gl b{font-size:40px;line-height:1}.pi{position:absolute;top:12px;right:12px;background:var(--gold);color:var(--htx);border-radius:999px;padding:3px 10px;font-size:9px;font-weight:600}section{padding:36px 18px}h2{font-size:24px;margin-bottom:18px}.gr{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.cd{background:color-mix(in srgb,var(--ink) calc(var(--gl)*1%),transparent);backdrop-filter:blur(var(--gb));border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);border-radius:var(--r);padding:10px 10px 16px;display:grid;gap:6px}.pv{background:var(--ui);border-radius:calc(var(--r)*.75);aspect-ratio:16/10;display:grid;place-items:center;color:var(--gold);font:700 34px var(--sans)}.pr{color:var(--gold);font-weight:600;margin:0}.alt{background:var(--cream);margin:0 8px;border-radius:calc(var(--r)*1.5)}.fm{display:grid;gap:10px;max-width:340px}input{background:var(--ui);color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);border-radius:calc(var(--r)*.6);padding:11px 14px;font:inherit}footer{background:#000;color:#a3a3a3;padding:28px 18px;margin-top:8px;border-radius:calc(var(--r)*2) calc(var(--r)*2) 0 0;font-size:11px}@media(min-width:560px){.hero{grid-template-columns:1.5fr 1fr;align-items:end}}`;
+function pvDoc(){const c=S.sites.slice(0,2).map(s=>`<div class="cd"><div class="pv">${esc(s.title.trim()[0]||'S')}</div><h3>${esc(s.title)}</h3><p class="pr">${esc(s.price)}</p><span class="b pK"></span></div>`).join('');
+return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&family=Space+Grotesk:wght@400;700&family=Syne:wght@600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet"><style>${PVCSS}</style></head><body><nav><b class="lg">SOLVITO<i>.</i></b><span class="pl">GR · EN</span></nav><header class="hero"><div><div class="eb" id="pE"></div><h1 id="pH"></h1><p id="pP"></p><div class="cta"><span class="b" id="pB1"></span><span class="b g" id="pB2"></span></div></div><div class="gl"><span class="pi" id="pM"></span><b>15</b><span id="pG"></span></div></header><section><h2 id="pN"></h2><div class="gr">${c}</div></section><section class="alt"><h2 id="pI"></h2><div class="fm"><input placeholder="Name"><input placeholder="Email"><span class="b" id="pS"></span></div></section><footer>Solvito · hello@solvito.gr</footer></body></html>`}
+function pvSync(){const f=$('#stIf'),d=f&&f.contentDocument;if(!d||!d.getElementById('pH'))return;const r=d.documentElement.style,v=themeVars(draft);for(const k in v)r.setProperty(k,v[k]);
+const q=(i,x)=>{const e=d.getElementById(i);if(e)e.textContent=x};q('pE',t('eb'));q('pH',draft.hT[lang]||t('hT'));q('pP',draft.hS[lang]||t('hS'));q('pB1',draft.b1[lang]||t('c1'));q('pB2',draft.b2[lang]||t('c2'));q('pM',t('n1'));q('pG',t('trT'));q('pN',t('newT'));q('pI',t('iT'));q('pS',t('send'));d.querySelectorAll('.pK').forEach(e=>e.textContent=t('try'))}
+function stEditor(m){draft=structuredClone(S.set);
+const col=(k,l)=>`<div class="cr"><span>${l}</span><input type="color" data-k="${k}" value="${draft[k]}" aria-label="${l}"><input data-k="${k}" data-h value="${draft[k]}" maxlength="7" aria-label="${l} HEX"></div>`;
+const rg=(k,l,a,b,st,u)=>`<label>${l}: <b id="v_${k}">${draft[k]}${u}</b><input type="range" data-k="${k}" data-u="${u}" min="${a}" max="${b}" step="${st}" value="${draft[k]}"></label>`;
+const tx=(p,l,ph)=>`<label>${l}<input data-k="${p}" data-x value="${esc(getP(p))}" placeholder="${esc(ph)}"></label>`;
+m.innerHTML=`<h2>Live Site & Style Editor</h2><div class="sp"><div class="ctl">
+<div class="box"><b>Colors</b>${col('gold','Accent / Shout')}<div class="pre">${PRE.map((p,i)=>`<button type="button" class="btn ghost sm" data-pre="${i}"><i class="dot" style="background:${p[1]}"></i>${p[0]}</button>`).join('')}</div>${col('bg','Void background')}${col('cream','Surface & cards')}${col('ui','UI elements & inputs')}${col('ink','Primary text')}${col('htx','Hero text on accent')}</div>
+<div class="box"><b>Glassmorphism</b>${rg('gl','Opacity',2,30,1,'%')}${rg('gb','Blur',0,48,1,'px')}</div>
+<div class="box"><b>Typography & shapes</b><label>Font<select data-k="font"><option value="'Inter',sans-serif">Inter</option><option value="'Plus Jakarta Sans',sans-serif">Plus Jakarta Sans</option><option value="'Space Grotesk',sans-serif">Space Grotesk</option><option value="'Syne',sans-serif">Syne</option><option value="'Playfair Display',serif">Playfair Display</option></select></label>${rg('hs','Hero scale',.6,1.3,.05,'×')}${rg('r','Border radius',0,64,2,'px')}</div>
+<div class="box"><b>Copy · GR / EN</b>${tx('hT.gr','Hero title (GR)',T.gr.hT)}${tx('hT.en','Hero title (EN)',T.en.hT)}${tx('hS.gr','Subtitle (GR)',T.gr.hS)}${tx('hS.en','Subtitle (EN)',T.en.hS)}${tx('b1.gr','Button 1 (GR)',T.gr.c1)}${tx('b1.en','Button 1 (EN)',T.en.c1)}${tx('b2.gr','Button 2 (GR)',T.gr.c2)}${tx('b2.en','Button 2 (EN)',T.en.c2)}</div>
+<div class="sv"><button class="btn" id="stS">Save & Publish</button><button class="btn ghost" id="stR">Reset to default</button></div></div>
+<div class="pvp"><div class="pvt"><button class="btn sm" data-pd="d">Desktop</button><button class="btn ghost sm" data-pd="m">Mobile</button><button class="btn ghost sm" data-pl="gr">GR</button><button class="btn ghost sm" data-pl="en">EN</button></div><div class="frame" id="stFr"><iframe id="stIf" title="Live preview"></iframe></div></div></div>`;
+m.querySelector('select[data-k=font]').value=draft.font;
+const f=$('#stIf');f.onload=pvSync;f.srcdoc=pvDoc();
+const sync=k=>m.querySelectorAll('[data-k="'+k+'"]').forEach(o=>o.value=draft[k]);
+m.oninput=e=>{const x=e.target,k=x.dataset.k;if(!k||!$('#stIf'))return;let v=x.value;
+if(x.type==='range'){v=+v;$('#v_'+k).textContent=v+x.dataset.u}
+if(x.dataset.h&&!/^#[0-9a-f]{6}$/i.test(v))return;
+setP(k,v);if(x.type==='color'||x.dataset.h)sync(k);pvSync()};
+m.onclick=e=>{if(!$('#stIf'))return;const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.pre!==undefined){const p=PRE[+d.pre];draft.gold=p[1];draft.htx=p[2];sync('gold');sync('htx');pvSync()}
+if(d.pd){$('#stFr').classList.toggle('m',d.pd==='m');m.querySelectorAll('[data-pd]').forEach(o=>o.classList.toggle('ghost',o!==b))}
+if(d.pl){lang=d.pl;try{localStorage.setItem('sv_lang',lang)}catch(_){}i18n();pvSync()}};
+$('#stS').onclick=()=>{S.set=structuredClone(draft);save();applyTheme();i18n();toast('Saved & published')};
+$('#stR').onclick=()=>{if(!confirm('Reset to the original Hyper-Saturated Fluid style?'))return;S.set=structuredClone(DEF.set);save();applyTheme();i18n();stEditor(m);toast('Reset to default')}}
+/* init */
+async function init(){try{const snap=await getDoc(siteRef);if(snap.exists()){const d=snap.data();S={...S,...d,leads:[]};S.set=Object.assign({},DEF.set,d.set||{})}}catch(e){console.error('Firebase settings unavailable',e)}S.views.total++;applyTheme();i18n()}
+init();
+</script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="el">
 <head>
 <meta charset="utf-8">
 <title>Solvito</title>
@@ -200,13 +200,19 @@ input,select,textarea{background:var(--ui)}
 <div class="frame" id="frame"><iframe id="pvF" title="Preview"></iframe></div></div></div>
 
 <div class="ov" id="loginO"><form class="md" id="loginF"><button type="button" class="x" data-close>&times;</button>
-<h3>Super Admin</h3><label>Passcode<input type="password" id="pass" autocomplete="off"></label><button class="btn">Login</button></form></div>
+<h3>Admin</h3><p style="margin:0;color:var(--mut)">Σύνδεση μόνο με τον λογαριασμό διαχειριστή.</p><button class="btn">Σύνδεση με Google</button></form></div>
 
-<div id="adm"><div class="at"><span class="logo">SOLVITO<i>.</i> <small style="font:300 .7rem var(--sans);letter-spacing:0;color:var(--mut)">Admin</small></span><button class="btn ghost sm" id="admX">Close</button></div>
+<div id="adm"><div class="at"><span class="logo">SOLVITO<i>.</i> <small style="font:300 .7rem var(--sans);letter-spacing:0;color:var(--mut)">Admin</small></span><button class="btn ghost sm" id="admX">Αποσύνδεση</button></div>
 <div class="ab"><div class="side" id="side"></div><div class="main" id="main"></div></div></div>
 <div class="toast" id="toast"></div>
 
-<script>
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js';
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut } from 'https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js';
+import { getFirestore, doc, getDoc, setDoc, collection, addDoc, getDocs, updateDoc, deleteDoc } from 'https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js';
+const firebaseApp = initializeApp({apiKey:'AIzaSyArs_XtPjd_Jrur2a1sMwqyjFCnzK1WxmM',authDomain:'solvito-admin.firebaseapp.com',projectId:'solvito-admin',storageBucket:'solvito-admin.firebasestorage.app',messagingSenderId:'733390887070',appId:'1:733390887070:web:fa24b6f21627cd78d1438f'});
+const auth=getAuth(firebaseApp),db=getFirestore(firebaseApp),OWNER_EMAIL='janicenolli602@gmail.com',siteRef=doc(db,'settings','site');
+let currentUser=null,cloudWrite=Promise.resolve();
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const logoSvg=(t)=>'data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#FDE047" stroke-width="2"/><text x="50" y="62" font-family="Arial,sans-serif" font-weight="700" font-size="32" text-anchor="middle" fill="#fff">${t}</text></svg>`);
@@ -222,7 +228,8 @@ views:{total:0,sites:{}},
 set:{v:2,bg:'#0A0A0A',gold:'#FDE047',ink:'#FFFFFF',font:"'Inter',sans-serif",scale:1,cream:'#171717',ui:'#262626',htx:'#0A0A0A',gl:5,gb:24,r:32,hs:1,b1:{gr:'',en:''},b2:{gr:'',en:''},hT:{gr:'',en:''},hS:{gr:'',en:''}}};
 let S;try{S=JSON.parse(localStorage.getItem('solvito')||'null')}catch(e){S=null}
 S=Object.assign(structuredClone(DEF),S||{});S.set=Object.assign({},DEF.set,S.set);if(S.set.v!==2){S.set=structuredClone(DEF.set);S.partners.forEach(p=>{if(p.id==='p1')p.logo=logoSvg('TC')})}
-const save=()=>{try{localStorage.setItem('solvito',JSON.stringify(S))}catch(e){toast('Storage full: use smaller images / URLs')}};
+const save=()=>{try{localStorage.setItem('solvito',JSON.stringify(S))}catch(e){toast('Storage full: use smaller images / URLs')}
+if(currentUser?.email===OWNER_EMAIL){const publicState={sites:S.sites,partners:S.partners,views:S.views,set:S.set};cloudWrite=cloudWrite.then(()=>setDoc(siteRef,publicState,{merge:true})).catch(e=>{console.error(e);toast('Δεν αποθηκεύτηκε στο cloud')})}};
 let lang=(()=>{try{return localStorage.getItem('sv_lang')}catch(e){}})()||'gr',ideaType='';
 const t=k=>T[lang][k];
 function toast(m){const e=$('#toast');e.textContent=m;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',3200)}
@@ -259,12 +266,14 @@ if(x=g('[data-dev]'))$('#frame').classList.toggle('m',x.dataset.dev==='m');
 });
 let trialSite=null;
 function mock(s){return `<body style="margin:0;font-family:Georgia,serif;background:#F8F6F2;color:#18181B;text-align:center"><div style="padding:18px;border-bottom:1px solid #e9e5dc;letter-spacing:.2em">${esc(s.title.toUpperCase())}</div><div style="padding:60px 20px"><h1 style="font-weight:400;font-size:28px;margin:0 0 12px">${esc(s.title)}</h1><p style="font:14px sans-serif;color:#777;max-width:380px;margin:0 auto 24px">${esc(s[lang]||s.en)}</p><span style="background:#18181B;color:#fff;padding:12px 24px;font:12px sans-serif">${lang==='gr'?'Κλείστε ραντεβού':'Book now'}</span></div><div style="display:flex;gap:10px;padding:0 20px 30px;justify-content:center"><div style="flex:1;max-width:120px;height:80px;background:#efe6d2"></div><div style="flex:1;max-width:120px;height:80px;background:#e6d9bb"></div><div style="flex:1;max-width:120px;height:80px;background:#efe6d2"></div></div></body>`}
-$('#trialF').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);S.leads.unshift({id:Date.now(),kind:'Trial',name:f.get('name'),biz:f.get('biz'),email:f.get('email'),info:trialSite.title,date:new Date().toLocaleDateString(),status:'New'});save();e.target.reset();$('#trialO').classList.remove('show');toast(t('ok2'))};
-$('#ideaF').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);S.leads.unshift({id:Date.now(),kind:'Idea',name:f.get('name'),biz:T.en.types[ideaType]||'—',email:f.get('email'),phone:f.get('phone'),info:f.get('vision'),date:new Date().toLocaleDateString(),status:'New'});save();e.target.reset();ideaType='';i18n();toast(t('ok1'))};
+async function submitLead(data,form,success){try{const ref=await addDoc(collection(db,'leads'),data);S.leads.unshift({id:ref.id,...data});form.reset();$('#trialO').classList.remove('show');if(data.kind==='Idea'){ideaType='';i18n()}toast(success)}catch(err){console.error(err);toast('Δεν στάλθηκε. Δοκιμάστε ξανά.')}}
+$('#trialF').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);await submitLead({kind:'Trial',name:f.get('name'),biz:f.get('biz'),email:f.get('email'),phone:'',info:trialSite.title,date:new Date().toLocaleDateString(),status:'New',createdAt:Date.now()},e.target,t('ok2'))};
+$('#ideaF').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);await submitLead({kind:'Idea',name:f.get('name'),biz:T.en.types[ideaType]||'—',email:f.get('email'),phone:f.get('phone')||'',info:f.get('vision'),date:new Date().toLocaleDateString(),status:'New',createdAt:Date.now()},e.target,t('ok1'))};
 /* admin */
-$('#adminBtn').onclick=()=>{$('#pass').value='';open('#loginO');$('#pass').focus()};
-$('#loginF').onsubmit=e=>{e.preventDefault();if($('#pass').value==='admin123'){$('#loginO').classList.remove('show');$('#adm').classList.add('show');tab('an')}else toast('Incorrect passcode')};
-$('#admX').onclick=()=>$('#adm').classList.remove('show');
+async function openAdmin(user){if(user.email!==OWNER_EMAIL||!user.emailVerified){await signOut(auth);toast('Ο λογαριασμός δεν έχει δικαίωμα διαχείρισης');return}currentUser=user;try{const snap=await getDoc(siteRef);if(snap.exists()){const d=snap.data();S={...S,...d,leads:[]};S.set=Object.assign({},DEF.set,d.set||{});applyTheme();i18n()}else await setDoc(siteRef,{sites:S.sites,partners:S.partners,views:S.views,set:S.set});const leads=await getDocs(collection(db,'leads'));S.leads=leads.docs.map(x=>({id:x.id,...x.data()}))}catch(err){console.error(err);toast('Δεν φορτώθηκαν τα δεδομένα cloud');return}$('#loginO').classList.remove('show');$('#adm').classList.add('show');tab('an')}
+$('#adminBtn').onclick=()=>{if(currentUser)openAdmin(currentUser);else open('#loginO')};
+$('#loginF').onsubmit=async e=>{e.preventDefault();try{const result=await signInWithPopup(auth,new GoogleAuthProvider());await openAdmin(result.user)}catch(err){console.error(err);toast('Η σύνδεση Google απέτυχε')}};
+$('#admX').onclick=async()=>{await signOut(auth);currentUser=null;S.leads=[];$('#adm').classList.remove('show')};
 const TABS=[['an','Analytics'],['st','Style Editor'],['ws','Websites'],['pa','Partners'],['le','Leads & Trials']];
 let curTab='an',editId=null;
 $('#side').innerHTML=TABS.map(([k,v])=>`<button data-tab="${k}">${v}</button>`).join('');
@@ -302,8 +311,8 @@ $('#main').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 if(d.ed){editId=d.ed;tab('ws')}
 if(d.del&&confirm('Delete this website?')){S.sites=S.sites.filter(x=>x.id!==d.del);save();renderAll();tab('ws')}
 if(d.delp&&confirm('Delete this partner?')){S.partners=S.partners.filter(x=>x.id!==d.delp);save();renderAll();tab('pa')}
-if(d.dell&&confirm('Delete this lead?')){S.leads=S.leads.filter(x=>x.id!=d.dell);save();tab('le')}});
-$('#main').addEventListener('change',e=>{if(e.target.dataset.st){S.leads.find(l=>l.id==e.target.dataset.st).status=e.target.value;save();tab('le')}});
+if(d.dell&&confirm('Delete this lead?')){deleteDoc(doc(db,'leads',d.dell)).then(()=>{S.leads=S.leads.filter(x=>x.id!==d.dell);tab('le')}).catch(e=>{console.error(e);toast('Δεν διαγράφηκε η εγγραφή')})}});
+$('#main').addEventListener('change',e=>{if(e.target.dataset.st){const lead=S.leads.find(l=>l.id===e.target.dataset.st);if(lead){lead.status=e.target.value;updateDoc(doc(db,'leads',lead.id),{status:lead.status}).then(()=>tab('le')).catch(err=>{console.error(err);toast('Δεν αποθηκεύτηκε η αλλαγή')})}}});
 /* live style editor */
 let draft=null;
 const PRE=[['Cyber Yellow','#FDE047','#0A0A0A'],['Neon Green','#39FF14','#0A0A0A'],['Electric Blue','#0066FF','#FFFFFF'],['Luxury Gold','#C5A059','#0A0A0A'],['Crimson Red','#DC143C','#FFFFFF']];
@@ -339,7 +348,8 @@ if(d.pl){lang=d.pl;try{localStorage.setItem('sv_lang',lang)}catch(_){}i18n();pvS
 $('#stS').onclick=()=>{S.set=structuredClone(draft);save();applyTheme();i18n();toast('Saved & published')};
 $('#stR').onclick=()=>{if(!confirm('Reset to the original Hyper-Saturated Fluid style?'))return;S.set=structuredClone(DEF.set);save();applyTheme();i18n();stEditor(m);toast('Reset to default')}}
 /* init */
-S.views.total++;save();applyTheme();i18n();
+async function init(){try{const snap=await getDoc(siteRef);if(snap.exists()){const d=snap.data();S={...S,...d,leads:[]};S.set=Object.assign({},DEF.set,d.set||{})}}catch(e){console.error('Firebase settings unavailable',e)}S.views.total++;applyTheme();i18n()}
+init();
 </script>
 </body>
 </html>
