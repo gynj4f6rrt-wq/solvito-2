@@ -233,7 +233,7 @@ if(currentUser?.email===OWNER_EMAIL){const publicState={sites:S.sites,partners:S
 let lang=(()=>{try{return localStorage.getItem('sv_lang')}catch(e){}})()||'gr',ideaType='';
 const t=k=>T[lang][k];
 function toast(m){const e=$('#toast');e.textContent=m;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',3200)}
-const themeVars=s=>({'--bg':s.bg,'--cream':s.cream,'--ink':s.ink,'--gold':s.gold,'--ui':s.ui,'--htx':s.htx,'--gl':s.gl,'--gb':s.gb+'px','--r':s.r+'px','--hs':s.hs,'--serif':s.font,'--sans':s.font});
+const themeVars=s=>({'--bg':s.bg,'--cream':s.cream,'--ink':s.ink,'--gold':s.gold,'--ui':s.ui,'--mut':'color-mix(in srgb,var(--ink) 68%,transparent)','--line':'color-mix(in srgb,var(--ink) 16%,transparent)','--htx':s.htx,'--gl':s.gl,'--gb':s.gb+'px','--r':s.r+'px','--hs':s.hs,'--serif':s.font,'--sans':s.font});
 function applyTheme(){const r=document.documentElement.style,v=themeVars(S.set);for(const k in v)r.setProperty(k,v[k]);r.fontSize=(16*S.set.scale)+'px'}
 function i18n(){
 $$('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
