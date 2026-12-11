@@ -268,7 +268,7 @@ else if(x=g('[data-close]'))close(x);
 else if(x=g('.ov')){if(e.target===x)x.classList.remove('show')}
 if(x=g('[data-t]')){ideaType=+x.dataset.t;$$('.chip').forEach(c=>c.classList.toggle('on',c===x))}
 if(x=g('[data-try]')){const s=S.sites.find(a=>a.id===x.dataset.try);trialSite=s;$('#trSite').textContent=s.title;open('#trialO')}
-if(x=g('[data-pv]')){const s=S.sites.find(a=>a.id===x.dataset.pv);S.views.sites[s.id]=(S.views.sites[s.id]||0)+1;save();$('#pvT').textContent=s.title;
+if(x=g('[data-pv]')){const s=S.sites.find(a=>a.id===x.dataset.pv);S.views.sites[s.id]=(S.views.sites[s.id]||0)+1;save();if(s.url){location.assign(s.url);return}$('#pvT').textContent=s.title;
 const f=$('#pvF');if(s.url){f.removeAttribute('srcdoc');f.src=s.url}else{f.removeAttribute('src');f.srcdoc=mock(s)}
 $('#frame').classList.remove('m');open('#pvO')}
 if(x=g('[data-dev]'))$('#frame').classList.toggle('m',x.dataset.dev==='m');
