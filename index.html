@@ -209,7 +209,7 @@ input,select,textarea{background:var(--ui)}
 <div class="frame" id="frame"><iframe id="pvF" title="Preview"></iframe></div></div></div>
 
 <div class="ov" id="loginO"><form class="md" id="loginF"><button type="button" class="x" data-close>&times;</button>
-<h3>Admin</h3><p style="margin:0;color:var(--mut)">Σύνδεση μόνο με τον λογαριασμό διαχειριστή.</p><button class="btn">Σύνδεση με Google</button></form></div>
+<h3>Admin</h3><p style="margin:0;color:var(--mut)">Συνδεθείτε με το email και τον προσωπικό σας κωδικό.</p><label>Email<input name="email" type="email" value="janicenolli602@gmail.com" autocomplete="username" required></label><label>Κωδικός<input name="password" type="password" autocomplete="current-password" required></label><button class="btn">Σύνδεση με κωδικό</button><button type="button" class="btn ghost sm" id="resetPassword">Ξέχασα τον κωδικό</button><button type="button" class="btn ghost sm" id="googleLogin">Σύνδεση με Google</button></form></div>
 
 <div id="adm"><div class="at"><span class="logo">SOLVITO<i>.</i> <small style="font:300 .7rem var(--sans);letter-spacing:0;color:var(--mut)">Admin</small></span><button class="btn ghost sm" id="admX">Αποσύνδεση</button></div>
 <div class="ab"><div class="side" id="side"></div><div class="main" id="main"></div></div></div>
@@ -217,7 +217,7 @@ input,select,textarea{background:var(--ui)}
 
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js';
-import { getAuth, GoogleAuthProvider, signInWithPopup, signOut } from 'https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js';
+import { getAuth, GoogleAuthProvider, signInWithEmailAndPassword, sendPasswordResetEmail, signInWithPopup, signOut } from 'https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js';
 import { getFirestore, doc, getDoc, setDoc, collection, addDoc, getDocs, updateDoc, deleteDoc } from 'https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js';
 const firebaseApp = initializeApp({apiKey:'AIzaSyArs_XtPjd_Jrur2a1sMwqyjFCnzK1WxmM',authDomain:'solvito-admin.firebaseapp.com',projectId:'solvito-admin',storageBucket:'solvito-admin.firebasestorage.app',messagingSenderId:'733390887070',appId:'1:733390887070:web:fa24b6f21627cd78d1438f'});
 const auth=getAuth(firebaseApp),db=getFirestore(firebaseApp),OWNER_EMAIL='janicenolli602@gmail.com',siteRef=doc(db,'settings','site');
@@ -281,7 +281,7 @@ $('#ideaF').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target)
 /* admin */
 async function openAdmin(user){if(user.email!==OWNER_EMAIL||!user.emailVerified){await signOut(auth);toast('Ο λογαριασμός δεν έχει δικαίωμα διαχείρισης');return}currentUser=user;try{const snap=await getDoc(siteRef);if(snap.exists()){const d=snap.data();S={...S,...d,leads:[]};S.set=Object.assign({},DEF.set,d.set||{});applyTheme();i18n()}else await setDoc(siteRef,{sites:S.sites,partners:S.partners,views:S.views,set:S.set});const leads=await getDocs(collection(db,'leads'));S.leads=leads.docs.map(x=>({id:x.id,...x.data()}))}catch(err){console.error(err);toast('Δεν φορτώθηκαν τα δεδομένα cloud');return}$('#loginO').classList.remove('show');$('#adm').classList.add('show');tab('an')}
 $('#adminBtn').onclick=()=>{if(currentUser)openAdmin(currentUser);else open('#loginO')};
-$('#loginF').onsubmit=async e=>{e.preventDefault();try{const result=await signInWithPopup(auth,new GoogleAuthProvider());await openAdmin(result.user)}catch(err){console.error(err);toast('Η σύνδεση Google απέτυχε')}};
+$('#loginF').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.currentTarget);try{const result=await signInWithEmailAndPassword(auth,String(f.get('email')).trim(),String(f.get('password')));await openAdmin(result.user)}catch(err){console.error(err);toast('Η σύνδεση με κωδικό απέτυχε. Ελέγξτε τα στοιχεία ή την ενεργοποίηση Email/Password στο Firebase.')}};$('#googleLogin').onclick=async()=>{try{const result=await signInWithPopup(auth,new GoogleAuthProvider());await openAdmin(result.user)}catch(err){console.error(err);toast('Η σύνδεση Google απέτυχε')}};$('#resetPassword').onclick=async()=>{const email=$('#loginF [name="email"]').value.trim();if(!email){toast('Συμπληρώστε πρώτα το email σας.');return}try{await sendPasswordResetEmail(auth,email);toast('Στάλθηκε σύνδεσμος αλλαγής κωδικού στο '+email)}catch(err){console.error(err);toast('Δεν στάλθηκε σύνδεσμος. Ελέγξτε την ενεργοποίηση Email/Password στο Firebase.')}};
 $('#admX').onclick=async()=>{await signOut(auth);currentUser=null;S.leads=[];$('#adm').classList.remove('show')};
 const TABS=[['an','Analytics'],['st','Style Editor'],['ws','Websites'],['pa','Partners'],['le','Leads & Trials']];
 let curTab='an',editId=null;
