@@ -216,7 +216,7 @@ function addDog(e){e.preventDefault();D.adoptions.push({id:nid(),name:$('dn').va
 function toggleAdopt(id){const a=D.adoptions.find(x=>x.id===id);a.adopted=!a.adopted;save();renderAdmin()}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeOv();toggleCart(0)}});
 $('bd').min=new Date().toISOString().split('T')[0];
-renderShop();renderAdopt();renderCart();
+renderShop();renderAdopt();renderCart();$('site').inert=true;document.querySelectorAll('#site button[onclick="openLogin()"]').forEach(b=>b.remove());
 </script>
 </body>
 </html>
