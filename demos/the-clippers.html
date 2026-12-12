@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<title>The Clippers · Hair Atelier Ηράκλειο</title>
+<meta name="claude:search" content="Πολυτελής ιστοσελίδα για το κομμωτήριο και barbershop The Clippers στο Ηράκλειο Κρήτης. Κουρτίνα καλωσορίσματος, κράτηση ραντεβού με επιλογή επαγγελματία και αστέρια, προϊόντα και πίνακας διαχείρισης ιδιοκτήτη με PIN. Μπορντό και χρυσό, στιλ luxury salon.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<style>
+@property --p{syntax:'<percentage>';inherits:false;initial-value:0%}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+:root{--bg:#f6f0ea;--ink:#2b1020;--mute:#6d5560;--gold:#8c6a2c;--line:#d9c9b8;--panel:#efe5db;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c0b15;--ink:#f3e9e1;--mute:#b9a3ac;--gold:#d3b06a;--line:#4a2a3b;--panel:#27111f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1c0b15;--ink:#f3e9e1;--mute:#b9a3ac;--gold:#d3b06a;--line:#4a2a3b;--panel:#27111f;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);overflow-x:hidden}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.7 Jost,"Helvetica Neue",Arial,sans-serif;overflow-x:hidden}
+body.lock{overflow:hidden}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-weight:300;margin:0;line-height:1.05}
+button{font-family:inherit;color:inherit}
+svg{display:block;width:100%;height:100%}
+img{max-width:100%}
+.dk{--ink:#f3e9e1;--mute:#b9a3ac;--gold:#d3b06a;--line:rgba(211,176,106,.28);color:var(--ink)}
+/* welcome */
+.wel{position:fixed;inset:0;z-index:300;display:grid;place-items:center;text-align:center;color:#f3e9e1;animation:gone .01s 3.5s forwards}
+@keyframes gone{to{visibility:hidden;pointer-events:none}}
+.pn{position:absolute;top:0;bottom:0;width:50.5%;background:linear-gradient(160deg,#3d1230,#14060e)}
+.pn.l{left:0;animation:ol 1.3s 2.2s cubic-bezier(.77,0,.18,1) forwards}.pn.r{right:0;animation:or 1.3s 2.2s cubic-bezier(.77,0,.18,1) forwards}
+@keyframes ol{to{transform:translateX(-101%)}}@keyframes or{to{transform:translateX(101%)}}
+.wt{position:relative;opacity:0;animation:wi 1.2s .3s ease-out forwards,wo .7s 2s ease-in forwards}
+@keyframes wi{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes wo{to{opacity:0;transform:scale(1.06)}}
+.wt b{display:block;font:italic 300 clamp(2.4rem,10vw,5.5rem)/1.1 "Cormorant Garamond",Georgia,serif;color:#e6c987}
+.wt span{display:block;margin-top:16px;font:300 .85rem Jost,sans-serif;letter-spacing:.5em;color:#d9c7cf}
+.wt::before{content:"";display:block;width:1px;height:56px;margin:0 auto 22px;background:#d3b06a;transform-origin:top;animation:ln 1.2s ease-out both}
+@keyframes ln{from{transform:scaleY(0)}}
+/* announcement + header */
+.ann{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:25;height:34px;display:grid;place-items:center;padding:0 12px;background:linear-gradient(90deg,#7a5a22,#e6c987,#7a5a22);color:#1c0b15;font:400 .78rem Jost,sans-serif;letter-spacing:.14em;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd{position:fixed;top:calc(env(safe-area-inset-top,0px) + var(--ah,0px));left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:rgba(28,11,21,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(211,176,106,.2);color:#f3e9e1}
+.hd b{font:300 1.2rem "Cormorant Garamond",Georgia,serif;letter-spacing:.28em}
+.btn{display:inline-block;border:1px solid var(--gold);color:var(--gold);background:none;padding:15px 40px;font:400 .82rem Jost,sans-serif;letter-spacing:.2em;text-decoration:none;cursor:pointer;transition:background .3s,color .3s,box-shadow .4s}
+.btn:hover,.btn:focus-visible{background:var(--gold);color:#1c0b15;outline:none;box-shadow:0 0 34px rgba(211,176,106,.55)}
+.hd .btn{padding:10px 18px;font-size:.72rem;color:#d3b06a;border-color:#d3b06a}
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;padding:calc(90px + var(--ah,0px)) 20px 40px;background:radial-gradient(ellipse at 50% 40%,#52193d 0%,#1c0b15 72%);color:#f3e9e1;overflow:hidden;perspective:900px}
+.hero::before{content:"";position:absolute;left:50%;top:50%;width:140vmax;height:140vmax;margin:-70vmax;background:repeating-radial-gradient(circle,transparent 0 60px,rgba(211,176,106,.16) 61px 62px);animation:tunnel 2.2s 2s cubic-bezier(.16,1,.3,1) both;pointer-events:none}
+@keyframes tunnel{from{transform:scale(3.2);opacity:0}30%{opacity:1}to{transform:scale(1);opacity:.7}}
+.stage{position:relative;animation:zoom 2s 2s cubic-bezier(.16,1,.3,1) both;will-change:transform,filter,opacity}
+@keyframes zoom{from{transform:translateZ(-1100px) scale(.5);filter:blur(16px);opacity:0}60%{opacity:1}to{transform:none;filter:blur(0);opacity:1}}
+.stage h1{font-size:clamp(2.7rem,12vw,8.5rem);letter-spacing:.1em}
+.stage h1 span{display:block;font-style:italic;font-size:.32em;letter-spacing:.5em;color:#d3b06a;margin-top:.6em}.stage h1 span.owner-name{font-size:.22em;letter-spacing:.16em;font-style:normal;margin-top:.72em}
+.stage p{margin:24px auto 34px;max-width:34ch;color:#d9c7cf}
+/* sections */
+section{max-width:960px;margin:0 auto;padding:100px 24px}
+h2{font-size:clamp(2.1rem,6vw,3.4rem);margin-bottom:26px}
+.intro{display:grid;gap:34px}.intro h2{font-style:italic}.intro p{max-width:56ch;color:var(--mute);margin:0 0 1em}
+.menu{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.menu li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:24px 0;border-bottom:1px solid var(--line)}
+.menu h3{font-size:1.8rem;font-weight:500}.menu span{color:var(--mute);font-size:.95rem;text-align:right;white-space:nowrap}
+.shelf{perspective:1100px;display:flex;gap:18px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;cursor:grab;scroll-behavior:smooth;padding:6px max(2px,calc((100% - min(340px,82vw))/2)) 18px;scrollbar-width:thin}.shelf.dragging{cursor:grabbing;scroll-snap-type:none;user-select:none}#shl{scrollbar-width:none;-ms-overflow-style:none}#shl::-webkit-scrollbar{display:none}
+.pd{flex:0 0 min(340px,82vw);scroll-snap-align:center;color:var(--ink);transform-style:preserve-3d;will-change:transform;transition:transform .16s ease-out}
+.pi{position:relative;aspect-ratio:4/5;border-radius:4px 4px 90px 4px;overflow:hidden;background:linear-gradient(160deg,#52193d,#1c0b15);display:grid;place-items:center;margin-bottom:12px}
+.pi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pi i{font:italic 300 4rem "Cormorant Garamond",Georgia,serif;color:#d3b06a}
+.pi em{position:absolute;top:12px;left:12px;font:400 .68rem Jost,sans-serif;letter-spacing:.14em;font-style:normal;background:#e6c987;color:#1c0b15;padding:4px 10px}
+.pd small{color:var(--gold);font-size:.78rem;letter-spacing:.12em}
+.pd h3{font-size:1.5rem;font-weight:500}.pd p{margin:4px 0 6px;font-size:.88rem;color:var(--mute);line-height:1.45}
+.pd b{font:500 1.25rem "Cormorant Garamond",Georgia,serif;color:var(--gold)}
+.visit{display:grid;gap:30px}
+.visit dt{color:var(--gold);font-size:.9rem;margin-top:20px}
+.visit dd{margin:4px 0 0;font:300 1.5rem/1.3 "Cormorant Garamond",Georgia,serif}
+.visit a{color:inherit;text-decoration-color:var(--gold);text-underline-offset:4px}
+footer{position:relative;text-align:center;padding:56px 24px 60px;color:var(--mute);font-size:.9rem;border-top:1px solid var(--line)}
+footer b{display:block;font:300 1.8rem "Cormorant Garamond",Georgia,serif;letter-spacing:.25em;color:var(--ink);margin-bottom:8px}
+footer a{color:var(--gold);margin:0 8px}
+.credit{position:absolute;right:24px;bottom:15px;color:var(--mute);font:300 .96rem Jost,sans-serif;letter-spacing:.1em}
+.own{display:inline-flex;align-items:center;gap:6px;margin-top:26px;border:0;background:none;color:var(--mute);opacity:.55;font:300 .75rem Jost,sans-serif;letter-spacing:.14em;cursor:pointer;transition:opacity .3s}
+.own:hover,.own:focus-visible{opacity:1;outline:none;color:var(--gold)}
+.own svg{width:12px;height:12px}
+/* portal + booking */
+.portal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(14,5,10,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
+.portal.open{opacity:1;visibility:visible}
+.card{position:relative;width:100%;max-width:560px;max-height:calc(100svh - 32px);overflow-y:auto;overflow-x:hidden;padding:34px 24px 26px;border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.04)),rgba(28,11,21,.55);backdrop-filter:blur(26px) saturate(140%);-webkit-backdrop-filter:blur(26px) saturate(140%);border:1px solid rgba(211,176,106,.4);box-shadow:0 30px 80px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.2);transform:translateY(40px) scale(.94);transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.portal .card{scrollbar-width:none;-ms-overflow-style:none}.portal .card::-webkit-scrollbar{display:none}
+.portal.open .card{transform:none}
+.x{position:absolute;top:10px;right:12px;width:40px;height:40px;border:0;background:none;font-size:1.8rem;cursor:pointer;color:#d3b06a}
+.card h2{font-size:2rem;margin-bottom:18px;padding-right:30px}
+.fl{border:0;padding:0;margin:0 0 22px;min-width:0}
+.fl>legend,.lb{display:block;font-size:.78rem;letter-spacing:.14em;color:var(--gold);margin:0 0 10px;padding:0}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill,.slot{border:1px solid var(--line);background:rgba(255,255,255,.04);padding:10px 16px;border-radius:40px;font-size:.92rem;cursor:pointer;transition:transform .25s,background .25s,color .25s,box-shadow .3s}
+.pill:hover,.slot:hover:not(:disabled){transform:translateY(-2px);border-color:var(--gold)}
+.pill.on,.slot.on{background:linear-gradient(135deg,#e6c987,#b98f45);color:#1c0b15;border-color:transparent;box-shadow:0 6px 22px rgba(211,176,106,.4)}
+.team{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.tm{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 8px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.04);cursor:pointer;text-align:center;font-size:.8rem;line-height:1.25;transition:transform .45s cubic-bezier(.34,1.56,.64,1),box-shadow .4s,border-color .3s,background .3s}
+.tm:hover{transform:translateY(-3px);border-color:var(--gold)}
+.tm .pf{width:64px;height:64px;border-radius:50%;overflow:hidden;border:1px solid var(--gold);transition:box-shadow .4s;background:#3a1630}
+.pf img,.ph img{width:100%;height:100%;object-fit:cover}
+.tm strong{font:500 1.15rem "Cormorant Garamond",Georgia,serif}
+.tm em{font-style:normal;color:var(--mute);font-size:.72rem}
+.tm .cr{color:var(--gold);font-size:.78rem}
+.tm.on{transform:scale(1.05);border-color:#e6c987;background:rgba(211,176,106,.16);box-shadow:0 0 0 1px #e6c987,0 0 34px rgba(211,176,106,.5)}
+.tm.on .pf{box-shadow:0 0 18px rgba(230,201,135,.8)}
+.stars{font-size:1.05rem;letter-spacing:.08em;background:linear-gradient(90deg,#e6c987 var(--p),rgba(255,255,255,.22) var(--p));-webkit-background-clip:text;background-clip:text;color:transparent;transition:--p .9s cubic-bezier(.16,1,.3,1)}
+.spot{position:relative;display:grid;grid-template-columns:116px 1fr;gap:16px;align-items:center;margin-top:14px;padding:18px;border-radius:20px;border:1px solid rgba(230,201,135,.5);background:radial-gradient(circle at 0 0,rgba(230,201,135,.28),transparent 60%),rgba(20,6,14,.5);animation:pop .9s cubic-bezier(.2,1.2,.3,1) both;overflow:hidden}
+@keyframes pop{from{opacity:0;transform:translateY(26px) scale(.86);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.fr{padding:3px;border-radius:22px;background:conic-gradient(from var(--a),#e6c987,#6d4f1c,#e6c987,#b98f45,#e6c987);box-shadow:0 0 40px rgba(230,201,135,.55);animation:sp 6s linear infinite}
+@keyframes sp{to{--a:360deg}}
+.fr .ph{aspect-ratio:5/6;border-radius:19px;overflow:hidden;background:#3a1630}
+.spot h3{font-size:1.7rem;font-weight:500}.spot em{display:block;font-style:italic;color:var(--gold);margin-bottom:6px}
+.spot p{margin:0 0 10px;font-size:.88rem;color:var(--mute);line-height:1.5}
+.rt{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:.85rem}
+.av{font:500 1.35rem "Cormorant Garamond",Georgia,serif;color:#e6c987;display:inline-block}
+.av.bump{animation:bump .7s cubic-bezier(.34,1.56,.64,1)}
+@keyframes bump{40%{transform:scale(1.5);text-shadow:0 0 18px #e6c987}}
+.rate{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:.78rem;color:var(--mute)}
+.pick{display:flex;flex-direction:row-reverse}
+.pick button{border:0;background:none;font-size:1.5rem;line-height:1;padding:4px 2px;cursor:pointer;color:rgba(255,255,255,.25);transition:transform .25s,color .2s}
+.pick button:hover,.pick button:hover~button,.pick button.on{color:#e6c987}
+.pick button:hover{transform:scale(1.3)}
+/* compact themed booking date picker */
+.cal-field{position:relative}
+.native-date{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.cal-trigger{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border:1px solid rgba(211,176,106,.38);border-radius:8px;background:rgba(255,255,255,.035);color:#f3e9e1;text-align:left;font:300 1.02rem Jost,sans-serif;cursor:pointer;transition:border-color .2s,background .2s}
+.cal-trigger:hover,.cal-trigger:focus-visible{outline:none;border-color:#d3b06a;background:rgba(211,176,106,.08)}
+.cal-trigger .chev{color:#d3b06a;font-size:1.2rem;transition:transform .2s}.cal-trigger[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.calendar-overlay{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:18px;background:rgba(14,5,10,.34);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);animation:calFade .18s ease-out both}
+.calendar-panel{width:min(390px,calc(100vw - 36px));max-height:calc(100vh - 36px);overflow:auto;padding:14px;border:1px solid rgba(211,176,106,.48);border-radius:18px;background:linear-gradient(145deg,#321a2a,#1c0b15 85%);box-shadow:0 24px 70px rgba(0,0,0,.62);color:#f3e9e1;animation:calPop .22s cubic-bezier(.16,1,.3,1) both}
+.cal-head{display:grid;grid-template-columns:38px minmax(0,1fr) 38px 34px;align-items:center;gap:6px;margin-bottom:10px}
+.cal-title{text-align:center;color:#f3e9e1;font:500 1.15rem "Cormorant Garamond",Georgia,serif;text-transform:capitalize}
+.cal-nav,.cal-close{height:36px;border:1px solid rgba(211,176,106,.35);border-radius:10px;background:rgba(255,255,255,.035);color:#d3b06a;cursor:pointer}
+.cal-nav{width:36px;font-size:1.45rem;line-height:1}.cal-close{width:34px;border:0;background:rgba(255,255,255,.05);font:300 1.45rem/1 Jost,sans-serif}
+.cal-nav:hover:not(:disabled),.cal-close:hover{background:rgba(211,176,106,.14)}.cal-nav:disabled{opacity:.35;cursor:default}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}
+.cal-weekday{display:grid;place-items:center;min-height:32px;color:#e5d7de;font:500 .78rem Jost,sans-serif;letter-spacing:.03em}
+.cal-day,.cal-empty{min-width:0;height:42px;border-radius:11px}
+.cal-day{border:1px solid transparent;background:transparent;color:#f3e9e1;font:500 1rem Jost,sans-serif;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.cal-day:hover:not(:disabled){border-color:rgba(211,176,106,.65);background:rgba(211,176,106,.13);transform:scale(1.04)}
+.cal-day.today{box-shadow:inset 0 0 0 1px rgba(211,176,106,.6)}
+.cal-day.selected{background:linear-gradient(135deg,#e6c987,#b98f45);color:#1c0b15;border-color:#e6c987;font-weight:600;box-shadow:0 4px 14px rgba(211,176,106,.24)}
+.cal-day:disabled{color:#c7b7c0;opacity:1;cursor:not-allowed;background:rgba(255,255,255,.04);border-color:rgba(211,176,106,.1)}
+@keyframes calFade{from{opacity:0}to{opacity:1}}@keyframes calPop{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+@media(max-width:420px){.calendar-panel{width:calc(100vw - 28px);padding:11px}.cal-grid{gap:3px}.cal-day,.cal-empty{height:38px;border-radius:9px}.cal-weekday{font-size:.72rem}}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px;margin-top:14px}
+.slot{padding:10px 4px;text-align:center;border-radius:12px}
+.slot:disabled{opacity:.28;text-decoration:line-through;cursor:not-allowed}
+.in2{width:100%;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:300 1.05rem Jost,sans-serif;padding:10px 0;border-radius:0;color-scheme:dark}
+textarea.in2{resize:vertical;min-height:60px}
+.in2:focus{outline:none;border-color:var(--gold)}
+.row{display:grid;gap:18px;margin-bottom:20px}
+.err{min-height:1.4em;color:#f0a8a8;font-size:.88rem;margin:0 0 8px}
+.note{font-size:.82rem;color:var(--mute);margin:10px 0 0}
+.go{position:relative;width:100%;overflow:hidden;border:1px solid #d3b06a;background:linear-gradient(135deg,#e6c987,#b98f45 60%,#e9d29a);color:#1c0b15;padding:17px;font:400 .85rem Jost,sans-serif;letter-spacing:.22em;cursor:pointer;border-radius:4px;transition:box-shadow .4s,transform .3s}
+.go::after{content:"";position:absolute;top:0;bottom:0;width:60px;left:-80px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg)}
+.go:hover,.go:focus-visible{outline:none;transform:translateY(-2px);box-shadow:0 0 0 1px #e6c987,0 0 40px rgba(211,176,106,.7)}
+.go:hover::after,.go:focus-visible::after{left:110%;transition:left .9s}
+.pass{position:relative;border-radius:16px;padding:26px 24px 0;color:#2b1020;background:linear-gradient(135deg,#ecd08e,#b98f45 55%,#efd9a3);overflow:hidden;animation:drop 1.1s cubic-bezier(.2,1.1,.3,1) both;-webkit-mask:radial-gradient(circle 12px at 0 74%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 12px at 100% 74%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 12px at 0 74%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 12px at 100% 74%,#0000 98%,#000) right/51% 100% no-repeat}
+@keyframes drop{from{opacity:0;transform:translateY(-60px) rotate(-4deg) scale(.9)}to{opacity:1;transform:none}}
+.pass::after{content:"";position:absolute;top:-20%;bottom:-20%;width:90px;left:-120px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);animation:sh 2.4s .9s ease-in-out forwards}
+@keyframes sh{to{left:120%}}
+.pass small{letter-spacing:.3em;font-size:.68rem}
+.who{display:flex;align-items:center;gap:14px;margin:14px 0 18px}
+.who .pf{flex:0 0 76px;width:76px;height:76px;border-radius:50%;overflow:hidden;border:2px solid #2b1020;background:#3a1630}
+.who h3{font-size:1.9rem;font-weight:500;overflow-wrap:anywhere}.who span{font-style:italic;font-size:.92rem}
+.pass dl{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin:0 0 22px}
+.pass dt{font-size:.68rem;letter-spacing:.2em;opacity:.7}.pass dd{margin:0;font:500 1.15rem/1.2 "Cormorant Garamond",Georgia,serif}
+.pass .w{grid-column:1/-1}
+.pass .bt{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 0 20px;border-top:2px dashed rgba(43,16,32,.45);font-size:.78rem;letter-spacing:.14em}
+.pass .bar{flex:1;max-width:140px;height:30px;background:repeating-linear-gradient(90deg,#2b1020 0 2px,transparent 2px 5px,#2b1020 5px 6px,transparent 6px 10px)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.acts .btn{flex:1 1 180px;text-align:center;padding:14px 12px;font-size:.74rem;color:#d3b06a;border-color:#d3b06a}
+.card .shelf{margin-top:8px}.card .pd{flex-basis:150px}.card .pd p{display:none}.card .pi i{font-size:2.4rem}
+/* PIN + toast */
+.pin{position:fixed;inset:0;z-index:210;display:grid;place-items:center;padding:16px;background:rgba(14,5,10,.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.pin.open{opacity:1;visibility:visible}
+.pin .card{max-width:380px;text-align:center}
+.pin.open .card{transform:none}
+.pin input{text-align:center;font-size:1.6rem;letter-spacing:.5em;margin:10px 0}
+.shake{animation:shk .4s}@keyframes shk{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:400;transform:translate(-50%,30px);opacity:0;pointer-events:none;background:linear-gradient(135deg,#e6c987,#b98f45);color:#1c0b15;padding:13px 24px;border-radius:40px;font:400 .9rem Jost,sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.4);transition:transform .5s cubic-bezier(.34,1.56,.64,1),opacity .4s;max-width:90vw;text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1}
+/* admin */
+.adm{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;background:radial-gradient(ellipse at 20% 0,#3d1230,#14060e 65%);opacity:0;visibility:hidden;transform:scale(1.02);transition:opacity .5s,transform .6s cubic-bezier(.16,1,.3,1),visibility .5s}
+.adm.open{opacity:1;visibility:visible;transform:none}
+.ah{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(14px + env(safe-area-inset-top,0px)) 20px 10px}
+.ah h2{font-size:1.6rem;margin:0}
+.tabs{display:flex;gap:4px;overflow-x:auto;padding:0 14px;border-bottom:1px solid var(--line);scrollbar-width:none}
+.tab{flex:0 0 auto;border:0;background:none;padding:12px 14px;font:400 .82rem Jost,sans-serif;letter-spacing:.06em;cursor:pointer;color:var(--mute);border-bottom:2px solid transparent;transition:color .3s,border-color .3s}
+.tab.on{color:#e6c987;border-color:#e6c987}
+.ac{flex:1;overflow-y:auto;padding:22px 20px calc(60px + env(safe-area-inset-bottom,0px));max-width:900px;width:100%;margin:0 auto;animation:fin .5s both}
+.ac{scrollbar-width:none;-ms-overflow-style:none}.ac::-webkit-scrollbar{display:none}
+@keyframes fin{from{opacity:0;transform:translateY(10px)}}
+.ac h3{font-size:1.7rem;font-weight:500;margin:26px 0 12px}.ac h3:first-child{margin-top:0}
+.sm{border:1px solid var(--gold);background:none;color:var(--gold);padding:8px 14px;font:400 .75rem Jost,sans-serif;letter-spacing:.08em;border-radius:3px;cursor:pointer;transition:background .25s,color .25s}
+.sm:hover{background:var(--gold);color:#14060e}
+.sm.pr{background:linear-gradient(135deg,#e6c987,#b98f45);color:#14060e;border-color:transparent}
+.sm.dg.arm{background:#c0524f;border-color:#c0524f;color:#fff}
+.ar{display:grid;grid-template-columns:1fr auto;gap:8px 14px;padding:14px;margin-bottom:10px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.04);border-left:3px solid #8a7a5a}
+.ar.s-confirmed{border-left-color:#7fb77e}.ar.s-done{border-left-color:#d3b06a}.ar.s-cancelled{border-left-color:#c0524f;opacity:.6}
+.ar small{color:var(--mute)}.ar a{color:var(--gold)}
+.ar .ab{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.bdg{font-size:.72rem;letter-spacing:.1em;color:var(--gold);text-align:right}
+.it{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;background:rgba(255,255,255,.04);overflow:hidden}
+.it summary{padding:14px 16px;cursor:pointer;font:500 1.2rem "Cormorant Garamond",Georgia,serif}
+.it .fg{display:grid;gap:14px;padding:4px 16px 16px}
+.it .ib{display:flex;gap:8px;padding:0 16px 16px}
+.imgf{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.imgf .in2{flex:1 1 200px}
+.pv img{width:48px;height:48px;object-fit:cover;border-radius:8px;border:1px solid var(--gold)}
+.up{display:inline-block}
+.add{display:flex;gap:8px;margin:10px 0 4px;align-items:center}.add .in2{max-width:200px}
+.tg{display:flex;align-items:center;gap:10px;margin:8px 0}
+@media (min-width:800px){.intro,.visit{grid-template-columns:1fr 1.2fr;align-items:start}.row.two{grid-template-columns:1fr 1fr}.card{padding:40px 38px 32px}.it .fg{grid-template-columns:1fr 1fr}.it .fg .fw{grid-column:1/-1}}
+@media (min-width:520px){.team{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:380px){.spot{grid-template-columns:1fr}.fr{max-width:130px}}
+@media (prefers-reduced-motion:reduce){.wel{display:none}.hero::before,.stage,.pass,.pass::after,.spot,.fr,.ac{animation:none}.portal,.card,.adm{transition-duration:.01s}}
+</style>
+</head>
+<body>
+<div class="wel" aria-hidden="true"><i class="pn l"></i><i class="pn r"></i><div class="wt"><b>Καλώς ήρθατε</b><span>THE CLIPPERS</span></div></div>
+<div class="ann" id="ann" hidden></div>
+<header class="hd"><b>THE CLIPPERS</b><button class="btn" type="button" data-open>Κλείσε Ραντεβού</button></header>
+
+<header class="hero"><div class="stage">
+<h1>THE CLIPPERS<span class="owner-name">PETROS LAGONIKAKOS</span><span>HAIR ATELIER</span></h1>
+<p></p>
+<button class="btn" type="button" data-open>Κλείσε Ραντεβού</button>
+</div></header>
+
+<section class="intro">
+<h2>Κάθε κοπή, μια υπογραφή.</h2>
+<div>
+<p>Το The Clippers άνοιξε στο Ηράκλειο με μία ιδέα: το κομμωτήριο να είναι εμπειρία, όχι ρουτίνα. Κάθε επίσκεψη ξεκινά με μια συζήτηση για το πρόσωπο, το στιλ και τη ζωή σας.</p>
+<p>Προσεκτική δουλειά, επαγγελματικά προϊόντα υψηλής ποιότητας και ένας χώρος όπου θέλετε να μένετε λίγο παραπάνω.</p>
+</div>
+</section>
+
+<section><h2>Υπηρεσίες</h2><ul class="menu" id="svl"></ul></section>
+<section id="shop"><h2>Προϊόντα</h2><div class="shelf" id="shl"></div></section>
+<section class="visit"><h2>Επισκεφθείτε μας</h2><dl style="margin:0" id="vi"></dl></section>
+
+<footer><b>THE CLIPPERS</b><div id="fi"></div>
+<small class="credit">ΠΡΟΕΠΙΣΚΟΠΗΣΗ · Δεδομένα μόνο σε αυτή τη συσκευή</small><button class="own" id="own" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>Πρόσβαση Ιδιοκτήτη</button></footer>
+
+<div class="portal" id="portal" aria-hidden="true"><div class="card dk" role="dialog" aria-modal="true" aria-label="Κράτηση ραντεβού">
+<button class="x" type="button" aria-label="Κλείσιμο" id="cl">×</button><h2>Κλείστε το ραντεβού σας</h2><div id="bk"></div></div></div>
+
+<div class="pin" id="pin"><div class="card dk" role="dialog" aria-modal="true" aria-label="Πρόσβαση ιδιοκτήτη">
+<button class="x" type="button" aria-label="Κλείσιμο" id="pcl">×</button><h2>Πρόσβαση Ιδιοκτήτη</h2>
+<input class="in2" id="pi" type="password" inputmode="numeric" autocomplete="off" aria-label="PIN">
+<p class="err" id="pe"></p><button class="go" id="pg" type="button">ΕΙΣΟΔΟΣ</button>
+</div></div>
+
+<div class="adm dk" id="adm" aria-hidden="true">
+<div class="ah"><h2>Διαχείριση Ιδιοκτήτη</h2><button class="sm" id="out" type="button">Έξοδος</button></div>
+<div class="tabs" id="tabs"></div><div class="ac" id="ac"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+var K='clippers_v2';
+var DEF={pin:'1234',
+team:[{id:'t1',n:'Νίκος Μ.',r:'Master Barber',b:'Κλασικό κούρεμα και ξυράφι. Ακρίβεια σε κάθε γραμμή.',sum:0,c:0,sk:'#d9a78a',hr:'#1c1210',st:0},
+{id:'t2',n:'Ελένη Κ.',r:'Senior Colorist',b:'Balayage και φυσικές αποχρώσεις, σχεδιασμένες πάνω στο πρόσωπό σας.',sum:0,c:0,sk:'#f0c6a8',hr:'#8a4a2b',st:1},
+{id:'t3',n:'Μάριος Π.',r:'Beard Specialist',b:'Fade, σχήμα γενειάδας και περιποίηση με ζεστές πετσέτες.',sum:0,c:0,sk:'#c58a66',hr:'#0f0b0a',st:2},
+{id:'t4',n:'Άννα Σ.',r:'Creative Stylist',b:'Κοπές και χτενίσματα για ειδικές στιγμές, από νυφικά έως βραδινές εμφανίσεις.',sum:0,c:0,sk:'#f3cfb5',hr:'#d8b46a',st:1}],
+services:[{id:'s1',n:'Κούρεμα & Styling',p:35,d:45},{id:'s2',n:'Περιποίηση Γενειάδας',p:20,d:30},{id:'s3',n:'Βαφή / Balayage',p:90,d:120},{id:'s4',n:'VIP Full Grooming Package',p:75,d:90}],
+products:[{id:'p1',n:'Έλαιο Γενειάδας',br:'Clippers Reserve',p:28,d:'Θρεπτικό έλαιο με άρωμα κέδρου.',bd:'Best Seller'},{id:'p2',n:'Matte Pomade',br:'Clippers Reserve',p:22,d:'Δυνατό κράτημα, ματ φινίρισμα.',bd:''},{id:'p3',n:'Σαμπουάν Αναδόμησης',br:'Atelier',p:32,d:'Βαθιά ενυδάτωση για λαμπερά μαλλιά.',bd:'-20%'}],
+info:{phone:'281 021 0560',addr:'Γεωρ. Παπανδρέου 21, Ηράκλειο 713 06',ig:'',tt:'',ann:{on:false,text:''}},
+hours:{days:[0,1,1,1,1,1,1],slots:['10:00','11:30','13:00','14:00','15:30','17:30','19:00'],bd:[],bm:[]},
+appts:[]};
+var db=load(),mine={},$=function(i){return document.getElementById(i)};
+function load(){var d=JSON.parse(JSON.stringify(DEF));try{var s=JSON.parse(localStorage.getItem(K));if(s)for(var k in s)d[k]=s[k]}catch(e){}return d}
+function save(msg){try{localStorage.setItem(K,JSON.stringify(db));if(msg)toast(msg);return true}catch(e){toast('Η αποθήκευση απέτυχε. Ο χώρος του προγράμματος περιήγησης είναι γεμάτος.');return false}}
+var tt;function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('show')},2600)}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
+function uid(){return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,5)}
+function iso(d){var m=d.getMonth()+1,x=d.getDate();return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(x<10?'0':'')+x}
+function fd(s,o){return new Date(s+'T12:00:00').toLocaleDateString('el-GR',o||{weekday:'short',day:'numeric',month:'short'})}
+function eur(p){return (p%1?p.toFixed(2):p)+' €'}
+function imgOk(u){return /^(https?:\/\/|data:image\/)/.test(u||'')}
+function avg(m){return m.c?m.sum/m.c:0}
+function avt(m){return m.c?avg(m).toFixed(1):'—'}
+function stars(m){return '<span class="stars" style="--p:'+(avg(m)/5*100).toFixed(1)+'%">★★★★★</span>'}
+function face(m){
+if(!m)return '<svg viewBox="0 0 100 120"><rect width="100" height="120" fill="#3a1630"/><text x="50" y="76" font-size="46" text-anchor="middle" fill="#d3b06a">★</text></svg>';
+if(m.st===undefined)return '<svg viewBox="0 0 100 120"><rect width="100" height="120" fill="#3a1630"/><text x="50" y="74" font-size="52" text-anchor="middle" fill="#d3b06a" font-family="Georgia,serif" font-style="italic">'+esc((m.n||'?').charAt(0))+'</text></svg>';
+var h=m.hr;
+return '<svg viewBox="0 0 100 120" aria-hidden="true"><rect width="100" height="120" fill="#3a1630"/>'
++(m.st==1?'<path d="M28 52Q26 12 50 12Q74 12 72 52L77 104 23 104Z" fill="'+h+'"/>':'')
++'<path d="M12 120Q15 88 50 84Q85 88 88 120Z" fill="#241019" stroke="#d3b06a" stroke-width=".8"/>'
++'<rect x="43" y="66" width="14" height="22" fill="'+m.sk+'"/><ellipse cx="50" cy="48" rx="19" ry="23" fill="'+m.sk+'"/>'
++(m.st!=1?'<path d="M32 54Q34 78 50 79Q66 78 68 54Q62 67 50 67Q38 67 32 54Z" fill="'+h+'"/>':'')
++'<path d="M30 47Q27 21 50 21Q73 21 70 47Q64 33 50 33Q36 33 30 47Z" fill="'+h+'"/>'
++'<circle cx="43" cy="49" r="1.6" fill="#1c0b15"/><circle cx="57" cy="49" r="1.6" fill="#1c0b15"/></svg>'}
+function pic(m){return imgOk(m&&m.img)?'<img src="'+esc(m.img)+'" alt="'+esc(m.n)+'">':face(m)}
+document.addEventListener('error',function(e){if(e.target.tagName==='IMG')e.target.style.display='none'},true);
+/* ---- public ---- */
+function prod(p){return '<article class="pd"><div class="pi"><i>'+esc((p.br||p.n||'?').charAt(0))+'</i>'+(imgOk(p.img)?'<img src="'+esc(p.img)+'" alt="'+esc(p.n)+'">':'')+(p.bd?'<em>'+esc(p.bd)+'</em>':'')+'</div><small>'+esc(p.br)+'</small><h3>'+esc(p.n)+'</h3><p>'+esc(p.d)+'</p><b>'+eur(p.p)+'</b></article>'}
+var DN=['Κυρ','Δευ','Τρί','Τετ','Πέμ','Παρ','Σάβ'],ORD=[1,2,3,4,5,6,0];
+function link(u){u=(u||'').trim();return !u?'':/^https?:\/\//.test(u)?u:'https://'+u}
+function shelfDepth(s){if(!s)return;var base=s.offsetLeft,center=s.scrollLeft+s.clientWidth/2;[].forEach.call(s.querySelectorAll('.pd'),function(c){var d=(c.offsetLeft-base+c.offsetWidth/2-center)/Math.max(1,c.offsetWidth),a=Math.max(-1,Math.min(1,d));c.style.transform='perspective(1000px) rotateY('+(-a*18)+'deg) translateZ('+(-Math.abs(a)*42)+'px) scale('+(1-Math.abs(a)*.06)+')'})}
+document.addEventListener('scroll',function(e){if(e.target&&e.target.classList&&e.target.classList.contains('shelf'))shelfDepth(e.target)},true);
+window.addEventListener('resize',function(){document.querySelectorAll('.shelf').forEach(shelfDepth)});var shelfDragState=null;
+document.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;var s=e.target.closest('.shelf');if(!s)return;shelfDragState={el:s,x:e.clientX,scroll:s.scrollLeft};s.classList.add('dragging')});
+document.addEventListener('pointermove',function(e){if(!shelfDragState)return;shelfDragState.el.scrollLeft=shelfDragState.scroll-(e.clientX-shelfDragState.x)});
+function endShelfDrag(){if(shelfDragState){shelfDragState.el.classList.remove('dragging');shelfDragState=null}}
+document.addEventListener('pointerup',endShelfDrag);document.addEventListener('pointercancel',endShelfDrag);
+document.getElementById('shl').addEventListener('wheel',function(e){if(this.scrollWidth<=this.clientWidth)return;var dx=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(dx){this.scrollLeft+=dx;e.preventDefault()}},{passive:false});function renderPublic(){
+var i=db.info,on=i.ann.on&&i.ann.text;
+$('ann').hidden=!on;$('ann').textContent=i.ann.text;document.documentElement.style.setProperty('--ah',on?'34px':'0px');
+$('svl').innerHTML=db.services.map(function(s){return '<li><h3>'+esc(s.n)+'</h3><span>'+s.d+' λεπτά · '+eur(s.p)+'</span></li>'}).join('');
+$('shop').hidden=!db.products.length;$('shl').innerHTML=db.products.map(prod).join('');shelfDepth($('shl'));
+var tel='tel:'+i.phone.replace(/[^\d+]/g,''),map='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(i.addr),h=db.hours,od=ORD.filter(function(d){return h.days[d]}).map(function(d){return DN[d]}).join(', ');
+$('vi').innerHTML='<dt>Διεύθυνση</dt><dd><a href="'+map+'" target="_blank" rel="noopener">'+esc(i.addr)+'</a></dd><dt>Τηλέφωνο</dt><dd><a href="'+tel+'">'+esc(i.phone)+'</a></dd><dt>Ώρες</dt><dd>'+(od?esc(od)+'<br>Ραντεβού '+(h.slots[0]||'')+' – '+(h.slots[h.slots.length-1]||''):'Κλειστά προσωρινά')+'</dd>';
+var ig=link(i.ig),tk=link(i.tt);
+$('fi').innerHTML='Hair Atelier · '+esc(i.addr)+((ig||tk)?'<br>'+(ig?'<a href="'+esc(ig)+'" target="_blank" rel="noopener">Instagram</a>':'')+(tk?'<a href="'+esc(tk)+'" target="_blank" rel="noopener">TikTok</a>':''):'');
+mount($('bk'))}
+function dayMsg(s){var d=new Date(s+'T12:00:00');if(isNaN(d))return 'Επιλέξτε ημερομηνία.';
+if(!db.hours.days[d.getDay()])return 'Το κατάστημα είναι κλειστό αυτή την ημέρα.';
+if(db.hours.bd.indexOf(s)>-1||db.hours.bm.indexOf(s.slice(0,7))>-1)return 'Δεν δεχόμαστε ραντεβού αυτή την ημερομηνία.';
+if(!db.hours.slots.length)return 'Δεν υπάρχουν διαθέσιμες ώρες.';return ''}
+function taken(s,t,m){var n=db.appts.filter(function(a){return a.date==s&&a.time==t&&a.status!='cancelled'&&(!m||a.sid==m.id)}).length;return m?n>0:n>=Math.max(1,db.team.length)}
+function mount(el){
+var T=[null].concat(db.team),SV=db.services,st={s:0,b:0,t:-1},d0=new Date();d0.setDate(d0.getDate()+1);
+el.innerHTML='<div class="fm"><fieldset class="fl"><legend>ΥΠΗΡΕΣΙΑ</legend><div class="pills">'+SV.map(function(v,i){return '<button type="button" class="pill'+(i?'':' on')+'" data-s="'+i+'">'+esc(v.n)+' · '+eur(v.p)+'</button>'}).join('')+'</div></fieldset>'
++'<fieldset class="fl"><legend>ΕΠΙΛΟΓΗ ΕΠΑΓΓΕΛΜΑΤΙΑ</legend><button type="button" class="pill on" data-b="0">Οποιοσδήποτε διαθέσιμος</button><div class="team">'
++T.map(function(m,i){return m?'<button type="button" class="tm" data-b="'+i+'"><span class="pf">'+pic(m)+'</span><strong>'+esc(m.n)+'</strong><em>'+esc(m.r)+'</em><span class="cr">★ '+avt(m)+'</span></button>':''}).join('')
++'</div><div class="spw"></div></fieldset>'
++'<fieldset class="fl"><legend>ΗΜΕΡΟΜΗΝΙΑ &amp; ΩΡΑ</legend><div class="cal-field"><input class="native-date" type="date" aria-label="Ημερομηνία" min="'+iso(new Date())+'" value="'+iso(d0)+'"><button type="button" class="cal-trigger" data-cal-toggle aria-expanded="false" aria-haspopup="dialog"><span class="cal-value"></span><span class="chev" aria-hidden="true">⌄</span></button></div><div class="slots"></div></fieldset>'
++'<div class="row two"><div><label class="lb" for="cn">ΟΝΟΜΑΤΕΠΩΝΥΜΟ</label><input class="in2" id="cn" autocomplete="name"></div><div><label class="lb" for="ct">ΤΗΛΕΦΩΝΟ</label><input class="in2" id="ct" type="tel" autocomplete="tel"></div></div>'
++'<p class="err" role="alert"></p><button type="button" class="go">ΕΠΙΒΕΒΑΙΩΣΗ ΡΑΝΤΕΒΟΥ</button></div><div class="res" hidden></div>';
+var fm=el.querySelector('.fm'),res=el.querySelector('.res'),sl=el.querySelector('.slots'),di=el.querySelector('input[type=date]'),er=el.querySelector('.err'),spw=el.querySelector('.spw');
+var calMonth=new Date(d0.getFullYear(),d0.getMonth(),1),calPopup=document.createElement('div'),calToggle=el.querySelector('.cal-trigger'),calValue=el.querySelector('.cal-value');
+di.value=iso(d0);
+calPopup.className='calendar-overlay';calPopup.hidden=true;calPopup.innerHTML='<div class="calendar-panel" role="dialog" aria-modal="true" aria-label="Επιλογή ημερομηνίας"><div class="cal-head"><button type="button" class="cal-nav" data-cal="prev" aria-label="Προηγούμενος μήνας">‹</button><strong class="cal-title"></strong><button type="button" class="cal-nav" data-cal="next" aria-label="Επόμενος μήνας">›</button><button type="button" class="cal-close" data-cal="close" aria-label="Κλείσιμο">×</button></div><div class="cal-grid" role="grid"></div></div>';var oldCalendar=document.querySelector('.calendar-overlay');if(oldCalendar)oldCalendar.remove();document.body.appendChild(calPopup);
+var calGrid=calPopup.querySelector('.cal-grid'),calTitle=calPopup.querySelector('.cal-title');
+function closeCalendar(){calPopup.hidden=true;calToggle.setAttribute('aria-expanded','false')}
+function drawCal(){var names=['ΔΕ','ΤΡ','ΤΕ','ΠΕ','ΠΑ','ΣΑ','ΚΥ'],first=new Date(calMonth.getFullYear(),calMonth.getMonth(),1),count=new Date(calMonth.getFullYear(),calMonth.getMonth()+1,0).getDate(),offset=(first.getDay()+6)%7,now=new Date();now.setHours(0,0,0,0);calTitle.textContent=calMonth.toLocaleDateString('el-GR',{month:'long',year:'numeric'});calValue.textContent=new Date(di.value+'T12:00:00').toLocaleDateString('el-GR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});var html=names.map(function(n){return '<span class="cal-weekday" role="columnheader">'+n+'</span>'}).join('');for(var i=0;i<offset;i++)html+='<span class="cal-empty" aria-hidden="true"></span>';for(var day=1;day<=count;day++){var d=new Date(calMonth.getFullYear(),calMonth.getMonth(),day),key=iso(d),disabled=d<now||!!dayMsg(key),cls='cal-day'+(key===di.value?' selected':'')+(key===iso(now)?' today':'');html+='<button type="button" role="gridcell" class="'+cls+'" data-date="'+key+'" aria-label="'+esc(d.toLocaleDateString('el-GR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}))+'" aria-selected="'+(key===di.value)+'"'+(disabled?' disabled':'')+'>'+day+'</button>'}calGrid.innerHTML=html;var prev=calPopup.querySelector('[data-cal="prev"]');prev.disabled=calMonth.getTime()<=new Date(now.getFullYear(),now.getMonth(),1).getTime()}
+function slots(){var msg=dayMsg(di.value);if(msg){sl.innerHTML='<p class="note" style="grid-column:1/-1">'+msg+'</p>';return}
+var now=new Date(),today=di.value==iso(now),hm=('0'+now.getHours()).slice(-2)+':'+('0'+now.getMinutes()).slice(-2);
+sl.innerHTML=db.hours.slots.map(function(t,i){var off=taken(di.value,t,T[st.b])||(today&&t<=hm);return '<button type="button" class="slot'+(st.t===i?' on':'')+'" data-t="'+i+'"'+(off?' disabled':'')+'>'+t+'</button>'}).join('')}
+drawCal();slots();
+calPopup.addEventListener('click',function(e){if(e.target===calPopup){closeCalendar();return}var b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-cal')){if(b.getAttribute('data-cal')==='close')closeCalendar();else{calMonth.setMonth(calMonth.getMonth()+(b.getAttribute('data-cal')==='next'?1:-1));drawCal()}}else if(b.hasAttribute('data-date')&&!b.disabled){di.value=b.getAttribute('data-date');st.t=-1;drawCal();slots();closeCalendar()}});function marks(a,v){[].forEach.call(el.querySelectorAll('['+a+']'),function(b){b.classList.toggle('on',b.getAttribute(a)===String(v))})}
+function pk(m){var h='',k;for(k=5;k>=1;k--)h+='<button type="button" data-r="'+k+'" aria-label="'+k+' αστέρια"'+(mine[m.id]>=k?' class="on"':'')+'>★</button>';return h}
+function spot(i){var m=T[i];if(!m){spw.innerHTML='';return}
+spw.innerHTML='<div class="spot"><div class="fr"><div class="ph">'+pic(m)+'</div></div><div><h3>'+esc(m.n)+'</h3><em>'+esc(m.r)+'</em><p>'+esc(m.b)+'</p><div class="rt">'+stars(m)+'<b class="av">'+avt(m)+'</b><span>(<span class="cnt">'+m.c+'</span> αξιολογήσεις)</span></div><div class="rate"><span>Η αξιολόγησή σας</span><span class="pick">'+pk(m)+'</span></div></div></div>'}
+function rate(v){var m=T[st.b];if(!m)return;
+if(mine[m.id])m.sum+=v-mine[m.id];else{m.sum+=v;m.c++}
+mine[m.id]=v;save();
+var a=spw.querySelector('.av');spw.querySelector('.stars').style.setProperty('--p',(avg(m)/5*100).toFixed(1)+'%');
+a.textContent=avt(m);a.classList.remove('bump');void a.offsetWidth;a.classList.add('bump');spw.querySelector('.cnt').textContent=m.c;
+[].forEach.call(spw.querySelectorAll('.pick button'),function(b){b.classList.toggle('on',+b.getAttribute('data-r')<=v)});
+el.querySelector('.tm[data-b="'+st.b+'"] .cr').textContent='★ '+avt(m)}
+fm.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+if(b.hasAttribute('data-cal-toggle')){var open=calPopup.hidden;calPopup.hidden=!open;calToggle.setAttribute('aria-expanded',String(open));if(open)drawCal()}
+else 
+if(b.hasAttribute('data-r'))rate(+b.getAttribute('data-r'));
+else if(b.hasAttribute('data-s')){st.s=+b.getAttribute('data-s');marks('data-s',st.s)}
+else if(b.hasAttribute('data-b')){st.b=+b.getAttribute('data-b');marks('data-b',st.b);spot(st.b);st.t=-1;slots()}
+else if(b.hasAttribute('data-t')&&!b.disabled){st.t=+b.getAttribute('data-t');slots()}
+else if(b.classList.contains('go'))submit()});
+function submit(){var n=el.querySelector('#cn').value.trim(),t=el.querySelector('#ct').value.trim(),sv=SV[st.s];
+if(!sv){er.textContent='Δεν υπάρχουν διαθέσιμες υπηρεσίες.';return}
+if(st.t<0){er.textContent='Επιλέξτε διαθέσιμη ώρα.';return}
+if(!n){er.textContent='Συμπληρώστε το ονοματεπώνυμό σας.';return}
+if(t.replace(/\D/g,'').length<10){er.textContent='Συμπληρώστε έγκυρο τηλέφωνο επικοινωνίας.';return}
+er.textContent='';
+var m=T[st.b],pn=m?m.n:'Οποιοσδήποτε διαθέσιμος',pr=m?m.r:'Θα σας εξυπηρετήσει ο πρώτος διαθέσιμος',h=db.hours.slots[st.t],hh=+h.slice(0,2),ds=di.value.replace(/-/g,'');
+db.appts.push({id:uid(),name:n,phone:t,svc:sv.n,stylist:pn,sid:m?m.id:'',date:di.value,time:h,status:'pending',at:Date.now()});save();
+var a=ds+'T'+h.replace(':','')+'00',z=ds+'T'+(hh+1<10?'0':'')+(hh+1)+h.slice(3)+'00';
+var cal='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('The Clippers · '+sv.n)+'&dates='+a+'/'+z+'&location='+encodeURIComponent(db.info.addr)+'&details='+encodeURIComponent('Επαγγελματίας: '+pn);
+var code='TC-'+(1000+Math.floor(Math.random()*9000));
+res.innerHTML='<div class="pass"><small>VIP PASS · THE CLIPPERS</small><div class="who"><span class="pf">'+pic(m)+'</span><div><h3>'+esc(pn)+'</h3><span>'+esc(pr)+'</span></div></div><dl><div class="w"><dt>ΠΕΛΑΤΗΣ</dt><dd>'+esc(n)+'</dd></div><div class="w"><dt>ΥΠΗΡΕΣΙΑ</dt><dd>'+esc(sv.n)+' · '+eur(sv.p)+'</dd></div><div><dt>ΗΜΕΡΟΜΗΝΙΑ</dt><dd>'+fd(di.value,{weekday:'long',day:'numeric',month:'long'})+'</dd></div><div><dt>ΩΡΑ</dt><dd>'+h+'</dd></div></dl><div class="bt"><span>'+code+'</span><span class="bar"></span></div></div>'
++'<p class="note">Προεπισκόπηση: το ραντεβού αποθηκεύτηκε μόνο σε αυτή τη συσκευή και δεν στάλθηκε στο κατάστημα.</p><div class="acts"><a class="btn" href="'+cal+'" target="_blank" rel="noopener">Προσθήκη στο Ημερολόγιο</a><button type="button" class="btn nw">Νέο Ραντεβού</button></div><p class="note">Για αλλαγές στο ραντεβού καλέστε στο '+esc(db.info.phone)+'.</p>'
++(db.products.length?'<h3 style="margin:26px 0 4px;font-size:1.4rem">Ολοκληρώστε την περιποίηση</h3><div class="shelf">'+db.products.map(prod).join('')+'</div>':'');
+fm.hidden=true;res.hidden=false;var c=el.closest('.card');if(c)c.scrollTop=0;
+res.querySelector('.nw').addEventListener('click',function(){mount(el)})}
+}
+/* ---- portal ---- */
+var P=$('portal'),last=null;
+function open(){last=document.activeElement;P.classList.add('open');P.setAttribute('aria-hidden','false');document.body.classList.add('lock');setTimeout(function(){$('cl').focus()},300)}
+function close(){P.classList.remove('open');P.setAttribute('aria-hidden','true');document.body.classList.remove('lock');if(last&&last.focus)last.focus()}
+[].forEach.call(document.querySelectorAll('[data-open]'),function(b){b.addEventListener('click',open)});
+$('cl').addEventListener('click',close);P.addEventListener('click',function(e){if(e.target===P)close()});
+/* ---- owner ---- */
+var PN=$('pin'),AD=$('adm'),tab='ap',opened='',armT;
+function pinOpen(){PN.classList.add('open');document.body.classList.add('lock');$('pi').value='';$('pe').textContent='';setTimeout(function(){$('pi').focus()},300)}
+function pinClose(){PN.classList.remove('open');if(!AD.classList.contains('open')&&!P.classList.contains('open'))document.body.classList.remove('lock')}
+function check(){if($('pi').value===db.pin){pinClose();AD.classList.add('open');AD.setAttribute('aria-hidden','false');document.body.classList.add('lock');adm()}
+else{$('pe').textContent='Λάθος PIN.';var c=PN.querySelector('.card');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');$('pi').select()}}
+$('own').addEventListener('click',pinOpen);$('pcl').addEventListener('click',pinClose);$('pg').addEventListener('click',check);
+$('pi').addEventListener('keydown',function(e){if(e.key==='Enter')check()});
+$('out').addEventListener('click',function(){AD.classList.remove('open');AD.setAttribute('aria-hidden','true');document.body.classList.remove('lock')});
+document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(PN.classList.contains('open'))pinClose();else if(!AD.classList.contains('open')&&P.classList.contains('open'))close()});
+var TABS=[['ap','Ραντεβού & Πρόγραμμα'],['tm','Ομάδα'],['sv','Υπηρεσίες & Τιμές'],['pr','Προϊόντα & Προσφορές'],['in','Κατάστημα & Ανακοινώσεις']];
+var SCH={
+team:{add:'Προσθήκη επαγγελματία',f:[['n','Όνομα','t'],['r','Ειδικότητα','t'],['b','Βιογραφικό','a'],['a','Βαθμολογία (0 έως 5)','n'],['c','Αριθμός αξιολογήσεων','n'],['img','Φωτογραφία','i']],nw:function(){return {id:uid(),n:'Νέος επαγγελματίας',r:'Stylist',b:'',sum:0,c:0}},ti:function(x){return x.n+' · ★ '+avt(x)}},
+services:{add:'Προσθήκη υπηρεσίας',f:[['n','Υπηρεσία','t'],['p','Τιμή (€)','n'],['d','Διάρκεια (λεπτά)','n']],nw:function(){return {id:uid(),n:'Νέα υπηρεσία',p:0,d:30}},ti:function(x){return x.n+' · '+eur(x.p)+' · '+x.d+'΄'}},
+products:{add:'Προσθήκη προϊόντος',f:[['n','Όνομα','t'],['br','Brand','t'],['p','Τιμή (€)','n'],['bd','Σήμα (π.χ. Best Seller, -20%)','t'],['d','Περιγραφή','a'],['img','Φωτογραφία','i']],nw:function(){return {id:uid(),n:'Νέο προϊόν',br:'',p:0,d:'',bd:''}},ti:function(x){return x.n+(x.bd?' · '+x.bd:'')}}};
+var SL={pending:'Σε αναμονή',confirmed:'Επιβεβαιωμένο',done:'Ολοκληρώθηκε',cancelled:'Ακυρώθηκε'};
+function fv(k,x,f){var v=f[0]=='a'&&k=='team'?avg(x):x[f[0]];return v==null?'':v}
+function field(k,x,f){var id=f[0],v=fv(k,x,f),w=f[2]=='a'||f[2]=='i'?' fw':'';
+var h='<div class="'+w+'"><label class="lb">'+f[1]+'</label>';
+if(f[2]=='a')h+='<textarea class="in2" data-f="'+id+'">'+esc(v)+'</textarea>';
+else if(f[2]=='i'){var loc=/^data:/.test(v);h+='<div class="imgf"><input class="in2" data-f="img" placeholder="Σύνδεσμος εικόνας ή ανεβάστε αρχείο" value="'+(loc?'Τοπική εικόνα':esc(v))+'"'+(loc?' data-v="'+esc(v)+'"':'')+'><label class="sm up">Ανέβασμα<input type="file" accept="image/*" hidden></label><span class="pv">'+(imgOk(v)?'<img src="'+esc(v)+'" alt="">':'')+'</span></div>'}
+else h+='<input class="in2" data-f="'+id+'"'+(f[2]=='n'?' type="number" step="any" min="0"':'')+' value="'+esc(v)+'">';
+return h+'</div>'}
+function listEd(k){var S=SCH[k];return '<button class="sm pr" data-new="'+k+'" type="button">+ '+S.add+'</button><div style="height:14px"></div>'+db[k].map(function(x){return '<details class="it" data-k="'+k+'" data-id="'+x.id+'"'+(opened==x.id?' open':'')+'><summary>'+esc(S.ti(x))+'</summary><div class="fg">'+S.f.map(function(f){return field(k,x,f)}).join('')+'</div><div class="ib"><button class="sm pr" data-sv type="button">Αποθήκευση</button><button class="sm dg" data-del type="button">Διαγραφή</button></div></details>'}).join('')}
+function chips(arr,kind,fmt){return arr.map(function(v){return '<button type="button" class="pill" data-rm="'+kind+'" data-v="'+esc(v)+'">'+esc(fmt?fmt(v):v)+' ×</button>'}).join('')||'<span class="note">Καμία</span>'}
+function apTab(){var h=db.hours,l=db.appts.slice().sort(function(a,b){return (a.date+a.time).localeCompare(b.date+b.time)});
+return '<h3>Ραντεβού ('+l.length+')</h3>'+(l.map(function(a){return '<div class="ar s-'+a.status+'"><div><b>'+esc(a.name)+'</b> · <a href="tel:'+esc(a.phone)+'">'+esc(a.phone)+'</a><br><small>'+esc(a.svc)+' · '+esc(a.stylist)+'</small></div><div class="bdg">'+fd(a.date)+' · '+esc(a.time)+'<br>'+SL[a.status]+'</div><div class="ab"><button class="sm" data-st="confirmed" data-id="'+a.id+'" type="button">Επιβεβαίωση</button><button class="sm" data-st="done" data-id="'+a.id+'" type="button">Ολοκλήρωση</button><button class="sm" data-st="cancelled" data-id="'+a.id+'" type="button">Ακύρωση</button><button class="sm dg" data-ad="'+a.id+'" type="button">Διαγραφή</button></div></div>'}).join('')||'<p class="note">Δεν υπάρχουν ραντεβού ακόμη. Εμφανίζονται εδώ τα ραντεβού που έγιναν σε αυτή τη συσκευή.</p>')
++'<h3>Πρόγραμμα λειτουργίας</h3><p class="lb">ΗΜΕΡΕΣ ΛΕΙΤΟΥΡΓΙΑΣ</p><div class="pills">'+ORD.map(function(d){return '<button type="button" class="pill'+(h.days[d]?' on':'')+'" data-day="'+d+'">'+DN[d]+'</button>'}).join('')+'</div>'
++'<p class="lb" style="margin-top:20px">ΩΡΕΣ ΡΑΝΤΕΒΟΥ</p><div class="pills">'+chips(h.slots,'slots')+'</div><div class="add"><input class="in2" type="time" id="nt" aria-label="Νέα ώρα"><button class="sm" data-add="slots" type="button">Προσθήκη ώρας</button></div>'
++'<p class="lb" style="margin-top:20px">ΚΛΕΙΣΤΕΣ ΗΜΕΡΟΜΗΝΙΕΣ</p><div class="pills">'+chips(h.bd,'bd',function(v){return fd(v,{day:'numeric',month:'short',year:'numeric'})})+'</div><div class="add"><input class="in2" type="date" id="nd" aria-label="Κλειστή ημερομηνία"><button class="sm" data-add="bd" type="button">Αποκλεισμός</button></div>'
++'<p class="lb" style="margin-top:20px">ΚΛΕΙΣΤΟΙ ΜΗΝΕΣ</p><div class="pills">'+chips(h.bm,'bm',function(v){return fd(v+'-01',{month:'long',year:'numeric'})})+'</div><div class="add"><input class="in2" type="month" id="nm" aria-label="Κλειστός μήνας"><button class="sm" data-add="bm" type="button">Αποκλεισμός</button></div>'}
+function inTab(){var i=db.info;return '<h3>Στοιχεία καταστήματος</h3><div class="fg" style="display:grid;gap:14px">'
++[['phone','Τηλέφωνο',i.phone],['addr','Διεύθυνση',i.addr],['ig','Instagram (σύνδεσμος)',i.ig],['tt','TikTok (σύνδεσμος)',i.tt]].map(function(f){return '<div><label class="lb">'+f[1]+'</label><input class="in2" data-i="'+f[0]+'" value="'+esc(f[2])+'"></div>'}).join('')
++'</div><h3>Ανακοίνωση</h3><label class="tg"><input type="checkbox" data-i="annOn"'+(i.ann.on?' checked':'')+'> Εμφάνιση μπάρας ανακοίνωσης στο πάνω μέρος</label><label class="lb">ΚΕΙΜΕΝΟ</label><input class="in2" data-i="annText" placeholder="π.χ. Εορταστικό Ωράριο" value="'+esc(i.ann.text)+'">'
++'<h3>Ασφάλεια</h3><label class="lb">ΝΕΟ PIN (ΜΙΝ. 4 ΨΗΦΙΑ, ΑΦΗΣΤΕ ΚΕΝΟ ΓΙΑ ΝΑ ΜΗΝ ΑΛΛΑΞΕΙ)</label><input class="in2" data-i="pin" inputmode="numeric" autocomplete="off"><div style="height:22px"></div><button class="sm pr" data-si type="button">Αποθήκευση</button>'}
+function adm(){$('tabs').innerHTML=TABS.map(function(t){return '<button class="tab'+(t[0]==tab?' on':'')+'" data-tab="'+t[0]+'" type="button">'+t[1]+'</button>'}).join('');
+var c=$('ac'),y=c.scrollTop;c.style.animation='none';void c.offsetWidth;c.style.animation='';
+c.innerHTML=tab=='ap'?apTab():tab=='tm'?'<h3>Ομάδα & Υπάλληλοι</h3>'+listEd('team'):tab=='sv'?'<h3>Υπηρεσίες & Τιμές</h3>'+listEd('services'):tab=='pr'?'<h3>Προϊόντα & Προσφορές</h3>'+listEd('products'):inTab();c.scrollTop=y}
+function arm(b,fn){if(b.classList.contains('arm')){fn();return}b.classList.add('arm');b.dataset.l=b.textContent;b.textContent='Πατήστε ξανά για διαγραφή';clearTimeout(armT);armT=setTimeout(function(){b.classList.remove('arm');if(b.dataset.l)b.textContent=b.dataset.l},3000)}
+function shrink(file,cb){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,420/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.82))};im.onerror=function(){toast('Η εικόνα δεν μπορεί να διαβαστεί.')};im.src=r.result};r.readAsDataURL(file)}
+function saveItem(d){var k=d.dataset.k,it=db[k].filter(function(x){return x.id==d.dataset.id})[0];if(!it)return;
+SCH[k].f.forEach(function(f){var e=d.querySelector('[data-f="'+f[0]+'"]'),v;
+if(f[2]=='i')v=e.dataset.v||e.value.trim();else if(f[2]=='n')v=Math.max(0,parseFloat(String(e.value).replace(',','.'))||0);else v=e.value.trim();
+it[f[0]]=v});
+if(k=='team'){it.a=Math.min(5,it.a);it.sum=it.a*it.c;delete it.a}
+opened=it.id;if(save('Οι αλλαγές αποθηκεύτηκαν!')){renderPublic();adm()}}
+$('ac').addEventListener('input',function(e){var t=e.target;if(t.dataset.f=='img'&&t.dataset.v&&t.value!=='Τοπική εικόνα'){delete t.dataset.v}});
+$('ac').addEventListener('change',function(e){var t=e.target;if(t.type!='file'||!t.files[0])return;var box=t.closest('.imgf');
+shrink(t.files[0],function(u){var i=box.querySelector('[data-f]');i.value='Τοπική εικόνα';i.dataset.v=u;box.querySelector('.pv').innerHTML='<img src="'+u+'" alt="">'})});
+$('tabs').addEventListener('click',function(e){var b=e.target.closest('[data-tab]');if(b){tab=b.dataset.tab;opened='';adm()}});
+$('ac').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var D=b.dataset,h=db.hours;
+if(D.st){db.appts.forEach(function(a){if(a.id==D.id)a.status=D.st});if(save('Οι αλλαγές αποθηκεύτηκαν!'))adm()}
+else if(D.ad){arm(b,function(){db.appts=db.appts.filter(function(a){return a.id!=D.ad});if(save('Το ραντεβού διαγράφηκε.'))adm()})}
+else if(D.day){h.days[D.day]=h.days[D.day]?0:1;if(save('Οι αλλαγές αποθηκεύτηκαν!')){renderPublic();adm()}}
+else if(D.add){var map={slots:['nt',h.slots],bd:['nd',h.bd],bm:['nm',h.bm]}[D.add],v=$(map[0]).value;
+if(!v){toast('Συμπληρώστε τιμή.');return}if(map[1].indexOf(v)>-1){toast('Υπάρχει ήδη.');return}map[1].push(v);map[1].sort();
+if(save('Οι αλλαγές αποθηκεύτηκαν!')){renderPublic();adm()}}
+else if(D.rm){var l=D.rm=='slots'?h.slots:D.rm=='bd'?h.bd:h.bm;l.splice(l.indexOf(D.v),1);if(save('Οι αλλαγές αποθηκεύτηκαν!')){renderPublic();adm()}}
+else if(D['new']){var k=D['new'],n=SCH[k].nw();db[k].push(n);opened=n.id;if(save('Προστέθηκε!')){renderPublic();adm()}}
+else if(D.sv!==undefined)saveItem(b.closest('details'));
+else if(D.del!==undefined){var d=b.closest('details');arm(b,function(){db[d.dataset.k]=db[d.dataset.k].filter(function(x){return x.id!=d.dataset.id});if(save('Διαγράφηκε.')){renderPublic();adm()}})}
+else if(D.si!==undefined){var g=function(k){return $('ac').querySelector('[data-i="'+k+'"]')},np=g('pin').value.trim();
+if(np&&!/^\d{4,}$/.test(np)){toast('Το PIN πρέπει να έχει τουλάχιστον 4 ψηφία.');return}
+db.info.phone=g('phone').value.trim()||db.info.phone;db.info.addr=g('addr').value.trim()||db.info.addr;db.info.ig=g('ig').value.trim();db.info.tt=g('tt').value.trim();
+db.info.ann={on:g('annOn').checked,text:g('annText').value.trim()};if(np)db.pin=np;
+if(save('Οι αλλαγές αποθηκεύτηκαν!')){renderPublic();adm()}}});
+renderPublic();
+})();
+</script>
+</body>
+</html>
+
