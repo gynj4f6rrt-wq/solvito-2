@@ -176,6 +176,17 @@ input,select,textarea{background:var(--ui)}
 #partG .pt img{display:block;width:min(100%,82px);height:76px;margin:0 auto 9px;object-fit:contain;filter:none!important;opacity:1!important;mix-blend-mode:multiply}
 #partG .pt span{display:block;color:#1c1917!important;font:600 .82rem/1.25 var(--sans);overflow-wrap:anywhere}
 @media(max-width:600px){#partG .pt{width:118px;min-height:140px;padding:10px 7px 9px;border-radius:17px}#partG .pt img{width:min(100%,74px);height:68px}}
+
+/* Automatic one-by-one partner logo carousel */
+#heroPartnerLogos{display:grid;grid-template-columns:1fr;place-items:center;gap:0;min-height:132px;margin-top:12px;overflow:hidden}
+#heroPartnerLogos>.hero-partner{box-sizing:border-box;width:min(100%,164px);min-height:124px;padding:13px 12px 11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;opacity:0;transform:translateX(28px);transition:opacity .42s ease,transform .52s cubic-bezier(.22,.68,0,1.1);will-change:opacity,transform}
+#heroPartnerLogos>.hero-partner.partner-visible{opacity:1;transform:translateX(0)}
+#heroPartnerLogos>.hero-partner.partner-leaving{opacity:0;transform:translateX(-28px)}
+#heroPartnerLogos .hero-partner img{width:min(100%,116px);height:72px;margin:0;object-fit:contain;mix-blend-mode:multiply}
+#heroPartnerLogos .hero-partner span{font-size:.76rem;line-height:1.2;color:#171717;font-weight:650}
+#heroPartnerLogos .hero-partner-image-missing img{display:none}
+@media(prefers-reduced-motion:reduce){#heroPartnerLogos>.hero-partner{transition:none;transform:none}}
+@media(max-width:600px){#heroPartnerLogos{min-height:120px}#heroPartnerLogos>.hero-partner{min-height:112px;width:min(100%,148px)}#heroPartnerLogos .hero-partner img{height:64px}}
 </style>
 </head>
 <body>
@@ -268,6 +279,7 @@ $('#chips').innerHTML=t('types').map((x,i)=>`<span class="chip ${ideaType===i?'o
 renderAll()}
 const pvHTML=s=>s.img?`<img src="${esc(s.img)}" alt="${esc(s.title)}">`:esc(s.title.trim()[0]||'S');
 function card(s){const b=s.type==='new',d=s.type==='demo';return `<article class="card rv"><div class="pv">${pvHTML(s)}${s.flag?`<span class="badge">${t('partner')}</span>`:''}</div><div class="cb"><h3>${esc(s.title)}</h3><p>${esc(s[lang]||s.en)}</p>${s.price?`<div class="price">${esc(s.price)}</div>`:''}<div class="row">${b?`<button class="btn sm" data-interest="${s.id}">${t('try')}</button>`:''}<button class="btn ${b?'ghost ':''}sm" data-pv="${s.id}" ${d?'data-demo="1"':''}>${d?t('demo'):t('prev')}</button></div></div></article>`}
+let heroPartnerTimer=null,heroPartnerSwapTimeout=null,heroPartnerIndex=0;
 function renderAll(){
 const n=S.sites.filter(s=>s.type==='new'),p=S.sites.filter(s=>s.type!=='new'),visiblePartners=publicSettingsReady&&Array.isArray(S.partners)?S.partners.filter(x=>x.visible!==false):[];
 $('#newG').innerHTML=n.map(card).join('')||`<p style="grid-column:1/-1;text-align:center;color:var(--mut)">${t('none')}</p>`;
@@ -275,7 +287,7 @@ $('#portG').innerHTML=p.map(card).join('')||`<p style="grid-column:1/-1;text-ali
 const partnerHref=x=>String(x.name||'').trim().toLowerCase()==='the clippers'?'https://www.the-clippers.gr/book-reservation/date':'';
 const partnerMarkup=(x,cls)=>{const inner=`<img src="${esc(x.logo)}" alt="${esc(x.name)}"><span>${esc(x.name)}</span>`,href=partnerHref(x),variant=href?' partner-clippers':'';return href?`<a class="${cls}${variant} rv" href="${href}" aria-label="Κράτηση στο ${esc(x.name)}">${inner}</a>`:`<div class="${cls} rv">${inner}</div>`};
 $('#partG').innerHTML=visiblePartners.map(x=>partnerMarkup(x,'pt')).join('');
-const heroPartners=visiblePartners.filter(x=>x.logo&&x.name);$('#heroPartnerLogos').innerHTML=heroPartners.slice(0,4).map(x=>partnerMarkup(x,'hero-partner')).join('')+(heroPartners.length>4?`<span class="hero-partner-more">${esc(t('morePartners').replace('{count}',String(heroPartners.length-4)))}</span>`:'');$('#heroPartnerLogos').hidden=!heroPartners.length;$('#heroPartnerEmpty').hidden=heroPartners.length>0;$('#heroPartnerLogos').querySelectorAll('img').forEach(img=>img.addEventListener('error',()=>{img.hidden=true}));
+const heroPartners=visiblePartners.filter(x=>x.logo&&x.name),heroLogos=$('#heroPartnerLogos');if(heroPartnerTimer)clearInterval(heroPartnerTimer);if(heroPartnerSwapTimeout)clearTimeout(heroPartnerSwapTimeout);heroPartnerTimer=null;heroPartnerSwapTimeout=null;heroPartnerIndex=0;heroLogos.innerHTML='';heroLogos.hidden=!heroPartners.length;$('#heroPartnerEmpty').hidden=heroPartners.length>0;const showHeroPartner=()=>{const markup=partnerMarkup(heroPartners[heroPartnerIndex],'hero-partner').replace(/\\s+rv(?=\" )|\\s+rv(?=\">)/g,'');heroLogos.innerHTML=markup;const item=heroLogos.firstElementChild;if(!item)return;item.classList.add('partner-entering');requestAnimationFrame(()=>requestAnimationFrame(()=>item.classList.add('partner-visible')));item.querySelector('img')?.addEventListener('error',()=>{item.classList.add('partner-image-missing')},{once:true})};if(heroPartners.length){showHeroPartner();if(heroPartners.length>1)heroPartnerTimer=setInterval(()=>{const item=heroLogos.firstElementChild;if(item){item.classList.remove('partner-visible');item.classList.add('partner-leaving')}heroPartnerSwapTimeout=setTimeout(()=>{heroPartnerIndex=(heroPartnerIndex+1)%heroPartners.length;showHeroPartner()},430)},3300)}
 reveal()}
 let io;function reveal(){io&&io.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});$$('.rv').forEach(e=>io.observe(e))}
 const open=id=>$(id).classList.add('show'),close=e=>e.closest('.ov').classList.remove('show');
