@@ -187,6 +187,16 @@ input,select,textarea{background:var(--ui)}
 #heroPartnerLogos .hero-partner.partner-image-missing img{display:none}
 @media(prefers-reduced-motion:reduce){#heroPartnerLogos>.hero-partner{transition:none;transform:none}}
 @media(max-width:600px){#heroPartnerLogos{min-height:120px}#heroPartnerLogos>.hero-partner{min-height:112px;width:min(100%,148px)}#heroPartnerLogos .hero-partner img{height:64px}}
+
+/* Clear, minimal trusted-partner showcase */
+#top .glass{box-sizing:border-box;width:min(100%,330px);min-width:220px;max-width:330px;min-height:168px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:44px 12px 8px;border:1px solid transparent!important;border-radius:28px;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;animation:none!important;color:#111}
+#top .pill{top:0;right:auto;left:50%;transform:translateX(-50%);white-space:nowrap;padding:7px 13px;background:#101010;color:#ffe04a;border:1px solid rgba(0,0,0,.18);box-shadow:0 7px 18px rgba(0,0,0,.13);font-size:.64rem;letter-spacing:.11em}
+#heroPartnerLogos{min-height:118px;margin-top:0}
+#heroPartnerLogos>.hero-partner{min-height:112px;padding:9px 10px 8px;border:1px solid transparent!important;border-radius:14px;background:transparent!important;box-shadow:none!important}
+#heroPartnerLogos>.hero-partner:hover{transform:translateX(0);background:transparent!important;box-shadow:none!important}
+#heroPartnerLogos .hero-partner img{mix-blend-mode:multiply;background:transparent}
+#heroPartnerLogos .hero-partner span{color:#151515!important;font-size:.8rem;font-weight:700}
+@media(max-width:600px){#top .glass{min-width:0;width:100%;min-height:152px;padding-top:42px;border-radius:20px}#heroPartnerLogos{min-height:106px}#heroPartnerLogos>.hero-partner{min-height:102px}}
 </style>
 </head>
 <body>
