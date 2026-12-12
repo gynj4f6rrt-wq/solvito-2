@@ -113,6 +113,7 @@ nav{background:rgba(10,10,10,.7);backdrop-filter:blur(24px)}
 .pill{position:absolute;top:18px;right:18px;background:var(--gold);color:#000;border-radius:999px;padding:6px 14px;font-size:.625rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
 .hero-partner-logos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
 .hero-partner{min-width:0;display:grid;place-items:center;gap:7px;padding:11px 8px 10px;border:1px solid rgba(0,0,0,.1);border-radius:16px;background:rgba(255,255,255,.92);text-align:center}
+.hero-partner,.pt{color:inherit;text-decoration:none;cursor:pointer}.hero-partner:focus-visible,.pt:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.hero-partner:hover{transform:translateY(-2px)}
 .hero-partner img{display:block;width:100%;height:34px;object-fit:contain}
 .hero-partner span{font-size:.68rem;line-height:1.2;color:#171717;font-weight:600;overflow-wrap:anywhere}
 .hero-partner-more{grid-column:1/-1;text-align:center;font-size:.7rem;color:var(--ink);opacity:.78}
@@ -262,8 +263,10 @@ function renderAll(){
 const n=S.sites.filter(s=>s.type==='new'),p=S.sites.filter(s=>s.type!=='new'),visiblePartners=publicSettingsReady&&Array.isArray(S.partners)?S.partners:[];
 $('#newG').innerHTML=n.map(card).join('')||`<p style="grid-column:1/-1;text-align:center;color:var(--mut)">${t('none')}</p>`;
 $('#portG').innerHTML=p.map(card).join('')||`<p style="grid-column:1/-1;text-align:center;color:var(--mut)">${t('none')}</p>`;
-$('#partG').innerHTML=visiblePartners.map(x=>`<div class="pt rv"><img src="${esc(x.logo)}" alt="${esc(x.name)}"><span>${esc(x.name)}</span></div>`).join('');
-const heroPartners=visiblePartners.filter(x=>x.logo&&x.name);$('#heroPartnerLogos').innerHTML=heroPartners.slice(0,4).map(x=>`<div class="hero-partner"><img src="${esc(x.logo)}" alt="${esc(x.name)}"><span>${esc(x.name)}</span></div>`).join('')+(heroPartners.length>4?`<span class="hero-partner-more">${esc(t('morePartners').replace('{count}',String(heroPartners.length-4)))}</span>`:'');$('#heroPartnerLogos').hidden=!heroPartners.length;$('#heroPartnerEmpty').hidden=heroPartners.length>0;$('#heroPartnerLogos').querySelectorAll('img').forEach(img=>img.addEventListener('error',()=>{img.hidden=true}));
+const partnerHref=x=>String(x.name||'').trim().toLowerCase()==='the clippers'?'https://www.the-clippers.gr/book-reservation/date':'';
+const partnerMarkup=(x,cls)=>{const inner=`<img src="${esc(x.logo)}" alt="${esc(x.name)}"><span>${esc(x.name)}</span>`,href=partnerHref(x);return href?`<a class="${cls} rv" href="${href}" aria-label="Κράτηση στο ${esc(x.name)}">${inner}</a>`:`<div class="${cls} rv">${inner}</div>`};
+$('#partG').innerHTML=visiblePartners.map(x=>partnerMarkup(x,'pt')).join('');
+const heroPartners=visiblePartners.filter(x=>x.logo&&x.name);$('#heroPartnerLogos').innerHTML=heroPartners.slice(0,4).map(x=>partnerMarkup(x,'hero-partner')).join('')+(heroPartners.length>4?`<span class="hero-partner-more">${esc(t('morePartners').replace('{count}',String(heroPartners.length-4)))}</span>`:'');$('#heroPartnerLogos').hidden=!heroPartners.length;$('#heroPartnerEmpty').hidden=heroPartners.length>0;$('#heroPartnerLogos').querySelectorAll('img').forEach(img=>img.addEventListener('error',()=>{img.hidden=true}));
 reveal()}
 let io;function reveal(){io&&io.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});$$('.rv').forEach(e=>io.observe(e))}
 const open=id=>$(id).classList.add('show'),close=e=>e.closest('.ov').classList.remove('show');
