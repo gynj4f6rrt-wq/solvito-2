@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<title>Luma Hair Studio · Κομμωτήριο & Barber Studio</title>
+<meta name="claude:search" content="Ιστοσελίδα κομμωτηρίου και barber studio με βαθύ πετρόλ και σαμπανί λεπτομέρειες. Περιλαμβάνει bento υπηρεσιών, κρατήσεις ραντεβού, παραγγελίες προϊόντων Nashi και πάνελ διαχείρισης για τον ιδιοκτήτη.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&subset=greek,cyrillic,latin&display=swap" rel="stylesheet">
+<style>
+:root{--bg-main:#F7F4ED;--bg-card:#FFFFFF;--primary-color:#205451;--accent-gold:#B8915D;--text-main:#192D2B;--text-muted:color-mix(in srgb,var(--text-main) 80%,var(--bg-main));--on-primary:#FAF7F2;--bg-alt:color-mix(in srgb,var(--bg-main) 90%,var(--accent-gold));--primary-deep:color-mix(in srgb,var(--primary-color) 78%,#000);--primary-soft:color-mix(in srgb,var(--primary-color) 80%,#fff);--gold-light:color-mix(in srgb,var(--accent-gold) 62%,#fff);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px;background:var(--bg-main)}
+body{background:var(--bg-main);color:var(--text-main);font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:400;line-height:1.6;overflow-x:hidden}
+.serif{font-family:'Cormorant Garamond','Times New Roman',serif;font-weight:300;line-height:1}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--primary-color);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 22px}
+.glass{background:color-mix(in srgb,var(--bg-card) 90%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid color-mix(in srgb,var(--accent-gold) 45%,transparent);box-shadow:0 10px 40px color-mix(in srgb,var(--primary-color) 10%,transparent);border-radius:22px}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.7rem;border-radius:99px;border:1px solid var(--accent-gold);font-size:.85rem;transition:.3s}
+.btn:hover{background:color-mix(in srgb,var(--accent-gold) 16%,transparent)}.btn.fill{color:var(--on-primary);background:linear-gradient(135deg,var(--primary-soft),var(--primary-color));border-color:var(--accent-gold);box-shadow:0 8px 26px color-mix(in srgb,var(--primary-color) 30%,transparent)}.btn.fill:hover{filter:brightness(1.15)}
+.btn.sm{padding:.45rem 1rem;font-size:.75rem}
+h2.serif{font-size:clamp(2.6rem,6vw,4.6rem);color:var(--primary-color)}
+section{padding:90px 0}
+.mut{color:var(--text-muted)}.li{color:var(--primary-color)}
+/* intro */
+#intro{color:var(--on-primary);position:fixed;inset:0;z-index:999;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--primary-color) 80%,transparent),color-mix(in srgb,var(--primary-color) 96%,transparent) 55%,var(--primary-deep));backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;transition:opacity 1.2s,backdrop-filter 1.2s,visibility 1.2s}
+#intro.out{opacity:0;visibility:hidden;backdrop-filter:blur(0)}
+#intro .lg{font-size:clamp(2.8rem,10vw,6rem);animation:sharp 2.2s cubic-bezier(.2,.7,.2,1) both}
+#intro .btn{opacity:0;animation:fi 1s 1.6s forwards}
+@keyframes sharp{from{filter:blur(26px);opacity:0;letter-spacing:.35em}to{filter:blur(0);opacity:1;letter-spacing:.06em}}
+@keyframes fi{to{opacity:1}}
+/* hero */
+.hero{min-height:100vh;display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center;padding:60px 0;background:radial-gradient(ellipse 50% 60% at 85% 30%,color-mix(in srgb,var(--accent-gold) 24%,transparent),transparent 70%),radial-gradient(ellipse 40% 50% at 0 100%,color-mix(in srgb,var(--primary-soft) 12%,transparent),transparent 70%)}
+.hero h1{font-size:clamp(4rem,12vw,9.5rem);letter-spacing:.01em;color:var(--primary-color)}
+.hero h1 em{color:color-mix(in srgb,var(--accent-gold) 78%,var(--text-main));display:block;font-size:.5em;margin-top:.15em}
+.tag{max-width:30rem;margin:28px 0 34px;color:var(--text-muted);font-size:1.05rem}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.status{padding:30px;position:relative;background:linear-gradient(155deg,var(--primary-deep),var(--primary-color));border-color:color-mix(in srgb,var(--accent-gold) 60%,transparent);box-shadow:0 30px 80px color-mix(in srgb,var(--primary-color) 30%,transparent)}.dk{color:var(--on-primary)}.dk .mut{color:color-mix(in srgb,var(--on-primary) 75%,transparent)}.dk .badge.on{color:#9be8b5;background:rgba(155,232,181,.1)}.dk .badge.off{color:#ffb4c0;background:rgba(255,180,192,.1)}.dk .btn:not(.fill){color:var(--on-primary)}
+.badge{display:inline-flex;align-items:center;gap:.6rem;padding:.4rem 1rem;border-radius:99px;font-size:.8rem;border:1px solid}
+.badge i{width:9px;height:9px;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor;animation:pl 2s infinite}
+.badge.on{color:#15803d;background:rgba(21,128,61,.08)}.badge.off{color:#be123c;background:rgba(190,18,60,.07)}
+@keyframes pl{50%{opacity:.35}}
+/* bento */
+.tabs{display:flex;gap:8px;margin:30px 0;flex-wrap:wrap}
+.tab{padding:.55rem 1.4rem;border-radius:99px;border:1px solid color-mix(in srgb,var(--accent-gold) 65%,transparent);color:var(--text-muted);font-size:.85rem}
+.tab.on{background:var(--primary-color);border-color:var(--accent-gold);color:var(--on-primary)}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(170px,auto);grid-auto-flow:dense;gap:14px}
+.bc{padding:26px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;transition:.4s;grid-column:span 2}
+.bc:hover{border-color:var(--accent-gold);transform:translateY(-3px)}
+.bc:nth-child(5n+1){grid-column:span 3;grid-row:span 2;background:linear-gradient(160deg,var(--primary-deep),var(--primary-color));color:var(--on-primary);border-color:color-mix(in srgb,var(--accent-gold) 60%,transparent)}
+.bc:nth-child(5n+2){grid-column:span 3}
+.bc h3{font-size:1.9rem}.bc:nth-child(5n+1) p,.bc:nth-child(5n+1) .mut{color:color-mix(in srgb,var(--on-primary) 78%,transparent)}.bc:nth-child(5n+1) .pr{color:var(--gold-light)}.bc:nth-child(5n+1) h3{font-size:3rem}
+.bc p{font-size:.85rem;color:var(--text-muted)}
+.pr{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--primary-color)}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:10px}
+/* products */
+.hs{display:flex;gap:16px;overflow-x:auto;padding:6px 22px 24px;scroll-snap-type:x mandatory;scrollbar-width:none}.hs::-webkit-scrollbar{display:none}
+@media (any-pointer:fine){.hs{cursor:grab}}.hs.is-dragging,.hs.is-dragging *{cursor:grabbing;user-select:none}.hs.is-dragging{scroll-snap-type:none}
+.pc{flex:0 0 min(340px,82vw);scroll-snap-align:start;display:grid;grid-template-columns:110px 1fr;gap:18px;padding:18px;align-items:center}
+.pc svg{width:100%}.pc h3{font-size:1.5rem;margin-bottom:4px}.pc p{font-size:.8rem;color:var(--text-muted)}
+/* look */
+.look{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:150px;gap:12px;margin-top:34px}
+.lk{color:var(--on-primary);border:1px solid color-mix(in srgb,var(--accent-gold) 45%,transparent);border-radius:18px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:14px;font-family:'Cormorant Garamond',serif;font-size:1.3rem;transition:.4s}
+.lk:hover{transform:scale(1.02)}.lk.t{grid-row:span 2}.lk.w{grid-column:span 2}
+.lk svg{position:absolute;inset:0;width:100%;height:100%;opacity:.35}
+/* contact */
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:34px}
+.map{min-height:340px;position:relative;overflow:hidden;display:flex;align-items:flex-end}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.hr{width:100%;border-collapse:collapse;margin:18px 0;font-size:.9rem}.hr td{padding:9px 0;border-bottom:1px solid color-mix(in srgb,var(--accent-gold) 30%,transparent)}.hr td:last-child{text-align:right}.hr tr.today td{color:var(--primary-color)}
+footer{padding:44px 0 120px;background:var(--primary-color);border-top:1px solid var(--accent-gold);font-size:.8rem;color:color-mix(in srgb,var(--on-primary) 78%,transparent)}.gd{color:var(--gold-light)}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+/* nav */
+#nav{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:80;display:flex;gap:2px;padding:7px;border-radius:99px;max-width:96vw}
+#nav a,#nav button{padding:.6rem 1rem;border-radius:99px;font-size:.78rem;white-space:nowrap;color:var(--text-muted)}
+#nav a:hover,#nav button:hover{background:color-mix(in srgb,var(--accent-gold) 20%,transparent);color:var(--text-main)}#nav .pk{background:var(--primary-color);color:var(--on-primary)}
+/* modal */
+.ov{position:fixed;inset:0;z-index:200;background:color-mix(in srgb,var(--primary-color) 38%,transparent);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:18px;overflow-y:auto}
+.ov.show{display:flex}
+.md{width:min(480px,100%);padding:30px;background:color-mix(in srgb,var(--bg-card) 92%,transparent);margin:auto}
+.fld{width:100%;background:color-mix(in srgb,var(--bg-card) 92%,transparent);border:1px solid color-mix(in srgb,var(--accent-gold) 55%,transparent);border-radius:12px;padding:.7rem .9rem;color:var(--text-main);font:inherit;font-size:.9rem;margin-top:6px}
+.fld:focus{border-color:var(--primary-color);outline:none}select.fld option{background:var(--bg-card)}
+label.l{display:block;margin-top:14px;font-size:.75rem;color:var(--text-muted)}
+/* admin */
+#drw{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);z-index:300;background:var(--bg-main);box-shadow:-20px 0 60px color-mix(in srgb,var(--primary-color) 18%,transparent);border-left:1px solid var(--accent-gold);transform:translateX(105%);transition:transform .5s cubic-bezier(.2,.7,.2,1);overflow-y:auto;padding:24px;padding-top:calc(24px + env(safe-area-inset-top,0px))}
+#drw.show{transform:none}
+.at{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0}
+.ac{padding:14px;margin-bottom:10px;border-radius:14px;background:color-mix(in srgb,var(--bg-card) 90%,transparent);border:1px solid color-mix(in srgb,var(--accent-gold) 40%,transparent);font-size:.82rem}
+.ac input,.ac select{background:transparent;border:0;border-bottom:1px solid color-mix(in srgb,var(--accent-gold) 65%,transparent);color:var(--text-main);font:inherit;font-size:.82rem;padding:4px 2px;width:100%}
+.ac input:focus{outline:none;border-color:var(--primary-color)}.ac select option{background:var(--bg-card)}
+.g2{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin-bottom:8px}
+.st{font-size:.7rem;padding:.15rem .6rem;border-radius:99px;border:1px solid}
+#toast{position:fixed;top:18px;left:50%;transform:translate(-50%,-90px);z-index:500;padding:.7rem 1.4rem;border-radius:99px;background:var(--primary-color);color:var(--on-primary);border:1px solid var(--accent-gold);transition:.4s;font-size:.85rem}#toast.show{transform:translate(-50%,0)}
+@media(max-width:860px){.hero,.ct{grid-template-columns:1fr}.bento{grid-template-columns:1fr}.bc,.bc:nth-child(n){grid-column:auto;grid-row:auto}.look{grid-template-columns:1fr 1fr}.lk.w{grid-column:span 2}section{padding:64px 0}#nav a,#nav button{padding:.55rem .7rem;font-size:.7rem}}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}.pz{text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:10px;font-size:.8rem;margin:0}.pz:hover{border-color:var(--accent-gold)}.sw{display:flex}.sw i{width:24px;height:24px;border-radius:50%;margin-right:-7px;border:2px solid var(--bg-card);box-shadow:0 0 0 1px rgba(128,128,128,.3)}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div id="intro"><div class="lg serif">Luma Hair Studio</div><button class="btn fill" onclick="enter()">Είσοδος</button></div>
+<div id="toast"></div>
+
+<main>
+<div class="wrap"><div class="hero" id="top">
+ <div>
+  <p class="mut" style="margin-bottom:18px">Κομμωτήριο & Barber Studio</p>
+  <h1 class="serif">Luma<em>Hair Studio</em></h1>
+  <p class="tag">Η τέχνη της υψηλής αισθητικής στα μαλλιά. Κούρεμα, χρώμα και θεραπείες με χρόνο για κάθε πελάτη.</p>
+  <div class="row"><button class="btn fill" onclick="openBook()">Κλείστε Ραντεβού</button><a class="btn" href="#services">Δείτε τις υπηρεσίες</a></div>
+ </div>
+ <div class="glass status dk">
+  <span id="badge" class="badge"><i></i><b id="bt"></b></span>
+  <p id="bs" class="mut" style="margin:16px 0 4px;font-size:.85rem"></p>
+  <div class="serif" style="font-size:2.4rem;margin:14px 0">Ραντεβού σε λιγότερο από ένα λεπτό</div>
+  <p class="mut" style="font-size:.85rem;margin-bottom:22px">Διαλέξτε υπηρεσία, ημέρα και ώρα. Θα σας καλέσουμε μόνο αν χρειαστεί αλλαγή.</p>
+  <button class="btn fill" style="width:100%;justify-content:center" onclick="openBook()">Γρήγορη κράτηση</button>
+ </div>
+</div></div>
+
+<section id="services"><div class="wrap">
+ <h2 class="serif">Υπηρεσίες</h2>
+ <p class="mut" style="margin-top:12px">Οι τιμές με «από» ορίζονται τελικά ανάλογα με το μήκος και την πυκνότητα των μαλλιών.</p>
+ <div class="tabs" id="tabs"></div><div class="bento" id="bento"></div>
+</div></section>
+
+<section id="products" style="background:linear-gradient(180deg,transparent,var(--bg-alt) 40%,transparent)">
+ <div class="wrap"><h2 class="serif">Προϊόντα</h2><p class="mut" style="margin-top:12px;max-width:34rem">Τα επαγγελματικά προϊόντα Nashi που χρησιμοποιούμε στο studio. Παραλάβετε τα από το κατάστημα ή ζητήστε αποστολή.</p></div>
+ <div class="wrap" style="padding:0"><div class="hs" id="prods" tabindex="0" role="region" aria-label="Προϊόντα" style="margin-top:30px"></div></div>
+</section>
+
+<section id="lookbook"><div class="wrap">
+ <div class="row" style="justify-content:space-between;align-items:flex-end"><h2 class="serif">Lookbook</h2></div>
+ <div class="look" id="look"></div>
+</div></section>
+
+<section id="contact"><div class="wrap"><h2 class="serif">Ωράριο και ραντεβού</h2><div class="glass" style="padding:30px"><table class="hr" id="hours"></table><button class="btn fill" onclick="openBook()">Κλείστε ραντεβού</button></div></div></section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Luma Hair Studio</span><span>Provided by SOLVITO · <button onclick="openAdmin()" class="gd">Πρόσβαση Ιδιοκτήτη</button></span></div></footer>
+
+<nav id="nav" class="glass" aria-label="Κύρια πλοήγηση">
+ <a href="#services">Υπηρεσίες</a><a href="#products">Προϊόντα</a><button class="pk" onclick="openBook()">Ραντεβού</button><a href="#contact">Επικοινωνία</a><button onclick="openAdmin()">Admin</button>
+</nav>
+
+<div class="ov" id="bk"><div class="md glass"><div class="row" style="justify-content:space-between"><h3 class="serif" style="font-size:2.2rem">Κλείστε ραντεβού</h3><button onclick="cl('bk')" aria-label="Κλείσιμο">✕</button></div><div id="bkb"></div></div></div>
+<div class="ov" id="od"><div class="md glass"><div class="row" style="justify-content:space-between"><h3 class="serif" style="font-size:2.2rem">Παραγγελία προϊόντος</h3><button onclick="cl('od')" aria-label="Κλείσιμο">✕</button></div><div id="odb"></div></div></div>
+<aside id="drw" aria-label="Πρόσβαση Ιδιοκτήτη"></aside>
+
+<script>
+const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,'0'),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const DN=['Κυριακή','Δευτέρα','Τρίτη','Τετάρτη','Πέμπτη','Παρασκευή','Σάββατο'],eur=n=>Number(n||0).toLocaleString('el-GR')+'€';
+const now=()=>new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Athens'})),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const D0={
+ services:[
+ {id:'s1',n:'Γυναικείο κούρεμα & καρέ',c:'f',d:60,p:35,from:0,x:'Κοπή πάνω στο σχήμα του προσώπου, με λούσιμο και στέγνωμα.'},
+ {id:'s2',n:'Φιλάρισμα',c:'f',d:45,p:28,from:0,x:'Ελαφρύνει τον όγκο και δίνει κίνηση.'},
+ {id:'s3',n:'Styling: κυματιστά & αλογουρά',c:'f',d:45,p:30,from:0,x:'Κυματιστά, αλογουρές και πλεξούδες για κάθε βραδιά.'},
+ {id:'s4',n:'Κότσος',c:'f',d:50,p:35,from:0,x:'Χαμηλός ή ψηλός κότσος με σταθερό αποτέλεσμα.'},
+ {id:'s5',n:'Νυφικό χτένισμα',c:'f',d:120,p:120,from:1,x:'Περιλαμβάνει δοκιμή πριν τον γάμο.'},
+ {id:'s6',n:'Balayage',c:'f',d:180,p:140,from:1,x:'Ελεύθερο ντεγκραντέ για φυσική, ηλιοψημένη λάμψη.'},
+ {id:'s7',n:'Ανταύγειες',c:'f',d:150,p:90,from:1,x:'Λεπτές ή έντονες, με προστασία της ίνας.'},
+ {id:'s8',n:'Βαφή: ξανθό, χάλκινο, καστανό',c:'f',d:120,p:70,from:1,x:'Ολική βαφή με προσεγμένη επιλογή τόνου.'},
+ {id:'s9',n:'Ασημί απόχρωση',c:'f',d:180,p:150,from:1,x:'Καθαρό, ομοιόμορφο ασημί.'},
+ {id:'s10',n:'Ανδρικό κούρεμα taper',c:'m',d:40,p:18,from:0,x:'Καθαρή γραμμή στους κροτάφους και τον αυχένα.'},
+ {id:'s11',n:'Skin fade & styling',c:'m',d:50,p:22,from:0,x:'Ομαλή μετάβαση ως το δέρμα και φινίρισμα.'},
+ {id:'s12',n:'Περιποίηση γενειάδας',c:'m',d:30,p:12,from:0,x:'Σχήμα, ξυράφι και ζεστή πετσέτα.'},
+ {id:'s13',n:'Ανδρικό styling',c:'m',d:20,p:10,from:0,x:'Χτένισμα με προϊόν της επιλογής σας.'},
+ {id:'s14',n:'Κερατίνη Amazon LISS 10',c:'t',d:150,p:150,from:0,x:'Μειώνει το φριζάρισμα και κρατά τα μαλλιά λεία.'},
+ {id:'s15',n:'Hair Botox',c:'t',d:120,p:110,from:0,x:'Γεμίζει την ίνα και δίνει λάμψη σε κουρασμένα μαλλιά.'},
+ {id:'s16',n:'Nashi Therapy',c:'t',d:60,p:45,from:0,x:'Βαθιά θρέψη με Nashi Argan για ξηρά μαλλιά.'}],
+ products:[
+ {id:'p1',n:'Nashi Argan Oil',x:'Λάδι αργκάν για λάμψη και έλεγχο του φριζαρίσματος.',p:32,s:1,h:275},
+ {id:'p2',n:'Nashi Argan Shampoo',x:'Απαλός καθαρισμός με θρέψη.',p:18,s:1,h:285},
+ {id:'p3',n:'Nashi Argan Μάσκα',x:'Εντατική επανόρθωση για ταλαιπωρημένα μαλλιά.',p:26,s:1,h:265},
+ {id:'p4',n:'Nashi Styling Clay',x:'Ματ φινίρισμα με δυνατό κράτημα.',p:16,s:0,h:295}],
+ appts:[], orders:[], hours:{0:null,1:null,2:[10,20],3:[10,20],4:[10,20],5:[10,20],6:[9,18]}
+};
+
+let DB;try{DB=JSON.parse(localStorage.getItem('luma_hair_studio'))}catch(e){}
+if(!DB||!DB.hours)DB=JSON.parse(JSON.stringify(D0));
+const save=()=>{try{localStorage.setItem('luma_hair_studio',JSON.stringify(DB))}catch(e){}};
+const T0={bg:'#F7F4ED',card:'#FFFFFF',primary:'#205451',gold:'#B8915D',text:'#192D2B'};
+const PRESETS=[
+ {n:'Teal & Champagne',v:{...T0}},
+ {n:'Pearl & Soft Lavender',v:{bg:'#FAF8FF',card:'#FFFFFF',primary:'#7C3AED',gold:'#C4B5FD',text:'#2E1065'}},
+ {n:'Royal Amethyst & Gold',v:{bg:'#FAF6EE',card:'#FFFFFF',primary:'#6D28D9',gold:'#D4AF37',text:'#1E1033'}},
+ {n:'Midnight Velvet',v:{bg:'#1A0F2E',card:'#2A1745',primary:'#9D4EDD',gold:'#D9B26A',text:'#F5EEFF'}}];
+const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(x=>x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4));return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+function applyTheme(v){const r=document.documentElement.style;r.setProperty('--bg-main',v.bg);r.setProperty('--bg-card',v.card);r.setProperty('--primary-color',v.primary);r.setProperty('--accent-gold',v.gold);r.setProperty('--text-main',v.text);r.setProperty('--on-primary',lum(v.primary)>.45?'#2A1635':'#FAF7F2');r.colorScheme=lum(v.bg)<.2?'dark':'light'}
+if(DB.theme&&DB.theme.primary==='#581C87'&&DB.theme.gold==='#C5A059'&&DB.theme.text==='#2A1635'){DB.theme={...T0};save()}
+if(DB.theme&&Object.entries({bg:'#FDFBF7',card:'#FFFFFF',primary:'#4B176F',gold:'#AE854B',text:'#291B30'}).every(([key,value])=>DB.theme[key]===value)){DB.theme={...T0};save()}
+let THEME={...T0,...(DB.theme||{})};applyTheme(THEME);
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2500)};
+const cl=id=>$('#'+id).classList.remove('show');
+const hrs=a=>a?pad(a[0])+':00 – '+pad(a[1])+':00':'Κλειστά';
+
+/* intro */
+function enter(){$('#intro').classList.add('out')}
+setTimeout(enter,5200);
+
+/* status + hours */
+function renderStatus(){
+ const n=now(),h=DB.hours[n.getDay()],m=n.getHours()*60+n.getMinutes(),open=h&&m>=h[0]*60&&m<h[1]*60;
+ let sub='';
+ if(open)sub='Ανοιχτά ως τις '+pad(h[1])+':00 σήμερα';
+ else for(let i=0;i<=7;i++){const d=new Date(n);d.setDate(n.getDate()+i);const x=DB.hours[d.getDay()];if(x&&(i>0||m<x[0]*60)){sub='Ανοίγουμε '+(i===0?'σήμερα':i===1?'αύριο':DN[d.getDay()])+' στις '+pad(x[0])+':00';break}}
+ $('#badge').className='badge '+(open?'on':'off');$('#bt').textContent=open?'Ανοιχτά Τώρα':'Κλειστά Τώρα';$('#bs').textContent=sub;
+ $('#hours').innerHTML=[2,3,4,5,6,0,1].map(d=>`<tr class="${d===n.getDay()?'today':''}"><td>${DN[d]}</td><td>${hrs(DB.hours[d])}</td></tr>`).join('');
+}
+/* services */
+let TAB='f';
+function renderServices(){
+ $('#tabs').innerHTML=[['f','Γυναικεία'],['m','Ανδρικά'],['t','Θεραπείες']].map(([k,l])=>`<button class="tab ${TAB===k?'on':''}" onclick="TAB='${k}';renderServices()">${l}</button>`).join('');
+ $('#bento').innerHTML=DB.services.filter(s=>s.c===TAB).map(s=>`<article class="glass bc"><div><h3 class="serif">${esc(s.n)}</h3><p style="margin-top:8px">${esc(s.x)}</p></div><div class="meta"><div><span class="pr">${s.from?'από ':''}${eur(s.p)}</span><div class="mut" style="font-size:.75rem">${s.d} λεπτά</div></div><button class="btn sm fill" onclick="openBook('${s.id}')">Κράτηση</button></div></article>`).join('')||'<p class="mut">Δεν υπάρχουν υπηρεσίες σε αυτή την κατηγορία.</p>';
+}
+const bottle=h=>`<svg viewBox="0 0 80 130"><defs><linearGradient id="b${h}" x1="0" x2="1"><stop offset="0" style="stop-color:var(--primary-deep)"/><stop offset=".5" style="stop-color:var(--primary-soft)"/><stop offset="1" style="stop-color:var(--primary-deep)"/></linearGradient></defs><rect x="30" y="4" width="20" height="14" rx="3" style="fill:var(--accent-gold)"/><rect x="34" y="18" width="12" height="10" style="fill:var(--primary-deep)"/><rect x="14" y="28" width="52" height="96" rx="10" fill="url(#b${h})"/><rect x="22" y="58" width="36" height="34" fill="none" stroke="#F8FAFC" stroke-opacity=".5" stroke-width=".6"/><text x="40" y="78" font-family="Cormorant Garamond,serif" font-size="7" fill="#F8FAFC" text-anchor="middle">NASHI</text></svg>`;
+function renderProducts(){
+ $('#prods').innerHTML=DB.products.map(p=>`<article class="glass pc"><div>${bottle(p.h||275)}</div><div><h3 class="serif">${esc(p.n)}</h3><p>${esc(p.x)}</p><div class="meta" style="margin-top:12px"><span class="pr">${eur(p.p)}</span>${p.s?`<button class="btn sm fill" onclick="openOrder('${p.id}')">Παραγγελία</button>`:'<span class="mut" style="font-size:.75rem">Εξαντλημένο</span>'}</div></div></article>`).join('');
+}
+const LK=[['Balayage',275,'t'],['Skin fade',255,''],['Νυφικός κότσος',300,'w'],['Χάλκινο',320,''],['Ασημί',230,'t'],['Taper & γενειάδα',260,'']];
+function renderLook(){
+ $('#look').innerHTML=LK.map(([t,h,c],i)=>`<div class="lk ${c}" style="background:linear-gradient(${140+i*30}deg,color-mix(in srgb,var(--primary-color) ${[100,86,94,78,98,88][i]}%,var(--accent-gold)),var(--primary-deep) 90%)"><svg viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" style="stroke:var(--accent-gold)" stroke-width=".3"><path d="M0 ${80-i*5}C30 ${20+i*6} 60 ${95-i*3} 100 ${30+i*5}M0 ${95-i*4}C35 ${40+i*4} 65 ${100-i*5} 100 ${55+i*3}"/></svg><span style="position:relative">${t}</span></div>`).join('');
+}
+function renderAll(){renderStatus();renderServices();renderProducts();renderLook()}
+
+/* booking */
+function openBook(id){
+ const sel=id||DB.services[0].id;
+ $('#bkb').innerHTML=`<label class="l">Υπηρεσία</label><select id="bS" class="fld">${[['f','Γυναικεία'],['m','Ανδρικά'],['t','Θεραπείες']].map(([k,l])=>`<optgroup label="${l}">${DB.services.filter(s=>s.c===k).map(s=>`<option value="${s.id}" ${s.id===sel?'selected':''}>${esc(s.n)} · ${s.from?'από ':''}${eur(s.p)}</option>`).join('')}</optgroup>`).join('')}</select>
+ <label class="l">Ημερομηνία</label><input id="bD" type="date" class="fld" min="${iso(now())}" onchange="fillTimes()">
+ <label class="l">Ώρα</label><select id="bH" class="fld"><option value="">Επιλέξτε πρώτα ημερομηνία</option></select>
+ <label class="l">Ονοματεπώνυμο</label><input id="bN" class="fld"><label class="l">Τηλέφωνο</label><input id="bT" type="tel" class="fld">
+ <button class="btn fill" style="width:100%;justify-content:center;margin-top:22px" onclick="saveBook()">Επιβεβαίωση ραντεβού</button>`;
+ $('#bk').classList.add('show');
+}
+function fillTimes(){
+ const v=$('#bD').value,sel=$('#bH');if(!v)return;
+ const h=DB.hours[new Date(v+'T12:00').getDay()];
+ if(!h){sel.innerHTML='<option value="">Κλειστά αυτή την ημέρα</option>';return toast('Την ημέρα αυτή είμαστε κλειστά')}
+ const n=now(),td=iso(n),nm=n.getHours()*60+n.getMinutes();let o='';
+ for(let t=h[0]*60;t<=h[1]*60-60;t+=30){const s=pad(Math.floor(t/60))+':'+pad(t%60),taken=DB.appts.some(a=>a.date===v&&a.time===s),past=v===td&&t<=nm;if(!taken&&!past)o+=`<option>${s}</option>`}
+ sel.innerHTML=o||'<option value="">Δεν υπάρχουν ελεύθερες ώρες</option>';
+}
+function saveBook(){
+ const s=DB.services.find(x=>x.id===$('#bS').value),date=$('#bD').value,time=$('#bH').value,name=$('#bN').value.trim(),tel=$('#bT').value.trim();
+ if(!date||!time||!name||tel.replace(/\D/g,'').length<10)return toast('Συμπληρώστε ημερομηνία, ώρα, όνομα και τηλέφωνο');
+ const a={id:'A-'+Date.now().toString().slice(-5),svc:s.n,date,time,name,tel,price:s.p,st:'new'};DB.appts.push(a);save();
+ $('#bkb').innerHTML=`<div style="text-align:center;padding:24px 0"><div class="serif li" style="font-size:3rem">Ευχαριστούμε</div><p style="margin-top:12px">${esc(name)}, το ραντεβού σας για <b>${esc(s.n)}</b> καταχωρήθηκε για ${date.split('-').reverse().join('/')} στις ${time}.</p><p class="mut" style="margin-top:8px;font-size:.8rem">Demo προεπισκόπηση: το αίτημα αποθηκεύτηκε μόνο σε αυτή τη συσκευή και δεν στάλθηκε στο κατάστημα.</p><button class="btn" style="margin-top:20px" onclick="cl('bk')">Κλείσιμο</button></div>`;
+}
+/* orders */
+function openOrder(id){
+ const p=DB.products.find(x=>x.id===id);
+ $('#odb').innerHTML=`<p style="margin-top:10px"><b>${esc(p.n)}</b> · <span class="li">${eur(p.p)}</span></p>
+ <label class="l">Ποσότητα</label><input id="oQ" type="number" min="1" value="1" class="fld">
+ <label class="l">Ονοματεπώνυμο</label><input id="oN" class="fld"><label class="l">Τηλέφωνο</label><input id="oT" type="tel" class="fld">
+ <label class="l">Παραλαβή</label><select id="oM" class="fld" onchange="$('#oAw').style.display=this.value==='Αποστολή'?'block':'none'"><option>Παραλαβή από το κατάστημα</option><option value="Αποστολή">Αποστολή (+4€)</option></select>
+ <div id="oAw" style="display:none"><label class="l">Διεύθυνση αποστολής</label><input id="oA" class="fld"></div>
+ <button class="btn fill" style="width:100%;justify-content:center;margin-top:22px" onclick="saveOrder('${p.id}')">Αποστολή παραγγελίας</button>`;
+ $('#od').classList.add('show');
+}
+function saveOrder(id){
+ const p=DB.products.find(x=>x.id===id),q=Math.max(1,parseInt($('#oQ').value)||1),name=$('#oN').value.trim(),tel=$('#oT').value.trim(),del=$('#oM').value==='Αποστολή',addr=$('#oA').value.trim();
+ if(!name||tel.replace(/\D/g,'').length<10||(del&&!addr))return toast('Συμπληρώστε όλα τα στοιχεία');
+ DB.orders.unshift({id:'O-'+Date.now().toString().slice(-5),prod:p.n,qty:q,name,tel,mode:del?'Αποστολή':'Παραλαβή',addr,total:p.p*q+(del?4:0),st:'new'});save();
+ $('#odb').innerHTML=`<div style="text-align:center;padding:24px 0"><div class="serif li" style="font-size:3rem">Λάβαμε την παραγγελία</div><p class="mut" style="margin-top:10px">Demo προεπισκόπηση: η παραγγελία δεν στάλθηκε στο κατάστημα.</p><button class="btn" style="margin-top:20px" onclick="cl('od')">Κλείσιμο</button></div>`;
+}
+
+/* admin */
+let AT='a',AUTH=false;
+function openAdmin(){$('#drw').classList.add('show');AUTH?adm():login()}
+function closeAdmin(){$('#drw').classList.remove('show');THEME={...T0,...(DB.theme||{})};applyTheme(THEME);renderAll()}
+function login(){$('#drw').innerHTML=`<div class="row" style="justify-content:flex-end"><button onclick="closeAdmin()" aria-label="Κλείσιμο">✕</button></div><div style="margin-top:12vh;text-align:center"><div class="serif li" style="font-size:2.6rem">Πρόσβαση Ιδιοκτήτη</div><p class="mut" style="font-size:.82rem">Demo προεπισκόπηση · Οι αλλαγές αποθηκεύονται μόνο σε αυτή τη συσκευή.</p><input id="pw" type="password" class="fld" placeholder="Κωδικός" style="margin-top:24px;text-align:center" onkeydown="if(event.key==='Enter')chk()"><button class="btn fill" style="margin-top:18px" onclick="chk()">Είσοδος</button></div>`}
+function chk(){if($('#pw').value==='luma2026'){AUTH=true;adm()}else toast('Λάθος κωδικός')}
+const STT={new:['Νέο','#b45309'],ok:['Εγκρίθηκε','#15803d'],done:['Ολοκληρώθηκε','#15803d']};
+const stg=s=>`<span class="st" style="color:${STT[s][1]}">${STT[s][0]}</span>`;
+function adm(){
+ const T=[['a','Ραντεβού'],['o','Παραγγελίες'],['s','Υπηρεσίες'],['p','Προϊόντα'],['h','Ωράριο'],['t','Εμφάνιση & Χρώματα']];
+ $('#drw').innerHTML=`<div class="row" style="justify-content:space-between;align-items:center"><div class="serif" style="font-size:2rem">Διαχείριση</div><div><button class="btn sm" onclick="AUTH=false;closeAdmin()">Αποσύνδεση</button> <button onclick="closeAdmin()" aria-label="Κλείσιμο" style="padding:0 8px">✕</button></div></div><div class="at">${T.map(([k,l])=>`<button class="tab ${AT===k?'on':''}" onclick="AT='${k}';adm()">${l}</button>`).join('')}</div><div id="ab"></div>`;
+ ({a:vA,o:vO,s:vS,p:vP,h:vH,t:vT})[AT]();
+}
+function vA(){
+ const L=[...DB.appts].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+ $('#ab').innerHTML=L.map(a=>`<div class="ac"><div class="meta"><b>${esc(a.svc)}</b>${stg(a.st)}</div><div class="mut" style="margin:4px 0 10px">${a.date.split('-').reverse().join('/')} · ${a.time} · ${esc(a.name)} · <a href="tel:${esc(a.tel)}">${esc(a.tel)}</a> · ${eur(a.price)}</div><div class="row">${a.st!=='ok'?`<button class="btn sm fill" onclick="ap('${a.id}','ok')">Έγκριση</button>`:''}<button class="btn sm" onclick="DB.appts=DB.appts.filter(x=>x.id!=='${a.id}');save();vAr()">Διαγραφή</button></div></div>`).join('')||'<p class="mut">Δεν υπάρχουν ραντεβού.</p>';
+}
+const vAr=()=>{adm()};
+function ap(id,s){DB.appts.find(a=>a.id===id).st=s;save();adm()}
+function vO(){
+ $('#ab').innerHTML=DB.orders.map(o=>`<div class="ac"><div class="meta"><b>${esc(o.qty)}× ${esc(o.prod)}</b>${stg(o.st)}</div><div class="mut" style="margin:4px 0 10px">${esc(o.name)} · <a href="tel:${esc(o.tel)}">${esc(o.tel)}</a><br>${esc(o.mode)}${o.addr?': '+esc(o.addr):''} · ${eur(o.total)}</div><div class="row">${o.st!=='done'?`<button class="btn sm fill" onclick="DB.orders.find(x=>x.id==='${o.id}').st='done';save();adm()">Ολοκληρώθηκε</button>`:''}<button class="btn sm" onclick="DB.orders=DB.orders.filter(x=>x.id!=='${o.id}');save();adm()">Διαγραφή</button></div></div>`).join('')||'<p class="mut">Δεν υπάρχουν παραγγελίες.</p>';
+}
+const E=(k,i,f,v,num)=>{DB[k][i][f]=num?Number(v):v;save();renderAll()};
+function vS(){
+ $('#ab').innerHTML=DB.services.map((s,i)=>`<div class="ac"><div class="g2"><input value="${esc(s.n)}" onchange="E('services',${i},'n',this.value)"><input type="number" value="${s.p}" onchange="E('services',${i},'p',this.value,1)" aria-label="Τιμή"><input type="number" value="${s.d}" onchange="E('services',${i},'d',this.value,1)" aria-label="Λεπτά"></div><input value="${esc(s.x)}" onchange="E('services',${i},'x',this.value)"><div class="meta" style="margin-top:10px"><select style="width:auto" onchange="E('services',${i},'c',this.value)">${[['f','Γυναικεία'],['m','Ανδρικά'],['t','Θεραπείες']].map(([k,l])=>`<option value="${k}" ${s.c===k?'selected':''}>${l}</option>`).join('')}</select><button class="btn sm" onclick="DB.services.splice(${i},1);save();renderAll();adm()">Διαγραφή</button></div></div>`).join('')+`<button class="btn fill" onclick="DB.services.push({id:'s'+Date.now(),n:'Νέα υπηρεσία',c:'f',d:30,p:20,from:0,x:'Περιγραφή'});save();renderAll();adm()">+ Νέα υπηρεσία</button><p class="mut" style="font-size:.72rem;margin-top:10px">Στήλες: όνομα · τιμή € · λεπτά</p>`;
+}
+function vP(){
+ $('#ab').innerHTML=DB.products.map((s,i)=>`<div class="ac"><div class="g2"><input value="${esc(s.n)}" onchange="E('products',${i},'n',this.value)"><input type="number" value="${s.p}" onchange="E('products',${i},'p',this.value,1)" aria-label="Τιμή"><select onchange="E('products',${i},'s',this.value,1)"><option value="1" ${s.s?'selected':''}>Διαθέσιμο</option><option value="0" ${s.s?'':'selected'}>Εξαντλημένο</option></select></div><input value="${esc(s.x)}" onchange="E('products',${i},'x',this.value)"><div style="margin-top:10px"><button class="btn sm" onclick="DB.products.splice(${i},1);save();renderAll();adm()">Διαγραφή</button></div></div>`).join('')+`<button class="btn fill" onclick="DB.products.push({id:'p'+Date.now(),n:'Νέο προϊόν',x:'Περιγραφή',p:15,s:1,h:275});save();renderAll();adm()">+ Νέο προϊόν</button>`;
+}
+function vH(){
+ $('#ab').innerHTML=`<p class="mut" style="font-size:.8rem;margin-bottom:12px">Ώρα ανοίγματος και κλεισίματος. Αφήστε κενά για κλειστή ημέρα.</p>`+[2,3,4,5,6,0,1].map(d=>`<div class="ac meta"><span style="width:110px">${DN[d]}</span><input type="number" min="0" max="24" value="${DB.hours[d]?DB.hours[d][0]:''}" onchange="hr(${d},0,this.value)" style="width:70px"><input type="number" min="0" max="24" value="${DB.hours[d]?DB.hours[d][1]:''}" onchange="hr(${d},1,this.value)" style="width:70px"></div>`).join('');
+}
+function hr(d,i,v){const c=(DB.hours[d]||[null,null]).slice();c[i]=v===''?null:Number(v);DB.hours[d]=c[0]==null&&c[1]==null?null:[c[0]??10,c[1]??20];save();renderAll();adm()}
+
+function vT(){
+ const K=[['bg','Φόντο'],['card','Κάρτες'],['primary','Βασικό χρώμα'],['gold','Χρυσή απόχρωση'],['text','Χρώμα κειμένου']];
+ $('#ab').innerHTML=`<p class="mut" style="font-size:.8rem;margin-bottom:16px">Οι αλλαγές εμφανίζονται αμέσως στο site πίσω από το πάνελ. Πατήστε «Αποθήκευση» για να μείνουν μετά από ανανέωση.</p>
+ <div class="serif" style="font-size:1.7rem;margin-bottom:10px">Έτοιμα θέματα</div>
+ <div class="pg">${PRESETS.map((p,i)=>`<button class="ac pz" onclick="thPreset(${i})"><span class="sw">${['bg','card','primary','gold','text'].map(k=>`<i style="background:${p.v[k]}"></i>`).join('')}</span>${p.n}</button>`).join('')}</div>
+ <div class="serif" style="font-size:1.7rem;margin:6px 0 10px">Προσαρμοσμένα χρώματα</div>
+ ${K.map(([k,l])=>`<div class="ac meta"><label for="c_${k}">${l}</label><span class="row" style="align-items:center"><code id="h_${k}" class="mut">${THEME[k]}</code><input id="c_${k}" type="color" value="${THEME[k]}" oninput="thLive('${k}',this.value)" style="width:48px;height:34px;padding:0;background:none;border:1px solid var(--accent-gold)"></span></div>`).join('')}
+ <div class="row" style="margin-top:16px"><button class="btn fill" onclick="thSave()">Αποθήκευση Χρωμάτων</button><button class="btn" onclick="thReset()">Επαναφορά Προεπιλογής</button></div>`;
+}
+function thLive(k,v){THEME[k]=v;applyTheme(THEME);const h=$('#h_'+k);if(h)h.textContent=v}
+function thPreset(i){THEME={...PRESETS[i].v};DB.theme={...THEME};save();applyTheme(THEME);adm();toast('Εφαρμόστηκε το θέμα '+PRESETS[i].n)}
+function thSave(){DB.theme={...THEME};save();toast('Τα χρώματα αποθηκεύτηκαν')}
+function thReset(){THEME={...T0};DB.theme=null;save();applyTheme(THEME);adm();toast('Επαναφορά στην προεπιλεγμένη παλέτα')}
+renderAll();setInterval(renderStatus,60000);
+const productStrip = document.querySelector('#prods');
+let productDrag;
+let suppressProductClick = false;
+
+productStrip.addEventListener('pointerdown', event => {
+  suppressProductClick = false;
+  if (event.pointerType !== 'mouse' || event.button !== 0 ||
+      productStrip.scrollWidth <= productStrip.clientWidth) return;
+
+  productDrag = {
+    id: event.pointerId,
+    startX: event.clientX,
+    startScroll: productStrip.scrollLeft,
+    moving: false
+  };
+});
+
+window.addEventListener('pointermove', event => {
+  if (!productDrag || event.pointerId !== productDrag.id) return;
+  const distance = event.clientX - productDrag.startX;
+  if (!productDrag.moving) {
+    if (Math.abs(distance) < 6) return;
+    productDrag.moving = true;
+    productStrip.classList.add('is-dragging');
+    productStrip.setPointerCapture(event.pointerId);
+  }
+  productStrip.scrollLeft = productDrag.startScroll - distance;
+});
+
+function finishProductDrag(event) {
+  if (!productDrag || event.pointerId !== productDrag.id) return;
+  suppressProductClick = productDrag.moving;
+  productDrag = null;
+  productStrip.classList.remove('is-dragging');
+}
+
+window.addEventListener('pointerup', finishProductDrag);
+window.addEventListener('pointercancel', finishProductDrag);
+productStrip.addEventListener('lostpointercapture', finishProductDrag);
+productStrip.addEventListener('selectstart', event => {
+  if (productDrag) event.preventDefault();
+});
+productStrip.addEventListener('click', event => {
+  if (!suppressProductClick || event.detail === 0) return;
+  suppressProductClick = false;
+  event.preventDefault();
+  event.stopPropagation();
+}, true);
+</script>
+</body>
+</html>
+
