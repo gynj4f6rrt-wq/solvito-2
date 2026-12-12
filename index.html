@@ -299,6 +299,7 @@ let curTab='an',editId=null;
 $('#side').innerHTML=TABS.map(([k,v])=>`<button data-tab="${k}">${v}</button>`).join('');
 $('#side').onclick=e=>{const b=e.target.closest('[data-tab]');if(b){editId=null;tab(b.dataset.tab)}};
 const fileB64=(inp,cb)=>{const f=inp.files[0];if(!f)return cb('');const r=new FileReader();r.onload=()=>cb(r.result);r.readAsDataURL(f)};
+const partnerLogoData=file=>new Promise((resolve,reject)=>{if(!file)return resolve('');const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{try{const max=800,scale=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight)),canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);resolve(canvas.toDataURL('image/jpeg',.9))}catch(e){reject(e)}finally{URL.revokeObjectURL(url)}};img.onerror=()=>{URL.revokeObjectURL(url);const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error);reader.readAsDataURL(file)};img.src=url});
 function tab(k){curTab=k;$$('#side button').forEach(b=>b.classList.toggle('on',b.dataset.tab===k));const m=$('#main');
 if(k==='an'){const tr=S.leads.filter(l=>l.kind==='Trial').length,id=S.leads.length-tr,mx=Math.max(1,...S.sites.map(s=>S.views.sites[s.id]||0));
 m.innerHTML=`<h2>Analytics & Performance</h2><div class="stats"><div class="stat"><b>${S.views.total}</b><span>Total page views</span></div><div class="stat"><b>${Object.values(S.views.sites).reduce((a,b)=>a+b,0)}</b><span>Website previews</span></div><div class="stat"><b>${tr}</b><span>Website enquiries</span></div><div class="stat"><b>${id}</b><span>Idea submissions</span></div></div><div class="box"><b>Views per website</b>${S.sites.map(s=>{const v=S.views.sites[s.id]||0;return `<div class="bar"><span>${esc(s.title)}</span><div><i style="width:${v/mx*100}%"></i></div><span>${v}</span></div>`}).join('')||'—'}</div><div class="box"><b>Lead pipeline</b>${['New','Contacted','Completed'].map(q=>{const c=S.leads.filter(l=>l.status===q).length;return `<div class="bar"><span>${q}</span><div><i style="width:${S.leads.length?c/S.leads.length*100:0}%"></i></div><span>${c}</span></div>`}).join('')}</div>`}
@@ -323,8 +324,30 @@ if(k==='ws'){const E=S.sites.find(x=>x.id===editId)||{};m.innerHTML=`<h2>Upload 
 $('#wF').type.value=E.type||'new';
 if($('#wC'))$('#wC').onclick=()=>{editId=null;tab('ws')};
 $('#wF').onsubmit=e=>{e.preventDefault();const f=e.target;fileB64(f.file,b64=>{const o={id:E.id||'s'+Date.now(),title:f.title.value,price:f.price.value,gr:f.gr.value,en:f.en.value,img:b64||f.img.value||E.img||'',url:f.url.value,type:f.type.value,flag:f.flag.checked};if(E.id)S.sites[S.sites.findIndex(x=>x.id===E.id)]=o;else S.sites.push(o);save();editId=null;renderAll();tab('ws');toast('Saved')})}}
-if(k==='pa'){m.innerHTML=`<h2>Partnered Businesses</h2><form class="box" id="pF"><div class="two"><label>Business name<input name="name" required></label><label>Logo URL<input name="url"></label></div><label>…or upload logo<input type="file" name="file" accept="image/*"></label><button class="btn sm">Add partner</button></form>
+if(k==='pa'){m.innerHTML=`<h2>Partnered Businesses</h2><form class="box" id="pF"><div class="two"><label>Business name<input name="name" required></label><label>Logo URL<input name="url"></label></div><label>…or upload logo<input type="file" name="file" accept="image/*"></label><button type="submit" class="btn sm">Add partner</button></form>
 <div class="tw partners-table"><table><tr><th>Logo</th><th>Name</th><th></th></tr>${S.partners.map(p=>`<tr><td><img src="${esc(p.logo)}" style="height:36px" alt=""></td><td>${esc(p.name)}${p.visible===false?'<br><small>Hidden from public page</small>':''}</td><td><div class="partner-actions"><button class="btn ghost sm" data-delp="${p.id}">Delete</button><button class="btn ghost sm" data-hidep="${p.id}">${p.visible===false?'Show':'Hide'}</button></div></td></tr>`).join('')}</table></div>`;
+const partnerForm=m.querySelector('#pF');
+partnerForm.addEventListener('submit',async e=>{
+e.preventDefault();
+const name=partnerForm.elements.namedItem('name').value.trim(),url=partnerForm.elements.namedItem('url').value.trim(),file=partnerForm.elements.namedItem('file').files[0];
+if(!name){toast('Add a business name');return}
+const previous=S.partners.slice();
+try{
+const logo=await partnerLogoData(file)||url||logoSvg(name.slice(0,2).toUpperCase());
+S.partners=[...previous,{id:'p'+Date.now(),name,logo}];
+localStorage.setItem('solvito',JSON.stringify(S));
+if(currentUser?.email!==OWNER_EMAIL)throw new Error('Admin session expired');
+const publicState={sites:S.sites,partners:S.partners,views:S.views,set:S.set};
+const pending=cloudWrite.then(()=>setDoc(siteRef,publicState,{merge:true}));
+cloudWrite=pending;
+await pending;
+renderAll();tab('pa');toast('Partner saved');
+}catch(err){
+console.error(err);S.partners=previous;cloudWrite=Promise.resolve();
+try{localStorage.setItem('solvito',JSON.stringify(S))}catch(_){}
+toast('Δεν αποθηκεύτηκε. Ελέγξτε σύνδεση ή μέγεθος εικόνας.');
+}
+});
 }
 if(k==='le'){m.innerHTML=`<h2>Client Leads</h2><div class="tw"><table><tr><th>Date</th><th>Type</th><th>Client</th><th>Contact</th><th>Details</th><th>Status</th><th></th></tr>${S.leads.map(l=>`<tr><td>${esc(l.date)}</td><td>${l.kind==='Trial'?'Website enquiry':'Idea'}</td><td>${esc(l.name)}<br><small>${esc(l.biz||'')}</small></td><td>${esc(l.email)}<br><small>${esc(l.phone||'')}</small></td><td>${esc(l.info)}</td><td><span class="st s-${l.status}">${l.status}</span><br><select data-st="${l.id}" style="margin-top:6px;padding:4px">${['New','Contacted','Completed'].map(q=>`<option ${q===l.status?'selected':''}>${q}</option>`).join('')}</select></td><td><button class="btn ghost sm" data-dell="${l.id}">Delete</button></td></tr>`).join('')||'<tr><td colspan="7">No leads yet.</td></tr>'}</table></div>`}}
 $('#main').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
@@ -333,7 +356,7 @@ if(d.del&&confirm('Delete this website?')){S.sites=S.sites.filter(x=>x.id!==d.de
 if(d.hidep){const partner=S.partners.find(x=>x.id===d.hidep);if(partner){partner.visible=partner.visible===false;save();renderAll();tab('pa')}}
 if(d.delp&&confirm('Delete this partner?')){S.partners=S.partners.filter(x=>x.id!==d.delp);save();renderAll();tab('pa')}
 if(d.dell&&confirm('Delete this lead?')){deleteDoc(doc(db,'leads',d.dell)).then(()=>{S.leads=S.leads.filter(x=>x.id!==d.dell);tab('le')}).catch(e=>{console.error(e);toast('Δεν διαγράφηκε η εγγραφή')})}});
-$('#main').addEventListener('submit',e=>{if(e.target.id!=='pF')return;e.preventDefault();const f=e.target,name=f.elements.namedItem('name').value.trim(),url=f.elements.namedItem('url').value.trim(),file=f.elements.namedItem('file');if(!name){toast('Add a business name');return}fileB64(file,b64=>{S.partners.push({id:'p'+Date.now(),name,logo:b64||url||logoSvg(name.slice(0,2).toUpperCase())});save();renderAll();tab('pa');toast('Partner saved')})});
+
 $('#main').addEventListener('change',e=>{if(e.target.dataset.st){const lead=S.leads.find(l=>l.id===e.target.dataset.st);if(lead){lead.status=e.target.value;updateDoc(doc(db,'leads',lead.id),{status:lead.status}).then(()=>tab('le')).catch(err=>{console.error(err);toast('Δεν αποθηκεύτηκε η αλλαγή')})}}});
 /* live style editor */
 let draft=null;
