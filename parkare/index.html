@@ -958,18 +958,24 @@ driveVoice.onclick = () => {
   const enabled = driveVoice.getAttribute('aria-pressed') !== 'true';
   driveVoice.setAttribute('aria-pressed', enabled);
   if (enabled) speakDriving($('#drive-instruction').textContent);
-  else window.speechSynthesis?.cancel();
+  else stopDrivingSpeech();
 };
 
 let greekVoice, voiceWarned = false, speakTimer;
 function pickGreekVoice() {
   const voices = window.speechSynthesis?.getVoices() || [];
-  const score = v => (/google|microsoft|natural|neural|premium|enhanced|melina|stelios|nikos/i.test(v.name) ? 3 : 0)
-    + (v.lang.toLowerCase().replace('_','-') === 'el-gr' ? 1 : 0);
+  const score = v => (v.localService ? 4 : 0)
+    + (/natural|neural|premium|enhanced|google/i.test(v.name) ? 3 : 0)
+    + (v.lang.toLowerCase().replace('_','-') === 'el-gr' ? 2 : 0);
   greekVoice = voices.filter(v => v.lang.toLowerCase().split(/[-_]/)[0] === 'el').sort((x,y) => score(y) - score(x))[0];
 }
 window.speechSynthesis?.addEventListener?.('voiceschanged', pickGreekVoice);
 pickGreekVoice();
+
+function stopDrivingSpeech() {
+  clearTimeout(speakTimer);
+  window.speechSynthesis?.cancel();
+}
 
 function speakDriving(text) {
   const synth = window.speechSynthesis;
@@ -980,16 +986,20 @@ function speakDriving(text) {
     voiceWarned = true;
     toast('Δεν βρέθηκε ελληνική φωνή στη συσκευή. Προσθέστε τη από τις ρυθμίσεις γλώσσας/ομιλίας του συστήματος.');
   }
-  const speech = new SpeechSynthesisUtterance(String(parkareText(text)).replace(/\s+/g, ' ').replace(/\./g, ',').replace(/,\s*,/g, ','));
+  if (!english && !greekVoice) return;
+  const spokenText = String(parkareText(text)).replace(/\s+/g, ' ').trim();
+  if (!spokenText) return;
+  const speech = new SpeechSynthesisUtterance(spokenText);
   speech.lang = english ? 'en-GB' : 'el-GR';
   const voice = english ? synth.getVoices().find(item => /^en(?:-|$)/i.test(item.lang)) : greekVoice;
   if (voice) speech.voice = voice;
-  speech.rate = .9;
+  speech.rate = english ? .92 : .86;
   speech.pitch = 1;
   speech.volume = 1;
-  synth.cancel();
-  clearTimeout(speakTimer);
-  speakTimer = setTimeout(() => synth.speak(speech), 120);
+  stopDrivingSpeech();
+  speakTimer = setTimeout(() => {
+    if (driving && driveVoice.getAttribute('aria-pressed') === 'true') synth.speak(speech);
+  }, 100);
 }
 
 function stopDriving() {
@@ -999,7 +1009,7 @@ function stopDriving() {
   clearTimeout(trip.loadTimer);
   trip.trafficController?.abort();
   if (trip.watch != null) navigator.geolocation.clearWatch(trip.watch);
-  window.speechSynthesis?.cancel();
+  stopDrivingSpeech();
   trip.wake?.release().catch(() => {});
   trip.renderer?.remove();
   if (driveView.open) driveView.close();
@@ -1194,7 +1204,8 @@ function startDriving(parking, route, start) {
   try {
     driveView.showModal();
     const renderer = new maplibregl.Map({
-      container:'drive-map', style:darkStyle(), pixelRatio:Math.min(3,Math.max(2,window.devicePixelRatio||1)),
+      container:'drive-map', style:darkStyle(), pixelRatio:Math.min(1.5,window.devicePixelRatio||1),
+      fadeDuration:0,
       center:[start[1], start[0]], zoom:17.8, pitch:64, maxPitch:80, bearing, interactive:false
     });
     trip.renderer = renderer;
@@ -1265,7 +1276,11 @@ function startDriving(parking, route, start) {
       marker.setLngLat(center);
       trip.center = center;
       trip.bearing = bearing;
-      renderer.easeTo({...driveCamera(center,bearing), duration:1000, easing:t => t});
+      const frameTime = performance.now();
+      if (frameTime - (trip.lastCameraUpdate ?? -Infinity) >= 450) {
+        trip.lastCameraUpdate = frameTime;
+        renderer.easeTo({...driveCamera(center,bearing), duration:380, easing:t => t});
+      }
       const direct = map.distance(point, destination);
       position.textContent = Math.round(direct) + ' μ. από τον προορισμό σε ευθεία';
       if (direct + coords.accuracy <= 40 && coords.accuracy <= 25) {
