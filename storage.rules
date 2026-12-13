@@ -14,9 +14,9 @@ service firebase.storage {
       allow get: if isOwner(userId);
       allow list: if false;
 
-      // 50 MB per file. Objects are immutable after upload.
+      // 800 MB per file. Objects are immutable after upload.
       allow create: if isOwner(userId)
-        && request.resource.size <= 50 * 1024 * 1024
+        && request.resource.size <= 800 * 1024 * 1024
         && request.resource.contentType in [
           'image/jpeg',
           'image/png',
