@@ -379,6 +379,34 @@ const words = {"Οι διαδρομές έχουν προσωρινό όριο �
 #route-options .acts > *{min-height:44px}
 </style>
 <style>#drive-attribution{position:absolute;z-index:2;bottom:max(4px,env(safe-area-inset-bottom));left:8px;padding:3px 7px;background:#fff;color:#12392e;border-radius:6px;font-size:12px}#drive-attribution[hidden]{display:none}#drive-attribution a{color:inherit}</style>
+<style id="parkare-3d-card">
+#drive-view .drive-panel {
+  top: max(10px, env(safe-area-inset-top));
+  left: max(12px, env(safe-area-inset-left));
+  width: min(390px, calc(100% - 24px));
+  padding: 12px;
+  border: 1px solid #fff9;
+  border-radius: 24px;
+  background: #f5fbf7f2;
+  color: #122e25;
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  backdrop-filter: blur(18px) saturate(145%);
+  box-shadow: 0 8px 26px #102e2933;
+}
+#drive-view .drive-head {gap: 4px 8px}
+#drive-view .drive-head strong {min-width:0; color:#245d4b; font-size:.92rem; overflow-wrap:anywhere}
+#drive-view .drive-tools {gap:3px}
+#drive-view .drive-tools button {border-radius:14px; padding:0 10px; background:#e2eee7; color:#153d2e; font-size:13px}
+#drive-view #drive-zoom[aria-pressed="true"] {background:#bcfa77; color:#102e29}
+#drive-view .drive-tools .parkare-language {width:58px; min-height:36px; padding:3px 4px; border-radius:11px; font-size:13px}
+#drive-view .drive-tools :focus-visible {outline-color:#148059}
+#drive-view .drive-turn {grid-template-columns:44px minmax(0,1fr); gap:9px; margin-top:8px}
+#drive-view #drive-arrow {min-height:44px; border-radius:14px; font-size:25px}
+#drive-view #drive-distance {color:#116449; font-size:1.13rem}
+#drive-view #drive-instruction {line-height:1.3; overflow-wrap:anywhere}
+#drive-view #drive-position {color:#3a6054; margin-top:7px; font-size:.8rem}
+#drive-view .drive-car[hidden] {display:none}
+</style>
 </head>
 <body>
 <dialog id="route-options" aria-labelledby="route-options-title">
@@ -398,7 +426,7 @@ const words = {"Οι διαδρομές έχουν προσωρινό όριο �
   <div class="drive-panel">
     <div class="drive-head">
       <strong id="drive-name"></strong>
-      <div class="drive-tools"><select class="parkare-language" aria-label="Γλώσσα / Language"><option value="el">Ελληνικά</option><option value="en">English</option></select>
+      <div class="drive-tools"><select class="parkare-language" aria-label="Γλώσσα / Language"><option value="el" aria-label="Ελληνικά">ΕΛ</option><option value="en" aria-label="English">EN</option></select>
         <button id="drive-zoom" type="button" aria-pressed="false">Κοντινό</button>
         <button id="drive-close" type="button">Έξοδος</button>
       </div>
@@ -819,19 +847,31 @@ function arrivalGreeting(hour) {
   return 'Φτάσατε στον προορισμό σας. Ευχαριστούμε που επιλέξατε το Πάρκαρε. Να έχετε ' + wish + '!';
 }
 
-function distanceFromRoute(point, geometry) {
+function projectToRoute(point, geometry) {
   const scale = Math.cos(point[0] * Math.PI / 180);
-  let nearest = Infinity;
+  let nearest = {distance:Infinity, center:geometry[0], bearing:0};
   for (let i = 1; i < geometry.length; i++) {
     const [lonA,latA] = geometry[i - 1];
     const [lonB,latB] = geometry[i];
     const x = (point[1] - lonA) * scale, y = point[0] - latA;
     const dx = (lonB - lonA) * scale, dy = latB - latA;
     const lengthSquared = dx * dx + dy * dy;
-    const fraction = lengthSquared ? Math.max(0, Math.min(1, (x * dx + y * dy) / lengthSquared)) : 0;
-    nearest = Math.min(nearest, Math.hypot(x - fraction * dx, y - fraction * dy) * 111195);
+    if (!lengthSquared) continue;
+    const fraction = Math.max(0, Math.min(1, (x * dx + y * dy) / lengthSquared));
+    const distance = Math.hypot(x - fraction * dx, y - fraction * dy) * 111195;
+    if (distance < nearest.distance) {
+      nearest = {
+        distance,
+        center:[lonA + (lonB - lonA) * fraction, latA + dy * fraction],
+        bearing:Math.atan2(dx,dy) * 180 / Math.PI
+      };
+    }
   }
   return nearest;
+}
+
+function distanceFromRoute(point, geometry) {
+  return projectToRoute(point,geometry).distance;
 }
 
 let driveClose = false;
@@ -921,7 +961,8 @@ function startDriving(parking, route, start) {
   const destination = [Number(parking.lat), Number(parking.lng)];
   let steps = (route.legs || []).flatMap(leg => leg.steps || []);
   let stepIndex = steps[0]?.maneuver.type === 'depart' ? 1 : 0;
-  let bearing = steps[0]?.maneuver.bearing_after || 0;
+  const initialCenter = route.geometry.coordinates[0];
+  const initialBearing = steps[0]?.maneuver.bearing_after || 0;
   let nextTrafficCheck = performance.now() + TRAFFIC_INTERVAL_MS;
   let latestPoint = start;
   let trafficNoticeUntil = 0;
@@ -968,26 +1009,27 @@ function startDriving(parking, route, start) {
   $('#drive-name').textContent = parking.name || 'Πάρκαρε';
   $('#drive-attribution').hidden = !trafficEnabled();
   const first = steps[stepIndex];
+  if (first && first.maneuver.type !== 'arrive') arrow.textContent = driveArrow(first.maneuver);
   instruction.textContent = first && first.maneuver.type !== 'arrive' ? sayManeuver(first) : 'Ακολουθήστε τη διαδρομή στον χάρτη.';
   position.textContent = Math.max(1, Math.round(route.duration / 60)) + ' λεπτά εκτίμηση';
   try {
     driveView.showModal();
     const renderer = new maplibregl.Map({
       container:'drive-map', style:'https://tiles.openfreemap.org/styles/liberty',
-      center:[start[1], start[0]], zoom:17.8, pitch:64, maxPitch:80, bearing, interactive:false
+      center:initialCenter, zoom:17.8, pitch:64, maxPitch:80, bearing:initialBearing, interactive:false
     });
     trip.renderer = renderer;
-    trip.center = [start[1], start[0]];
-    trip.bearing = bearing;
+    trip.center = initialCenter;
+    trip.bearing = initialBearing;
     navigator.wakeLock?.request('screen').then(lock => {
       if (driving === trip) trip.wake = lock; else lock.release();
     }).catch(() => {});
-    renderer.jumpTo(driveCamera([start[1],start[0]], bearing));
+    renderer.jumpTo(driveCamera(initialCenter,initialBearing));
     const car = document.createElement('div');
     car.className = 'drive-car';
     car.setAttribute('aria-hidden', 'true');
     car.innerHTML = '<svg viewBox="0 0 46 60"><path fill="#102e29" d="M7 25h5v24H7zm27 0h5v24h-5z"/><path d="M12 17l4-9q7-4 14 0l4 9 2 28q-1 8-7 9H17q-6-1-7-9z" fill="#ecfff5" stroke="#1b5445" stroke-width="2"/><path fill="#274941" d="m15 22 3-10h10l3 10zM15 38h16l-2 8H17z"/><path fill="#bcfa77" d="M15 24h16v12H15z"/><path d="M13 47h4m12 0h4" stroke="#eb6658" stroke-width="3" stroke-linecap="round"/></svg>';
-    const marker = new maplibregl.Marker({element:car}).setLngLat([start[1],start[0]]).addTo(renderer);
+    const marker = new maplibregl.Marker({element:car}).setLngLat(initialCenter).addTo(renderer);
     const pin = document.createElement('span');
     pin.className = 'drive-pin';
     pin.textContent = 'P';
@@ -1036,12 +1078,17 @@ function startDriving(parking, route, start) {
       }
       const point = [coords.latitude, coords.longitude];
       latestPoint = point;
-      if (Number.isFinite(coords.heading) && coords.speed > 1) bearing = coords.heading;
-      const center = [point[1], point[0]];
-      marker.setLngLat(center);
-      trip.center = center;
-      trip.bearing = bearing;
-      renderer.easeTo({...driveCamera(center,bearing), duration:1000, easing:t => t});
+      const snapped = projectToRoute(point,route.geometry.coordinates);
+      const nearRoute = snapped.distance <= Math.max(16, Math.min(35, coords.accuracy));
+      if (nearRoute) {
+        marker.setLngLat(snapped.center);
+        car.hidden = false;
+        trip.center = snapped.center;
+        trip.bearing = snapped.bearing;
+        renderer.easeTo({...driveCamera(trip.center,trip.bearing), duration:600, easing:t => t});
+      } else if (coords.accuracy <= 35) {
+        car.hidden = true;
+      }
       const direct = map.distance(point, destination);
       position.textContent = Math.round(direct) + ' μ. από τον προορισμό σε ευθεία';
       if (direct + coords.accuracy <= 40 && coords.accuracy <= 25) {
@@ -1057,10 +1104,14 @@ function startDriving(parking, route, start) {
         instruction.textContent = arrivalGreeting(hour);
         return;
       }
-      if (distanceFromRoute(point, route.geometry.coordinates) > 40 + coords.accuracy) {
+      if (snapped.distance > 40 + coords.accuracy) {
         arrow.textContent = '!';
         distanceLabel.hidden = true;
         instruction.textContent = 'Είστε εκτός διαδρομής. Πατήστε «Έξοδος» και ξεκινήστε ξανά τη διαδρομή.';
+        return;
+      }
+      if (!nearRoute) {
+        position.textContent = 'Αναμονή για πιο ακριβές σήμα GPS…';
         return;
       }
       if (direct <= 100 && coords.accuracy <= 35 && !trip.approaching) {
