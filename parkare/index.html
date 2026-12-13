@@ -288,7 +288,6 @@ const words = {"Οι διαδρομές έχουν προσωρινό όριο �
     language = next;
     if (changed) {
       mapLabels.forEach(update => update());
-      window.speechSynthesis?.cancel();
     }
     document.documentElement.lang = next;
     scan(document.querySelector('title'));
@@ -401,7 +400,6 @@ const words = {"Οι διαδρομές έχουν προσωρινό όριο �
       <strong id="drive-name"></strong>
       <div class="drive-tools"><select class="parkare-language" aria-label="Γλώσσα / Language"><option value="el">Ελληνικά</option><option value="en">English</option></select>
         <button id="drive-zoom" type="button" aria-pressed="false">Κοντινό</button>
-        <button id="drive-voice" type="button" aria-pressed="true">Φωνή</button>
         <button id="drive-close" type="button">Έξοδος</button>
       </div>
     </div>
@@ -773,47 +771,8 @@ async function focusLocation() {
 
 let driving = null;
 const driveView = $('#drive-view');
-const driveVoice = $('#drive-voice');
 $('#drive-close').onclick = () => driveView.close();
 driveView.addEventListener('close', () => { if (!driveView.open) stopDriving(); });
-driveVoice.onclick = () => {
-  const enabled = driveVoice.getAttribute('aria-pressed') !== 'true';
-  driveVoice.setAttribute('aria-pressed', enabled);
-  if (enabled) speakDriving($('#drive-instruction').textContent);
-  else window.speechSynthesis?.cancel();
-};
-
-let greekVoice, voiceWarned = false, speakTimer;
-function pickGreekVoice() {
-  const voices = window.speechSynthesis?.getVoices() || [];
-  const score = v => (/google|microsoft|natural|neural|premium|enhanced|melina|stelios|nikos/i.test(v.name) ? 3 : 0)
-    + (v.lang.toLowerCase().replace('_','-') === 'el-gr' ? 1 : 0);
-  greekVoice = voices.filter(v => v.lang.toLowerCase().split(/[-_]/)[0] === 'el').sort((x,y) => score(y) - score(x))[0];
-}
-window.speechSynthesis?.addEventListener?.('voiceschanged', pickGreekVoice);
-pickGreekVoice();
-
-function speakDriving(text) {
-  const synth = window.speechSynthesis;
-  if (!synth || driveVoice.getAttribute('aria-pressed') !== 'true') return;
-  const english = document.documentElement.lang === 'en';
-  if (!english && !greekVoice) pickGreekVoice();
-  if (!english && !greekVoice && !voiceWarned) {
-    voiceWarned = true;
-    toast('Δεν βρέθηκε ελληνική φωνή στη συσκευή. Προσθέστε τη από τις ρυθμίσεις γλώσσας/ομιλίας του συστήματος.');
-  }
-  const speech = new SpeechSynthesisUtterance(String(parkareText(text)).replace(/\s+/g, ' ').replace(/\./g, ',').replace(/,\s*,/g, ','));
-  speech.lang = english ? 'en-GB' : 'el-GR';
-  const voice = english ? synth.getVoices().find(item => /^en(?:-|$)/i.test(item.lang)) : greekVoice;
-  if (voice) speech.voice = voice;
-  speech.rate = .9;
-  speech.pitch = 1;
-  speech.volume = 1;
-  synth.cancel();
-  clearTimeout(speakTimer);
-  speakTimer = setTimeout(() => synth.speak(speech), 120);
-}
-
 function stopDriving() {
   const trip = driving;
   if (!trip) return;
@@ -821,7 +780,6 @@ function stopDriving() {
   clearTimeout(trip.loadTimer);
   trip.trafficController?.abort();
   if (trip.watch != null) navigator.geolocation.clearWatch(trip.watch);
-  window.speechSynthesis?.cancel();
   trip.wake?.release().catch(() => {});
   trip.renderer?.remove();
   if (driveView.open) driveView.close();
@@ -985,12 +943,10 @@ function startDriving(parking, route, start) {
       route = next;
       steps = (route.legs || []).flatMap(leg => leg.steps || []);
       stepIndex = steps[0]?.maneuver.type === 'depart' ? 1 : 0;
-      trip.spoken = {};
       trafficNoticeUntil = performance.now() + 4500;
       distanceLabel.hidden = true;
       arrow.textContent = '↑';
       instruction.textContent = 'Υπάρχει αυξημένη κίνηση μπροστά. Βρήκαμε πιο γρήγορη διαδρομή.';
-      speakDriving(instruction.textContent);
     } catch {
       // Keep following the current route if the traffic service is unavailable.
     } finally {
@@ -1023,12 +979,9 @@ function startDriving(parking, route, start) {
     trip.renderer = renderer;
     trip.center = [start[1], start[0]];
     trip.bearing = bearing;
-    trip.spoken = {};
     navigator.wakeLock?.request('screen').then(lock => {
       if (driving === trip) trip.wake = lock; else lock.release();
     }).catch(() => {});
-    if (document.documentElement.lang === 'en') speakDriving('Starting navigation to ' + (parking.name || 'the car park') + '. ' + instruction.textContent);
-    else speakDriving('Ξεκινάμε την πλοήγηση προς ' + (parking.name || 'το πάρκινγκ') + '. ' + instruction.textContent);
     renderer.jumpTo(driveCamera([start[1],start[0]], bearing));
     const car = document.createElement('div');
     car.className = 'drive-car';
@@ -1102,14 +1055,12 @@ function startDriving(parking, route, start) {
           timeZone:'Europe/Athens',hour:'2-digit',hourCycle:'h23'
         }).format(new Date()));
         instruction.textContent = arrivalGreeting(hour);
-        speakDriving(instruction.textContent);
         return;
       }
       if (distanceFromRoute(point, route.geometry.coordinates) > 40 + coords.accuracy) {
         arrow.textContent = '!';
         distanceLabel.hidden = true;
         instruction.textContent = 'Είστε εκτός διαδρομής. Πατήστε «Έξοδος» και ξεκινήστε ξανά τη διαδρομή.';
-        trip.spoken = {};
         return;
       }
       if (direct <= 100 && coords.accuracy <= 35 && !trip.approaching) {
@@ -1117,7 +1068,6 @@ function startDriving(parking, route, start) {
         distanceLabel.hidden = true;
         trip.approaching = true;
         instruction.textContent = 'Πλησιάζουμε στον προορισμό μας.';
-        speakDriving(instruction.textContent);
         return;
       }
       if (trafficEnabled() && direct > 150 && coords.accuracy <= 30 && !document.hidden &&
@@ -1135,14 +1085,6 @@ function startDriving(parking, route, start) {
         ? (distance / 1000).toFixed(1).replace('.', ',') + ' χλμ.'
         : Math.max(5, Math.round(distance / 5) * 5) + ' μ.';
       instruction.textContent = text;
-      const stage = distance <= 45 ? 3 : distance <= 120 ? 2 : distance <= 350 ? 1 : 0;
-      if (stage > (trip.spoken[stepIndex] || 0)) {
-        trip.spoken[stepIndex] = stage;
-        const near = Math.round(distance / 10) * 10, far = Math.round(distance / 50) * 50;
-        if (document.documentElement.lang === 'en') speakDriving(stage === 3 ? 'Now, ' + text : 'In ' + (stage === 2 ? near : far) + ' metres, ' + text);
-        else speakDriving(stage === 3 ? 'Τώρα, ' + text.toLowerCase()
-          : 'Σε ' + (stage === 2 ? near : far) + ' μέτρα, ' + text.toLowerCase());
-      }
       if (distance <= 28) {
         stepIndex++;
         arrow.textContent = '↑';
@@ -1157,7 +1099,6 @@ function startDriving(parking, route, start) {
 }
 
 async function showRoute(parking) {
-  try { speechSynthesis.speak(new SpeechSynthesisUtterance('')); } catch {}
   clearRoute();
   const generation = routeGeneration;
   activeRouteId = parking.id;
