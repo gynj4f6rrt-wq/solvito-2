@@ -201,7 +201,7 @@ body{font:500 14.5px/1.45 var(--font);color:var(--tx2);letter-spacing:-.005em;-w
 h1,h2,h3,.logo,.big,button,input,select,.pin,.btn{font-family:var(--font)}
 h2,h3,b{color:var(--tx)}
 button{-webkit-tap-highlight-color:transparent}
-#map{position:fixed;inset:0;height:100dvh;background:var(--ob)}
+#map{position:fixed;inset:0;height:100dvh;background:#f2efe9}
 .leaflet-container{font:inherit;background:var(--ob);-webkit-tap-highlight-color:transparent}
 .leaflet-control-zoom{display:none!important}
 .search,#drawer,#hold,#status,#route-summary,.pill,.drive-panel,#map .map-location{-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%)}
@@ -708,7 +708,7 @@ const reportBasemapFailure = () => {
 };
 darkStylePromise.then(() => {
   const basemap = L.maplibreGL({
-    style:darkStyle(),
+    style:BASE_STYLE,
     attributionControl:false,
     pixelRatio:Math.min(3,Math.max(2,window.devicePixelRatio||1)),
     fadeDuration:150
