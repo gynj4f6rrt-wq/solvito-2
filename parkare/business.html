@@ -717,6 +717,21 @@ const words = {"Πάρκαρε":"Parkare","Πάρκαρε Business":"Parkare Bus
 })();
 
 </script>
+<style id="parkare-mobile-layout">
+@media (max-width:600px) {
+  body:not(.is-admin) > header { gap: 8px; justify-content: space-between; padding-inline: max(10px, env(safe-area-inset-left)) max(10px, env(safe-area-inset-right)); }
+  body:not(.is-admin) > header .header-status { gap: 5px; }
+  body:not(.is-admin) > main.wrap { padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right)); }
+  #home .hero { border-radius: 18px; padding: 15px; background: #f8fcf0ef; }
+  #home .hero h1 { font-size: clamp(22px,6vw,29px); overflow-wrap: anywhere; }
+  #home .offer-layout .price, #home .parking-scene, #home .driver-map-preview { min-width: 0; }
+  #home .offer-layout .price button { white-space: normal; }
+  #home .driver-map-preview-header { padding: 12px; background: #f8fcf0ef; border-radius: 16px; }
+  #home .driver-map-preview iframe { height: clamp(400px, 62svh, 520px); opacity: 1; }
+  body > main dialog { max-height: calc(100dvh - 16px); overscroll-behavior: contain; }
+  body > main dialog input:not([type="hidden"]), body > main dialog select { font-size: 16px; }
+}
+</style>
 </head>
 <body>
 <header>
