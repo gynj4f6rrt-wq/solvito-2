@@ -344,6 +344,34 @@ const words = {"Πάρκαρε":"Parkare","Πάρκαρε Business":"Parkare Bus
 })();
 
 </script>
+<style id="parkare-mobile-layout">
+@media(max-width:860px) {
+  #bar { top: max(8px, env(safe-area-inset-top)); left: max(8px, env(safe-area-inset-left)); right: max(8px, env(safe-area-inset-right)); max-height: 34dvh; overflow-y: auto; }
+  body.hb #bar { top: calc(var(--hold-height, 76px) + max(14px, env(safe-area-inset-top))); max-height: 25dvh; }
+  #hold { top: max(6px, env(safe-area-inset-top)); width: min(390px, calc(100% - 16px)); gap: 5px 10px; padding: 6px 12px; }
+  #drawer, body.hb #drawer { top: auto; bottom: 0; height: min(40dvh, 360px); }
+  #drawer.drawer-c { bottom: 0 !important; height: auto !important; }
+  #drawer #dc { min-height: 0; overscroll-behavior: contain; }
+  #dh { gap: 8px; padding: 10px 12px 6px; }
+  #dh h3 { font-size: 15px; }
+  #tg { font-size: 13px; white-space: nowrap; min-height: 36px; }
+  #ft { gap: 6px 12px; flex-wrap: wrap; padding: 7px 12px; }
+  #q { padding-inline: 10px; }
+  #pills { scrollbar-width: thin; }
+  #map .leaflet-bottom.leaflet-right { bottom: var(--drawer-height, 40dvh); right: env(safe-area-inset-right); }
+  #map .leaflet-control-attribution { max-width: calc(100vw - 20px); font-size: 9px; }
+  #mb { max-height: 92dvh; overscroll-behavior: contain; }
+}
+@media (max-width:860px) and (max-height:520px) {
+  #drawer, body.hb #drawer { height: 33dvh; }
+  #map .leaflet-control-zoom { display:flex; }
+  #map .leaflet-control-zoom a { width:36px; height:36px; line-height:35px; border-bottom:0; }
+  #map .leaflet-control-zoom a + a { border-left:1px solid #dfe7e2; }
+  #map .map-location { width:36px; height:36px; }
+  #map .leaflet-bottom.leaflet-right { display:flex; align-items:flex-end; flex-wrap:wrap; justify-content:flex-end; }
+  #map .leaflet-bottom.leaflet-right .leaflet-control-attribution { flex-basis:100%; text-align:right; }
+}
+</style>
 </head>
 <body>
 <dialog id="drive-view" aria-label="Πλοήγηση Πάρκαρε">
@@ -495,6 +523,15 @@ const FILT=[['all','Όλα'],['free','Με Ελεύθερες Θέσεις'],['e
 $('#pills').innerHTML=FILT.map(f=>`<button class="pill" data-f="${f[0]}">${f[1]}</button>`).join('');
 $('#pills').onclick=e=>{if(e.target.dataset.f){filt=e.target.dataset.f;render()}};
 $('#q').oninput=()=>{render();const v=visible();if($('#q').value.trim()&&v.length)map.fitBounds(v.map(l=>[l.lat,l.lng]),{maxZoom:15,padding:[60,60]})};
+if (typeof ResizeObserver === 'function') {
+  const panelSizes = new ResizeObserver(entries => {
+    for (const {target} of entries) {
+      document.documentElement.style.setProperty('--' + target.id + '-height', target.offsetHeight + 'px');
+    }
+  });
+  panelSizes.observe($('#drawer'));
+  panelSizes.observe($('#hold'));
+}
 $('#tg').onclick=()=>{const c=$('#drawer').classList.toggle('drawer-c');$('#tg').textContent=c?'Άνοιγμα':'Σύμπτυξη';$('#tg').setAttribute('aria-expanded',!c)};
 function visible(){const q=norm($('#q').value.trim());
  return [...lots.values()].filter(l=>(!q||norm(l.name+' '+l.area+' '+l.addr).includes(q))&&(filt=='all'||(filt=='free'&&l.free>0)||(filt=='ev'&&l.ev)||(filt=='dis'&&l.disab)||(filt=='cheap'&&l.rate<=3))).sort((a,b)=>b.free-a.free)}
