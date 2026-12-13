@@ -512,6 +512,17 @@ const words = {"Πάρκαρε":"Parkare","Πάρκαρε Business":"Parkare Bus
 })();
 
 </script>
+<style id="place-search-style">
+#place-submit{flex:none;display:grid;place-items:center;min-width:36px;min-height:36px;border-radius:50%;background:#ffffff12;color:var(--tx);font-size:24px;line-height:1;border:1px solid var(--line);cursor:pointer}
+#place-results{position:absolute;z-index:5;inset:58px 0 auto;overflow:auto;max-height:min(45vh,350px);padding:10px;border:1px solid var(--line);border-radius:16px;background:#1a222b;color:var(--tx);box-shadow:0 12px 28px #0006}
+#place-results[hidden]{display:none}
+#place-results ul{margin:0;padding:0;list-style:none}
+#place-results p:empty{display:none}
+#place-results p,#place-results small{padding:4px 8px}
+#place-results button{display:block;width:100%;padding:8px;min-height:44px;border:0;border-radius:8px;text-align:start;background:none;color:inherit;cursor:pointer}
+#place-results button:hover,#place-results button:focus-visible{background:#ffffff15}
+.parkare-place-name{color:#10251c}
+</style>
 </head>
 <body>
 <dialog id="drive-view" aria-label="Πλοήγηση Πάρκαρε">
@@ -538,10 +549,16 @@ const words = {"Πάρκαρε":"Parkare","Πάρκαρε Business":"Parkare Bus
 <div id="map"></div>
 <div id="hold"></div>
 <div id="bar">
-  <div class="search">
+  <form class="search" id="place-search" role="search">
     <span class="logo" aria-label="Πάρκαρε"><i>P</i></span>
-    <input id="q" type="search" placeholder="Αναζήτηση περιοχής ή οδού: Σύνταγμα, Κολωνάκι, Ηράκλειο…" aria-label="Αναζήτηση" enterkeyhint="search" autocomplete="off" autocorrect="off">
+    <input id="q" type="search" placeholder="Πόλη, περιοχή, διεύθυνση ή μέρος…" aria-label="Αναζήτηση" enterkeyhint="search" autocomplete="off" autocorrect="off">
     <select class="parkare-language" aria-label="Γλώσσα / Language"><option value="el" aria-label="Ελληνικά">ΕΛ</option><option value="en" aria-label="English">EN</option></select>
+    <button id="place-submit" type="submit" aria-label="Αναζήτηση στον χάρτη">⌕</button>
+  </form>
+  <div id="place-results" hidden>
+    <p id="place-status" role="status"></p>
+    <ul id="place-list" aria-label="Αποτελέσματα αναζήτησης"></ul>
+    <small>OpenStreetMap · Photon</small>
   </div>
   <div class="pills" id="pills"></div>
   <button class="pill" id="gps" type="button" hidden>⌖ Κοντά μου</button>
@@ -717,7 +734,10 @@ darkStylePromise.then(() => {
   const renderer = basemap.getMaplibreMap();
   const timer = setTimeout(reportBasemapFailure, 15000);
   renderer.once('load', () => {
-      parkareMapLabels(renderer);
+    parkareMapLabels(renderer);
+    for (const [layer, zoom] of [['poi_r1',14], ['poi_r7',15], ['poi_r20',16]]) {
+      if (renderer.getLayer(layer)) renderer.setLayerZoomRange(layer, zoom, 24);
+    }
     clearTimeout(timer);
     basemapStatus.hidden = true;
   });
@@ -727,9 +747,112 @@ const markers={};let sel=null,filt='all';
 const FILT=[['all','Όλα'],['free','Με Ελεύθερες Θέσεις'],['ev','Φορτιστής EV ⚡'],['dis','Πρόσβαση ΑμεΑ ♿'],['cheap','Έως 3€/ώρα']];
 $('#pills').innerHTML=FILT.map(f=>`<button class="pill" data-f="${f[0]}">${f[1]}</button>`).join('');
 $('#pills').onclick=e=>{if(e.target.dataset.f){filt=e.target.dataset.f;render()}};
-$('#q').oninput=()=>{render();const v=visible();if($('#q').value.trim()&&v.length)map.fitBounds(v.map(l=>[l.lat,l.lng]),{maxZoom:15,padding:[60,60]})};
+const placeForm = $('#place-search');
+const placeInput = $('#q');
+const placeResults = $('#place-results');
+const placeStatus = $('#place-status');
+const placeList = $('#place-list');
+let placeRequest, placeMarker, useParkingFilter = true;
+const placeText = (el, en) => document.documentElement.lang === 'en' ? en : el;
+
+function closePlaceResults() {
+  placeRequest?.abort();
+  placeResults.hidden = true;
+}
+
+placeInput.addEventListener('input', () => {
+  closePlaceResults();
+  useParkingFilter = true;
+  if (placeMarker) {
+    placeMarker.remove();
+    placeMarker = null;
+  }
+  render();
+});
+placeInput.addEventListener('blur', () => {
+  if (placeResults.hidden) return;
+  if (!placeInput.value.trim()) closePlaceResults();
+});
+document.addEventListener('pointerdown', event => {
+  if (!placeForm.contains(event.target) && !placeResults.contains(event.target)) closePlaceResults();
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !placeResults.hidden) {
+    closePlaceResults();
+    placeInput.focus();
+  }
+});
+placeForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  closePlaceResults();
+  const query = placeInput.value.trim();
+  placeResults.hidden = false;
+  placeList.replaceChildren();
+  if (query.length < 2) {
+    placeStatus.textContent = placeText('Γράψτε τουλάχιστον δύο χαρακτήρες.', 'Enter at least two characters.');
+    return;
+  }
+  const controller = new AbortController();
+  placeRequest = controller;
+  const timeout = setTimeout(() => controller.abort('timeout'), 8000);
+  placeStatus.textContent = placeText('Αναζήτηση στον χάρτη…', 'Searching the map…');
+  try {
+    const endpoint = new URL('https://photon.komoot.io/api/');
+    endpoint.searchParams.set('q', query);
+    endpoint.searchParams.set('limit', '8');
+    const center = map.getCenter();
+    endpoint.searchParams.set('lat', center.lat.toFixed(2));
+    endpoint.searchParams.set('lon', center.lng.toFixed(2));
+    const response = await fetch(endpoint, {signal:controller.signal});
+    if (!response.ok) throw new Error('Place lookup failed');
+    const {features} = await response.json();
+    if (controller.signal.aborted || placeRequest !== controller) return;
+    const names = new Set();
+    for (const feature of features || []) {
+      if (feature.geometry?.type !== 'Point') continue;
+      const [lng,lat] = feature.geometry.coordinates;
+      if (!Number.isFinite(lat) || Math.abs(lat) > 85 || !Number.isFinite(lng) || Math.abs(lng) > 180) continue;
+      const p = feature.properties || {};
+      const label = [...new Set([p.name, [p.street,p.housenumber].filter(Boolean).join(' '),p.district,p.city,p.state,p.country].filter(Boolean))].join(', ');
+      if (!label || names.has(label)) continue;
+      names.add(label);
+      const item = document.createElement('li');
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = label;
+      button.addEventListener('click', () => {
+        closePlaceResults();
+        placeInput.value = label;
+        useParkingFilter = false;
+        sel = null;
+        if (placeMarker) placeMarker.remove();
+        const point = [lat,lng];
+        const markerName = document.createElement('span');
+        markerName.className = 'parkare-place-name';
+        markerName.textContent = label;
+        placeMarker = L.circleMarker(point,{radius:8,color:'#fff',weight:2,fillColor:'#147f73',fillOpacity:1})
+          .addTo(map).bindTooltip(markerName,{direction:'top',permanent:true,offset:[0,-10]});
+        const area = ['city','town','village','suburb','district','state','country','county'].includes(p.osm_value) ||
+          ['city','district','state','country','county','locality'].includes(p.type);
+        const zoom = ['country','state','county'].includes(p.type) ? 8 : area ? 13 : 17;
+        map.setView(point,zoom);
+        render();
+        placeInput.focus({preventScroll:true});
+      });
+      item.append(button);
+      placeList.append(item);
+    }
+    placeStatus.textContent = names.size ? '' : placeText('Δεν βρέθηκε μέρος. Δοκιμάστε περιοχή ή διεύθυνση μαζί με την πόλη.', 'No place found. Try adding the city to the address or area.');
+  } catch {
+    if (placeRequest !== controller || placeResults.hidden) return;
+    placeStatus.textContent = placeText('Η αναζήτηση δεν απάντησε. Δοκιμάστε ξανά.', 'Search is temporarily unavailable. Try again.');
+  } finally {
+    clearTimeout(timeout);
+    if (placeRequest === controller) placeRequest = null;
+  }
+});
 $('#tg').onclick=()=>setSheet(sheetState==='peek'?'half':'peek');
-function visible(){const q=norm($('#q').value.trim());
+function visible(){const q=useParkingFilter ? norm(placeInput.value.trim()) : '';
  return [...lots.values()].filter(l=>(!q||norm(l.name+' '+l.area+' '+l.addr).includes(q))&&(filt=='all'||(filt=='free'&&l.free>0)||(filt=='ev'&&l.ev)||(filt=='dis'&&l.disab)||(filt=='cheap'&&l.rate<=3))).sort((a,b)=>b.free-a.free)}
 const amen=l=>`<div class="am">${l.ev?'<span>⚡ Φορτιστής EV</span>':''}${l.disab?'<span>♿ ΑμεΑ</span>':''}${l.h24?'<span>🕒 24ωρο</span>':''}</div>`;
 function render(){
