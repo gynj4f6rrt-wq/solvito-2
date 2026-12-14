@@ -10,13 +10,13 @@
   "background_color": "#101517",
   "icons": [
     {
-      "src": "icons/parkare-192.png",
+      "src": "icons/parkare-centered-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/parkare-512.png",
+      "src": "icons/parkare-centered-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
