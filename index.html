@@ -208,7 +208,7 @@ input,select,textarea{background:var(--ui)}
 #ideaF .btn{background:#101010!important;border-color:#101010!important;color:#ffe04a!important}
 #ideaF .btn:hover{background:#242424!important;border-color:#242424!important;color:#ffe04a!important;box-shadow:0 10px 24px rgba(0,0,0,.2)!important}
 
-/* Scroll paced ready-made websites */
+/* Scroll paced ready-made websites · idea 2 card stack */
 #new .wrap{max-width:1320px}
 .new-scroller{position:relative;--new-nav-height:62px;--new-stage-height:calc(100svh - var(--new-nav-height))}
 .new-scroller__pin{position:sticky;top:var(--new-nav-height);height:var(--new-stage-height);min-height:500px;display:flex;flex-direction:column;gap:12px;padding:12px 0 20px;z-index:2}
@@ -220,9 +220,12 @@ input,select,textarea{background:var(--ui)}
 .new-scroller__controls button{width:34px;height:34px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--ink);font:500 1.2rem/1 var(--sans);cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s}
 .new-scroller__controls button:hover:not(:disabled){background:var(--gold);color:#000;border-color:var(--gold);transform:translateY(-1px)}
 .new-scroller__controls button:disabled{opacity:.35;cursor:default}
-#newG{position:relative;display:block;flex:1;min-height:0;padding:0;margin:0;max-width:none}
-#newG .card{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(280px,.92fr);min-height:0;overflow:hidden;border:1px solid var(--line);border-radius:26px;background:var(--cream);opacity:0;visibility:hidden;transform:translateY(16px) scale(.99);pointer-events:none;transition:opacity .42s var(--ease),transform .42s var(--ease),visibility .42s}
-#newG .card.is-current{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+#newG{position:relative;display:block;flex:1;min-height:0;padding:0;margin:0;max-width:none;perspective:1400px;isolation:isolate}
+#newG .card{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(280px,.92fr);min-height:0;overflow:hidden;border:7px solid #101010;border-bottom-width:16px;border-radius:26px;background:var(--cream);box-shadow:0 26px 70px rgba(0,0,0,.24);transform-origin:50% 82%;opacity:0;visibility:hidden;transform:translateY(48px) scale(.91);pointer-events:none;transition:opacity .55s var(--ease),transform .65s var(--ease),visibility .55s}
+#newG .card.is-behind{z-index:1;opacity:.2;visibility:visible;transform:translateY(36px) scale(.91) rotate(-2deg)}
+#newG .card.is-previous{z-index:2;opacity:.48;visibility:visible;transform:translateY(22px) scale(.955) rotate(1.7deg)}
+#newG .card.is-next{z-index:3;opacity:.42;visibility:visible;transform:translateY(27px) scale(.965) rotate(-1.4deg)}
+#newG .card.is-current{z-index:4;opacity:1;visibility:visible;transform:translateY(0) scale(1) rotate(0);pointer-events:auto}
 #newG .pv{min-height:0;height:100%;aspect-ratio:auto;background:#111;place-items:stretch}
 #newG .pv img{object-fit:cover}
 #newG .badge{z-index:1}
@@ -239,7 +242,7 @@ input,select,textarea{background:var(--ui)}
  .new-scroller{--new-nav-height:62px}
  .new-scroller__pin{min-height:520px;padding:8px 0 14px;gap:8px}
  .new-scroller__toolbar{gap:9px}
- #newG .card{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;border-radius:20px}
+ #newG .card{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;border-width:6px;border-bottom-width:14px;border-radius:20px}
  #newG .pv{height:auto;min-height:0}
  #newG .cb{padding:18px 20px 20px;gap:8px}
  #newG .cb h3{font-size:1.45rem}
@@ -249,7 +252,6 @@ input,select,textarea{background:var(--ui)}
 }
 @media(max-height:620px) and (min-width:701px){.new-scroller__pin{min-height:460px}#newG .cb{padding:20px}#newG .cb h3{font-size:1.55rem}}
 @media(prefers-reduced-motion:reduce){#newG .card,.new-scroller__progress i{transition:none!important}}
-
 </style>
 </head>
 <body>
@@ -364,7 +366,7 @@ function updateNewScroller(){
  const total=cards.length;if(!total){$('#newStepCount').textContent='00 / 00';$('#newStepProgress').style.width='0%';return}
  const navHeight=parseFloat(getComputedStyle(pin).top)||62,h=pin.getBoundingClientRect().height||window.innerHeight-navHeight;
  const start=host.getBoundingClientRect().top+window.scrollY-navHeight;const progress=Math.max(0,Math.min(total-1,(window.scrollY-start)/h));const active=Math.min(total-1,Math.floor(progress+.52));newSlideIndex=active;
- cards.forEach((card,i)=>{const current=i===active;card.classList.toggle('is-current',current);card.setAttribute('aria-hidden',String(!current));card.inert=!current});
+ cards.forEach((card,i)=>{const current=i===active;card.classList.toggle('is-current',current);card.classList.toggle('is-next',i===active+1);card.classList.toggle('is-previous',i===active-1);card.classList.toggle('is-behind',i<active-1);card.setAttribute('aria-hidden',String(!current));card.inert=!current});
  $('#newStepCount').textContent=String(active+1).padStart(2,'0')+' / '+String(total).padStart(2,'0');$('#newStepProgress').style.width=(total===1?100:(progress/(total-1))*100)+'%';
  const prev=$('#newPrev'),next=$('#newNext');if(prev)prev.disabled=active===0;if(next){next.disabled=active===total-1;next.setAttribute('aria-label',active===total-1?(lang==='gr'?'Τελευταία ιστοσελίδα':'Last website'):(lang==='gr'?'Επόμενη ιστοσελίδα':'Next website'))}
 }
