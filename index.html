@@ -62,7 +62,7 @@ footer .logo{color:#fff;margin-bottom:12px}footer p{margin:6px 0}footer .soc{dis
 .x{position:absolute;top:10px;right:14px;background:none;border:0;font-size:1.5rem;cursor:pointer;color:var(--mut)}
 .frame{background:var(--cream);padding:14px;display:flex;justify-content:center}
 .frame iframe{border:1px solid var(--line);background:#fff;height:60vh;width:100%;transition:width .3s}.frame.m iframe{width:375px;max-width:100%}
-.rv{opacity:0;transform:translateY(10px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
+.rv{opacity:1;transform:none;transition:opacity .3s,transform .3s}.rv.in{opacity:1;transform:none}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 22px;font-size:.82rem;z-index:130;display:none}
 /* admin */
 #adm{position:fixed;inset:0;background:var(--cream);z-index:60;display:none;flex-direction:column;overflow:hidden;font-size:.88rem}
@@ -444,7 +444,7 @@ if(d.pl){lang=d.pl;try{localStorage.setItem('sv_lang',lang)}catch(_){}i18n();pvS
 $('#stS').onclick=()=>{S.set=structuredClone(draft);save();applyTheme();i18n();toast('Saved & published')};
 $('#stR').onclick=()=>{if(!confirm('Reset to the original Hyper-Saturated Fluid style?'))return;S.set=structuredClone(DEF.set);save();applyTheme();i18n();stEditor(m);toast('Reset to default')}}
 /* init */
-async function init(){try{const snap=await getDoc(siteRef);if(snap.exists()){const d=snap.data();S={...S,...d,leads:[]};S.partners=Array.isArray(d.partners)?d.partners:[];S.set=Object.assign({},DEF.set,d.set||{})}else S.partners=[]}catch(e){console.error('Firebase settings unavailable',e);S.partners=[]}publicSettingsReady=true;S.views.total++;applyTheme();i18n()}
+async function init(){applyTheme();i18n();try{const snap=await getDoc(siteRef);if(snap.exists()){const d=snap.data();S={...S,...d,leads:[]};S.partners=Array.isArray(d.partners)?d.partners:[];S.set=Object.assign({},DEF.set,d.set||{})}else S.partners=[]}catch(e){console.error('Firebase settings unavailable',e);S.partners=[]}publicSettingsReady=true;S.views.total++;applyTheme();i18n()}
 init();
 </script>
 </body>
