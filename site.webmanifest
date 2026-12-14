@@ -1,0 +1,32 @@
+{
+  "id": "/",
+  "name": "Solvito | Κατασκευή Ιστοσελίδων για Επιχειρήσεις",
+  "short_name": "Solvito",
+  "description": "Ιστοσελίδες για επιχειρήσεις, σχεδιασμένες από τη Solvito.",
+  "lang": "el",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
+  "icons": [
+    {
+      "src": "/assets/solvito-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/solvito-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/solvito-icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
