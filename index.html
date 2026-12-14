@@ -613,7 +613,7 @@ if(d.pl){lang=d.pl;try{localStorage.setItem('sv_lang',lang)}catch(_){}i18n();pvS
 $('#stS').onclick=()=>{S.set=structuredClone(draft);save();applyTheme();i18n();toast('Saved & published')};
 $('#stR').onclick=()=>{if(!confirm('Reset to the original Hyper-Saturated Fluid style?'))return;S.set=structuredClone(DEF.set);save();applyTheme();i18n();stEditor(m);toast('Reset to default')}}
 /* init */
-async function init(){applyTheme();i18n();try{const snap=await getDoc(siteRef);if(snap.exists()){const d=snap.data();S={...S,...d,leads:[]};S.partners=Array.isArray(d.partners)?d.partners:[];S.set=Object.assign({},DEF.set,d.set||{})}else S.partners=[]}catch(e){console.error('Firebase settings unavailable',e);S.partners=[]}publicSettingsReady=true;S.views.total++;applyTheme();i18n()}
+async function init(){applyTheme();i18n();try{const snap=await getDoc(siteRef);if(snap.exists()){const d=snap.data();S={...S,...d,leads:[]};S.partners=Array.isArray(d.partners)?d.partners:[];S.set=structuredClone(DEF.set)}else S.partners=[]}catch(e){console.error('Firebase settings unavailable',e);S.partners=[]}publicSettingsReady=true;S.views.total++;applyTheme();i18n()}
 window.__rvOK=true;
 init();
 </script>
