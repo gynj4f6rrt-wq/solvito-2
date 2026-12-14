@@ -187,6 +187,24 @@ footer p{margin:0;font:700 1.1rem/1.4 var(--sans);max-width:28ch}
 footer .soc{display:flex;gap:8px;flex-wrap:wrap}
 footer .soc a{padding:11px 18px;border:2px solid var(--htx);border-radius:999px;font:700 .82rem var(--sans);transition:background .3s,color .3s,transform .4s var(--spring)}
 footer .soc a:hover{background:var(--htx);color:var(--gold);transform:rotate(-4deg)}
+.install-app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:18px 30px;align-items:center;margin-top:30px;padding:clamp(20px,3vw,34px);border:1px solid color-mix(in srgb,var(--htx) 12%,transparent);border-radius:calc(var(--r)*.75);background:var(--bg);color:var(--ink);box-shadow:0 18px 46px rgba(0,0,0,.1)}
+.install-copy .eyebrow{margin:0 0 7px;font:700 .68rem var(--sans);letter-spacing:.18em;text-transform:uppercase;opacity:.62}
+.install-copy h2{margin:0 0 8px;font:800 clamp(1.35rem,2.4vw,2rem)/1.1 var(--sans);letter-spacing:-.04em}
+.install-copy p{margin:0;max-width:42ch;font:400 .9rem/1.55 var(--sans);opacity:.72}
+.install-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.install-action{min-width:0;display:flex;align-items:center;gap:12px;padding:14px;border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);border-radius:18px;background:#fff;color:var(--ink);text-align:left;cursor:pointer;transition:transform .25s,border-color .25s,box-shadow .25s}
+.install-action:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 10px 24px rgba(24,24,27,.1)}
+.install-action svg{width:26px;height:26px;flex:0 0 26px;color:var(--htx)}
+.install-action.android svg{color:#287B5B}
+.install-action span{display:grid;gap:2px;min-width:0}
+.install-action strong{font:700 .86rem/1.25 var(--sans)}
+.install-action small{font:400 .72rem/1.3 var(--sans);opacity:.66}
+.install-note{grid-column:1/-1;margin:0;text-align:center;font:400 .82rem/1.5 var(--sans);opacity:.72}
+.install-note strong{color:var(--ink)}
+.install-help{max-width:460px}
+.install-help h3{margin:0 0 10px;font:800 1.35rem/1.2 var(--sans)}
+.install-help p{margin:0;color:var(--mut);font:400 .95rem/1.65 var(--sans)}
+@media(max-width:700px){.install-app{grid-template-columns:1fr;gap:18px}.install-actions{grid-template-columns:1fr}.install-note{text-align:left}}
 .small{font-size:.78rem;margin-top:26px;opacity:.72;display:flex;align-items:center;justify-content:space-between;gap:14px}.small a{color:var(--gold);font-size:.68rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;transition:opacity .25s,transform .25s}.small a:hover{opacity:1;transform:translateY(-2px)}@media(max-width:600px){.small{align-items:flex-start;flex-direction:column;gap:8px}}
 </style>
 <style>
@@ -348,7 +366,17 @@ table{width:100%;border-collapse:collapse;background:var(--cream);font-size:.8re
 <footer><div class="wrap">
 <div class="big" aria-label="Solvito"><span>S</span><span>O</span><span>L</span><span>V</span><span>I</span><span>T</span><span>O</span><span>.</span></div>
 <div class="fr"><p data-i="fTag"></p><div class="soc"><a href="#">Instagram</a><a href="#">LinkedIn</a><a href="#">Facebook</a></div></div>
+<section class="install-app" id="install-solvito" aria-labelledby="install-title">
+<div class="install-copy"><p class="eyebrow" data-i="installKicker"></p><h2 id="install-title" data-i="installTitle"></h2><p data-i="installDesc"></p></div>
+<div class="install-actions">
+<button class="install-action" id="installIos" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5.5" y="2.5" width="13" height="19" rx="3.2"/><path d="M10 5.5h4M10.7 18.3h2.6"/></svg><span><strong data-i="installIos"></strong><small>iPhone / iPad</small></span></button>
+<button class="install-action android" id="installAndroid" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5.5" y="2.5" width="13" height="19" rx="2.5"/><path d="M12 7v7m-2.5-2.5L12 14l2.5-2.5M10 18h4"/></svg><span><strong data-i="installAndroid"></strong><small>Android</small></span></button>
+</div>
+<p class="install-note"><strong data-i="installPCLead"></strong> <span data-i="installPC"></span></p>
+</section>
 <div class="small"><span>© 2026 SOLVITO</span><a href="https://solvito.gr/" aria-label="Σχεδιασμός από SOLVITO — επισκεφθείτε το solvito.gr"><span data-i="prov"></span></a></div>
+</div></footer>
+<div class="ov" id="installHelp" role="dialog" aria-modal="true" aria-labelledby="installHelpTitle"><div class="md install-help"><button type="button" class="x" id="installHelpClose" aria-label="Κλείσιμο">&times;</button><p class="eyebrow" data-i="installKicker"></p><h3 id="installHelpTitle" data-i="installTitle"></h3><p id="installHelpText"></p></div></div>
 </div></footer>
 
 <div class="ov" id="trialO"><form class="md" id="trialF"><button type="button" class="x" data-close>&times;</button>
@@ -414,6 +442,8 @@ const logoSvg=(t)=>'data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="ht
 const T={
 gr:{wT:'Τι παίρνει η επιχείρησή σας',wS:'Κάθε ιστοσελίδα παραδίδεται έτοιμη να δουλέψει για εσάς, όχι απλώς όμορφη.',w1t:'Σχεδιασμός με χαρακτήρα',w1d:'Κάθε σχέδιο έχει δική του ταυτότητα: χρώματα, γραμματοσειρές και κίνηση που ταιριάζουν στον κλάδο σας.',w2t:'Ελληνικά & Αγγλικά',w2d:'Δίγλωσσες σελίδες για πελάτες από την Ελλάδα και το εξωτερικό.',w3t:'Κρατήσεις & παραγγελίες',w3d:'Online ραντεβού, φόρμες και παραγγελίες, προσαρμοσμένα στη δουλειά σας.',w4t:'Δική σας διαχείριση',w4d:'Αλλάζετε τιμές, ωράρια και περιεχόμενο μόνοι σας, από έναν απλό πίνακα διαχείρισης.',n1:'Νέες Κυκλοφορίες',n2:'Χαρτοφυλάκιο',n3:'Συνεργάτες',n4:'Η Ιδέα σας',admin:'Διαχείριση',eb:'ΨΗΦΙΑΚΟ ΑΤΕΛΙΕ',c1:'Έτοιμες ιστοσελίδες',c2:'Υποβάλετε την ιδέα σας',newT:'Έτοιμες ιστοσελίδες',newS:'Επιλέξτε το σχέδιο που ταιριάζει στην επιχείρησή σας και ζητήστε τις προσαρμογές σας.',try:'Ζητήστε αυτή την ιστοσελίδα',heroPill:'ΜΑΣ ΕΜΠΙΣΤΕΥΟΝΤΑΙ',heroLine:'Τα λογότυπα των συνεργατών μας θα εμφανιστούν εδώ μόλις προστεθούν.',heroPartnerEmpty:'Τα λογότυπα των συνεργατών μας θα εμφανιστούν εδώ μόλις προστεθούν.',morePartners:'+{count} ακόμη συνεργάτες',demo:'Ανοίξτε το Demo',pT:'Ιστοσελίδες που δημιούργησε η Solvito',pS:'Επιλεγμένα έργα, σχεδιασμένα με προσοχή στη λεπτομέρεια.',prev:'Ζωντανή προεπισκόπηση',partner:'Συνεργάτης της Solvito',paT:'Συνεργαζόμενες Επιχειρήσεις',paS:'Επιχειρήσεις που μας εμπιστεύονται.',iT:'Πείτε μας την ιδέα σας και θα την χτίσουμε',iS:'Περιγράψτε το όραμά σας και θα επικοινωνήσουμε μαζί σας.',fType:'Τύπος επιχείρησης',fVis:'Το όραμά σας',fName:'Ονοματεπώνυμο',fMail:'Email',fPhone:'Τηλέφωνο (προαιρετικά)',fBiz:'Επωνυμία επιχείρησης',send:'Αποστολή ιδέας',trT:'Αίτημα προσαρμογής',trGo:'Στείλτε αίτημα',ok1:'Ευχαριστούμε! Θα επικοινωνήσουμε σύντομα.',ok2:'Το αίτημα στάλθηκε. Θα σας καλέσουμε σύντομα.',fTag:'Πολυτελείς ιστοσελίδες για επιχειρήσεις με προσωπικότητα.',prov:'Σχεδιασμός από SOLVITO',desk:'Υπολογιστής',mob:'Κινητό',none:'Δεν υπάρχουν ακόμη έργα.',types:['Εστίαση','Ομορφιά & Wellness','Ξενοδοχείο','Λιανική','Υπηρεσίες','Άλλο'],hT:'Ιστοσελίδες που κάνουν την επιχείρησή σας αξέχαστη',hS:'Η Solvito σχεδιάζει κομψές, γρήγορες και ολοκληρωμένες ιστοσελίδες για επιχειρήσεις που εκτιμούν την λεπτομέρεια.'},
 en:{wT:'What your business gets',wS:'Every website is delivered ready to work for you, not just to look good.',w1t:'Design with character',w1d:'Each design has its own identity: colours, typography and motion that suit your industry.',w2t:'Greek & English',w2d:'Bilingual pages for customers from Greece and abroad.',w3t:'Bookings & orders',w3d:'Online appointments, forms and orders, tailored to how you work.',w4t:'Your own admin',w4d:'Update prices, hours and content yourself from a simple admin panel.',n1:'New Releases',n2:'Portfolio',n3:'Partners',n4:'Your Idea',admin:'Admin',eb:'DIGITAL ATELIER',c1:'Explore ready-made websites',c2:'Submit your idea',newT:'Ready-made websites',newS:'Choose a design for your business and request the customizations you need.',try:'Request this website',heroPill:'TRUSTED BY',heroLine:'Partner logos will appear here when added.',heroPartnerEmpty:'Partner logos will appear here when added.',morePartners:'+{count} more partners',demo:'Open Demo',pT:'Websites Created by Solvito',pS:'Selected work, designed with care for every detail.',prev:'Live preview',partner:'Partnered with Solvito',paT:'Partnered Businesses',paS:'The businesses that trust us with their brand.',iT:'Tell Us Your Idea & We Will Build It',iS:'Describe your vision and we will get back to you.',fType:'Business type',fVis:'Your vision',fName:'Full name',fMail:'Email',fPhone:'Phone (optional)',fBiz:'Business name',send:'Send my idea',trT:'Custom design request',trGo:'Send request',ok1:'Thank you! We will contact you shortly.',ok2:'Request sent. We will be in touch shortly.',fTag:'Refined websites for businesses with character.',prov:'Designed by SOLVITO',desk:'Desktop',mob:'Mobile',none:'No projects yet.',types:['Restaurant','Beauty & Wellness','Hotel','Retail','Services','Other'],hT:'Websites that make your business unforgettable',hS:'Solvito designs elegant, fast, complete websites for businesses that value the finer details.'}};
+Object.assign(T.gr,{installKicker:'Η Solvito μαζί σου',installTitle:'Εγκατάσταση Solvito',installDesc:'Πρόσθεσε τη Solvito στην αρχική οθόνη και άνοιγέ την εύκολα, σαν εφαρμογή.',installIos:'Εγκατάσταση για iPhone / iPad',installAndroid:'Εγκατάσταση για Android',installPCLead:'Σε υπολογιστή:',installPC:'άνοιξε το μενού του Chrome ή Edge και επίλεξε «Εγκατάσταση Solvito».',installIosHelp:'Στο Safari, πάτησε Κοινή χρήση και επίλεξε «Προσθήκη στην οθόνη αφετηρίας».',installAndroidHelp:'Άνοιξε τη Solvito με Chrome και επίλεξε «Εγκατάσταση εφαρμογής» από το μενού ή πάτησε το κουμπί εγκατάστασης που εμφανίζεται δίπλα στη διεύθυνση.',installPCHelp:'Στο Chrome ή Edge, πάτησε το εικονίδιο εγκατάστασης δίπλα στη γραμμή διεύθυνσης ή άνοιξε το μενού και διάλεξε «Εγκατάσταση Solvito».',installClose:'Κλείσιμο'});
+Object.assign(T.en,{installKicker:'Solvito, wherever you go',installTitle:'Install Solvito',installDesc:'Add Solvito to your home screen and open it easily, just like an app.',installIos:'Install on iPhone / iPad',installAndroid:'Install on Android',installPCLead:'On a computer:',installPC:'open the Chrome or Edge menu and choose “Install Solvito”.',installIosHelp:'In Safari, tap Share and choose “Add to Home Screen”.',installAndroidHelp:'Open Solvito in Chrome and choose “Install app” from the menu, or tap the install icon beside the address bar.',installPCHelp:'In Chrome or Edge, tap the install icon beside the address bar or open the menu and choose “Install Solvito”.',installClose:'Close'});
 const DEF={sites:[
 {id:'s1',title:'Γη & Άρωμα',gr:'Μια γήινη, εκλεπτυσμένη εμπειρία για ελληνικά μπαχαρικά και βότανα, με συλλογή προϊόντων, ιστορίες και καλάθι αγορών.',en:'An earthy, refined experience for Greek spices and herbs, with a product collection, stories and a shopping cart.',img:'',url:'https://solvito.gr/demos/gi-kai-aroma/',price:'',type:'new',visible:true},
 {id:'s2',title:'Aetheria Resorts',gr:'Πολυτελές θέρετρο με επιλογές διαμονής και επιλεγμένες εμπειρίες διακοπών.',en:'A luxury resort website with refined stays and curated guest experiences.',img:'',url:'https://solvito.gr/ready/aetheria-resorts/',price:'',type:'new',visible:true},
@@ -616,6 +646,16 @@ if(d.pd){$('#stFr').classList.toggle('m',d.pd==='m');m.querySelectorAll('[data-p
 if(d.pl){lang=d.pl;try{localStorage.setItem('sv_lang',lang)}catch(_){}i18n();pvSync()}};
 $('#stS').onclick=()=>{S.set=structuredClone(draft);save();applyTheme();i18n();toast('Saved & published')};
 $('#stR').onclick=()=>{if(!confirm('Reset to the original Hyper-Saturated Fluid style?'))return;S.set=structuredClone(DEF.set);save();applyTheme();i18n();stEditor(m);toast('Reset to default')}}
+/* PWA installation: Android/desktop use the browser prompt; iPhone/iPad show Safari steps. */
+let deferredInstallPrompt=null;
+window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();deferredInstallPrompt=event});
+window.addEventListener('appinstalled',()=>{deferredInstallPrompt=null});
+const showInstallHelp=key=>{$('#installHelpText').textContent=t(key);$('#installHelp').classList.add('show')};
+$('#installIos').addEventListener('click',()=>showInstallHelp('installIosHelp'));
+$('#installAndroid').addEventListener('click',async()=>{if(!deferredInstallPrompt){showInstallHelp(/Android/i.test(navigator.userAgent)?'installAndroidHelp':'installPCHelp');return}deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null});
+$('#installHelpClose').addEventListener('click',()=>$('#installHelp').classList.remove('show'));
+$('#installHelp').addEventListener('click',event=>{if(event.target.id==='installHelp')event.currentTarget.classList.remove('show')});
+document.addEventListener('keydown',event=>{if(event.key==='Escape')$('#installHelp').classList.remove('show')});
 /* init */
 async function init(){applyTheme();i18n();try{const snap=await getDoc(siteRef);if(snap.exists()){const d=snap.data();S={...S,...d,leads:[]};S.partners=Array.isArray(d.partners)?d.partners:[];S.set=structuredClone(DEF.set)}else S.partners=[]}catch(e){console.error('Firebase settings unavailable',e);S.partners=[]}S.set=structuredClone(DEF.set);publicSettingsReady=true;S.views.total++;applyTheme();i18n()}
 window.__rvOK=true;
