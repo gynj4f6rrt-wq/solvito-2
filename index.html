@@ -207,6 +207,49 @@ input,select,textarea{background:var(--ui)}
 #ideaF input::placeholder,#ideaF textarea::placeholder{color:#5d5540!important}
 #ideaF .btn{background:#101010!important;border-color:#101010!important;color:#ffe04a!important}
 #ideaF .btn:hover{background:#242424!important;border-color:#242424!important;color:#ffe04a!important;box-shadow:0 10px 24px rgba(0,0,0,.2)!important}
+
+/* Scroll paced ready-made websites */
+#new .wrap{max-width:1320px}
+.new-scroller{position:relative;--new-nav-height:62px;--new-stage-height:calc(100svh - var(--new-nav-height))}
+.new-scroller__pin{position:sticky;top:var(--new-nav-height);height:var(--new-stage-height);min-height:500px;display:flex;flex-direction:column;gap:12px;padding:12px 0 20px;z-index:2}
+.new-scroller__toolbar{display:flex;align-items:center;gap:14px;min-height:34px;padding:0 2px}
+.new-scroller__count{font-size:.72rem;font-weight:700;letter-spacing:.14em;color:var(--gold);white-space:nowrap;font-variant-numeric:tabular-nums}
+.new-scroller__progress{height:2px;background:var(--line);flex:1;overflow:hidden}
+.new-scroller__progress i{display:block;width:0;height:100%;background:var(--gold);transition:width .35s var(--ease)}
+.new-scroller__controls{display:flex;gap:7px}
+.new-scroller__controls button{width:34px;height:34px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--ink);font:500 1.2rem/1 var(--sans);cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.new-scroller__controls button:hover:not(:disabled){background:var(--gold);color:#000;border-color:var(--gold);transform:translateY(-1px)}
+.new-scroller__controls button:disabled{opacity:.35;cursor:default}
+#newG{position:relative;display:block;flex:1;min-height:0;padding:0;margin:0;max-width:none}
+#newG .card{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(280px,.92fr);min-height:0;overflow:hidden;border:1px solid var(--line);border-radius:26px;background:var(--cream);opacity:0;visibility:hidden;transform:translateY(16px) scale(.99);pointer-events:none;transition:opacity .42s var(--ease),transform .42s var(--ease),visibility .42s}
+#newG .card.is-current{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+#newG .pv{min-height:0;height:100%;aspect-ratio:auto;background:#111;place-items:stretch}
+#newG .pv img{object-fit:cover}
+#newG .badge{z-index:1}
+#newG .cb{padding:clamp(22px,4vw,54px);text-align:left;justify-content:center;align-items:flex-start;gap:14px}
+#newG .cb h3{font-size:clamp(1.55rem,3vw,2.7rem);line-height:1.08}
+#newG .cb p{font-size:clamp(.88rem,1.2vw,1.02rem);line-height:1.75;flex:0 1 auto;max-width:430px}
+#newG .cb .row{justify-content:flex-start;flex-wrap:wrap;margin-top:8px}
+#newG .cb .btn{min-height:42px}
+#newScrollSteps .new-scroll-step{height:var(--new-stage-height);min-height:500px}
+#newScrollSteps .new-scroll-step:last-child{height:calc(var(--new-stage-height) - 1px)}
+#newScroller.is-empty #newScrollSteps{display:none}
+#newScroller.is-empty .new-scroller__pin{position:static;height:auto;min-height:0}
+@media(max-width:700px){
+ .new-scroller{--new-nav-height:62px}
+ .new-scroller__pin{min-height:520px;padding:8px 0 14px;gap:8px}
+ .new-scroller__toolbar{gap:9px}
+ #newG .card{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;border-radius:20px}
+ #newG .pv{height:auto;min-height:0}
+ #newG .cb{padding:18px 20px 20px;gap:8px}
+ #newG .cb h3{font-size:1.45rem}
+ #newG .cb p{font-size:.82rem;line-height:1.5}
+ #newG .cb .row{margin-top:2px;gap:7px}
+ #newG .cb .btn{padding:10px 15px;min-height:40px}
+}
+@media(max-height:620px) and (min-width:701px){.new-scroller__pin{min-height:460px}#newG .cb{padding:20px}#newG .cb h3{font-size:1.55rem}}
+@media(prefers-reduced-motion:reduce){#newG .card,.new-scroller__progress i{transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -223,7 +266,7 @@ input,select,textarea{background:var(--ui)}
 <div class="glass"><a class="pill" href="#partners" data-i="heroPill"></a><div class="hero-partner-logos" id="heroPartnerLogos" aria-label="Λογότυπα συνεργατών"></div><span class="hero-partner-empty" id="heroPartnerEmpty" data-i="heroPartnerEmpty"></span></div>
 </div></header>
 
-<section id="new"><div class="wrap"><div class="head rv"><h2 data-i="newT"></h2><p data-i="newS"></p></div><div class="grid" id="newG"></div></div></section>
+<section id="new"><div class="wrap"><div class="head rv"><h2 data-i="newT"></h2><p data-i="newS"></p></div><div class="new-scroller" id="newScroller"><div class="new-scroller__pin"><div class="new-scroller__toolbar"><span class="new-scroller__count" id="newStepCount" aria-live="polite">01 / 01</span><div class="new-scroller__progress" aria-hidden="true"><i id="newStepProgress"></i></div><div class="new-scroller__controls"><button type="button" id="newPrev" aria-label="Προηγούμενη ιστοσελίδα">‹</button><button type="button" id="newNext" aria-label="Επόμενη ιστοσελίδα">›</button></div></div><div class="grid" id="newG"></div></div><div id="newScrollSteps" aria-hidden="true"></div></div></div></section>
 <section id="portfolio" class="alt"><div class="wrap"><div class="head rv"><h2 data-i="pT"></h2><p data-i="pS"></p></div><div class="grid" id="portG"></div></div></section>
 <section id="partners"><div class="wrap"><div class="head rv"><h2 data-i="paT"></h2><p data-i="paS"></p></div><div class="partners" id="partG"></div></div></section>
 <section id="idea" class="alt"><div class="wrap"><div class="head rv"><h2 data-i="iT"></h2><p data-i="iS"></p></div>
@@ -301,9 +344,36 @@ renderAll()}
 const pvHTML=s=>s.url?`<div class="pv-page-frame"><iframe src="${esc(s.url)}" title="${esc(s.title)} live preview" loading="lazy" sandbox="allow-scripts allow-forms" tabindex="-1"></iframe></div>`:s.img?`<img src="${esc(s.img)}" alt="${esc(s.title)}">`:esc(s.title.trim()[0]||'S');
 function card(s){const b=s.type==='new',d=s.type==='demo';return `<article class="card rv"><div class="pv">${pvHTML(s)}${s.flag?`<span class="badge">${t('partner')}</span>`:''}</div><div class="cb"><h3>${esc(s.title)}</h3><p>${esc(s[lang]||s.en)}</p>${s.price?`<div class="price">${esc(s.price)}</div>`:''}<div class="row">${b?`<button class="btn sm" data-interest="${s.id}">${t('try')}</button>`:''}<button class="btn ${b?'ghost ':''}sm" data-pv="${s.id}" ${d?'data-demo="1"':''}>${d?t('demo'):t('prev')}</button></div></div></article>`}
 let heroPartnerTimer=null,heroPartnerSwapTimeout=null,heroPartnerIndex=0;
+
+let newScrollerBound=false,newScrollerFrame=0,newSlideIndex=0,newSlideCount=0;
+function setupNewScroller(){
+ const host=$('#newScroller'),steps=$('#newScrollSteps'),grid=$('#newG');if(!host||!steps||!grid)return;
+ const cards=[...grid.querySelectorAll('.card')];newSlideCount=cards.length;host.classList.toggle('is-empty',!cards.length);
+ steps.innerHTML=Array.from({length:Math.max(0,cards.length-1)},()=>'<div class="new-scroll-step"></div>').join('');
+ const pin=host.querySelector('.new-scroller__pin');
+ const syncStepHeights=()=>{const h=Math.max(500,pin.getBoundingClientRect().height||window.innerHeight-62);host.style.setProperty('--new-stage-height',h+'px')};syncStepHeights();
+ if(!newScrollerBound){newScrollerBound=true;
+  const schedule=()=>{if(newScrollerFrame)return;newScrollerFrame=requestAnimationFrame(()=>{newScrollerFrame=0;updateNewScroller()})};
+  window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',()=>{syncStepHeights();schedule()},{passive:true});
+  $('#newPrev')?.addEventListener('click',()=>goToNewSlide(newSlideIndex-1));$('#newNext')?.addEventListener('click',()=>goToNewSlide(newSlideIndex+1));
+ }
+ updateNewScroller();
+}
+function updateNewScroller(){
+ const host=$('#newScroller'),pin=host?.querySelector('.new-scroller__pin'),cards=[...($('#newG')?.querySelectorAll('.card')||[])];if(!host||!pin)return;
+ const total=cards.length;if(!total){$('#newStepCount').textContent='00 / 00';$('#newStepProgress').style.width='0%';return}
+ const navHeight=parseFloat(getComputedStyle(pin).top)||62,h=pin.getBoundingClientRect().height||window.innerHeight-navHeight;
+ const start=host.getBoundingClientRect().top+window.scrollY-navHeight;const progress=Math.max(0,Math.min(total-1,(window.scrollY-start)/h));const active=Math.min(total-1,Math.floor(progress+.52));newSlideIndex=active;
+ cards.forEach((card,i)=>{const current=i===active;card.classList.toggle('is-current',current);card.setAttribute('aria-hidden',String(!current));card.inert=!current});
+ $('#newStepCount').textContent=String(active+1).padStart(2,'0')+' / '+String(total).padStart(2,'0');$('#newStepProgress').style.width=(total===1?100:(progress/(total-1))*100)+'%';
+ const prev=$('#newPrev'),next=$('#newNext');if(prev)prev.disabled=active===0;if(next){next.disabled=active===total-1;next.setAttribute('aria-label',active===total-1?(lang==='gr'?'Τελευταία ιστοσελίδα':'Last website'):(lang==='gr'?'Επόμενη ιστοσελίδα':'Next website'))}
+}
+function goToNewSlide(index){const host=$('#newScroller'),pin=host?.querySelector('.new-scroller__pin');if(!host||!pin||!newSlideCount)return;const target=Math.max(0,Math.min(newSlideCount-1,index));const navHeight=parseFloat(getComputedStyle(pin).top)||62;const h=pin.getBoundingClientRect().height||window.innerHeight-navHeight;const start=host.getBoundingClientRect().top+window.scrollY-navHeight;window.scrollTo({top:start+target*h,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+
 function renderAll(){
 const n=S.sites.filter(s=>s.visible!==false&&s.type==='new'),p=S.sites.filter(s=>s.visible!==false&&s.type!=='new'),visiblePartners=publicSettingsReady&&Array.isArray(S.partners)?S.partners.filter(x=>x.visible!==false):[];
 $('#newG').innerHTML=n.map(card).join('')||`<p style="grid-column:1/-1;text-align:center;color:var(--mut)">${t('none')}</p>`;
+setupNewScroller();
 $('#portG').innerHTML=p.map(card).join('')||`<p style="grid-column:1/-1;text-align:center;color:var(--mut)">${t('none')}</p>`;
 const partnerHref=x=>String(x.name||'').trim().toLowerCase()==='the clippers'?'https://www.the-clippers.gr/book-reservation/date':'';
 const partnerMarkup=(x,cls)=>{const inner=`<img src="${esc(x.logo)}" alt="${esc(x.name)}"><span>${esc(x.name)}</span>`,href=partnerHref(x),variant=href?' partner-clippers':'';return href?`<a class="${cls}${variant} rv" href="${href}" aria-label="Κράτηση στο ${esc(x.name)}">${inner}</a>`:`<div class="${cls} rv">${inner}</div>`};
