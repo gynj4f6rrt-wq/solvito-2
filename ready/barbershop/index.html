@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0B0B0D">
+<title>[ΟΝΟΜΑ ΚΟΥΡΕΙΟΥ] – Κουρείο στην [ΠΕΡΙΟΧΗ]</title>
+<meta name="description" content="Κουρείο με παραδοσιακή τέχνη: κούρεμα, περιποίηση γενειάδας και ξύρισμα με ξυράφι. Κλείστε ραντεβού online.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Noto+Serif+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0B0D;--gold:#D4AF37;--tx:#F5F5F0;--mu:rgba(245,245,240,.66);--gl:rgba(255,255,255,.05);--bd:rgba(212,175,55,.24)}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+html{scroll-padding-top:76px}
+body{background:var(--bg);color:var(--tx);font:400 1rem/1.65 Manrope,sans-serif;overflow-x:hidden}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+header,main,footer{position:relative;z-index:1}
+h1,h2,h3,.logo{font-family:'Noto Serif Display',serif;font-weight:500;line-height:1.1;letter-spacing:-.01em}
+h1{font-size:clamp(2.7rem,7.2vw,6rem)}h2{font-size:clamp(2rem,4.6vw,3.6rem)}h3{font-size:1.45rem}
+.w{max-width:1160px;margin:0 auto;padding:0 1.25rem}
+section{padding:7rem 0}.mu{color:var(--mu)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+header{position:sticky;top:0;z-index:20;background:rgba(11,11,13,.7);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--bd)}
+.hb{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:68px}
+.logo{font-size:1.25rem;text-decoration:none;white-space:nowrap}
+nav{display:flex;gap:1.8rem}nav a{color:var(--mu);text-decoration:none;font-size:.92rem}nav a:hover{color:var(--gold)}
+.hr2{display:flex;align-items:center;gap:.8rem}
+.lg{display:flex;border:1px solid var(--bd);border-radius:99px;padding:2px}
+.lg button{background:none;border:0;color:var(--mu);font:700 .75rem Manrope;padding:.3rem .7rem;border-radius:99px;cursor:pointer}
+.lg .on{background:var(--gold);color:#0B0B0D}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.8rem 1.5rem;border-radius:99px;font:700 .92rem Manrope,sans-serif;text-decoration:none;cursor:pointer;border:1px solid var(--gold);color:var(--tx);background:transparent;transition:background .2s}
+.b1{background:var(--gold);color:#0B0B0D}.b1:hover{background:#e6c352}.b2:hover{background:rgba(212,175,55,.14)}
+.gc{background:var(--gl);border:1px solid var(--bd);border-radius:18px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+svg.i{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+svg.st{fill:var(--gold);stroke:none}
+#hero{min-height:calc(100vh - 68px);display:flex;align-items:center;padding:4rem 0}
+#hero .tx{max-width:640px}#hero p{margin:1.4rem 0 2rem;font-size:1.1rem;color:var(--mu);max-width:520px}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem}
+.bdg{display:inline-flex;align-items:center;gap:.6rem;padding:.55rem 1rem;margin-top:2rem;font-size:.88rem}
+.ph{max-width:820px}.ph h2{margin-bottom:1.6rem}.ph p{font-size:1.15rem;color:var(--mu);max-width:640px}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem;margin-top:3rem}
+.tl{padding:1.6rem;display:flex;flex-direction:column;gap:.9rem;transition:transform .25s ease-out;will-change:transform}
+.tl p{color:var(--mu);font-size:.94rem;flex:1}
+.pr{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--bd);padding-top:.9rem}
+.pr b{font:500 2rem 'Noto Serif Display',serif;color:var(--gold)}.pr span{font-size:.85rem;color:var(--mu)}
+.rv{display:grid;grid-template-columns:minmax(220px,1fr) 2fr;gap:1.2rem;margin-top:3rem}
+.rv>div{padding:2rem}
+.big{font:500 4.5rem/1 'Noto Serif Display',serif;color:var(--gold)}
+.stars{display:flex;gap:2px;margin:.6rem 0}
+blockquote{font:italic 500 1.6rem/1.35 'Noto Serif Display',serif}
+.bk{max-width:860px;margin:0 auto}.bk>.mu{margin:.8rem 0 2rem}
+.dm{display:inline-block;padding:.4rem .9rem;border:1px dashed var(--gold);border-radius:99px;font-size:.82rem;color:var(--gold);margin-bottom:1.5rem}
+#f{padding:1.6rem}
+.st1{padding:1.2rem 0;border-top:1px solid var(--bd);transition:opacity .3s}.st1:first-of-type{border:0}
+.st1[inert]{opacity:.35}
+.st1>h3{font:700 1rem Manrope;margin-bottom:.9rem}.st1>h3 i{font:500 1.2rem 'Noto Serif Display',serif;color:var(--gold);margin-right:.6rem}
+.og{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.7rem}
+.op{padding:1rem;text-align:left;cursor:pointer;color:var(--tx);font:inherit;display:flex;flex-direction:column;gap:.2rem}
+.op span{font-size:.85rem;color:var(--mu)}.op[aria-checked=true]{border-color:var(--gold);background:rgba(212,175,55,.14)}
+input,textarea{width:100%;background:rgba(255,255,255,.06);border:1px solid var(--bd);border-radius:12px;color:var(--tx);padding:.8rem 1rem;font:inherit;color-scheme:dark}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}.fg .f{grid-column:span 2}
+label{font-size:.82rem;color:var(--mu);display:block;margin-bottom:.3rem}
+#dt{max-width:260px}
+.ts{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:.5rem;margin-top:.9rem}
+.sl{padding:.6rem 0;border-radius:10px;border:1px solid var(--bd);background:none;color:var(--tx);font:500 .9rem Manrope;cursor:pointer}
+.sl.on{background:var(--gold);color:#0B0B0D;border-color:var(--gold)}.sl:disabled{opacity:.3;text-decoration:line-through;cursor:not-allowed}
+#er{color:#ff8a7a;min-height:1.5rem;margin:.8rem 0 .4rem;font-size:.92rem}
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:3rem}.ct>div{padding:1.8rem}
+.ct h3{margin-bottom:1rem}.ct li{list-style:none;display:flex;gap:.7rem;align-items:flex-start;padding:.4rem 0}
+.hl li{justify-content:space-between}.hl .td{color:var(--gold);font-weight:700}
+.mp{min-height:200px;margin-top:1rem;border-radius:14px;border:1px dashed var(--bd);display:grid;place-items:center;text-align:center;padding:1rem;color:var(--mu);background:repeating-linear-gradient(45deg,transparent 0 14px,rgba(212,175,55,.05) 14px 15px)}
+footer{border-top:1px solid var(--bd);padding:2rem 0 2.5rem;color:var(--mu);font-size:.88rem}
+footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem}
+.md{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:1rem}
+.md>div{max-width:420px;width:100%;padding:2rem;background:#141417;display:flex;flex-direction:column;gap:1rem}
+.mb{display:none;position:fixed;left:0;right:0;bottom:0;z-index:30;grid-template-columns:repeat(4,1fr);padding:.5rem .5rem calc(.5rem + env(safe-area-inset-bottom));background:rgba(11,11,13,.94);backdrop-filter:blur(14px);border-top:1px solid var(--bd)}
+.mb a,.mb button{display:flex;flex-direction:column;align-items:center;gap:.15rem;font:700 .7rem Manrope;color:var(--tx);text-decoration:none;background:none;border:0;padding:.4rem;cursor:pointer}
+.mb svg{width:1.35rem;height:1.35rem;color:var(--gold)}
+@media(max-width:820px){nav,.hb .btn{display:none}.mb{display:grid}body{padding-bottom:72px}section{padding:4.5rem 0}.rv,.ct{grid-template-columns:1fr}#hero{align-items:flex-end}}
+@media(max-width:520px){.fg{grid-template-columns:1fr}.fg .f{grid-column:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tl{transition:none}}
+</style>
+<link rel="canonical" href="https://solvito.gr/ready/barbershop/">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="iph" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.900.7 2.800a2 2 0 0 1-.5 2.100L8.100 9.900a16 16 0 0 0 6 6l1.300-1.300a2 2 0 0 1 2.100-.5c.9.3 1.800.6 2.800.7a2 2 0 0 1 1.700 2z"/></symbol>
+<symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+<symbol id="sms" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+<symbol id="wa" viewBox="0 0 24 24"><path d="M21 11.500a8.400 8.400 0 0 1-.9 3.800 8.500 8.500 0 0 1-7.600 4.700 8.400 8.400 0 0 1-3.800-.9L3 21l1.900-5.700a8.400 8.400 0 0 1-.9-3.800 8.500 8.500 0 0 1 4.700-7.600 8.400 8.400 0 0 1 3.800-.9h.5a8.500 8.500 0 0 1 8 8z"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="ml" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+<symbol id="s" viewBox="0 0 24 24"><path d="m12 2 3.100 6.300 6.900 1-5 4.900 1.200 6.900L12 17.800 5.800 21.100 7 14.200 2 9.300l6.900-1z"/></symbol>
+</defs></svg>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<header><div class="w hb">
+<a href="#top" class="logo">[ΟΝΟΜΑ ΚΟΥΡΕΙΟΥ]</a>
+<nav aria-label="Κύρια πλοήγηση"><a href="#prices" data-e="Prices">Τιμές</a><a href="#reviews" data-e="Reviews">Κριτικές</a><a href="#book" data-e="Book">Ραντεβού</a><a href="#contact" data-e="Contact">Επαφή</a></nav>
+<div class="hr2"><div class="lg" role="group" aria-label="Γλώσσα"><button data-l="el" class="on">EL</button><button data-l="en">EN</button></div><a href="#book" class="btn b1" data-e="Book now">Κλείστε ραντεβού</a></div>
+</div></header>
+
+<main id="top">
+<section id="hero"><div class="w"><div class="tx">
+<h1 class="hi" data-e="The craft of the cut, since [YEAR]">Η τέχνη του κουρέματος, από το [ΕΤΟΣ]</h1>
+<p class="hi" data-e="Scissors, razor and time for everyone. At [BARBERSHOP NAME] every cut is unhurried and precise.">Ψαλίδι, ξυράφι και χρόνος για τον καθένα. Στο [ΟΝΟΜΑ ΚΟΥΡΕΙΟΥ] κάθε κούρεμα γίνεται χωρίς βιασύνη και με προσοχή στη λεπτομέρεια.</p>
+<div class="cta hi"><a href="#book" class="btn b1" data-e="Book an appointment">Κλείστε ραντεβού</a><a href="#prices" class="btn b2" data-e="Prices">Τιμές</a></div>
+<div class="gc bdg hi"><span class="stars" style="margin:0"><svg class="i st"><use href="#s"/></svg><svg class="i st"><use href="#s"/></svg><svg class="i st"><use href="#s"/></svg><svg class="i st"><use href="#s"/></svg><svg class="i st"><use href="#s"/></svg></span><span data-e="4.9/5 on Google · [XXX] reviews"><b>4,9/5</b> στο Google · [ΧΧΧ] κριτικές</span></div>
+</div></div></section>
+
+<section id="about"><div class="w ph">
+<h2 data-e="We don’t rush. That’s why the result shows.">Δεν βιαζόμαστε. Γι’ αυτό το αποτέλεσμα φαίνεται.</h2>
+<p data-e="Every visit starts with a conversation about what suits you, continues with steady, clean hands, and ends with a detail you won’t notice at once, but will feel all week.">Κάθε επίσκεψη ξεκινά με μια κουβέντα για το τι σας ταιριάζει, συνεχίζεται με καθαρά, σταθερά χέρια και τελειώνει με μια λεπτομέρεια που δεν θα προσέξετε αμέσως, αλλά θα νιώθετε όλη την εβδομάδα.</p>
+</div></section>
+
+<section id="prices"><div class="w">
+<h2 data-e="Services and prices">Υπηρεσίες και τιμές</h2>
+<div class="sg" id="sg"></div>
+</div></section>
+
+<section id="reviews"><div class="w">
+<h2 data-e="What our clients say">Τι λένε οι πελάτες μας</h2>
+<div class="rv">
+<div class="gc"><div class="big">4,9</div><div class="stars"><svg class="i st"><use href="#s"/></svg><svg class="i st"><use href="#s"/></svg><svg class="i st"><use href="#s"/></svg><svg class="i st"><use href="#s"/></svg><svg class="i st"><use href="#s"/></svg></div><p class="mu" data-e="[XXX] reviews on Google">[ΧΧΧ] κριτικές στο Google</p></div>
+<div class="gc"><blockquote data-e="“The most careful barber I’ve ever tried. No rush, and the result lasts for weeks.”">«Ο πιο προσεγμένος κουρέας που έχω δοκιμάσει. Χωρίς βιασύνη, και το αποτέλεσμα κρατάει εβδομάδες.»</blockquote>
+<p class="mu" style="margin:1rem 0 1.5rem" data-e="[Client name] · sample review, replace with a real one">[Όνομα πελάτη] · δείγμα κριτικής, αντικαταστήστε με πραγματική</p>
+<a class="btn b2" target="_blank" rel="noopener" href="https://www.google.com/search?q=%5B%CE%9F%CE%9D%CE%9F%CE%9C%CE%91+%CE%9A%CE%9F%CE%A5%CE%A1%CE%95%CE%99%CE%9F%CE%A5%5D+%CE%BA%CF%81%CE%B9%CF%84%CE%B9%CE%BA%CE%AD%CF%82" data-e="See all reviews">Δείτε όλες τις κριτικές</a></div>
+</div></div></section>
+
+<section id="book"><div class="w bk">
+<h2 data-e="Book an appointment">Κλείστε ραντεβού</h2>
+<p class="mu" data-e="Four quick steps. Closed on Sundays.">Τέσσερα γρήγορα βήματα. Κλειστά τις Κυριακές.</p>
+<span class="dm" data-e="Demo: this form does not send a real booking.">Δείγμα: η φόρμα δεν στέλνει πραγματικό ραντεβού.</span>
+<form id="f" class="gc" novalidate>
+<div class="st1"><h3><i>1</i><span data-e="Service">Υπηρεσία</span></h3><div class="og" id="so" role="radiogroup"></div></div>
+<div class="st1" id="st2"><h3><i>2</i><span data-e="Date">Ημερομηνία</span></h3><input type="date" id="dt" aria-label="Date"></div>
+<div class="st1" id="st3"><h3><i>3</i><span data-e="Time">Ώρα</span></h3><div class="ts" id="ts"></div></div>
+<div class="st1" id="st4"><h3><i>4</i><span data-e="Your details">Τα στοιχεία σας</span></h3>
+<div class="fg"><div><label for="nm" data-e="Name">Όνομα</label><input id="nm" autocomplete="name"></div><div><label for="ph" data-e="Phone">Τηλέφωνο</label><input id="ph" type="tel" autocomplete="tel"></div>
+<div class="f"><label for="em" data-e="Email (optional)">Email (προαιρετικό)</label><input id="em" type="email" autocomplete="email"></div>
+<div class="f"><label for="nt" data-e="Notes (optional)">Σημειώσεις (προαιρετικό)</label><textarea id="nt" rows="3"></textarea></div></div></div>
+<p id="er" role="alert"></p>
+<button class="btn b1" type="submit" data-e="Confirm booking">Επιβεβαίωση ραντεβού</button>
+</form></div></section>
+
+<section id="contact"><div class="w">
+<h2 data-e="Visit us">Επισκεφθείτε μας</h2>
+<div class="ct">
+<div class="gc"><h3 data-e="Hours">Ωράριο</h3><ul class="hl"><li><span data-e="Mon–Fri">Δευ–Παρ</span><span>10:00–21:00</span></li><li><span data-e="Saturday">Σάββατο</span><span>10:00–16:00</span></li><li><span data-e="Sunday">Κυριακή</span><span data-e="Closed">Κλειστά</span></li></ul>
+<div class="mp"><div><svg class="i" style="width:2rem;height:2rem;color:var(--gold)"><use href="#pin"/></svg><p data-e="Map placeholder">Εδώ μπαίνει ο χάρτης</p><a class="mu" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%5B%CE%94%CE%99%CE%95%CE%A5%CE%98%CE%A5%CE%9D%CE%A3%CE%97%5D" data-e="Open in Google Maps">Άνοιγμα στους Χάρτες Google</a></div></div></div>
+<div class="gc"><h3 data-e="Contact">Επικοινωνία</h3><ul>
+<li><svg class="i"><use href="#pin"/></svg><span>[ΔΙΕΥΘΥΝΣΗ], [ΠΕΡΙΟΧΗ / ΠΟΛΗ]</span></li>
+<li><svg class="i"><use href="#iph"/></svg><a href="tel:+30XXXXXXXXXX" data-e="Landline: [LANDLINE]">Σταθερό: [ΣΤΑΘΕΡΟ ΤΗΛΕΦΩΝΟ]</a></li>
+<li><svg class="i"><use href="#iph"/></svg><a href="tel:+30XXXXXXXXXX" data-e="Mobile: [MOBILE]">Κινητό: [ΚΙΝΗΤΟ ΤΗΛΕΦΩΝΟ]</a></li>
+<li><svg class="i"><use href="#ml"/></svg><a href="mailto:info@example.gr">[EMAIL]</a></li></ul>
+<div class="cta" style="margin-top:1.4rem"><a class="btn b1" href="#book" data-e="Book">Ραντεβού</a><a class="btn b2" href="https://wa.me/30XXXXXXXXXX" target="_blank" rel="noopener">WhatsApp</a></div></div>
+</div></div></section>
+</main>
+
+<footer><div class="w"><span>© <span id="yr"></span> [ΟΝΟΜΑ ΚΟΥΡΕΙΟΥ]</span><span>Provided by Solvito</span></div></footer>
+
+<div class="mb"><a href="#book"><svg class="i"><use href="#cal"/></svg><span data-e="Book">Ραντεβού</span></a><button id="callb"><svg class="i"><use href="#iph"/></svg><span data-e="Call">Κλήση</span></button><a href="sms:+30XXXXXXXXXX"><svg class="i"><use href="#sms"/></svg>SMS</a><a href="https://wa.me/30XXXXXXXXXX" target="_blank" rel="noopener"><svg class="i"><use href="#wa"/></svg>WhatsApp</a></div>
+
+<div class="md" id="mc" hidden role="dialog" aria-modal="true" aria-labelledby="mct"><div class="gc"><h3 id="mct" data-e="Which number?">Ποιο τηλέφωνο;</h3>
+<a class="btn b1" href="tel:+30XXXXXXXXXX" data-e="Mobile: [MOBILE]">Κινητό: [ΚΙΝΗΤΟ ΤΗΛΕΦΩΝΟ]</a><a class="btn b2" href="tel:+30XXXXXXXXXX" data-e="Landline: [LANDLINE]">Σταθερό: [ΣΤΑΘΕΡΟ ΤΗΛΕΦΩΝΟ]</a><button class="btn b2" data-x data-e="Close">Κλείσιμο</button></div></div>
+<div class="md" id="mo" hidden role="dialog" aria-modal="true" aria-labelledby="mot"><div class="gc"><h3 id="mot" data-e="Your appointment is booked">Το ραντεβού σας κλείστηκε</h3><p id="mos" class="mu"></p><p class="mu" style="font-size:.85rem" data-e="Demo only: no real booking was saved.">Μόνο δείγμα: δεν αποθηκεύτηκε πραγματικό ραντεβού.</p><button class="btn b1" data-x data-e="Done">Εντάξει</button></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],pad=n=>String(n).padStart(2,'0');
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let L='el';const t=(g,e)=>L==='en'?e:g;
+const S=[['Κούρεμα','Haircut',15,30,'Ψαλίδι ή μηχανή, πλύσιμο και styling στο τέλος.','Scissors or clippers, wash and styling to finish.'],
+['Περιποίηση γενειάδας','Beard trim',10,20,'Σχήμα, περίγραμμα και φροντίδα με λάδι γενειάδας.','Shape, outline and care with beard oil.'],
+['Ξύρισμα με ξυράφι','Hot towel razor shave',12,30,'Ζεστή πετσέτα και κλασικό ξύρισμα με ξυράφι.','A hot towel and a classic straight razor shave.'],
+['Κούρεμα και γενειάδα','Hair and beard combo',22,45,'Το πλήρες πακέτο σε μία επίσκεψη, σε καλύτερη τιμή.','The full package in one visit, at a better price.']];
+const sel={s:null,date:'',time:null};
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const HRS={1:[10,21],2:[10,21],3:[10,21],4:[10,21],5:[10,21],6:[10,16]};
+
+function tilt(){if(reduce)return;$$('.tl').forEach(c=>{c.onmousemove=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(700px) rotateY(${x*12}deg) rotateX(${-y*12}deg) translateY(-4px)`};c.onmouseleave=()=>c.style.transform=''})}
+function renderS(){
+ $('#sg').innerHTML=S.map((s,i)=>`<article class="gc tl"><h3>${t(s[0],s[1])}</h3><p>${t(s[4],s[5])}</p><div class="pr"><b>${s[2]}€</b><span>${s[3]} ${t('λεπτά','min')}</span></div><button class="btn b2" data-i="${i}">${t('Κλείστε το','Book this')}</button></article>`).join('');
+ $('#so').innerHTML=S.map((s,i)=>`<button type="button" role="radio" aria-checked="${sel.s===i}" class="gc op" data-i="${i}"><b>${t(s[0],s[1])}</b><span>${s[2]}€ · ${s[3]} ${t('λεπτά','min')}</span></button>`).join('');
+ tilt()}
+function lock(){$('#st2').inert=sel.s==null;$('#st3').inert=!sel.date;$('#st4').inert=sel.time==null}
+function pick(i,go){sel.s=i;renderS();lock();if(go){$('#book').scrollIntoView({behavior:reduce?'auto':'smooth'});setTimeout(()=>$('#dt').focus({preventScroll:true}),700)}}
+$('#sg').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i,true)};
+$('#so').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i,false)};
+
+function renderT(){const el=$('#ts');if(!sel.date){el.innerHTML='';return}
+ const d=new Date(sel.date+'T00:00'),h=HRS[d.getDay()],n=new Date();
+ if(sel.date<ymd(n)){el.innerHTML=`<p class="mu">${t('Επιλέξτε σημερινή ή μελλοντική ημερομηνία.','Pick today or a future date.')}</p>`;return}
+ if(!h){el.innerHTML=`<p class="mu">${t('Κλειστά τις Κυριακές. Επιλέξτε άλλη μέρα.','Closed on Sundays. Please pick another day.')}</p>`;return}
+ const today=sel.date===ymd(n),nm=n.getHours()*60+n.getMinutes();let o='';
+ for(let m=h[0]*60;m<h[1]*60;m+=30){const off=(today&&m<=nm+30)||((d.getDate()*7+m/30*13+d.getMonth())%6===0);
+  o+=`<button type="button" class="sl${sel.time===m?' on':''}" data-m="${m}" ${off?'disabled':''}>${pad(m/60|0)}:${pad(m%60)}</button>`}
+ el.innerHTML=o}
+$('#ts').onclick=e=>{const b=e.target.closest('.sl');if(!b)return;sel.time=+b.dataset.m;renderT();lock()};
+const dt=$('#dt'),now=new Date(),mx=new Date(now.getTime()+60*864e5);dt.min=ymd(now);dt.max=ymd(mx);
+dt.onchange=()=>{sel.date=dt.value;sel.time=null;renderT();lock()};
+
+const close=()=>$$('.md').forEach(m=>m.hidden=true),open=m=>{m.hidden=false;m.querySelector('a,button').focus()};
+$$('.md').forEach(m=>m.onclick=e=>{if(e.target===m||e.target.closest('[data-x]'))close()});
+addEventListener('keydown',e=>e.key==='Escape'&&close());
+$('#callb').onclick=()=>open($('#mc'));
+$('#f').onsubmit=e=>{e.preventDefault();const n=$('#nm').value.trim(),p=$('#ph').value.trim();let m='';
+ if(sel.s==null)m=t('Επιλέξτε υπηρεσία.','Choose a service.');
+ else if(!sel.date||sel.time==null)m=t('Επιλέξτε ημέρα και ώρα.','Choose a day and time.');
+ else if(n.length<2)m=t('Γράψτε το όνομά σας.','Enter your name.');
+ else if(!/^[+\d\s()-]{8,}$/.test(p))m=t('Γράψτε ένα έγκυρο τηλέφωνο.','Enter a valid phone number.');
+ $('#er').textContent=m;if(m)return;
+ const d=new Date(sel.date+'T00:00').toLocaleDateString(L==='en'?'en-GB':'el-GR',{weekday:'long',day:'numeric',month:'long'});
+ $('#mos').textContent=`${t(S[sel.s][0],S[sel.s][1])} · ${d} · ${pad(sel.time/60|0)}:${pad(sel.time%60)} · ${n}`;
+ open($('#mo'));e.target.reset();sel.s=null;sel.date='';sel.time=null;renderS();renderT();lock()};
+
+function setLang(l){L=l;document.documentElement.lang=l;
+ $$('[data-e]').forEach(el=>{if(el.dataset.g===undefined)el.dataset.g=el.innerHTML;el.innerHTML=l==='en'?el.dataset.e:el.dataset.g});
+ $$('.lg button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));renderS();renderT();$('#er').textContent=''}
+$$('.lg button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+$('#yr').textContent=new Date().getFullYear();
+{const w=new Date().getDay(),r=$$('.hl li')[w===0?2:w===6?1:0];r&&r.classList.add('td')}
+renderS();lock();
+
+/* ===== 3D scene ===== */
+const P={x:2.2,y:0,ry:0,ca:0,cy:0,z:10,s:1,rz:0,o:1};
+try{
+ if(!window.THREE)throw 0;
+ const cv=$('#gl'),M0=()=>innerWidth<820;let M=M0();
+ const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'});
+ R.setPixelRatio(Math.min(devicePixelRatio,M?1.25:2));R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.1;
+ const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.1,60);
+ /* studio environment for reflections */
+ const env=new THREE.Scene();env.add(new THREE.Mesh(new THREE.BoxGeometry(24,24,24),new THREE.MeshBasicMaterial({color:0x15151a,side:THREE.BackSide})));
+ [[0,9,0,12,.5,12,0xfff1d0],[-9,0,2,.5,9,7,0xd9e6ff],[9,2,-2,.5,7,11,0xffd9a0],[0,-2,9,12,4,.5,0xffffff],[0,0,-9,10,6,.5,0x6a7a9a]].forEach(a=>{const m=new THREE.Mesh(new THREE.BoxGeometry(a[3],a[4],a[5]),new THREE.MeshBasicMaterial({color:a[6]}));m.position.set(a[0],a[1],a[2]);env.add(m)});
+ sc.environment=new THREE.PMREMGenerator(R).fromScene(env,.03).texture;
+ sc.add(new THREE.AmbientLight(0xffffff,.15));
+ const k1=new THREE.DirectionalLight(0xfff0d6,1.4);k1.position.set(3,5,6);const k2=new THREE.DirectionalLight(0x9bb8ff,.8);k2.position.set(-5,2,3);
+ const gl=new THREE.PointLight(0xD4AF37,1.3,12);gl.position.set(0,2.4,1.5);sc.add(k1,k2,gl);
+ /* striped glass tube texture */
+ const c=document.createElement('canvas');c.width=c.height=256;const cx=c.getContext('2d'),im=cx.createImageData(256,256),C=[[196,30,45],[250,250,250],[28,70,160],[250,250,250]];
+ for(let y=0;y<256;y++)for(let i=0;i<256;i++){const k=C[((i+y)>>6)&3];im.data.set([k[0],k[1],k[2],255],(y*256+i)*4)}
+ cx.putImageData(im,0,0);const T=new THREE.CanvasTexture(c);T.wrapS=T.wrapT=THREE.RepeatWrapping;T.repeat.set(3,3);T.encoding=THREE.sRGBEncoding;T.anisotropy=8;
+ const chrome=new THREE.MeshStandardMaterial({color:0xe8e8ec,metalness:1,roughness:.1}),brass=new THREE.MeshStandardMaterial({color:0xD4AF37,metalness:1,roughness:.26});
+ const pole=new THREE.Group(),spin=new THREE.Group();pole.add(spin);
+ const add=(g,m,y)=>{const o=new THREE.Mesh(g,m);o.position.y=y;spin.add(o);return o};
+ const tube=add(new THREE.CylinderGeometry(.55,.55,3.2,64,1,true),new THREE.MeshPhysicalMaterial({map:T,emissive:0xffffff,emissiveMap:T,emissiveIntensity:.3,roughness:.18,clearcoat:1,clearcoatRoughness:.05,side:THREE.DoubleSide}),0);
+ add(new THREE.CylinderGeometry(.6,.6,3.2,64,1,true),new THREE.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.1,roughness:0,clearcoat:1,envMapIntensity:1.6,side:THREE.DoubleSide,depthWrite:false}),0);
+ [-1,1].forEach(d=>{add(new THREE.CylinderGeometry(.66,.7,.34,64),chrome,d*1.77);add(new THREE.TorusGeometry(.66,.045,16,64),brass,d*1.6).rotation.x=Math.PI/2});
+ add(new THREE.CylinderGeometry(.78,.88,.22,64),brass,-2.05);
+ add(new THREE.CylinderGeometry(.3,.5,.3,48),chrome,2.05);
+ add(new THREE.SphereGeometry(.5,48,32),new THREE.MeshPhysicalMaterial({color:0xfff4dc,emissive:0xffd58a,emissiveIntensity:.55,roughness:.1,clearcoat:1}),2.5);
+ sc.add(pole);
+ const size=()=>{M=M0();R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()};
+ addEventListener('resize',size);size();
+ let mx=0,my=0,tx=0,ty=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+ const clk=new THREE.Clock();
+ (function frame(){requestAnimationFrame(frame);
+  const el=clk.getElapsedTime();tx+=(mx-tx)*.06;ty+=(my-ty)*.06;const k=M?.3:1;
+  pole.position.set(P.x*k,P.y,0);pole.scale.setScalar(P.s*(M?.8:1));
+  spin.rotation.y=P.ry+(reduce?0:el*.35);pole.rotation.set(ty*.35,tx*.5,P.rz-tx*.18);
+  T.offset.y=reduce?0:-el*.12;
+  cam.position.set(Math.sin(P.ca)*P.z,P.cy,Math.cos(P.ca)*P.z);cam.lookAt(0,0,0);
+  cv.style.opacity=P.o*(M?.5:1);R.render(sc,cam)})();
+}catch(err){const g=$('#gl');if(g)g.style.display='none'}
+
+/* ===== scroll choreography ===== */
+if(window.gsap&&window.ScrollTrigger&&!reduce){
+ gsap.registerPlugin(ScrollTrigger);
+ gsap.from('.hi',{y:30,opacity:0,duration:1,stagger:.12,ease:'power3.out',delay:.1});
+ const tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:document.body,start:'top top',end:'bottom bottom',scrub:1.2}});
+ [{x:-2.3,ry:Math.PI*1.5,ca:.35,cy:.6,z:9.5,s:1,rz:.12,o:.9},
+  {x:2.6,ry:Math.PI*3,ca:-.45,cy:-.2,z:11,s:.85,rz:-.18,o:.55},
+  {x:-2.4,ry:Math.PI*4.5,ca:.2,cy:1.2,z:8.5,s:1.1,rz:.1,o:.9},
+  {x:0,ry:Math.PI*6,ca:0,cy:0,z:15,s:.7,rz:0,o:.2},
+  {x:2.4,ry:Math.PI*7.5,ca:-.3,cy:.4,z:9.5,s:1,rz:-.1,o:.8}].forEach(v=>tl.to(P,v));
+}
+</script>
+</body>
+</html>
+
