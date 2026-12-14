@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[YOUR BRAND NAME] – Ανακαινίσεις σε όλη την Ελλάδα</title>
+<meta name="description" content="Ανακαινίσεις σπιτιών, καταστημάτων και ξενοδοχείων από την ιδέα μέχρι την παράδοση.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap&subset=greek" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{stone:'#F8F7F4',ink:'#18181B',acc:'#B45309',line:'#E4E4E7'},fontFamily:{head:['Manrope','sans-serif'],sans:['Inter','sans-serif']}}}}
+</script>
+<style>
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:#F8F7F4;color:#18181B;font-family:Inter,sans-serif}
+h1,h2,h3,h4,.head{font-family:Manrope,sans-serif;letter-spacing:-.02em}
+.num{font-variant-numeric:tabular-nums;font-family:Manrope,sans-serif}
+html[lang=en] .g{display:none!important}html[lang=el] .e{display:none!important}
+.ph{background:linear-gradient(135deg,#d9d3c7,#a89f8d);position:relative;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.8rem 1.4rem;font-weight:600;font-size:.9rem;border-radius:.6rem;transition:all .2s;cursor:pointer;border:1px solid transparent}
+.btn-acc{background:#B45309;color:#fff}.btn-acc:hover{background:#92400e}
+.btn-line{border-color:#18181B;color:#18181B}.btn-line:hover{background:#18181B;color:#fff}
+.card{background:#fff;border:1px solid #E4E4E7;border-radius:1rem}
+.before img{filter:grayscale(1) brightness(.7) contrast(.8)}
+.before .ph::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(0,0,0,.14) 0 6px,transparent 6px 14px)}
+.ph img{transition:filter .5s}
+.seg{display:inline-flex;background:#F0EEE9;border-radius:999px;padding:3px}
+.seg button{padding:.35rem .9rem;border-radius:999px;font-size:.8rem;font-weight:600;transition:all .2s}
+.seg button.on{background:#18181B;color:#fff}
+.faq-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s}.faq-b>div{overflow:hidden}
+.faq.open .faq-b{grid-template-rows:1fr}.faq.open .chev{transform:rotate(180deg)}.chev{transition:transform .3s}
+input,textarea{width:100%;background:#fff;border:1px solid #E4E4E7;border-radius:.6rem;padding:.75rem .9rem;font-size:.9rem;outline:none;transition:border .2s}
+input:focus,textarea:focus{border-color:#B45309}
+.err{border-color:#dc2626!important}
+.pill input{position:absolute;opacity:0;width:0}
+.pill span{display:block;border:1px solid #E4E4E7;background:#fff;border-radius:999px;padding:.5rem 1rem;font-size:.85rem;cursor:pointer;transition:all .2s}
+.pill input:checked+span{background:#18181B;color:#fff;border-color:#18181B}
+.pill input:focus-visible+span{outline:2px solid #B45309;outline-offset:2px}
+.track::-webkit-scrollbar{display:none}.track{scrollbar-width:none}
+.masonry{columns:2;column-gap:14px}@media(min-width:768px){.masonry{columns:3}}@media(min-width:1024px){.masonry{columns:4}}
+.masonry button{display:block;width:100%;margin-bottom:14px;break-inside:avoid;border-radius:.8rem;overflow:hidden}
+.masonry button:hover img{transform:scale(1.04)}.masonry img{transition:transform .5s}
+.toast{transform:translateY(140%);transition:transform .4s}.toast.show{transform:none}
+.drawer{transform:translateX(100%);transition:transform .35s}.drawer.open{transform:none}
+:focus-visible{outline:2px solid #B45309;outline-offset:2px}
+body{padding-bottom:64px}@media(min-width:1024px){body{padding-bottom:0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- 1. TOP BAR + HEADER -->
+<div class="bg-ink text-white/80 text-xs">
+  <div class="max-w-7xl mx-auto px-5 min-h-[36px] py-1.5 flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
+    <div class="flex flex-wrap gap-x-5 gap-y-1">
+      <span class="flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i><span class="g">Οδός Παραδείγματος 12, Αθήνα</span><span class="e">12 Example St, Athens</span></span>
+      <span class="flex items-center gap-1.5"><i data-lucide="clock" class="w-3.5 h-3.5"></i><span class="g">Δευ–Σαβ 07:00–21:00</span><span class="e">Mon–Sat 07:00–21:00</span></span>
+      <a href="tel:+3069XXXXXXXX" class="hidden md:flex items-center gap-1.5 hover:text-white"><i data-lucide="smartphone" class="w-3.5 h-3.5"></i>69X XXX XXXX</a>
+      <a href="tel:+3021XXXXXXXX" class="hidden md:flex items-center gap-1.5 hover:text-white"><i data-lucide="phone" class="w-3.5 h-3.5"></i>21X XXXX XXXX</a>
+    </div>
+    <div class="seg !bg-white/10" role="group" aria-label="Language"><button id="bGR" class="on !bg-white !text-ink">GR</button><button id="bEN" class="text-white">EN</button></div>
+  </div>
+</div>
+<header class="sticky top-0 z-40 bg-stone/95 backdrop-blur border-b border-line">
+  <div class="max-w-7xl mx-auto px-5 h-16 flex items-center justify-between gap-4">
+    <a href="#top" class="flex items-center gap-2 head font-extrabold text-lg"><span class="w-8 h-8 bg-acc text-white rounded-md flex items-center justify-center"><i data-lucide="hammer" class="w-4 h-4"></i></span>[YOUR BRAND NAME]</a>
+    <nav class="hidden lg:flex gap-6 text-sm font-medium">
+      <a href="#erga" class="hover:text-acc"><span class="num text-acc mr-1">01</span><span class="g">Έργα</span><span class="e">Projects</span></a>
+      <a href="#process" class="hover:text-acc"><span class="num text-acc mr-1">02</span><span class="g">Πώς δουλεύουμε</span><span class="e">How we work</span></a>
+      <a href="#reviews" class="hover:text-acc"><span class="num text-acc mr-1">03</span><span class="g">Κριτικές</span><span class="e">Reviews</span></a>
+      <a href="#faq" class="hover:text-acc"><span class="num text-acc mr-1">04</span><span class="g">Ερωτήσεις</span><span class="e">FAQ</span></a>
+      <a href="#contact" class="hover:text-acc"><span class="num text-acc mr-1">05</span><span class="g">Επικοινωνία</span><span class="e">Contact</span></a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a href="tel:+3069XXXXXXXX" class="hidden xl:flex items-center gap-2 text-sm font-semibold num"><i data-lucide="phone" class="w-4 h-4 text-acc"></i>69X XXX XXXX</a>
+      <a href="#contact" class="btn btn-acc !py-2.5 hidden sm:inline-flex"><span class="g">Ζητήστε προσφορά</span><span class="e">Request a quote</span></a>
+      <button id="burger" class="lg:hidden p-2" aria-label="Menu"><i data-lucide="menu" class="w-6 h-6"></i></button>
+    </div>
+  </div>
+  <nav id="mnav" class="hidden lg:hidden flex-col gap-4 px-5 py-4 border-t border-line bg-stone text-sm font-medium">
+    <a href="#erga"><span class="g">01 Έργα</span><span class="e">01 Projects</span></a><a href="#process"><span class="g">02 Πώς δουλεύουμε</span><span class="e">02 How we work</span></a><a href="#reviews"><span class="g">03 Κριτικές</span><span class="e">03 Reviews</span></a><a href="#faq"><span class="g">04 Ερωτήσεις</span><span class="e">04 FAQ</span></a><a href="#contact"><span class="g">05 Επικοινωνία</span><span class="e">05 Contact</span></a>
+  </nav>
+</header>
+
+<!-- mobile sticky bar -->
+<div class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-line grid grid-cols-2 gap-2 p-2">
+  <a href="tel:+3069XXXXXXXX" class="btn btn-line"><i data-lucide="phone" class="w-4 h-4"></i><span class="g">Κλήση</span><span class="e">Call</span></a>
+  <a href="#contact" class="btn btn-acc"><span class="g">Ζητήστε προσφορά</span><span class="e">Request a quote</span></a>
+</div>
+
+<main id="top">
+<!-- 2. HERO -->
+<section class="max-w-7xl mx-auto px-5 pt-14 pb-20 grid lg:grid-cols-12 gap-10 items-center">
+  <div class="lg:col-span-7">
+    <h1 class="text-4xl md:text-6xl font-extrabold leading-[1.05]"><span class="g">Ανακαινίσεις σπιτιών, καταστημάτων και ξενοδοχείων σε όλη την Ελλάδα</span><span class="e">Renovations for homes, shops and hotels across Greece</span></h1>
+    <p class="mt-6 text-lg text-ink/70 max-w-xl leading-relaxed"><span class="g">Από την πρώτη ιδέα μέχρι την παράδοση των κλειδιών, με σταθερή τιμή και έναν υπεύθυνο για όλο το έργο.</span><span class="e">From first idea to handing over the keys, with a fixed price and one person responsible for the whole project.</span></p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href="#contact" class="btn btn-acc"><span class="g">Ζητήστε προσφορά</span><span class="e">Request a quote</span></a>
+      <a href="tel:+3069XXXXXXXX" class="btn btn-line num"><i data-lucide="phone" class="w-4 h-4"></i>69X XXX XXXX</a>
+    </div>
+    <p class="mt-6 text-sm text-ink/60 flex items-center gap-2"><i data-lucide="map" class="w-4 h-4 text-acc"></i><span class="g">Αναλαμβάνουμε έργα σε όλη την Ελλάδα, νησιά και ηπειρωτική χώρα.</span><span class="e">We take on projects across Greece, islands and mainland.</span></p>
+  </div>
+  <div class="lg:col-span-5 relative">
+    <div class="ph rounded-[2rem] aspect-[4/5] border border-line"><img data-k="hero" alt=""></div>
+    <div class="absolute left-4 bottom-4 bg-white/95 rounded-full px-4 py-2 text-sm font-medium flex items-center gap-2 shadow"><i data-lucide="map-pin" class="w-4 h-4 text-acc"></i><span class="g">Ανακαίνιση βίλας, Μύκονος</span><span class="e">Villa renovation, Mykonos</span></div>
+  </div>
+</section>
+
+<!-- 3. PROJECTS -->
+<section id="erga" class="py-20 border-t border-line">
+  <div class="max-w-7xl mx-auto px-5">
+    <h2 class="text-3xl md:text-5xl font-extrabold"><span class="num text-acc mr-3">01</span><span class="g">Έργα</span><span class="e">Projects</span></h2>
+    <p class="mt-3 text-ink/70 max-w-xl"><span class="g">Δείτε πώς ήταν ο χώρος και πώς παραδόθηκε. Πατήστε Πριν ή Μετά σε κάθε έργο.</span><span class="e">See how each space was and how we handed it over. Tap Before or After on any project.</span></p>
+    <div id="projects" class="mt-10 grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </div>
+</section>
+
+<!-- 4. GALLERY -->
+<section id="gallery" class="py-20 bg-white border-y border-line">
+  <div class="max-w-7xl mx-auto px-5">
+    <h2 class="text-3xl md:text-4xl font-extrabold"><span class="g">Κι άλλα έργα</span><span class="e">More projects</span></h2>
+    <p class="mt-3 text-ink/70"><span class="g">Λεπτομέρειες από την κατασκευή. Πατήστε σε μια φωτογραφία για μεγέθυνση.</span><span class="e">Details of the craftsmanship. Tap a photo to enlarge.</span></p>
+    <div id="masonry" class="masonry mt-10"></div>
+  </div>
+</section>
+
+<!-- 5. PROCESS -->
+<section id="process" class="py-20">
+  <div class="max-w-7xl mx-auto px-5 grid lg:grid-cols-12 gap-12">
+    <div class="lg:col-span-5">
+      <h2 class="text-3xl md:text-5xl font-extrabold"><span class="num text-acc mr-3">02</span><span class="g">Πώς δουλεύουμε</span><span class="e">How we work</span></h2>
+      <p class="mt-5 text-ink/75 leading-relaxed"><span class="g">Κάθε έργο ξεκινά με επίσκεψη στον χώρο. Η προσφορά είναι αναλυτική, με τιμές ανά εργασία. Επιλέγουμε υλικά που αντέχουν και τα συζητάμε μαζί σας πριν παραγγελθούν. Η πληρωμή γίνεται με μετρητά ή τραπεζική μεταφορά.</span><span class="e">Every project starts with a visit to the site. Quotes are itemised, with a price for each task. We choose materials that last and agree them with you before ordering. Payment is by cash or bank transfer.</span></p>
+      <a href="#contact" class="btn btn-acc mt-7"><span class="g">Ζητήστε προσφορά</span><span class="e">Request a quote</span></a>
+      <blockquote class="mt-10 bg-ink text-white rounded-2xl p-7">
+        <i data-lucide="quote" class="w-6 h-6 text-acc"></i>
+        <p class="head text-xl font-semibold leading-snug mt-3"><span class="g">«Η τιμή που συμφωνούμε είναι η τιμή που πληρώνετε. Χωρίς εκπλήξεις στην πορεία και χωρίς κρυφά έξτρα.»</span><span class="e">“The price we agree is the price you pay. No surprises along the way and no hidden extras.”</span></p>
+        <footer class="mt-4 text-sm text-white/60"><span class="g">[Όνομα Ιδρυτή], ιδρυτής</span><span class="e">[Founder Name], founder</span></footer>
+      </blockquote>
+    </div>
+    <ol id="steps" class="lg:col-span-7 grid sm:grid-cols-2 gap-4 content-start"></ol>
+  </div>
+</section>
+
+<!-- 6. REVIEWS -->
+<section id="reviews" class="py-20 bg-white border-y border-line">
+  <div class="max-w-7xl mx-auto px-5">
+    <div class="flex items-end justify-between gap-4">
+      <h2 class="text-3xl md:text-5xl font-extrabold"><span class="num text-acc mr-3">03</span><span class="g">Κριτικές</span><span class="e">Reviews</span></h2>
+      <div class="flex gap-2">
+        <button id="rPrev" class="w-11 h-11 rounded-full border border-line flex items-center justify-center hover:bg-ink hover:text-white transition" aria-label="Previous"><i data-lucide="arrow-left" class="w-4 h-4"></i></button>
+        <button id="rNext" class="w-11 h-11 rounded-full border border-line flex items-center justify-center hover:bg-ink hover:text-white transition" aria-label="Next"><i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+      </div>
+    </div>
+    <div id="rev" class="track mt-10 flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth"></div>
+  </div>
+</section>
+
+<!-- 7. VIDEOS -->
+<section id="videos" class="py-20">
+  <div class="max-w-7xl mx-auto px-5">
+    <h2 class="text-3xl md:text-4xl font-extrabold"><span class="g">Σε βίντεο</span><span class="e">On video</span></h2>
+    <div id="vids" class="track mt-10 flex gap-5 overflow-x-auto snap-x pb-2"></div>
+  </div>
+</section>
+
+<!-- 8. FAQ -->
+<section id="faq" class="py-20 bg-white border-y border-line">
+  <div class="max-w-3xl mx-auto px-5">
+    <h2 class="text-3xl md:text-5xl font-extrabold"><span class="num text-acc mr-3">04</span><span class="g">Ερωτήσεις</span><span class="e">Questions</span></h2>
+    <div id="faqs" class="mt-10 border-t border-line"></div>
+  </div>
+</section>
+
+<!-- 9. GUIDES -->
+<section id="guides" class="py-20">
+  <div class="max-w-7xl mx-auto px-5">
+    <h2 class="text-3xl md:text-4xl font-extrabold"><span class="g">Οδηγοί πριν την ανακαίνιση</span><span class="e">Guides before you renovate</span></h2>
+    <div id="arts" class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+  </div>
+</section>
+
+<!-- 10. CONTACT -->
+<section id="contact" class="py-20 bg-white border-t border-line">
+  <div class="max-w-7xl mx-auto px-5">
+    <h2 class="text-3xl md:text-5xl font-extrabold"><span class="num text-acc mr-3">05</span><span class="g">Επικοινωνία</span><span class="e">Contact</span></h2>
+    <div class="mt-10 grid lg:grid-cols-12 gap-10">
+      <form id="form" novalidate class="lg:col-span-7 card p-6 md:p-8 grid gap-5">
+        <label class="text-sm font-semibold"><span class="g">Περιγραφή έργου</span><span class="e">Project description</span>
+          <textarea id="fDesc" rows="4" class="mt-1.5 font-normal" data-ph-el="Τι θέλετε να ανακαινίσετε;" data-ph-en="What would you like to renovate?"></textarea><small class="err-t text-red-600 hidden font-normal"></small></label>
+        <fieldset><legend class="text-sm font-semibold mb-2"><span class="g">Είδος ακινήτου</span><span class="e">Property type</span></legend>
+          <div class="flex flex-wrap gap-2" id="types"></div></fieldset>
+        <div class="grid sm:grid-cols-3 gap-4">
+          <label class="text-sm font-semibold"><span class="g">Περιοχή</span><span class="e">Area</span><input id="fArea" class="mt-1.5 font-normal" autocomplete="address-level2"><small class="err-t text-red-600 hidden font-normal"></small></label>
+          <label class="text-sm font-semibold"><span class="g">Ονοματεπώνυμο</span><span class="e">Full name</span><input id="fName" class="mt-1.5 font-normal" autocomplete="name"><small class="err-t text-red-600 hidden font-normal"></small></label>
+          <label class="text-sm font-semibold"><span class="g">Τηλέφωνο</span><span class="e">Phone</span><input id="fPhone" type="tel" class="mt-1.5 font-normal" autocomplete="tel"><small class="err-t text-red-600 hidden font-normal"></small></label>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <button type="submit" class="btn btn-acc"><i data-lucide="send" class="w-4 h-4"></i><span class="g">Αποστολή</span><span class="e">Send</span></button>
+          <a id="viber" href="#" class="btn btn-line"><i data-lucide="message-circle" class="w-4 h-4"></i><span class="g">Στείλτε μήνυμα στο Viber</span><span class="e">Message us on Viber</span></a>
+        </div>
+        <p id="ok" class="hidden bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-lg p-4 text-sm flex gap-2"><i data-lucide="check-circle" class="w-5 h-5 shrink-0"></i><span><span class="g">Ευχαριστούμε! Λάβαμε το αίτημά σας και θα σας καλέσουμε σύντομα.</span><span class="e">Thank you! We have your request and will call you shortly.</span></span></p>
+      </form>
+      <div id="cc" class="lg:col-span-5 grid gap-4 content-start"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="bg-ink text-white/70 text-sm">
+  <div class="max-w-7xl mx-auto px-5 py-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+    <div><div class="head font-extrabold text-white text-lg">[YOUR BRAND NAME]</div><p class="mt-3 leading-relaxed"><span class="g">Ανακαινίσεις σπιτιών, καταστημάτων και ξενοδοχείων σε όλη την Ελλάδα.</span><span class="e">Renovations for homes, shops and hotels across Greece.</span></p></div>
+    <div><h4 class="text-white font-semibold mb-3"><span class="g">Επικοινωνία</span><span class="e">Contact</span></h4><ul class="space-y-2"><li><a class="hover:text-white num" href="tel:+3069XXXXXXXX">69X XXX XXXX</a></li><li><a class="hover:text-white num" href="tel:+3021XXXXXXXX">21X XXXX XXXX</a></li><li><a class="hover:text-white" href="mailto:info@yourbrand.gr">info@yourbrand.gr</a></li></ul></div>
+    <div><h4 class="text-white font-semibold mb-3"><span class="g">Οδηγοί</span><span class="e">Guides</span></h4><ul id="fg" class="space-y-2"></ul></div>
+    <div><h4 class="text-white font-semibold mb-3"><span class="g">Ενότητες</span><span class="e">Sections</span></h4><ul class="space-y-2"><li><a class="hover:text-white" href="#erga"><span class="g">Έργα</span><span class="e">Projects</span></a></li><li><a class="hover:text-white" href="#process"><span class="g">Πώς δουλεύουμε</span><span class="e">How we work</span></a></li><li><a class="hover:text-white" href="#faq"><span class="g">Ερωτήσεις</span><span class="e">FAQ</span></a></li></ul></div>
+  </div>
+  <div class="border-t border-white/10 py-6 px-5 text-center text-xs"><span class="g">© <b class="yr"></b> [YOUR BRAND NAME]. Με επιφύλαξη παντός δικαιώματος. ΑΦΜ: XXXXXXXXX</span><span class="e">© <b class="yr"></b> [YOUR BRAND NAME]. All rights reserved. VAT no.: XXXXXXXXX</span></div>
+</footer>
+
+<!-- Lightbox -->
+<div id="lb" class="fixed inset-0 z-50 hidden bg-black/90 items-center justify-center p-4" role="dialog" aria-modal="true">
+  <button id="lbX" class="absolute top-4 right-4 w-11 h-11 rounded-full bg-white/15 text-white flex items-center justify-center" aria-label="Close"><i data-lucide="x" class="w-5 h-5"></i></button>
+  <button id="lbP" class="absolute left-3 md:left-6 w-11 h-11 rounded-full bg-white/15 text-white flex items-center justify-center" aria-label="Previous"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+  <button id="lbN" class="absolute right-3 md:right-6 w-11 h-11 rounded-full bg-white/15 text-white flex items-center justify-center" aria-label="Next"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+  <figure class="max-w-5xl w-full"><div class="ph rounded-xl max-h-[78vh] aspect-[3/2]"><img id="lbI" alt="" class="!object-contain"></div><figcaption id="lbC" class="text-white/90 text-center mt-4 text-sm"></figcaption></figure>
+</div>
+<!-- Video modal -->
+<div id="vm" class="fixed inset-0 z-50 hidden bg-black/85 items-center justify-center p-4" role="dialog" aria-modal="true">
+  <div class="bg-white rounded-2xl max-w-3xl w-full overflow-hidden relative">
+    <button id="vX" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-white flex items-center justify-center" aria-label="Close"><i data-lucide="x" class="w-4 h-4"></i></button>
+    <div id="vBox" class="aspect-video bg-ink"></div>
+    <div class="p-5"><h3 id="vT" class="text-xl font-bold"></h3></div>
+  </div>
+</div>
+<!-- Article drawer -->
+<div id="dBg" class="fixed inset-0 z-50 hidden bg-black/50"></div>
+<aside id="drawer" class="drawer fixed top-0 right-0 bottom-0 z-[51] w-full max-w-xl bg-white overflow-y-auto" aria-label="Article">
+  <button id="dX" class="absolute top-4 right-4 w-10 h-10 rounded-full border border-line flex items-center justify-center bg-white" aria-label="Close"><i data-lucide="x" class="w-4 h-4"></i></button>
+  <div id="dBody" class="p-7 pt-16"></div>
+</aside>
+<div id="toast" class="toast fixed bottom-20 lg:bottom-6 right-4 z-[60] bg-ink text-white px-5 py-3.5 rounded-xl text-sm shadow-xl max-w-xs"></div>
+
+<script>
+/* ---- Bilingual helper: every string is rendered as Greek + English spans ---- */
+const b=(g,e)=>`<span class="g">${g}</span><span class="e">${e}</span>`;
+let L='el';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* ---- Images: replace with your own project photos ---- */
+const U=id=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=1200&q=75`;
+const P={bath:U('photo-1584622650111-993a426fbf0a'),kit:U('photo-1556911220-bff31c812dba'),home:U('photo-1600585154340-be6161a56a0c'),int:U('photo-1600607687939-ce8a6c25118c'),pool:U('photo-1576013551627-0cc20b96c2a7'),stone:U('photo-1600566753190-17f0baa2a6c3'),hero:U('photo-1600585154340-be6161a56a0c')};
+const img=(k,alt='')=>`<img src="${P[k]||k}" alt="${alt}" loading="lazy" onerror="this.style.display='none'">`;
+$$('img[data-k]').forEach(i=>{i.src=P[i.dataset.k];i.onerror=()=>i.style.display='none'});
+
+/* ---- Projects with Before / After ---- */
+const PROJ=[
+ ['Ανακαίνιση μπάνιου','Bathroom remodel','Αθήνα','Athens','bath'],
+ ['Ανακαίνιση κουζίνας','Kitchen remodel','Θεσσαλονίκη','Thessaloniki','kit'],
+ ['Κυκλαδίτικη πέτρινη βεράντα','Cycladic stone terrace','Πάρος','Paros','stone'],
+ ['Χώρος εστίασης ξενοδοχείου','Hotel dining space','Μύκονος','Mykonos','int'],
+ ['Πισίνα και διαμόρφωση κήπου','Swimming pool and landscaping','Κρήτη','Crete','pool'],
+ ['Ψηφιδωτό σε μέτρο','Custom mosaic feature','Ρόδος','Rhodes','home']
+];
+$('#projects').innerHTML=PROJ.map((p,i)=>`<article class="card overflow-hidden ${i===0?'md:col-span-2 lg:col-span-2':''}" data-after="1">
+ <div class="ph ${i===0?'aspect-[16/9]':'aspect-[4/3]'}">${img(p[4],p[1])}
+  <span class="pill-s absolute top-3 left-3 text-xs font-semibold px-3 py-1 rounded-full bg-emerald-600 text-white">${b('Έτοιμο','Done')}</span></div>
+ <div class="p-5 flex items-center justify-between gap-3"><div><h3 class="font-bold text-lg">${b(p[0],p[1])}</h3><p class="text-sm text-ink/60">${b(p[2],p[3])}</p></div>
+ <div class="seg shrink-0"><button data-s="0">${b('Πριν','Before')}</button><button data-s="1" class="on">${b('Μετά','After')}</button></div></div></article>`).join('');
+$$('#projects article').forEach(a=>a.querySelectorAll('.seg button').forEach(bt=>bt.onclick=()=>{
+ const after=bt.dataset.s==='1';a.classList.toggle('before',!after);
+ a.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x===bt));
+ const p=a.querySelector('.pill-s');p.innerHTML=after?b('Έτοιμο','Done'):b('Στρώσιμο','In progress');
+ p.className='pill-s absolute top-3 left-3 text-xs font-semibold px-3 py-1 rounded-full text-white '+(after?'bg-emerald-600':'bg-acc');}));
+
+/* ---- Gallery + Lightbox ---- */
+const GAL=[
+ ['Πλάκες τύπου μάρμαρο','Marble-look slabs','int','aspect-[3/4]'],['Μπαρ με πέτρινη επένδυση','Stone-clad bar','stone','aspect-square'],['Σκούρα κουζίνα','Dark kitchen','kit','aspect-[4/3]'],
+ ['Φωτιζόμενη πέτρινη καμάρα','Illuminated stone arch','stone','aspect-[3/4]'],['Τοίχος με βότσαλο','Pebble wall','pool','aspect-square'],['Δάπεδο ψαροκόκαλο σε κατάστημα','Herringbone shop floor','int','aspect-[4/3]'],
+ ['Τοιχογραφία από ψηφιδωτό','Mosaic mural','home','aspect-[3/4]'],['Μπάνιο με φυσική πέτρα','Natural-stone bathroom','bath','aspect-[4/3]'],['Πέτρινη σκάλα','Stone staircase','stone','aspect-square'],
+ ['Νησίδα κουζίνας','Kitchen island','kit','aspect-[3/4]'],['Περιβάλλον πισίνας','Pool surround','pool','aspect-[4/3]'],['Είσοδος με λεπτομέρειες','Entrance detail','home','aspect-square']];
+$('#masonry').innerHTML=GAL.map((g,i)=>`<button data-i="${i}" aria-label="${g[1]}"><div class="ph ${g[3]}">${img(g[2],g[1])}</div></button>`).join('');
+let gi=0;
+function lb(i){gi=(i+GAL.length)%GAL.length;const g=GAL[gi];$('#lbI').style.display='';$('#lbI').src=P[g[2]];$('#lbC').innerHTML=`<span class="num">${gi+1}/${GAL.length}</span> ${b(g[0],g[1])}`;const m=$('#lb');m.classList.remove('hidden');m.classList.add('flex');document.body.style.overflow='hidden'}
+$$('#masonry button').forEach(x=>x.onclick=()=>lb(+x.dataset.i));
+const closeLb=()=>{$('#lb').classList.add('hidden');$('#lb').classList.remove('flex');document.body.style.overflow=''};
+$('#lbX').onclick=closeLb;$('#lbP').onclick=()=>lb(gi-1);$('#lbN').onclick=()=>lb(gi+1);$('#lb').onclick=e=>{if(e.target.id==='lb')closeLb()};
+
+/* ---- Process ---- */
+const ST=[['Επίσκεψη στον χώρο (30–60 λεπτά)','Site visit (30–60 min)','Βλέπουμε τον χώρο, μετράμε και ακούμε τι χρειάζεστε.','We see the space, measure it and listen to what you need.'],
+['Αναλυτική προσφορά','Itemised quote','Τιμή για κάθε εργασία και υλικό, γραπτώς.','A price for every task and material, in writing.'],
+['Χρονοδιάγραμμα εργασιών','Work schedule','Ξέρετε από την αρχή πότε ξεκινά και πότε τελειώνει κάθε φάση.','You know from the start when each phase begins and ends.'],
+['Συντονισμός συνεργείων','Crew coordination','Ένας υπεύθυνος συντονίζει όλες τις ειδικότητες.','One lead coordinates every trade.'],
+['Έγκριση πριν από κάθε αλλαγή','Approval before any change','Τίποτα δεν αλλάζει χωρίς τη δική σας συμφωνία.','Nothing changes without your agreement.'],
+['Τελική παράδοση','Final handover','Έλεγχος μαζί σας και παράδοση καθαρού χώρου.','We inspect together and hand over a clean space.']];
+$('#steps').innerHTML=ST.map((s,i)=>`<li class="card p-5"><div class="num text-3xl font-extrabold text-acc">0${i+1}</div><h3 class="font-bold mt-2">${b(s[0],s[1])}</h3><p class="text-sm text-ink/65 mt-1.5 leading-relaxed">${b(s[2],s[3])}</p></li>`).join('');
+
+/* ---- Reviews (placeholders: replace with your real Google reviews) ---- */
+const RV=[['Μαρία Κ.','Maria K.','Το μπάνιο παραδόθηκε στην ώρα του και η τελική τιμή ήταν ακριβώς αυτή της προσφοράς.','The bathroom was delivered on time and the final price was exactly the quote.'],
+['Γιώργος Π.','Giorgos P.','Καθαροί, συνεπείς και ενημέρωναν για κάθε βήμα. Η κουζίνα μας έγινε όπως την ονειρευόμασταν.','Clean, reliable and they updated us on every step. Our kitchen turned out just as we imagined.'],
+['Ελένη Σ.','Eleni S.','Ανακαίνιση ολόκληρου διαμερίσματος σε 8 εβδομάδες, χωρίς άγχος.','A full apartment renovation in 8 weeks, without any stress.'],
+['Δημήτρης Α.','Dimitris A.','Για το κατάστημά μας δούλεψαν και τα Σαββατοκύριακα για να ανοίξουμε εγκαίρως.','For our shop they worked weekends so we could open on time.'],
+['Κατερίνα Μ.','Katerina M.','Η πέτρινη βεράντα είναι ό,τι καλύτερο έχουμε στο σπίτι. Άψογη δουλειά.','The stone terrace is the best part of our house. Flawless work.'],
+['Νίκος Τ.','Nikos T.','Ξεκαθάρισαν από την αρχή τι θα κοστίσει κάθε εργασία. Δεν υπήρξαν εκπλήξεις.','They made clear upfront what every task would cost. There were no surprises.']];
+$('#rev').innerHTML=RV.map(r=>`<figure class="snap-start shrink-0 w-[85%] sm:w-[46%] lg:w-[31.5%] card p-6 flex flex-col"><div class="flex gap-0.5 text-amber-500">${'<i data-lucide="star" class="w-4 h-4 fill-current"></i>'.repeat(5)}</div><blockquote class="mt-4 flex-1 leading-relaxed">${b(r[2],r[3])}</blockquote><figcaption class="mt-5 flex items-center justify-between text-sm"><b>${b(r[0],r[1])}</b><span class="flex items-center gap-1 text-xs bg-stone border border-line rounded-full px-2.5 py-1"><i data-lucide="badge-check" class="w-3.5 h-3.5 text-acc"></i>${b('Google, 5 στα 5','Google, 5 out of 5')}</span></figcaption></figure>`).join('');
+const rs=()=>$('#rev').firstElementChild.offsetWidth+20,rv=$('#rev');
+$('#rNext').onclick=()=>rv.scrollLeft+rs()>=rv.scrollWidth-rv.clientWidth-10?rv.scrollTo({left:0}):rv.scrollBy({left:rs()});
+$('#rPrev').onclick=()=>rv.scrollLeft<=5?rv.scrollTo({left:rv.scrollWidth}):rv.scrollBy({left:-rs()});
+
+/* ---- Videos: put a YouTube embed URL or MP4 path in `src` ---- */
+const VD=[['Συνέντευξη πελάτη: ανακαίνιση σπιτιού','Client interview: home renovation','2:14','int','',1],['Ξενάγηση στην πισίνα','Pool tour','1:48','pool','',1],['Κατασκευή από το μηδέν','Ground-up build','3:05','home','',1],['Πριν και μετά: επαγγελματικός χώρος','Commercial before and after','1:32','stone','',0],['Συνέντευξη πελάτη: κουζίνα','Client interview: kitchen','2:40','kit','',1]];
+$('#vids').innerHTML=VD.map((v,i)=>`<button data-v="${i}" class="snap-start shrink-0 w-56 md:w-64 text-left group"><div class="ph ${v[5]?'aspect-[9/14]':'aspect-video'} rounded-2xl">${img(v[3],'')}<span class="absolute inset-0 bg-black/25 group-hover:bg-black/40 transition"></span><span class="absolute inset-0 flex items-center justify-center"><span class="w-14 h-14 rounded-full bg-white/95 flex items-center justify-center"><i data-lucide="play" class="w-5 h-5 text-acc fill-current"></i></span></span><span class="absolute bottom-3 right-3 text-xs bg-black/70 text-white rounded px-2 py-0.5 num">${v[2]}</span></div><p class="mt-3 text-sm font-semibold leading-snug">${b(v[0],v[1])}</p></button>`).join('');
+$$('#vids button').forEach(x=>x.onclick=()=>{const v=VD[+x.dataset.v];$('#vT').innerHTML=b(v[0],v[1]);
+ $('#vBox').innerHTML=!v[4]?`<div class="h-full flex flex-col items-center justify-center text-white/80 text-sm text-center px-6 gap-2"><i data-lucide="video" class="w-8 h-8"></i>${b('Προσθέστε εδώ το βίντεό σας (πεδίο src στη λίστα VD).','Add your video here (src field in the VD list).')}</div>`:/youtu|vimeo/.test(v[4])?`<iframe class="w-full h-full" src="${v[4]}" allow="autoplay;fullscreen" allowfullscreen></iframe>`:`<video class="w-full h-full" src="${v[4]}" controls autoplay></video>`;
+ lucide.createIcons();const m=$('#vm');m.classList.remove('hidden');m.classList.add('flex')});
+const closeV=()=>{$('#vm').classList.add('hidden');$('#vm').classList.remove('flex');$('#vBox').innerHTML=''};$('#vX').onclick=closeV;$('#vm').onclick=e=>{if(e.target.id==='vm')closeV()};
+
+/* ---- FAQ ---- */
+const FQ=[['Από τι εξαρτάται το κόστος μιας ανακαίνισης;','What determines the cost of a renovation?','Από τα τετραγωνικά, την κατάσταση του χώρου, τις εργασίες υποδομής (υδραυλικά, ηλεκτρολογικά) και την ποιότητα των υλικών. Γι’ αυτό δίνουμε αναλυτική προσφορά μετά την επίσκεψη.','From the floor area, the condition of the space, infrastructure work (plumbing, electrics) and the quality of materials. That is why we give an itemised quote after the site visit.'],
+['Πώς δουλεύετε βήμα βήμα;','How do you work, step by step?','Επίσκεψη στον χώρο, αναλυτική προσφορά, χρονοδιάγραμμα, συντονισμός συνεργείων, έγκριση για κάθε αλλαγή και τελική παράδοση.','Site visit, itemised quote, schedule, crew coordination, approval for each change and final handover.'],
+['Πόσο διαρκεί μια ανακαίνιση;','How long does a renovation take?','Ένα μπάνιο συνήθως 2–3 εβδομάδες και ένα ολόκληρο διαμέρισμα 6–10 εβδομάδες. Το ακριβές χρονοδιάγραμμα ορίζεται στην προσφορά.','A bathroom usually takes 2–3 weeks and a full apartment 6–10 weeks. The exact schedule is set in the quote.'],
+['Πώς αντιμετωπίζετε την υγρασία;','How do you deal with dampness?','Εντοπίζουμε πρώτα την πηγή (διαρροή, συμπύκνωση, ανερχόμενη υγρασία) και μετά εφαρμόζουμε την κατάλληλη στεγανοποίηση, πριν από οποιαδήποτε επένδυση.','We first find the source (leak, condensation, rising damp), then apply the right waterproofing before any finishing.'],
+['Θα έχω έναν υπεύθυνο για τα συνεργεία;','Will I have one person coordinating the crews?','Ναι. Ένας υπεύθυνος συντονίζει όλες τις ειδικότητες και είναι το μόνο πρόσωπο με το οποίο χρειάζεται να μιλάτε.','Yes. One lead coordinates all trades and is the only person you need to talk to.']];
+$('#faqs').innerHTML=FQ.map((f,i)=>`<div class="faq border-b border-line ${i===0?'open':''}"><button class="w-full flex justify-between items-center gap-4 py-5 text-left" aria-expanded="${i===0}"><span class="head font-bold text-lg">${b(f[0],f[1])}</span><i data-lucide="chevron-down" class="chev w-5 h-5 text-acc shrink-0"></i></button><div class="faq-b"><div><p class="pb-5 text-ink/70 leading-relaxed">${b(f[2],f[3])}</p></div></div></div>`).join('');
+$$('.faq button').forEach(x=>x.onclick=()=>{const f=x.parentElement,o=f.classList.contains('open');$$('.faq').forEach(y=>y.classList.remove('open'));$$('.faq button').forEach(y=>y.setAttribute('aria-expanded','false'));if(!o){f.classList.add('open');x.setAttribute('aria-expanded','true')}});
+
+/* ---- Guides ---- */
+const AR=[['Πόσο κοστίζει μια ανακαίνιση','What a renovation costs','5 λεπτά','5 min','int','Τι επηρεάζει την τιμή ανά τετραγωνικό και πώς να συγκρίνετε προσφορές.','What affects the price per square metre and how to compare quotes.',['Ξεκινήστε από τον προϋπολογισμό, αλλά κρατήστε περιθώριο 10–15% για απρόβλεπτα που εμφανίζονται όταν ανοίξουν οι τοίχοι.','Συγκρίνετε προσφορές μόνο όταν αναλύουν τις ίδιες εργασίες και υλικά. Μια φθηνή προσφορά χωρίς ανάλυση συχνά κρύβει επιπλέον χρεώσεις.','Ζητήστε γραπτώς τι περιλαμβάνεται: κατεδαφίσεις, μπάζα, υλικά, εργασία και ΦΠΑ.'],['Start with a budget, but keep a 10–15% margin for surprises that appear once walls are opened.','Compare quotes only when they cover the same tasks and materials. A cheap quote without a breakdown often hides extras.','Ask in writing what is included: demolition, waste removal, materials, labour and VAT.']],
+['Ανακαίνιση μπάνιου βήμα βήμα','Bathroom renovation step by step','6 λεπτά','6 min','bath','Από την κατεδάφιση και τα υδραυλικά μέχρι τα πλακάκια και τους υαλοπίνακες.','From demolition and plumbing to tiling and glass.',['Αρχίζουμε με κατεδάφιση και έλεγχο σωληνώσεων. Ό,τι είναι παλιό αντικαθίσταται τώρα, όχι μετά.','Ακολουθεί στεγανοποίηση δαπέδου και τοίχων. Είναι το βήμα που προστατεύει το σπίτι για χρόνια.','Τέλος πλακάκια, είδη υγιεινής, φωτισμός και τελικός έλεγχος.'],['We begin with demolition and checking the pipework. Anything old is replaced now, not later.','Waterproofing of the floor and walls follows. This is the step that protects the home for years.','Finally tiling, fixtures, lighting and a final check.']],
+['Ανακαίνιση ολόκληρου σπιτιού','Renovating a whole home','6 λεπτά','6 min','home','Πώς οργανώνεται ένα μεγάλο έργο ώστε να μην ξεφύγει σε χρόνο και κόστος.','How to organise a large project so time and cost stay under control.',['Ξεκινήστε με σχέδιο: τι αλλάζει, τι μένει και με ποια σειρά γίνονται οι εργασίες.','Πρώτα υποδομές (ηλεκτρολογικά, υδραυλικά), μετά επιχρίσματα και δάπεδα, και τελευταία βαφές και επιπλώσεις.','Ορίστε έναν υπεύθυνο συντονισμού για να μην συγκρούονται τα συνεργεία.'],['Start with a plan: what changes, what stays and in which order work happens.','Infrastructure first (electrics, plumbing), then plaster and floors, with painting and furnishing last.','Appoint one coordinator so trades do not clash.']],
+['Πώς λύνεται η υγρασία στο σπίτι','Solving dampness at home','5 λεπτά','5 min','stone','Οι τρεις βασικές αιτίες υγρασίας και πώς αντιμετωπίζεται η καθεμία.','The three main causes of dampness and how to fix each.',['Διαρροές: εντοπίζονται με έλεγχο σωληνώσεων και επισκευάζονται πριν από οτιδήποτε άλλο.','Συμπύκνωση: λύνεται με αερισμό και θερμομόνωση, όχι με βαφή.','Ανερχόμενη υγρασία: απαιτεί ειδική στεγάνωση και αποκατάσταση των επιχρισμάτων.'],['Leaks: found by checking the pipework and repaired before anything else.','Condensation: solved with ventilation and insulation, not paint.','Rising damp: needs specialist waterproofing and restoring the plaster.']]];
+$('#arts').innerHTML=AR.map((a,i)=>`<button data-a="${i}" class="card overflow-hidden text-left group hover:border-acc transition"><div class="ph aspect-[16/10]">${img(a[4],'')}</div><div class="p-5"><span class="text-xs text-acc font-semibold flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5"></i>${b(a[2],a[3])}</span><h3 class="font-bold mt-2 leading-snug">${b(a[0],a[1])}</h3><p class="text-sm text-ink/65 mt-2 leading-relaxed">${b(a[5],a[6])}</p></div></button>`).join('');
+$('#fg').innerHTML=AR.map((a,i)=>`<li><a href="#guides" data-a="${i}" class="hover:text-white">${b(a[0],a[1])}</a></li>`).join('');
+function art(i){const a=AR[i];$('#dBody').innerHTML=`<div class="ph aspect-[16/10] rounded-xl">${img(a[4],'')}</div><p class="text-xs text-acc font-semibold mt-5">${b(a[2],a[3])}</p><h2 class="text-3xl font-extrabold mt-1">${b(a[0],a[1])}</h2><p class="mt-4 text-ink/75 font-medium">${b(a[5],a[6])}</p>${a[7].map((t,j)=>`<p class="mt-4 text-ink/75 leading-relaxed">${b(t,a[8][j])}</p>`).join('')}<a href="#contact" class="btn btn-acc mt-8" onclick="closeD()">${b('Ζητήστε προσφορά','Request a quote')}</a>`;
+ $('#dBg').classList.remove('hidden');$('#drawer').classList.add('open');document.body.style.overflow='hidden'}
+function closeD(){$('#drawer').classList.remove('open');$('#dBg').classList.add('hidden');document.body.style.overflow=''}
+$$('[data-a]').forEach(x=>x.onclick=e=>{e.preventDefault();art(+x.dataset.a)});$('#dX').onclick=closeD;$('#dBg').onclick=closeD;
+
+/* ---- Contact cards ---- */
+const CC=[['smartphone','Κινητό / τηλέφωνο','Mobile / phone','<a class="num hover:text-acc" href="tel:+3069XXXXXXXX">69X XXX XXXX</a><br><a class="num hover:text-acc" href="tel:+3021XXXXXXXX">21X XXXX XXXX</a>'],
+['mail','Email','Email','<a class="hover:text-acc" href="mailto:info@yourbrand.gr">info@yourbrand.gr</a>'],
+['clock','Ωράριο','Hours',b('Δευτέρα–Σάββατο, 07:00–21:00','Monday–Saturday, 07:00–21:00')],
+['map','Περιοχές εξυπηρέτησης','Service areas',b('Όλη η Ελλάδα, ηπειρωτική χώρα και νησιά','All of Greece, mainland and islands')],
+['map-pin','Διεύθυνση γραφείου','Office address',b('Οδός Παραδείγματος 12, Αθήνα','12 Example St, Athens')]];
+$('#cc').innerHTML=CC.map(c=>`<div class="card p-5 flex gap-4"><span class="w-10 h-10 rounded-lg bg-stone border border-line flex items-center justify-center shrink-0"><i data-lucide="${c[0]}" class="w-5 h-5 text-acc"></i></span><div><h3 class="font-bold text-sm">${b(c[1],c[2])}</h3><p class="text-sm text-ink/70 mt-1 leading-relaxed">${c[3]}</p></div></div>`).join('');
+
+/* ---- Form ---- */
+const TY=[['Σπίτι','Home'],['Κατάστημα ή γραφείο','Shop or office'],['Ξενοδοχείο','Hotel'],['Άλλο','Other']];
+$('#types').innerHTML=TY.map((t,i)=>`<label class="pill relative"><input type="radio" name="pt" value="${t[L==='el'?0:1]}" data-g="${t[0]}" data-e="${t[1]}" ${i===0?'checked':''}><span>${b(t[0],t[1])}</span></label>`).join('');
+const MSG={req:['Συμπληρώστε αυτό το πεδίο.','Please fill in this field.'],ph:['Γράψτε έγκυρο τηλέφωνο, π.χ. 69X XXX XXXX.','Enter a valid phone number, e.g. 69X XXX XXXX.']};
+function toast(g,e){const t=$('#toast');t.textContent=L==='el'?g:e;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),3800)}
+function validate(){let ok=true;
+ [['#fDesc',v=>v.trim().length>=5],['#fArea',v=>v.trim().length>=2],['#fName',v=>v.trim().length>=3],['#fPhone',v=>/^[+\d\s()-]{8,}$/.test(v.trim()),'ph']].forEach(([s,f,m])=>{
+  const el=$(s),er=el.parentElement.querySelector('.err-t'),good=f(el.value);el.classList.toggle('err',!good);er.classList.toggle('hidden',good);er.innerHTML=good?'':b(...MSG[m||'req']);if(!good)ok=false});
+ return ok}
+['#fDesc','#fArea','#fName','#fPhone'].forEach(s=>$(s).addEventListener('input',()=>{$(s).classList.remove('err');$(s).parentElement.querySelector('.err-t').classList.add('hidden')}));
+function summary(){const t=$('input[name=pt]:checked');return `${t.dataset.g} / ${t.dataset.e}\n${$('#fDesc').value}\nΠεριοχή / Area: ${$('#fArea').value}\nΌνομα / Name: ${$('#fName').value}\nΤηλ. / Phone: ${$('#fPhone').value}`}
+$('#form').onsubmit=e=>{e.preventDefault();$('#ok').classList.add('hidden');if(!validate()){toast('Ελέγξτε τα πεδία που επισημαίνονται.','Please check the highlighted fields.');return}
+ /* Connect to your form endpoint (Formspree, backend...) here */
+ $('#ok').classList.remove('hidden');$('#ok').classList.add('flex');e.target.reset();$('#ok').scrollIntoView({block:'nearest'})};
+$('#viber').onclick=e=>{if(!validate()){e.preventDefault();toast('Συμπληρώστε πρώτα τα στοιχεία σας.','Please fill in your details first.');return}
+ try{navigator.clipboard.writeText(summary())}catch(_){}
+ $('#viber').href='viber://chat?number=%2B3069XXXXXXXX';toast('Το μήνυμα αντιγράφηκε. Επικολλήστε το στο Viber.','Message copied. Paste it into Viber.')};
+
+/* ---- Language toggle ---- */
+function setLang(l){L=l;document.documentElement.lang=l;
+ $('#bGR').className=l==='el'?'on !bg-white !text-ink':'text-white';$('#bEN').className=l==='en'?'on !bg-white !text-ink':'text-white';
+ $$('[data-ph-el]').forEach(x=>x.placeholder=x.dataset['ph'+(l==='el'?'El':'En')]);
+ document.title=l==='el'?'[YOUR BRAND NAME] – Ανακαινίσεις σε όλη την Ελλάδα':'[YOUR BRAND NAME] – Renovations across Greece';
+ try{localStorage.setItem('lang',l)}catch(_){}}
+$('#bGR').onclick=()=>setLang('el');$('#bEN').onclick=()=>setLang('en');
+
+/* ---- Misc ---- */
+$('#burger').onclick=()=>{$('#mnav').classList.toggle('hidden');$('#mnav').classList.toggle('flex')};
+$$('#mnav a').forEach(a=>a.onclick=()=>{$('#mnav').classList.add('hidden');$('#mnav').classList.remove('flex')});
+$$('.yr').forEach(y=>y.textContent=new Date().getFullYear());
+document.addEventListener('keydown',e=>{
+ if(!$('#lb').classList.contains('hidden')){if(e.key==='Escape')closeLb();if(e.key==='ArrowRight')lb(gi+1);if(e.key==='ArrowLeft')lb(gi-1)}
+ if(e.key==='Escape'){closeV();closeD()}});
+let sl='el';try{sl=localStorage.getItem('lang')||'el'}catch(_){}
+setLang(sl);lucide.createIcons();
+</script>
+</body>
+</html>
+
