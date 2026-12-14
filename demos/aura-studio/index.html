@@ -112,6 +112,7 @@ header{top:42px}
 .demo-only{padding:18px 20px;background:#fff;border:1px solid #c8a97e;color:#29231d}
 @media(max-width:600px){.demo-note{font-size:11px;padding:8px 12px}}
 </style>
+<style id="solvito-attribution-style">.solvito-attribution{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:2147483640;display:inline-flex;align-items:center;padding:7px 10px;border:1px solid rgba(253,224,71,.38);border-radius:999px;background:rgba(10,10,10,.78);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fde047;font:600 10px/1.1 Arial,sans-serif;letter-spacing:.1em;white-space:nowrap;box-shadow:0 6px 22px rgba(0,0,0,.2);pointer-events:none;user-select:none}@media(max-width:600px){.solvito-attribution{right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));padding:6px 8px;font-size:9px}}</style>
 </head>
 <body>
 <div class="demo-note" role="note">Προεπισκόπηση από τη Solvito — ενδεικτικά στοιχεία και υπηρεσίες. Οι κρατήσεις δεν αποστέλλονται.</div>
@@ -178,7 +179,7 @@ header{top:42px}
 <text x="350" y="130" fill="#8c8272" font-family="sans-serif" font-size="11">Κολωνάκι, Αθήνα</text></svg></div>
 </div></section>
 </main>
-<footer><span class="logo">AURA STUDIO</span>© 2026 Aura Studio · Provided by Solvito</footer>
+<footer><span class="logo">AURA STUDIO</span>© 2026 Aura Studio</footer>
 
 <script>
 const CATS=["Θεραπείες Προσώπου","Μασάζ & Σώμα","Αισθητική & Λάμψη","VIP Wellness Suites"];
@@ -224,5 +225,6 @@ function renderBk(){
  if($('#nx'))$('#nx').onclick=()=>{if(B.step===1&&(!B.date||!B.time)){B.err='Παρακαλούμε επιλέξτε ημερομηνία και ώρα.';return renderBk()}B.step++;renderBk()}
 }drawTabs();renderBk();
 </script>
+<div class="solvito-attribution" role="note">Provided by SOLVITO</div>
 </body>
 </html>
