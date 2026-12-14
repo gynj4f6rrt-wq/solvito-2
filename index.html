@@ -187,18 +187,19 @@ footer p{margin:0;font:700 1.1rem/1.4 var(--sans);max-width:28ch}
 footer .soc{display:flex;gap:8px;flex-wrap:wrap}
 footer .soc a{padding:11px 18px;border:2px solid var(--htx);border-radius:999px;font:700 .82rem var(--sans);transition:background .3s,color .3s,transform .4s var(--spring)}
 footer .soc a:hover{background:var(--htx);color:var(--gold);transform:rotate(-4deg)}
-.install-app{width:min(100%,560px);margin:24px auto 0;padding:12px;border:1px solid color-mix(in srgb,var(--htx) 12%,transparent);border-radius:22px;background:var(--bg);color:var(--ink);box-shadow:0 14px 36px rgba(0,0,0,.09)}
-.install-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.install-action{min-width:0;display:flex;align-items:center;justify-content:center;gap:9px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);border-radius:15px;background:#fff;color:var(--ink);text-align:left;cursor:pointer;transition:transform .25s,border-color .25s,box-shadow .25s}
-.install-action:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 10px 24px rgba(24,24,27,.1)}
-.install-action svg{width:21px;height:21px;flex:0 0 21px;color:var(--htx)}
-.install-action.android svg{color:#287B5B}
+.install-app{width:max-content;max-width:100%;margin:24px auto 0;padding:0;border:0;border-radius:0;background:transparent;color:var(--ink);box-shadow:none}
+.install-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.install-action{min-width:218px;display:flex;align-items:center;justify-content:center;gap:10px;padding:11px 18px;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:#171717;color:#ffe45c;text-align:center;cursor:pointer;box-shadow:0 8px 18px rgba(25,20,0,.16);transition:transform .25s,border-color .25s,box-shadow .25s,background .25s}
+.install-action:hover{transform:translateY(-3px);border-color:#fff1a3;background:#242424;box-shadow:0 12px 24px rgba(24,24,27,.22)}
+.install-action:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.install-action svg{width:20px;height:20px;flex:0 0 20px;color:#fff}
+.install-action.android svg{color:#9fe0bb}
 .install-action span{min-width:0}
 .install-action strong{font:700 .78rem/1.25 var(--sans)}
 .install-help{max-width:460px}
 .install-help h3{margin:0 0 10px;font:800 1.35rem/1.2 var(--sans)}
 .install-help p{margin:0;color:var(--mut);font:400 .95rem/1.65 var(--sans)}
-@media(max-width:560px){.install-app{width:min(100%,360px)}.install-actions{grid-template-columns:1fr}.install-action{justify-content:flex-start;padding:11px 14px}}
+@media(max-width:560px){.install-app{width:100%}.install-actions{gap:9px}.install-action{min-width:min(100%,218px);padding:11px 15px}}
 
 .small{font-size:.78rem;margin-top:26px;opacity:.72;display:flex;align-items:center;justify-content:space-between;gap:14px}.small a{color:var(--gold);font-size:.68rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;transition:opacity .25s,transform .25s}.small a:hover{opacity:1;transform:translateY(-2px)}@media(max-width:600px){.small{align-items:flex-start;flex-direction:column;gap:8px}}
 </style>
