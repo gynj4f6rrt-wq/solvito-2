@@ -187,24 +187,19 @@ footer p{margin:0;font:700 1.1rem/1.4 var(--sans);max-width:28ch}
 footer .soc{display:flex;gap:8px;flex-wrap:wrap}
 footer .soc a{padding:11px 18px;border:2px solid var(--htx);border-radius:999px;font:700 .82rem var(--sans);transition:background .3s,color .3s,transform .4s var(--spring)}
 footer .soc a:hover{background:var(--htx);color:var(--gold);transform:rotate(-4deg)}
-.install-app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:18px 30px;align-items:center;margin-top:30px;padding:clamp(20px,3vw,34px);border:1px solid color-mix(in srgb,var(--htx) 12%,transparent);border-radius:calc(var(--r)*.75);background:var(--bg);color:var(--ink);box-shadow:0 18px 46px rgba(0,0,0,.1)}
-.install-copy .eyebrow{margin:0 0 7px;font:700 .68rem var(--sans);letter-spacing:.18em;text-transform:uppercase;opacity:.62}
-.install-copy h2{margin:0 0 8px;font:800 clamp(1.35rem,2.4vw,2rem)/1.1 var(--sans);letter-spacing:-.04em}
-.install-copy p{margin:0;max-width:42ch;font:400 .9rem/1.55 var(--sans);opacity:.72}
-.install-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.install-action{min-width:0;display:flex;align-items:center;gap:12px;padding:14px;border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);border-radius:18px;background:#fff;color:var(--ink);text-align:left;cursor:pointer;transition:transform .25s,border-color .25s,box-shadow .25s}
+.install-app{width:min(100%,560px);margin:24px auto 0;padding:12px;border:1px solid color-mix(in srgb,var(--htx) 12%,transparent);border-radius:22px;background:var(--bg);color:var(--ink);box-shadow:0 14px 36px rgba(0,0,0,.09)}
+.install-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.install-action{min-width:0;display:flex;align-items:center;justify-content:center;gap:9px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);border-radius:15px;background:#fff;color:var(--ink);text-align:left;cursor:pointer;transition:transform .25s,border-color .25s,box-shadow .25s}
 .install-action:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 10px 24px rgba(24,24,27,.1)}
-.install-action svg{width:26px;height:26px;flex:0 0 26px;color:var(--htx)}
+.install-action svg{width:21px;height:21px;flex:0 0 21px;color:var(--htx)}
 .install-action.android svg{color:#287B5B}
-.install-action span{display:grid;gap:2px;min-width:0}
-.install-action strong{font:700 .86rem/1.25 var(--sans)}
-.install-action small{font:400 .72rem/1.3 var(--sans);opacity:.66}
-.install-note{grid-column:1/-1;margin:0;text-align:center;font:400 .82rem/1.5 var(--sans);opacity:.72}
-.install-note strong{color:var(--ink)}
+.install-action span{min-width:0}
+.install-action strong{font:700 .78rem/1.25 var(--sans)}
 .install-help{max-width:460px}
 .install-help h3{margin:0 0 10px;font:800 1.35rem/1.2 var(--sans)}
 .install-help p{margin:0;color:var(--mut);font:400 .95rem/1.65 var(--sans)}
-@media(max-width:700px){.install-app{grid-template-columns:1fr;gap:18px}.install-actions{grid-template-columns:1fr}.install-note{text-align:left}}
+@media(max-width:560px){.install-app{width:min(100%,360px)}.install-actions{grid-template-columns:1fr}.install-action{justify-content:flex-start;padding:11px 14px}}
+
 .small{font-size:.78rem;margin-top:26px;opacity:.72;display:flex;align-items:center;justify-content:space-between;gap:14px}.small a{color:var(--gold);font-size:.68rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;transition:opacity .25s,transform .25s}.small a:hover{opacity:1;transform:translateY(-2px)}@media(max-width:600px){.small{align-items:flex-start;flex-direction:column;gap:8px}}
 </style>
 <style>
@@ -366,17 +361,15 @@ table{width:100%;border-collapse:collapse;background:var(--cream);font-size:.8re
 <footer><div class="wrap">
 <div class="big" aria-label="Solvito"><span>S</span><span>O</span><span>L</span><span>V</span><span>I</span><span>T</span><span>O</span><span>.</span></div>
 <div class="fr"><p data-i="fTag"></p><div class="soc"><a href="#">Instagram</a><a href="#">LinkedIn</a><a href="#">Facebook</a></div></div>
-<section class="install-app" id="install-solvito" aria-labelledby="install-title">
-<div class="install-copy"><p class="eyebrow" data-i="installKicker"></p><h2 id="install-title" data-i="installTitle"></h2><p data-i="installDesc"></p></div>
+<section class="install-app" id="install-solvito" aria-label="Εγκατάσταση Solvito">
 <div class="install-actions">
-<button class="install-action" id="installIos" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5.5" y="2.5" width="13" height="19" rx="3.2"/><path d="M10 5.5h4M10.7 18.3h2.6"/></svg><span><strong data-i="installIos"></strong><small>iPhone / iPad</small></span></button>
-<button class="install-action android" id="installAndroid" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5.5" y="2.5" width="13" height="19" rx="2.5"/><path d="M12 7v7m-2.5-2.5L12 14l2.5-2.5M10 18h4"/></svg><span><strong data-i="installAndroid"></strong><small>Android</small></span></button>
+<button class="install-action" id="installIos" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5.5" y="2.5" width="13" height="19" rx="3.2"/><path d="M10 5.5h4M10.7 18.3h2.6"/></svg><span><strong data-i="installIos"></strong></span></button>
+<button class="install-action android" id="installAndroid" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5.5" y="2.5" width="13" height="19" rx="2.5"/><path d="M12 7v7m-2.5-2.5L12 14l2.5-2.5M10 18h4"/></svg><span><strong data-i="installAndroid"></strong></span></button>
 </div>
-<p class="install-note"><strong data-i="installPCLead"></strong> <span data-i="installPC"></span></p>
 </section>
 <div class="small"><span>© 2026 SOLVITO</span><a href="https://solvito.gr/" aria-label="Σχεδιασμός από SOLVITO — επισκεφθείτε το solvito.gr"><span data-i="prov"></span></a></div>
 </div></footer>
-<div class="ov" id="installHelp" role="dialog" aria-modal="true" aria-labelledby="installHelpTitle"><div class="md install-help"><button type="button" class="x" id="installHelpClose" aria-label="Κλείσιμο">&times;</button><p class="eyebrow" data-i="installKicker"></p><h3 id="installHelpTitle" data-i="installTitle"></h3><p id="installHelpText"></p></div></div>
+<div class="ov" id="installHelp" role="dialog" aria-modal="true" aria-labelledby="installHelpTitle"><div class="md install-help"><button type="button" class="x" id="installHelpClose" aria-label="Κλείσιμο">&times;</button><h3 id="installHelpTitle" data-i="installTitle"></h3><p id="installHelpText"></p></div></div>
 </div></footer>
 
 <div class="ov" id="trialO"><form class="md" id="trialF"><button type="button" class="x" data-close>&times;</button>
