@@ -225,10 +225,6 @@ label input,label select,label textarea{margin-top:6px}
   color:var(--em4);border:1px solid rgba(52,211,153,.45);background:rgba(16,185,129,.12);transition:background .25s,transform .3s var(--ease)
 }
 .driver-map-full:hover{background:rgba(16,185,129,.2)}
-.driver-map-preview iframe{
-  display:block;width:100%;height:clamp(340px,58svh,540px);border:1px solid var(--line);border-radius:32px;background:var(--obs);
-  box-shadow:0 34px 90px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.04),0 0 80px rgba(16,185,129,.10)
-}
 
 /* =====================================================================
    DIALOGS · glass modals
@@ -759,17 +755,8 @@ const words = {"ΠΑΡΚΑΡΕ": "PARKARE", "Νέα κράτηση": "New bookin
   window.parkareSourceText = element => Array.from(element.childNodes).map(node =>
     saved.get(node)?.get('text')?.original ?? node.textContent).join('');
   window.parkareConfirm = text => window.confirm(window.parkareText(text));
-  function syncFrame(frame) {
-    const target = location.protocol === 'file:' ? '*' : location.origin;
-    frame.contentWindow?.postMessage({type:'parkare:language',language},target);
-  }
   document.addEventListener('DOMContentLoaded',() => {
     apply(language);
-    const frames = Array.from(document.querySelectorAll('.driver-map-preview iframe'));
-    for (const frame of frames) {
-      frame.addEventListener('load',() => syncFrame(frame));
-      syncFrame(frame);
-    }
     document.addEventListener('change',event => {
       if (!event.target.matches('.parkare-language')) return;
       const next = event.target.value;
@@ -778,11 +765,10 @@ const words = {"ΠΑΡΚΑΡΕ": "PARKARE", "Νέα κράτηση": "New bookin
       const url = new URL(location.href);
       url.searchParams.set('lang',next);
       try { history.replaceState(history.state,'',url); } catch {}
-      frames.forEach(syncFrame);
       if (parent !== window) parent.postMessage({type:'parkare:language',language:next},location.protocol === 'file:' ? '*' : location.origin);
     });
     addEventListener('message',event => {
-      if (event.source !== parent && !frames.some(frame => frame.contentWindow === event.source)) return;
+      if (event.source !== parent) return;
       if (location.protocol !== 'file:' && event.origin !== location.origin) return;
       const next = event.data?.language;
       if (event.data?.type === 'parkare:language' && (next === 'el' || next === 'en')) apply(next);
@@ -1023,7 +1009,6 @@ body>header.scrolled{background:rgba(6,6,7,.82);border-bottom-color:rgba(233,201
     </div>
     <a class="driver-map-full" href="index.html">Άνοιγμα πλήρους χάρτη <span aria-hidden="true">→</span></a>
   </header>
-  <iframe src="index.html" title="Ζωντανός χάρτης οδηγών Πάρκαρε" loading="lazy"></iframe>
 </section></section>
 <dialog id="login" aria-labelledby="login-title">
 <div class="sheet-top"><div class="logo"><i aria-hidden="true">P</i>Πάρκαρε <small>Business</small></div><button type="button" class="x" data-home aria-label="Κλείσιμο"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
