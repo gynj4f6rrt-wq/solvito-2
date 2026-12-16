@@ -40,7 +40,7 @@ section{padding:clamp(90px,12vw,170px) 0;position:relative}
 #prog{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--gold);transform-origin:left;transform:scaleX(0);z-index:250}
 #cur{position:fixed;left:0;top:0;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:1.5px solid #fff;mix-blend-mode:difference;pointer-events:none;z-index:400;transition:width .35s var(--spring),height .35s var(--spring),margin .35s var(--spring),background .3s;display:none}
 #cur.big{width:90px;height:90px;margin:-45px 0 0 -45px;background:#fff}
-@media(hover:hover) and (pointer:fine){#cur{display:block}}
+
 
 /* buttons */
 .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font:700 .84rem/1 var(--sans);padding:16px 28px;border:1.5px solid transparent;border-radius:999px;background:var(--gold);color:var(--htx);cursor:pointer;transform:translate(var(--bx,0),var(--by,0));transition:transform .4s var(--spring),box-shadow .4s,background .3s,color .3s,border-color .3s;white-space:nowrap;overflow:hidden;isolation:isolate}
@@ -330,7 +330,7 @@ table{width:100%;border-collapse:collapse;background:var(--cream);font-size:.8re
 </style>
 </head>
 <body>
-<div id="prog" aria-hidden="true"></div><div id="cur" aria-hidden="true"></div>
+<div id="prog" aria-hidden="true"></div>
 <nav><div class="wrap">
 <a href="#top" class="logo">SOLVITO<i>.</i></a>
 <div class="links"><a href="#new" data-i="n1"></a><a href="#portfolio" data-i="n2"></a><a href="#partners" data-i="n3"></a><a href="#idea" data-i="n4"></a></div>
@@ -416,10 +416,6 @@ addEventListener('scroll',function(){var y=scrollY,m=document.documentElement.sc
 var hero=document.querySelector('.hero');
 if(!still)hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();hero.style.setProperty('--px',((e.clientX-r.left)/r.width).toFixed(3));hero.style.setProperty('--py',((e.clientY-r.top)/r.height).toFixed(3))});
 if(fine&&!still){
- var c=document.getElementById('cur'),x=-100,y=-100,cx=-100,cy=-100;
- addEventListener('pointermove',function(e){x=e.clientX;y=e.clientY},{passive:true});
- (function f(){cx+=(x-cx)*.22;cy+=(y-cy)*.22;c.style.transform='translate('+cx.toFixed(1)+'px,'+cy.toFixed(1)+'px)';requestAnimationFrame(f)})();
- document.addEventListener('pointerover',function(e){c.classList.toggle('big',!!e.target.closest('a,button,.card,.chip,.pt,label'))});
  document.addEventListener('pointermove',function(e){
   var b=e.target.closest('.btn');
   document.querySelectorAll('.btn.mag').forEach(function(o){if(o!==b){o.classList.remove('mag');o.style.removeProperty('--bx');o.style.removeProperty('--by')}});
