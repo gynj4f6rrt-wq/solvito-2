@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AURA &amp; OLIVE — Χειροποίητα Κεριά Σόγιας, Λάδια Βάπτισης &amp; Μπομπονιέρες</title>
+<meta name="description" content="Χειροποίητα κεριά σόγιας, αρωματικά χώρου, λάδια βάπτισης και μπομπονιέρες. Ελληνική χειροτεχνία με φυσικά υλικά.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap&subset=greek,latin" rel="stylesheet">
+<style>
+:root{
+  --cream:#FAF8F5;
+  --sand:#F0EBE1;
+  --sand-deep:#E6DED0;
+  --espresso:#23201E;
+  --taupe:#6E6862;
+  --gold:#B89758;
+  --gold-soft:#CDB384;
+  --gold-deep:#9C7D44;
+  --line:rgba(35,32,30,.12);
+  --serif:'Cormorant Garamond', 'Times New Roman', serif;
+  --sans:'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --nav-h:84px;
+  --radius:2px;
+  --shadow:0 30px 60px -30px rgba(35,32,30,.25);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nav-h)}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+body{
+  font-family:var(--sans);font-weight:300;font-size:15px;line-height:1.75;
+  color:var(--espresso);background:var(--cream);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+body.locked{overflow:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+::selection{background:var(--gold);color:var(--cream)}
+:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
+
+.container{width:min(1320px,100% - 48px);margin-inline:auto}
+.eyebrow{
+  font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.32em;
+  text-transform:uppercase;color:var(--gold);display:inline-flex;align-items:center;gap:14px;
+}
+.eyebrow::before{content:"";width:34px;height:1px;background:currentColor}
+.h-display{font-family:var(--serif);font-weight:300;line-height:1.05;letter-spacing:-.01em}
+.h-section{font-family:var(--serif);font-weight:300;font-size:clamp(36px,4.6vw,62px);line-height:1.08;letter-spacing:-.005em}
+.h-section em{font-style:italic;color:var(--gold-deep);font-weight:300}
+.lead{color:var(--taupe);font-size:15.5px;max-width:54ch}
+
+/* Buttons */
+.btn{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;
+  font-family:var(--sans);font-size:11.5px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;
+  padding:18px 36px;border-radius:var(--radius);overflow:hidden;isolation:isolate;
+  transition:color .5s var(--ease),border-color .5s var(--ease),transform .3s var(--ease);
+}
+.btn::after{
+  content:"";position:absolute;inset:0;z-index:-1;transform:scaleX(0);transform-origin:right;
+  transition:transform .6s var(--ease);
+}
+.btn:hover::after{transform:scaleX(1);transform-origin:left}
+.btn:active{transform:scale(.98)}
+.btn-gold{background:var(--gold);color:var(--cream)}
+.btn-gold::after{background:var(--espresso)}
+.btn-dark{background:var(--espresso);color:var(--cream)}
+.btn-dark::after{background:var(--gold)}
+.btn-outline{border:1px solid var(--espresso);color:var(--espresso)}
+.btn-outline::after{background:var(--espresso)}
+.btn-outline:hover{color:var(--cream)}
+.btn-ghost-light{border:1px solid rgba(250,248,245,.55);color:var(--cream)}
+.btn-ghost-light::after{background:var(--cream)}
+.btn-ghost-light:hover{color:var(--espresso)}
+.btn-block{width:100%}
+.btn svg{width:16px;height:16px;transition:transform .4s var(--ease)}
+.btn:hover svg{transform:translateX(4px)}
+.link-underline{
+  font-size:11.5px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;
+  background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;padding-bottom:4px;
+  transition:background-size .5s var(--ease),color .3s;
+}
+.link-underline:hover{background-size:0 1px;background-position:100% 100%;color:var(--gold-deep)}
+
+/* Progress bar */
+.progress{position:fixed;top:0;left:0;height:2px;width:100%;z-index:200;pointer-events:none}
+.progress span{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(0);
+  background:linear-gradient(90deg,var(--gold-soft),var(--gold),var(--gold-deep))}
+
+/* Announcement */
+.announce{
+  background:var(--espresso);color:var(--sand);font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;
+  text-align:center;padding:10px 16px;font-weight:400;
+}
+.announce b{color:var(--gold-soft);font-weight:500}
+
+/* Navbar */
+.nav{
+  position:sticky;top:0;z-index:100;height:var(--nav-h);
+  background:rgba(250,248,245,.62);
+  backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);
+  border-bottom:1px solid transparent;transition:background .5s var(--ease),border-color .5s,height .4s var(--ease);
+}
+.nav.scrolled{background:rgba(250,248,245,.82);border-color:var(--line);--nav-h:70px}
+.nav .container{height:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px}
+.nav-links{display:flex;gap:34px;list-style:none}
+.nav-links a{
+  font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;position:relative;padding:6px 0;color:var(--espresso);
+}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--gold);
+  transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1);transform-origin:left}
+.logo{display:flex;flex-direction:column;align-items:center;line-height:1}
+.logo-mark{font-family:var(--serif);font-size:27px;font-weight:400;letter-spacing:.28em;padding-left:.28em}
+.logo-mark i{font-style:italic;color:var(--gold);letter-spacing:0;padding:0 .12em;font-weight:300}
+.logo-sub{font-size:8.5px;letter-spacing:.5em;text-transform:uppercase;color:var(--taupe);margin-top:6px;padding-left:.5em}
+.nav-actions{display:flex;justify-content:flex-end;align-items:center;gap:8px}
+.icon-btn{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;position:relative;transition:background .3s}
+.icon-btn:hover{background:rgba(184,151,88,.12)}
+.icon-btn svg{width:20px;height:20px;stroke:var(--espresso);fill:none;stroke-width:1.3}
+.cart-badge{
+  position:absolute;top:4px;right:2px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;
+  background:var(--gold);color:var(--cream);font-size:10px;font-weight:600;display:grid;place-items:center;
+  transform:scale(0);transition:transform .4s cubic-bezier(.34,1.56,.64,1);
+}
+.cart-badge.show{transform:scale(1)}
+.cart-badge.bump{animation:bump .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.45)}100%{transform:scale(1)}}
+.menu-toggle{display:none}
+
+/* Mobile menu */
+.mobile-menu{
+  position:fixed;inset:0;z-index:150;background:var(--cream);display:flex;flex-direction:column;justify-content:center;
+  padding:40px;clip-path:inset(0 0 100% 0);transition:clip-path .7s var(--ease);
+}
+.mobile-menu.open{clip-path:inset(0 0 0 0)}
+.mobile-menu ul{list-style:none;display:flex;flex-direction:column;gap:14px}
+.mobile-menu a{font-family:var(--serif);font-size:40px;font-weight:300;line-height:1.2}
+.mobile-menu a:hover{color:var(--gold-deep);font-style:italic}
+.mobile-menu .close-mm{position:absolute;top:20px;right:20px}
+.mobile-menu small{margin-top:40px;color:var(--taupe);font-size:11px;letter-spacing:.24em;text-transform:uppercase}
+
+/* Hero */
+.hero{position:relative;height:calc(100svh - var(--nav-h) - 37px);min-height:600px;overflow:hidden;color:var(--cream);display:flex;align-items:flex-end}
+.hero-media{position:absolute;inset:-8% 0 0 0;will-change:transform}
+.hero-media img{width:100%;height:100%;object-fit:cover;animation:heroZoom 18s var(--ease) forwards}
+@keyframes heroZoom{from{transform:scale(1.18)}to{transform:scale(1.02)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,rgba(35,32,30,.25) 0%,rgba(35,32,30,.15) 35%,rgba(35,32,30,.72) 100%),
+             radial-gradient(ellipse at 20% 80%,rgba(35,32,30,.45),transparent 60%)}
+.hero-content{position:relative;z-index:2;padding-bottom:clamp(56px,10vh,110px);width:100%}
+.hero .eyebrow{color:var(--gold-soft)}
+.hero h1{font-size:clamp(44px,7.2vw,108px);max-width:14ch;margin:26px 0 28px}
+.hero h1 em{font-style:italic;color:var(--gold-soft)}
+.hero p{max-width:46ch;color:rgba(250,248,245,.84);font-size:16px;margin-bottom:42px}
+.hero-ctas{display:flex;gap:16px;flex-wrap:wrap}
+.hero-line{opacity:0;transform:translateY(40px);animation:rise 1.4s var(--ease) forwards}
+.hero-line:nth-child(1){animation-delay:.3s}.hero-line:nth-child(2){animation-delay:.5s}
+.hero-line:nth-child(3){animation-delay:.75s}.hero-line:nth-child(4){animation-delay:.95s}
+@keyframes rise{to{opacity:1;transform:none}}
+.hero-aside{position:absolute;right:max(24px,calc((100vw - 1320px)/2));bottom:clamp(56px,10vh,110px);z-index:2;
+  display:flex;flex-direction:column;align-items:flex-end;gap:18px;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:rgba(250,248,245,.75)}
+.scroll-cue{display:flex;align-items:center;gap:14px}
+.scroll-cue span{width:1px;height:64px;background:rgba(250,248,245,.3);position:relative;overflow:hidden}
+.scroll-cue span::after{content:"";position:absolute;left:0;top:-40%;width:100%;height:40%;background:var(--gold-soft);animation:cue 2.4s var(--ease) infinite}
+@keyframes cue{to{top:100%}}
+
+/* Marquee */
+.marquee{border-block:1px solid var(--line);overflow:hidden;background:var(--cream);padding:22px 0}
+.marquee-track{display:flex;gap:56px;width:max-content;animation:marq 42s linear infinite}
+.marquee span{font-family:var(--serif);font-size:24px;font-style:italic;font-weight:300;color:var(--taupe);white-space:nowrap;display:flex;align-items:center;gap:56px}
+.marquee span::after{content:"✦";font-style:normal;font-size:12px;color:var(--gold)}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* Sections */
+section{position:relative}
+.section{padding:clamp(90px,12vw,160px) 0}
+.section-sand{background:var(--sand)}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:clamp(48px,6vw,80px);flex-wrap:wrap}
+.section-head .h-section{margin-top:22px;max-width:16ch}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(46px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease);transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+.reveal-img{clip-path:inset(12% 0 0 0);transition:clip-path 1.4s var(--ease);transition-delay:var(--d,0s)}
+.reveal-img.in{clip-path:inset(0 0 0 0)}
+
+/* Image frame w/ fallback */
+.frame{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--sand-deep),var(--sand))}
+.frame img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease)}
+.frame.fallback::before{content:"AURA & OLIVE";position:absolute;inset:0;display:grid;place-items:center;
+  font-family:var(--serif);letter-spacing:.3em;color:rgba(110,104,98,.5);font-size:14px}
+
+/* Product cards */
+.grid-products{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,2vw,32px)}
+.card{display:flex;flex-direction:column}
+.card-media{aspect-ratio:3/4;margin-bottom:22px;cursor:pointer}
+.card:hover .card-media img{transform:scale(1.08)}
+.card-tag{position:absolute;top:16px;left:16px;z-index:2;background:var(--cream);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;padding:7px 12px;font-weight:500}
+.card-quick{
+  position:absolute;left:16px;right:16px;bottom:16px;z-index:2;background:rgba(250,248,245,.92);backdrop-filter:blur(8px);
+  font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;padding:14px;font-weight:500;text-align:center;
+  opacity:0;transform:translateY(14px);transition:all .5s var(--ease);
+}
+.card:hover .card-quick,.card-quick:focus-visible{opacity:1;transform:none}
+.card-meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.card h3{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.15}
+.price{font-family:var(--serif);font-size:22px;font-weight:500;color:var(--espresso);white-space:nowrap}
+.notes{font-size:12.5px;color:var(--taupe);margin:8px 0 6px;letter-spacing:.02em}
+.size{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:18px}
+.card .btn{margin-top:auto;padding:15px 20px}
+.btn.added{background:var(--gold)!important;color:var(--cream)!important;border-color:var(--gold)!important}
+
+/* Baptism split */
+.split{display:grid;grid-template-columns:1.08fr 1fr;gap:clamp(40px,7vw,110px);align-items:center}
+.split-media{position:relative;padding-bottom:18%}
+.split-media .main{aspect-ratio:4/5;width:86%}
+.split-media .inset{position:absolute;right:0;bottom:0;width:48%;aspect-ratio:3/4;border:10px solid var(--sand);box-shadow:var(--shadow)}
+.split-media .badge-round{
+  position:absolute;left:72%;top:6%;width:128px;height:128px;border-radius:50%;background:var(--cream);
+  display:grid;place-items:center;z-index:3;box-shadow:var(--shadow);
+}
+.badge-round svg{width:100%;height:100%;animation:spin 26s linear infinite;position:absolute;inset:0}
+.badge-round b{font-family:var(--serif);font-style:italic;font-size:30px;font-weight:400;color:var(--gold-deep)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.split-copy .h-section{margin:22px 0 26px}
+.features{list-style:none;margin:40px 0 46px;border-top:1px solid var(--line)}
+.features li{display:grid;grid-template-columns:44px 1fr;gap:18px;padding:22px 0;border-bottom:1px solid var(--line)}
+.features .num{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--gold)}
+.features h4{font-family:var(--serif);font-size:22px;font-weight:500;line-height:1.2;margin-bottom:4px}
+.features p{font-size:13.5px;color:var(--taupe)}
+.split-actions{display:flex;align-items:center;gap:30px;flex-wrap:wrap}
+
+.favors{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2vw,32px);margin-top:clamp(70px,9vw,120px)}
+.favor{background:var(--cream);padding:14px 14px 26px;transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.favor:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.favor .frame{aspect-ratio:1/1;margin-bottom:20px}
+.favor:hover .frame img{transform:scale(1.06)}
+.favor-body{padding:0 10px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.favor h4{font-family:var(--serif);font-size:23px;font-weight:400;line-height:1.15}
+.favor p{font-size:12.5px;color:var(--taupe)}
+.favor .from{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--taupe);text-align:right}
+.favor .from b{display:block;font-family:var(--serif);font-size:22px;letter-spacing:0;color:var(--espresso);font-weight:500;text-transform:none}
+
+/* Diffusers & gifts */
+.tabs{display:flex;gap:6px;border:1px solid var(--line);padding:5px;border-radius:40px;background:var(--cream)}
+.tab{padding:11px 24px;border-radius:30px;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;color:var(--taupe);transition:all .4s var(--ease)}
+.tab.active{background:var(--espresso);color:var(--cream)}
+.scroller-wrap{position:relative}
+.scroller{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3*28px)/3.4);gap:28px;overflow-x:auto;
+  scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:10px;cursor:grab}
+.scroller::-webkit-scrollbar{display:none}
+.scroller.dragging{cursor:grabbing;scroll-snap-type:none}
+.scroller .card{scroll-snap-align:start}
+.scroller .card-media{aspect-ratio:4/5}
+.scroller .card[hidden]{display:none}
+.scroll-ctrl{display:flex;align-items:center;gap:22px;margin-top:40px}
+.scroll-track{flex:1;height:1px;background:var(--line);position:relative}
+.scroll-track span{position:absolute;left:0;top:-.5px;height:2px;background:var(--espresso);width:30%;transition:left .2s linear,width .2s}
+.arrow{width:52px;height:52px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:all .4s var(--ease)}
+.arrow:hover{background:var(--espresso);border-color:var(--espresso)}
+.arrow:hover svg{stroke:var(--cream)}
+.arrow svg{width:18px;height:18px;stroke:var(--espresso);fill:none;stroke-width:1.3}
+
+/* Craft banner */
+.craft{position:relative;color:var(--cream);overflow:hidden;padding:clamp(110px,14vw,190px) 0}
+.craft-bg{position:absolute;inset:-15% 0;z-index:0}
+.craft-bg img{width:100%;height:100%;object-fit:cover}
+.craft::before{content:"";position:absolute;inset:0;z-index:1;background:rgba(35,32,30,.7)}
+.craft .container{position:relative;z-index:2;text-align:center}
+.craft .eyebrow{color:var(--gold-soft)}
+.craft .eyebrow::after{content:"";width:34px;height:1px;background:currentColor}
+.craft blockquote{font-family:var(--serif);font-weight:300;font-size:clamp(30px,4.2vw,58px);line-height:1.2;max-width:22ch;margin:34px auto 70px}
+.craft blockquote em{color:var(--gold-soft)}
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(250,248,245,.18)}
+.pillar{padding:44px 26px 10px;border-right:1px solid rgba(250,248,245,.18);text-align:left}
+.pillar:last-child{border-right:0}
+.pillar svg{width:34px;height:34px;stroke:var(--gold-soft);fill:none;stroke-width:1;margin-bottom:22px}
+.pillar .stat{font-family:var(--serif);font-size:44px;font-weight:300;line-height:1;display:block;margin-bottom:10px}
+.pillar h4{font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:500;margin-bottom:10px;color:var(--gold-soft)}
+.pillar p{font-size:13px;color:rgba(250,248,245,.7)}
+
+/* Philosophy */
+.philo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,110px);align-items:center}
+.philo .frame{aspect-ratio:5/6}
+.philo .sig{font-family:var(--serif);font-style:italic;font-size:30px;color:var(--gold-deep);margin-top:34px}
+.philo .sig small{display:block;font-family:var(--sans);font-style:normal;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--taupe);margin-top:4px}
+.philo p+p{margin-top:18px}
+
+/* Testimonials */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3vw,48px)}
+.quote{border-top:1px solid var(--espresso);padding-top:30px}
+.quote .stars{color:var(--gold);letter-spacing:.3em;font-size:12px}
+.quote p{font-family:var(--serif);font-size:22px;line-height:1.4;margin:18px 0 22px;font-weight:400}
+.quote cite{font-style:normal;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--taupe)}
+
+/* Footer */
+footer{background:var(--espresso);color:rgba(250,248,245,.78);padding:clamp(80px,9vw,120px) 0 36px}
+.newsletter{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:end;padding-bottom:70px;border-bottom:1px solid rgba(250,248,245,.12)}
+.newsletter h3{font-family:var(--serif);font-weight:300;font-size:clamp(34px,4vw,54px);color:var(--cream);line-height:1.1}
+.newsletter h3 em{color:var(--gold-soft)}
+.nl-form{display:flex;border-bottom:1px solid rgba(250,248,245,.4);transition:border-color .3s}
+.nl-form:focus-within{border-color:var(--gold-soft)}
+.nl-form input{flex:1;background:none;border:0;padding:18px 0;color:var(--cream);font-size:14px;outline:none}
+.nl-form input::placeholder{color:rgba(250,248,245,.45)}
+.nl-form button{font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:500;color:var(--gold-soft);padding:0 4px 0 20px}
+.nl-note{font-size:11.5px;color:rgba(250,248,245,.45);margin-top:14px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:40px;padding:70px 0}
+.foot-grid h5{font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-soft);font-weight:500;margin-bottom:22px}
+.foot-grid ul{list-style:none;display:flex;flex-direction:column;gap:10px;font-size:13.5px}
+.foot-grid a:hover{color:var(--cream)}
+.foot-logo .logo-mark{color:var(--cream);font-size:26px}
+.foot-logo{align-items:flex-start}
+.foot-logo .logo-sub{color:rgba(250,248,245,.5)}
+.foot-about{font-size:13.5px;margin-top:24px;max-width:34ch}
+.socials{display:flex;gap:10px;margin-top:26px}
+.socials a{width:42px;height:42px;border:1px solid rgba(250,248,245,.22);border-radius:50%;display:grid;place-items:center;transition:all .4s var(--ease)}
+.socials a:hover{background:var(--gold);border-color:var(--gold)}
+.socials svg{width:17px;height:17px;fill:var(--cream)}
+.ship-list li{display:flex;gap:10px}
+.ship-list li::before{content:"✦";color:var(--gold);font-size:9px;margin-top:5px}
+.foot-bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:30px;border-top:1px solid rgba(250,248,245,.12);font-size:11.5px;color:rgba(250,248,245,.45);letter-spacing:.04em}
+.pay{display:flex;gap:8px}
+.pay span{border:1px solid rgba(250,248,245,.2);padding:3px 9px;border-radius:3px;font-size:10px;letter-spacing:.1em}
+
+/* Overlay */
+.overlay{position:fixed;inset:0;z-index:300;background:rgba(35,32,30,.45);backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:all .5s var(--ease)}
+.overlay.show{opacity:1;visibility:visible}
+
+/* Cart drawer */
+.drawer{
+  position:fixed;top:0;right:0;bottom:0;z-index:310;width:min(460px,100%);background:var(--cream);
+  display:flex;flex-direction:column;transform:translateX(100%);transition:transform .7s var(--ease);box-shadow:-30px 0 60px -30px rgba(0,0,0,.3);
+}
+.drawer.open{transform:none}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:28px 32px;border-bottom:1px solid var(--line)}
+.drawer-head h3{font-family:var(--serif);font-weight:400;font-size:30px}
+.drawer-head h3 small{font-family:var(--sans);font-size:11px;letter-spacing:.2em;color:var(--taupe);margin-left:8px;vertical-align:middle}
+.ship-meter{padding:18px 32px;background:var(--sand);font-size:12px;color:var(--taupe)}
+.ship-meter b{color:var(--espresso);font-weight:500}
+.meter{height:2px;background:rgba(35,32,30,.1);margin-top:10px;overflow:hidden}
+.meter span{display:block;height:100%;background:var(--gold);transition:width .6s var(--ease)}
+.drawer-body{flex:1;overflow-y:auto;padding:8px 32px}
+.drawer-view{display:none}
+.drawer-view.active{display:block;animation:fadeIn .5s var(--ease)}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.cart-item{display:grid;grid-template-columns:84px 1fr auto;gap:18px;padding:22px 0;border-bottom:1px solid var(--line);animation:fadeIn .5s var(--ease)}
+.cart-item .frame{aspect-ratio:4/5}
+.cart-item h4{font-family:var(--serif);font-size:20px;font-weight:500;line-height:1.2}
+.cart-item .ci-sub{font-size:11.5px;color:var(--taupe);margin:2px 0 12px}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line)}
+.qty button{width:32px;height:32px;display:grid;place-items:center;font-size:15px;transition:background .3s}
+.qty button:hover{background:var(--sand)}
+.qty span{min-width:28px;text-align:center;font-size:13px;font-weight:500}
+.ci-right{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end}
+.ci-right .price{font-size:19px}
+.remove{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--taupe);border-bottom:1px solid transparent}
+.remove:hover{color:var(--espresso);border-color:currentColor}
+.empty{text-align:center;padding:70px 10px}
+.empty svg{width:54px;height:54px;stroke:var(--gold);fill:none;stroke-width:1;margin:0 auto 20px}
+.empty h4{font-family:var(--serif);font-size:28px;font-weight:400;margin-bottom:8px}
+.empty p{color:var(--taupe);font-size:13.5px;margin-bottom:28px}
+.drawer-foot{padding:24px 32px 30px;border-top:1px solid var(--line);background:var(--cream)}
+.sum-row{display:flex;justify-content:space-between;font-size:13px;color:var(--taupe);margin-bottom:8px}
+.sum-row.total{color:var(--espresso);font-size:14px;font-weight:500;margin:14px 0 20px;align-items:baseline}
+.sum-row.total b{font-family:var(--serif);font-size:30px;font-weight:500}
+.gift-wrap{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--taupe);margin-bottom:14px;cursor:pointer}
+.back-link{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--taupe);display:inline-flex;gap:8px;align-items:center;margin:20px 0 6px}
+.back-link:hover{color:var(--espresso)}
+
+/* Forms */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+.form-grid .full{grid-column:1/-1}
+.field{display:flex;flex-direction:column;gap:7px;position:relative}
+.field label{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--taupe);font-weight:500}
+.field input,.field select,.field textarea{
+  border:0;border-bottom:1px solid rgba(35,32,30,.25);background:transparent;padding:10px 0;font-size:14px;outline:none;border-radius:0;
+  transition:border-color .3s;-webkit-appearance:none;appearance:none;
+}
+.field select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6' fill='none' stroke='%236E6862'/%3E%3C/svg%3E") right 4px center no-repeat}
+.field textarea{resize:vertical;min-height:80px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}
+.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:#a5533f}
+.field .err{font-size:11px;color:#a5533f;display:none}
+.field.invalid .err{display:block}
+.form-title{font-family:var(--serif);font-size:28px;font-weight:400;margin-bottom:6px}
+.form-sub{font-size:13px;color:var(--taupe);margin-bottom:28px}
+.radio-row{display:flex;gap:10px;flex-wrap:wrap}
+.radio-row label{cursor:pointer}
+.radio-row input{position:absolute;opacity:0;pointer-events:none}
+.radio-row span{display:inline-block;border:1px solid var(--line);padding:10px 16px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;transition:all .3s}
+.radio-row input:checked+span{background:var(--espresso);color:var(--cream);border-color:var(--espresso)}
+.radio-row input:focus-visible+span{outline:1px solid var(--gold);outline-offset:2px}
+
+.swatches{display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}
+.swatch{position:relative;cursor:pointer}
+.swatch input{position:absolute;opacity:0;pointer-events:none}
+.swatch i{display:block;width:34px;height:34px;border-radius:50%;border:1px solid rgba(35,32,30,.15);box-shadow:inset 0 0 0 3px var(--cream);transition:transform .3s,box-shadow .3s}
+.swatch input:checked+i{box-shadow:inset 0 0 0 3px var(--cream),0 0 0 1.5px var(--espresso);transform:scale(1.08)}
+.swatch input:focus-visible+i{outline:1px solid var(--gold);outline-offset:3px}
+.swatch em{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);font-size:9px;letter-spacing:.1em;text-transform:uppercase;font-style:normal;white-space:nowrap;color:var(--taupe);opacity:0;transition:opacity .3s}
+.swatch:hover em,.swatch input:checked~em{opacity:1}
+
+.range-wrap{display:flex;align-items:center;gap:18px}
+.range-wrap input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:1px;background:rgba(35,32,30,.25);border:0;padding:0}
+.range-wrap input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--gold);cursor:pointer;border:3px solid var(--cream);box-shadow:0 0 0 1px var(--gold)}
+.range-wrap input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--gold);cursor:pointer;border:3px solid var(--cream);box-shadow:0 0 0 1px var(--gold)}
+.range-wrap output{font-family:var(--serif);font-size:28px;min-width:64px;text-align:right}
+.estimate{background:var(--sand);padding:16px 20px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--taupe)}
+.estimate b{font-family:var(--serif);font-size:24px;color:var(--espresso);font-weight:500}
+
+/* Modal */
+.modal{
+  position:fixed;inset:0;z-index:320;display:grid;place-items:center;padding:20px;
+  opacity:0;visibility:hidden;transition:opacity .5s var(--ease),visibility .5s;
+}
+.modal.open{opacity:1;visibility:visible}
+.modal-box{
+  position:relative;background:var(--cream);width:min(980px,100%);max-height:calc(100svh - 40px);overflow:auto;
+  display:grid;grid-template-columns:.85fr 1.15fr;transform:translateY(30px) scale(.98);transition:transform .7s var(--ease);
+  box-shadow:0 40px 100px -30px rgba(0,0,0,.45);
+}
+.modal.open .modal-box{transform:none}
+.modal-media{position:relative;min-height:100%}
+.modal-media .frame{position:absolute;inset:0}
+.modal-media .cap{position:absolute;left:28px;right:28px;bottom:28px;z-index:2;color:var(--cream)}
+.modal-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(35,32,30,.7))}
+.modal-media .cap p{font-family:var(--serif);font-style:italic;font-size:24px;line-height:1.3;position:relative;z-index:3}
+.modal-media .cap .eyebrow{color:var(--gold-soft);position:relative;z-index:3;margin-bottom:10px}
+.modal-content{padding:48px 46px 44px}
+.modal-close{position:absolute;top:14px;right:14px;z-index:5;background:var(--cream)}
+.success{text-align:center;padding:40px 10px}
+.success .tick{width:70px;height:70px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;margin:0 auto 26px}
+.success .tick svg{width:28px;height:28px;stroke:var(--gold);fill:none;stroke-width:1.4;stroke-dasharray:40;stroke-dashoffset:40;animation:draw .9s .2s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.success h4{font-family:var(--serif);font-size:32px;font-weight:400;margin-bottom:10px}
+.success p{color:var(--taupe);font-size:14px;max-width:38ch;margin:0 auto 28px}
+
+/* Quick view */
+.qv .modal-box{grid-template-columns:1fr 1fr}
+.qv .modal-media::after{display:none}
+.qv-cat{margin-bottom:14px}
+.qv h3{font-family:var(--serif);font-size:42px;font-weight:300;line-height:1.05;margin-bottom:10px}
+.qv .price{font-size:28px;display:block;margin-bottom:22px}
+.qv-desc{color:var(--taupe);font-size:14px;margin-bottom:26px}
+.qv dl{display:grid;grid-template-columns:auto 1fr;gap:10px 24px;font-size:13px;border-block:1px solid var(--line);padding:20px 0;margin-bottom:28px}
+.qv dt{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--taupe);padding-top:2px}
+.qv-actions{display:flex;gap:14px;align-items:stretch}
+.qv-actions .qty button{height:100%;width:42px}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:28px;z-index:400;transform:translate(-50%,140%);background:var(--espresso);color:var(--cream);
+  padding:16px 22px;display:flex;align-items:center;gap:16px;font-size:13px;box-shadow:var(--shadow);transition:transform .6s var(--ease);max-width:calc(100% - 32px);
+}
+.toast.show{transform:translate(-50%,0)}
+.toast i{width:26px;height:26px;border-radius:50%;background:var(--gold);display:grid;place-items:center;flex-shrink:0}
+.toast i svg{width:13px;height:13px;stroke:var(--cream);fill:none;stroke-width:2}
+.toast button{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft);margin-left:8px;border-bottom:1px solid currentColor;white-space:nowrap}
+
+
+/* ================= ADMIN ================= */
+.admin{position:fixed;inset:0;z-index:500;background:var(--cream);overflow-y:auto;display:none;font-size:14px}
+.admin [hidden]{display:none!important}
+.admin.open{display:block;animation:fadeIn .4s var(--ease)}
+.admin-login{min-height:100%;display:grid;place-items:center;padding:24px;background:var(--sand)}
+.login-card{background:var(--cream);width:min(420px,100%);padding:48px 40px;box-shadow:var(--shadow);text-align:center}
+.login-card .logo{margin-bottom:28px}
+.login-card h2{font-family:var(--serif);font-weight:400;font-size:30px;margin-bottom:6px}
+.login-card p{color:var(--taupe);font-size:13px;margin-bottom:28px}
+.login-card .field{text-align:left;margin-bottom:24px}
+.login-card .back{display:block;margin-top:18px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--taupe)}
+.admin-top{position:sticky;top:0;z-index:5;background:var(--espresso);color:var(--cream)}
+.admin-top .container{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.admin-top .logo-mark{font-size:20px;color:var(--cream)}
+.admin-top .tag{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-soft);margin-left:14px;border-left:1px solid rgba(250,248,245,.2);padding-left:14px}
+.admin-top .brand{display:flex;align-items:center}
+.admin-top .acts{display:flex;gap:8px}
+.abtn{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;padding:10px 16px;border:1px solid rgba(250,248,245,.25);transition:all .3s}
+.abtn:hover{background:var(--gold);border-color:var(--gold)}
+.admin-main{padding:36px 0 80px}
+.admin-h{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.admin-h h1{font-family:var(--serif);font-weight:300;font-size:44px;line-height:1}
+.admin-h small{color:var(--taupe);font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px}
+.stat-card{background:var(--sand);padding:22px 24px}
+.stat-card span{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--taupe);font-weight:500}
+.stat-card b{display:block;font-family:var(--serif);font-size:36px;font-weight:400;line-height:1.1;margin-top:6px}
+.stat-card b.gold{color:var(--gold-deep)}
+.toolbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.toolbar .tabs{background:var(--cream)}
+.toolbar .tab em{font-style:normal;background:var(--gold);color:var(--cream);border-radius:9px;padding:1px 7px;margin-left:6px;font-size:9.5px}
+.toolbar input,.toolbar select{border:1px solid var(--line);background:var(--cream);padding:11px 14px;font-size:13px;outline:none;border-radius:0}
+.toolbar input{flex:1;min-width:200px}
+.toolbar input:focus,.toolbar select:focus{border-color:var(--gold)}
+.tbl-wrap{border:1px solid var(--line);overflow-x:auto;background:#fff}
+table.tbl{width:100%;border-collapse:collapse;min-width:760px}
+.tbl th{text-align:left;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--taupe);font-weight:500;padding:14px 16px;background:var(--sand);border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl tr.row{cursor:pointer;transition:background .2s}
+.tbl tr.row:hover{background:var(--cream)}
+.tbl tr.row.unseen td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
+.tbl .no{font-weight:500;white-space:nowrap}
+.tbl .muted{color:var(--taupe);font-size:12px}
+.tbl .amt{font-family:var(--serif);font-size:19px;font-weight:500;white-space:nowrap}
+.pill{display:inline-block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:20px;font-weight:500;white-space:nowrap}
+.st-new{background:#F3E7CF;color:#8a6a2c}
+.st-proc{background:#E3E8EE;color:#46607a}
+.st-ship{background:#E6EADF;color:#56663f}
+.st-done{background:#E8E6E3;color:#55504b}
+.st-cancel{background:#F2E1DC;color:#9a4b38}
+.tbl select.status{border:1px solid var(--line);padding:6px 8px;font-size:12px;background:#fff}
+.detail td{background:var(--cream);padding:24px 26px}
+.detail-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:28px}
+.detail h5{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-deep);font-weight:500;margin-bottom:10px}
+.detail ul{list-style:none;font-size:13px;line-height:1.9}
+.detail .items li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line)}
+.detail .acts{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.detail .acts a,.detail .acts button{font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:9px 14px;border:1px solid var(--espresso);font-weight:500}
+.detail .acts .del{border-color:#a5533f;color:#a5533f}
+.admin-empty{padding:60px 20px;text-align:center;color:var(--taupe)}
+.admin-empty b{display:block;font-family:var(--serif);font-size:26px;font-weight:400;color:var(--espresso);margin-bottom:6px}
+.admin-note{margin-top:22px;font-size:12px;color:var(--taupe);background:var(--sand);padding:14px 18px;border-left:2px solid var(--gold)}
+.foot-admin{opacity:.45;transition:opacity .3s}
+.foot-admin:hover{opacity:1}
+@media (max-width:860px){
+  .stats{grid-template-columns:1fr 1fr}
+  .detail-grid{grid-template-columns:1fr}
+  .admin-top .tag{display:none}
+  .admin-h h1{font-size:34px}
+}
+
+/* Responsive */
+@media (max-width:1100px){
+  .grid-products{grid-template-columns:repeat(2,1fr)}
+  .scroller{grid-auto-columns:calc((100% - 28px)/2.2)}
+  .pillars{grid-template-columns:repeat(2,1fr)}
+  .pillar:nth-child(2){border-right:0}
+  .pillar:nth-child(-n+2){border-bottom:1px solid rgba(250,248,245,.18);padding-bottom:40px}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:960px){
+  .nav-links{display:none}
+  .menu-toggle{display:grid}
+  .nav .container{grid-template-columns:auto 1fr auto}
+  .logo{align-items:center}
+  .split,.philo,.newsletter{grid-template-columns:1fr}
+  .split-media{max-width:620px}
+  .favors,.quotes{grid-template-columns:1fr}
+  .favors{max-width:520px;margin-inline:auto}
+  .modal-box,.qv .modal-box{grid-template-columns:1fr}
+  .modal-media{min-height:220px}
+  .hero-aside{display:none}
+  .philo .frame{aspect-ratio:4/3}
+}
+@media (max-width:620px){
+  body{font-size:14.5px}
+  :root{--nav-h:70px}
+  .logo-mark{font-size:21px;letter-spacing:.2em}
+  .logo-sub{font-size:7.5px;letter-spacing:.38em}
+  .container{width:calc(100% - 36px)}
+  .grid-products{grid-template-columns:1fr 1fr;gap:14px}
+  .card h3{font-size:19px}
+  .price{font-size:17px}
+  .notes{font-size:11.5px}
+  .card .btn{padding:13px 10px;font-size:9.5px;letter-spacing:.14em}
+  .card-meta{flex-direction:column;gap:2px}
+  .card-quick{display:none}
+  .scroller{grid-auto-columns:78%;gap:16px}
+  .pillars{grid-template-columns:1fr}
+  .pillar{border-right:0;border-bottom:1px solid rgba(250,248,245,.18);padding:34px 4px}
+  .pillar:last-child{border-bottom:0}
+  .form-grid{grid-template-columns:1fr}
+  .modal-content{padding:36px 22px 28px}
+  .modal{padding:0;align-items:end}
+  .modal-box{max-height:94svh}
+  .drawer-head,.drawer-body,.drawer-foot,.ship-meter{padding-left:22px;padding-right:22px}
+  .foot-grid{grid-template-columns:1fr}
+  .split-media .badge-round{width:96px;height:96px;left:66%}
+  .badge-round b{font-size:22px}
+  .tabs{width:100%;overflow-x:auto}
+  .tab{padding:10px 16px;white-space:nowrap}
+  .qv h3{font-size:32px}
+  .announce{font-size:9px;letter-spacing:.18em}
+}
+</style>
+<style>.demo-notice{position:relative;text-align:center;padding:9px 16px;background:#23201e;color:#faf8f5;font:500 12px/1.5 Arial,sans-serif;letter-spacing:.03em}</style></head>
+<body><div class="demo-notice">Προεπισκόπηση SOLVITO · Οι παραγγελίες και τα αιτήματα είναι δοκιμαστικά.</div>
+
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+<div class="announce">Δωρεάν αποστολή σε όλη την Ελλάδα για αγορές άνω των <b>60€</b> · Χειροποίητο στο Ηράκλειο Κρήτης</div>
+
+<!-- NAVBAR -->
+<header class="nav" id="nav">
+  <div class="container">
+    <ul class="nav-links" id="navLinksLeft">
+      <li><a href="#candles">Κεριά</a></li>
+      <li><a href="#baptism">Βάπτιση &amp; Λάδια</a></li>
+    </ul>
+    <button class="icon-btn menu-toggle" id="menuOpen" aria-label="Άνοιγμα μενού">
+      <svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h12M3 17h18"/></svg>
+    </button>
+    <a href="#top" class="logo" aria-label="AURA & OLIVE — Αρχική">
+      <span class="logo-mark">AURA<i>&amp;</i>OLIVE</span>
+      <span class="logo-sub">Handcrafted in Greece</span>
+    </a>
+    <div class="nav-actions">
+      <ul class="nav-links" style="margin-right:26px">
+        <li><a href="#diffusers">Δώρα &amp; Diffusers</a></li>
+        <li><a href="#philosophy">Η Φιλοσοφία μας</a></li>
+      </ul>
+      <button class="icon-btn" id="cartOpen" aria-label="Καλάθι αγορών">
+        <svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- MOBILE MENU -->
+<nav class="mobile-menu" id="mobileMenu" aria-label="Κινητό μενού">
+  <button class="icon-btn close-mm" id="menuClose" aria-label="Κλείσιμο μενού">
+    <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+  <ul>
+    <li><a href="#candles">Κεριά</a></li>
+    <li><a href="#baptism">Βάπτιση &amp; Λάδια</a></li>
+    <li><a href="#diffusers">Δώρα &amp; Diffusers</a></li>
+    <li><a href="#philosophy">Η Φιλοσοφία μας</a></li>
+  </ul>
+  <small>hello@auraandolive.gr · +30 2810 000 000</small>
+</nav>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-media" id="heroMedia">
+    <img src="https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?auto=format&fit=crop&w=2400&q=80" alt="Αναμμένο χειροποίητο κερί σε ζεστό, ατμοσφαιρικό φως" fetchpriority="high">
+  </div>
+  <div class="container hero-content">
+    <div class="hero-line"><span class="eyebrow">Συλλογή Χειμώνας 2026</span></div>
+    <h1 class="h-display hero-line">Αρώματα που ντύνουν τις πιο <em>πολύτιμες</em> στιγμές σας</h1>
+    <p class="hero-line">Χειροποίητα κεριά σόγιας, αρωματικά χώρου και μπομπονιέρες βάπτισης — φτιαγμένα με αγάπη, ελληνικό ελαιόλαδο και φυσικά υλικά, σε μικρές παρτίδες.</p>
+    <div class="hero-ctas hero-line">
+      <a href="#candles" class="btn btn-gold">Ανακαλύψτε τη Συλλογή
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+      </a>
+      <a href="#baptism" class="btn btn-ghost-light">Μπομπονιέρες Βάπτισης</a>
+    </div>
+  </div>
+  <div class="hero-aside">
+    <span>Ηράκλειο · Κρήτη · 35.3387° N</span>
+    <div class="scroll-cue">Scroll <span></span></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>100% φυσικό κερί σόγιας</span><span>Ξύλινα φυτίλια</span><span>Κρητικό εξαιρετικό παρθένο ελαιόλαδο</span><span>Χειροποίητο σε μικρές παρτίδες</span><span>Επαναχρησιμοποιούμενα γυάλινα δοχεία</span><span>Προσωποποιημένα μονογράμματα</span>
+    <span>100% φυσικό κερί σόγιας</span><span>Ξύλινα φυτίλια</span><span>Κρητικό εξαιρετικό παρθένο ελαιόλαδο</span><span>Χειροποίητο σε μικρές παρτίδες</span><span>Επαναχρησιμοποιούμενα γυάλινα δοχεία</span><span>Προσωποποιημένα μονογράμματα</span>
+  </div>
+</div>
+
+<!-- SIGNATURE CANDLES -->
+<section class="section" id="candles">
+  <div class="container">
+    <div class="section-head">
+      <div class="reveal">
+        <span class="eyebrow">Signature Κεριά</span>
+        <h2 class="h-section">Η μυρωδιά του <em>Αιγαίου</em>, σε κάθε φλόγα</h2>
+      </div>
+      <div class="reveal" style="--d:.15s">
+        <p class="lead" style="margin-bottom:22px">Κάθε κερί χύνεται με το χέρι σε κεχριμπαρένιο γυαλί, με αιθέρια έλαια και ξύλινο φυτίλι που τρίζει απαλά σαν τζάκι.</p>
+        <a href="#diffusers" class="link-underline">Όλη η συλλογή</a>
+      </div>
+    </div>
+    <div class="grid-products" id="candleGrid"></div>
+  </div>
+</section>
+
+<!-- BAPTISM SPLIT -->
+<section class="section section-sand" id="baptism">
+  <div class="container">
+    <div class="split">
+      <div class="split-media">
+        <div class="frame main reveal-img">
+          <img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=1400&q=80" alt="Γυάλινο μπουκάλι με ελαιόλαδο σε φυσικό φως" loading="lazy">
+        </div>
+        <div class="frame inset reveal-img" style="--d:.25s">
+          <img src="https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=900&q=80" alt="Κεριά σε γυάλινα βαζάκια ως μπομπονιέρες" loading="lazy">
+        </div>
+        <div class="badge-round reveal" style="--d:.4s" aria-hidden="true">
+          <svg viewBox="0 0 120 120"><defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
+            <text font-family="Montserrat" font-size="8.4" letter-spacing="3.2" fill="#6E6862"><textPath href="#circ">ΧΕΙΡΟΠΟΙΗΤΟ · BESPOKE · ΜΕ ΑΓΑΠΗ · </textPath></text></svg>
+          <b>A&amp;O</b>
+        </div>
+      </div>
+      <div class="split-copy">
+        <span class="eyebrow reveal">Bespoke Βάπτιση</span>
+        <h2 class="h-section reveal" style="--d:.1s">Λάδια Βάπτισης &amp; <em>Μπομπονιέρες</em> με μονόγραμμα</h2>
+        <p class="lead reveal" style="--d:.2s">Σχεδιάζουμε μαζί σας ένα ολοκληρωμένο σετ βάπτισης — από το λαδόπανο και το μπουκάλι με το αγιασμένο λάδι μέχρι τις μπομπονιέρες-κεριά που θα θυμίζουν στους καλεσμένους σας την πιο φωτεινή μέρα.</p>
+        <ul class="features">
+          <li class="reveal" style="--d:.1s"><span class="num">i.</span><div><h4>Εξαιρετικό παρθένο ελαιόλαδο</h4><p>Ψυχρής έκθλιψης από κορωνέικη ελιά της Κρήτης, οξύτητα κάτω από 0,3%.</p></div></li>
+          <li class="reveal" style="--d:.2s"><span class="num">ii.</span><div><h4>Χειροποίητα μονογράμματα</h4><p>Όνομα και ημερομηνία σε χρυσοτυπία, κερί σφράγισης ή χαραγμένο ξύλο ελιάς.</p></div></li>
+          <li class="reveal" style="--d:.3s"><span class="num">iii.</span><div><h4>Ταιριαστές μπομπονιέρες-κεριά</h4><p>Μίνι κεριά σόγιας στο άρωμα και τα χρώματα του θέματός σας, από 30 τεμάχια.</p></div></li>
+        </ul>
+        <div class="split-actions reveal" style="--d:.35s">
+          <button class="btn btn-dark" data-open="baptismModal">Ζητήστε Προσφορά Βάπτισης
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+          </button>
+          <span style="font-size:12px;color:var(--taupe)">Απάντηση εντός 24 ωρών</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="favors" id="favorGrid"></div>
+  </div>
+</section>
+
+<!-- DIFFUSERS & GIFTS -->
+<section class="section" id="diffusers">
+  <div class="container">
+    <div class="section-head">
+      <div class="reveal">
+        <span class="eyebrow">Δώρα &amp; Diffusers</span>
+        <h2 class="h-section">Για το σπίτι, για <em>εκείνους</em> που αγαπάτε</h2>
+      </div>
+      <div class="tabs reveal" style="--d:.15s" role="tablist" aria-label="Φίλτρο κατηγορίας">
+        <button class="tab active" data-filter="all" role="tab" aria-selected="true">Όλα</button>
+        <button class="tab" data-filter="diffuser" role="tab" aria-selected="false">Diffusers</button>
+        <button class="tab" data-filter="gift" role="tab" aria-selected="false">Κουτιά Δώρου</button>
+      </div>
+    </div>
+    <div class="scroller-wrap reveal" style="--d:.1s">
+      <div class="scroller" id="giftScroller"></div>
+      <div class="scroll-ctrl">
+        <button class="arrow" id="scrollPrev" aria-label="Προηγούμενο"><svg viewBox="0 0 24 24"><path d="M20 12H4m6-6-6 6 6 6"/></svg></button>
+        <div class="scroll-track"><span id="scrollThumb"></span></div>
+        <button class="arrow" id="scrollNext" aria-label="Επόμενο"><svg viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CRAFT BANNER -->
+<section class="craft" id="craft">
+  <div class="craft-bg" id="craftBg">
+    <img src="https://images.unsplash.com/photo-1544457070-4cd773b4d71e?auto=format&fit=crop&w=2200&q=80" alt="" loading="lazy">
+  </div>
+  <div class="container">
+    <span class="eyebrow reveal">Η Τέχνη μας</span>
+    <blockquote class="reveal" style="--d:.1s">Φτιαγμένο αργά, με τα χέρια, για να <em>καίει</em> καθαρά και να θυμίζει σπίτι.</blockquote>
+    <div class="pillars">
+      <div class="pillar reveal" style="--d:.1s">
+        <svg viewBox="0 0 40 40"><path d="M20 4c4 6 8 10 8 16a8 8 0 0 1-16 0c0-6 4-10 8-16Z"/><path d="M20 22v14"/></svg>
+        <span class="stat" data-count="100">0</span>
+        <h4>% Κερί Σόγιας</h4>
+        <p>Φυτικό, βιοδιασπώμενο, χωρίς παραφίνη. Καίει έως 50% περισσότερο.</p>
+      </div>
+      <div class="pillar reveal" style="--d:.2s">
+        <svg viewBox="0 0 40 40"><path d="M14 36V12c0-4 12-4 12 0v24"/><path d="M14 18h12M14 24h12M14 30h12"/><path d="M20 4v4"/></svg>
+        <span class="stat" data-count="60">0</span>
+        <h4>Ώρες Καύσης</h4>
+        <p>Ξύλινα φυτίλια FSC που τρίζουν απαλά σαν μικρό τζάκι.</p>
+      </div>
+      <div class="pillar reveal" style="--d:.3s">
+        <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14"/><path d="M13 22c3 4 11 4 14 0M15 15h.01M25 15h.01"/></svg>
+        <span class="stat" data-count="48">0</span>
+        <h4>Τεμάχια ανά Παρτίδα</h4>
+        <p>Μικρές παρτίδες, χυμένες με το χέρι στο εργαστήριό μας στο Ηράκλειο.</p>
+      </div>
+      <div class="pillar reveal" style="--d:.4s">
+        <svg viewBox="0 0 40 40"><path d="M8 20c0-8 6-14 12-14s12 6 12 14-6 14-12 14"/><path d="M20 34c-4-6-4-22 0-28"/><path d="M8 20h24"/></svg>
+        <span class="stat" data-count="0" data-text="0">0</span>
+        <h4>Πλαστικό στη Συσκευασία</h4>
+        <p>Ανακυκλώσιμο χαρτί, λινό ύφασμα και γυαλί που ξαναγεμίζει.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section class="section section-sand" id="philosophy">
+  <div class="container philo">
+    <div class="frame reveal-img">
+      <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=1400&q=80" alt="Ζεστό εσωτερικό με κεριά και φυσικά υφάσματα" loading="lazy">
+    </div>
+    <div>
+      <span class="eyebrow reveal">Η Φιλοσοφία μας</span>
+      <h2 class="h-section reveal" style="--d:.1s;margin:22px 0 28px">Ήσυχη πολυτέλεια, <em>ελληνική</em> ψυχή</h2>
+      <p class="lead reveal" style="--d:.2s">Η AURA &amp; OLIVE γεννήθηκε σε ένα μικρό εργαστήριο στο Ηράκλειο, από την αγάπη για τα αρώματα της κρητικής γης: το θυμάρι του Ψηλορείτη, τη δίκταμο στα φαράγγια, το φρεσκοστυμμένο λάδι του Νοεμβρίου.</p>
+      <p class="lead reveal" style="--d:.25s">Πιστεύουμε ότι τα πιο όμορφα πράγματα φτιάχνονται αργά. Γι' αυτό δουλεύουμε μόνο με φυσικά υλικά, Κρητικούς παραγωγούς και ποσότητες που μας επιτρέπουν να αγγίζουμε κάθε κομμάτι ξεχωριστά.</p>
+      <div class="sig reveal" style="--d:.3s">Ελένη &amp; Νίκος<small>Ιδρυτές · Ηράκλειο Κρήτης</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div class="reveal"><span class="eyebrow">Λόγια Πελατών</span><h2 class="h-section">Μικρές ιστορίες, <em>μεγάλες</em> στιγμές</h2></div>
+    </div>
+    <div class="quotes">
+      <figure class="quote reveal" style="--d:.05s"><div class="stars">★★★★★</div><p>«Οι μπομπονιέρες της βάπτισης της κόρης μας ήταν το θέμα της βραδιάς. Μας ρωτούν ακόμα πού τις βρήκαμε.»</p><cite>Μαρία Κ. · Θεσσαλονίκη</cite></figure>
+      <figure class="quote reveal" style="--d:.15s"><div class="stars">★★★★★</div><p>«Το Συκιά &amp; Λινό καίει τόσο καθαρά και μυρίζει καλοκαίρι στο νησί. Έχω ήδη παραγγείλει το τρίτο.»</p><cite>Δημήτρης Α. · Χανιά</cite></figure>
+      <figure class="quote reveal" style="--d:.25s"><div class="stars">★★★★★</div><p>«Προσεγμένη συσκευασία, γρήγορη αποστολή στη Ρόδο και ένα χειρόγραφο σημείωμα. Πραγματική πολυτέλεια.»</p><cite>Σοφία Μ. · Ρόδος</cite></figure>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="container">
+    <div class="newsletter">
+      <h3 class="reveal">Γίνετε μέλος του <em>κύκλου</em> μας</h3>
+      <div class="reveal" style="--d:.1s">
+        <form class="nl-form" id="nlForm" novalidate>
+          <input type="email" id="nlEmail" placeholder="Το email σας" aria-label="Email για newsletter" required>
+          <button type="submit">Εγγραφή →</button>
+        </form>
+        <p class="nl-note" id="nlNote">Νέες συλλογές, εργαστήρια κεριών και −10% στην πρώτη σας παραγγελία.</p>
+      </div>
+    </div>
+    <div class="foot-grid">
+      <div>
+        <div class="logo foot-logo"><span class="logo-mark">AURA<i>&amp;</i>OLIVE</span><span class="logo-sub">Handcrafted in Greece</span></div>
+        <p class="foot-about">Χειροποίητα κεριά σόγιας, αρωματικά χώρου και bespoke μπομπονιέρες βάπτισης &amp; γάμου, από το εργαστήριό μας στο Ηράκλειο Κρήτης.</p>
+        <div class="socials">
+          <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4Zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0ZM21.4 8c-.1-1.5-.4-2.8-1.5-3.9S17.5 2.7 16 2.6c-1.5-.1-6.1-.1-7.6 0-1.5.1-2.8.4-3.9 1.5S3 6.5 2.9 8c-.1 1.5-.1 6.1 0 7.6.1 1.5.4 2.8 1.5 3.9s2.4 1.4 3.9 1.5c1.5.1 6.1.1 7.6 0 1.5-.1 2.8-.4 3.9-1.5s1.4-2.4 1.5-3.9c.1-1.5.1-6.1 0-7.6Zm-2 9.3a3 3 0 0 1-1.7 1.7c-1.2.5-4 .4-5.3.4s-4.1.1-5.3-.4a3 3 0 0 1-1.7-1.7c-.5-1.2-.4-4-.4-5.3s-.1-4.1.4-5.3a3 3 0 0 1 1.7-1.7c1.2-.5 4-.4 5.3-.4s4.1-.1 5.3.4a3 3 0 0 1 1.7 1.7c.5 1.2.4 4 .4 5.3s.1 4.1-.4 5.3Z"/></svg></a>
+          <a href="https://tiktok.com" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M19.6 8.3a6.4 6.4 0 0 1-3.8-1.2v5.5a5 5 0 1 1-4.3-5v2.8a2.3 2.3 0 1 0 1.6 2.2V2h2.7a3.8 3.8 0 0 0 3.8 3.6v2.7Z"/></svg></a>
+          <a href="https://pinterest.com" target="_blank" rel="noopener" aria-label="Pinterest"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.6 19.3c-.1-.8-.2-2 0-2.9l1.2-5s-.3-.6-.3-1.5c0-1.4.8-2.4 1.8-2.4.9 0 1.3.6 1.3 1.4 0 .9-.5 2.1-.8 3.3-.2 1 .5 1.8 1.5 1.8 1.8 0 3.1-1.9 3.1-4.6 0-2.4-1.7-4.1-4.2-4.1-2.9 0-4.5 2.1-4.5 4.4 0 .9.3 1.8.8 2.3l.1.4-.3 1.1c0 .2-.2.2-.4.1-1.3-.6-2.1-2.5-2.1-4 0-3.3 2.4-6.3 6.9-6.3 3.6 0 6.4 2.6 6.4 6 0 3.6-2.3 6.5-5.4 6.5-1.1 0-2.1-.6-2.4-1.2l-.7 2.5c-.2.9-.9 2.1-1.3 2.8A10 10 0 1 0 12 2Z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h5>Κατάστημα</h5>
+        <ul>
+          <li><a href="#candles">Κεριά Σόγιας</a></li>
+          <li><a href="#baptism">Λάδια Βάπτισης</a></li>
+          <li><a href="#baptism">Μπομπονιέρες</a></li>
+          <li><a href="#diffusers">Αρωματικά Χώρου</a></li>
+          <li><a href="#diffusers">Κουτιά Δώρου</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Αποστολές</h5>
+        <ul class="ship-list">
+          <li>Ηράκλειο: αυθημερόν παράδοση</li>
+          <li>Κρήτη: 1–2 εργάσιμες</li>
+          <li>Υπόλοιπη Ελλάδα: 2–4 εργάσιμες</li>
+          <li>Δωρεάν άνω των 60€</li>
+          <li>Αντικαταβολή &amp; παραλαβή από το εργαστήριο στο Ηράκλειο</li>
+        </ul>
+      </div>
+      <div>
+        <h5>Επικοινωνία</h5>
+        <ul>
+          <li>Οδός 25ης Αυγούστου 12<br>712 02 Ηράκλειο, Κρήτη</li>
+          <li><a href="tel:+302810000000">+30 2810 000 000</a></li>
+          <li><a href="mailto:hello@auraandolive.gr">hello@auraandolive.gr</a></li>
+          <li>Δευ–Σαβ · 10:00–19:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 AURA &amp; OLIVE. Με αγάπη από την Κρήτη.</span>
+      <div class="pay"><span>VISA</span><span>MC</span><span>IRIS</span><span>PAYPAL</span></div>
+    </div>
+  </div>
+</footer>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay"></div>
+
+<!-- CART DRAWER -->
+<aside class="drawer" id="drawer" aria-label="Καλάθι αγορών" aria-hidden="true" role="dialog">
+  <div class="drawer-head">
+    <h3 id="drawerTitle">Το Καλάθι σας <small id="drawerCount">(0)</small></h3>
+    <button class="icon-btn" data-close aria-label="Κλείσιμο καλαθιού"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="ship-meter" id="shipMeter">
+    <span id="shipText">Προσθέστε <b>60,00 €</b> για δωρεάν αποστολή</span>
+    <div class="meter"><span id="meterFill" style="width:0"></span></div>
+  </div>
+  <div class="drawer-body">
+    <div class="drawer-view active" id="viewCart">
+      <div id="cartItems"></div>
+    </div>
+    <div class="drawer-view" id="viewCheckout">
+      <button class="back-link" id="backToCart">← Επιστροφή στο καλάθι</button>
+      <h4 class="form-title">Στοιχεία Παραγγελίας</h4>
+      <p class="form-sub">Συμπληρώστε τα στοιχεία σας και θα επικοινωνήσουμε μαζί σας για επιβεβαίωση και πληρωμή.</p>
+      <form id="checkoutForm" class="form-grid" novalidate>
+        <div class="field"><label for="coName">Ονοματεπώνυμο</label><input id="coName" required autocomplete="name"><span class="err">Συμπληρώστε το όνομά σας</span></div>
+        <div class="field"><label for="coPhone">Τηλέφωνο</label><input id="coPhone" type="tel" required autocomplete="tel" pattern="[0-9+ ]{10,15}"><span class="err">Έγκυρο τηλέφωνο</span></div>
+        <div class="field full"><label for="coEmail">Email</label><input id="coEmail" type="email" required autocomplete="email"><span class="err">Έγκυρο email</span></div>
+        <div class="field full"><label for="coAddr">Διεύθυνση</label><input id="coAddr" required autocomplete="street-address"><span class="err">Συμπληρώστε διεύθυνση</span></div>
+        <div class="field"><label for="coCity">Πόλη</label><input id="coCity" required autocomplete="address-level2"><span class="err">Συμπληρώστε πόλη</span></div>
+        <div class="field"><label for="coZip">Τ.Κ.</label><input id="coZip" required inputmode="numeric" pattern="[0-9 ]{5,6}" autocomplete="postal-code"><span class="err">5ψήφιος Τ.Κ.</span></div>
+        <div class="field full"><label>Τρόπος Πληρωμής</label>
+          <div class="radio-row">
+            <label><input type="radio" name="pay" value="card" checked><span>Κάρτα</span></label>
+            <label><input type="radio" name="pay" value="bank"><span>Τραπεζική κατάθεση</span></label>
+            <label><input type="radio" name="pay" value="cod"><span>Αντικαταβολή</span></label>
+          </div>
+        </div>
+        <div class="field full"><label for="coNotes">Σημείωση / Μήνυμα δώρου</label><textarea id="coNotes" rows="2" placeholder="Προαιρετικό"></textarea></div>
+      </form>
+    </div>
+    <div class="drawer-view" id="viewDone">
+      <div class="success">
+        <div class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h4>Ευχαριστούμε!</h4>
+        <p id="doneText">Λάβαμε την παραγγελία σας και θα επικοινωνήσουμε μαζί σας σύντομα.</p>
+        <button class="btn btn-outline" data-close>Συνέχεια Αγορών</button>
+      </div>
+    </div>
+  </div>
+  <div class="drawer-foot" id="drawerFoot">
+    <label class="gift-wrap"><input type="checkbox" id="giftWrap"> Συσκευασία δώρου με λινή κορδέλα (+3,50 €)</label>
+    <div class="sum-row"><span>Υποσύνολο</span><span id="subTotal">0,00 €</span></div>
+    <div class="sum-row"><span>Αποστολή</span><span id="shipCost">—</span></div>
+    <div class="sum-row total"><span>Σύνολο</span><b id="grandTotal">0,00 €</b></div>
+    <button class="btn btn-dark btn-block" id="checkoutBtn">Ολοκλήρωση Παραγγελίας</button>
+  </div>
+</aside>
+
+<!-- BAPTISM MODAL -->
+<div class="modal" id="baptismModal" role="dialog" aria-modal="true" aria-labelledby="bapTitle" aria-hidden="true">
+  <div class="modal-box">
+    <button class="icon-btn modal-close" data-close aria-label="Κλείσιμο"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="modal-media">
+      <div class="frame"><img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1000&q=80" alt="Κομψό στολισμένο τραπέζι εκδήλωσης" loading="lazy"></div>
+      <div class="cap"><span class="eyebrow">Bespoke Βάπτιση</span><p>«Κάθε σετ σχεδιάζεται από την αρχή, γύρω από τη δική σας ιστορία.»</p></div>
+    </div>
+    <div class="modal-content">
+      <div id="bapFormWrap">
+        <h3 class="form-title" id="bapTitle">Ζητήστε Προσφορά Βάπτισης</h3>
+        <p class="form-sub">Πείτε μας λίγα λόγια για τη μεγάλη μέρα και θα σας στείλουμε εξατομικευμένη πρόταση εντός 24 ωρών.</p>
+        <form id="baptismForm" class="form-grid" novalidate>
+          <div class="field"><label for="bName">Ονοματεπώνυμο</label><input id="bName" required autocomplete="name"><span class="err">Συμπληρώστε το όνομά σας</span></div>
+          <div class="field"><label for="bRole">Είμαι</label>
+            <select id="bRole"><option>Γονέας</option><option>Νονός / Νονά</option><option>Διοργανωτής εκδηλώσεων</option></select>
+          </div>
+          <div class="field"><label for="bEmail">Email</label><input id="bEmail" type="email" required autocomplete="email"><span class="err">Έγκυρο email</span></div>
+          <div class="field"><label for="bPhone">Τηλέφωνο</label><input id="bPhone" type="tel" autocomplete="tel"></div>
+          <div class="field"><label for="bDate">Ημερομηνία Βάπτισης</label><input id="bDate" type="date" required><span class="err">Επιλέξτε μελλοντική ημερομηνία</span></div>
+          <div class="field"><label for="bChild">Όνομα Παιδιού (για μονόγραμμα)</label><input id="bChild" placeholder="π.χ. Αλέξανδρος"></div>
+          <div class="field full"><label>Χρώματα Θέματος</label>
+            <div class="swatches" id="swatches">
+              <label class="swatch"><input type="checkbox" name="theme" value="Λευκό-Χρυσό" checked><i style="background:linear-gradient(135deg,#fff 50%,#B89758 50%)"></i><em>Λευκό · Χρυσό</em></label>
+              <label class="swatch"><input type="checkbox" name="theme" value="Γαλάζιο"><i style="background:#BCCFDC"></i><em>Γαλάζιο</em></label>
+              <label class="swatch"><input type="checkbox" name="theme" value="Ροζ πούδρα"><i style="background:#E8CFC8"></i><em>Ροζ πούδρα</em></label>
+              <label class="swatch"><input type="checkbox" name="theme" value="Φασκόμηλο"><i style="background:#AEB8A0"></i><em>Φασκόμηλο</em></label>
+              <label class="swatch"><input type="checkbox" name="theme" value="Ελιά"><i style="background:#7A7F55"></i><em>Ελιά</em></label>
+              <label class="swatch"><input type="checkbox" name="theme" value="Άμμος"><i style="background:#E3D5BC"></i><em>Άμμος</em></label>
+              <label class="swatch"><input type="checkbox" name="theme" value="Τερακότα"><i style="background:#C27A5A"></i><em>Τερακότα</em></label>
+            </div>
+          </div>
+          <div class="field full" style="margin-top:14px"><label>Τι χρειάζεστε</label>
+            <div class="radio-row">
+              <label><input type="checkbox" name="need" value="Λαδοσέτ" checked><span>Λαδοσέτ</span></label>
+              <label><input type="checkbox" name="need" value="Μπομπονιέρες" checked><span>Μπομπονιέρες</span></label>
+              <label><input type="checkbox" name="need" value="Λαμπάδα"><span>Λαμπάδα</span></label>
+              <label><input type="checkbox" name="need" value="Στολισμός"><span>Στολισμός τραπεζιού</span></label>
+            </div>
+          </div>
+          <div class="field full"><label for="bQty">Ποσότητα Μπομπονιερών</label>
+            <div class="range-wrap"><input type="range" id="bQty" min="30" max="400" step="10" value="120"><output id="bQtyOut">120</output></div>
+          </div>
+          <div class="full estimate"><span>Ενδεικτικό κόστος μπομπονιερών<br><small id="perPiece">από 3,90 € / τεμ.</small></span><b id="bEstimate">468 €</b></div>
+          <div class="field full"><label for="bMsg">Ιδέες ή έμπνευση</label><textarea id="bMsg" rows="2" placeholder="Άρωμα, στυλ, τοποθεσία, Pinterest board…"></textarea></div>
+          <div class="full"><button type="submit" class="btn btn-gold btn-block">Αποστολή Αιτήματος</button></div>
+        </form>
+      </div>
+      <div class="success" id="bapSuccess" hidden>
+        <div class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h4>Το αίτημά σας εστάλη</h4>
+        <p id="bapSuccessText">Θα σας στείλουμε εξατομικευμένη πρόταση εντός 24 ωρών.</p>
+        <button class="btn btn-outline" data-close>Κλείσιμο</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- QUICK VIEW MODAL -->
+<div class="modal qv" id="qvModal" role="dialog" aria-modal="true" aria-labelledby="qvTitle" aria-hidden="true">
+  <div class="modal-box">
+    <button class="icon-btn modal-close" data-close aria-label="Κλείσιμο"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="modal-media"><div class="frame" id="qvFrame"><img id="qvImg" src="" alt=""></div></div>
+    <div class="modal-content">
+      <span class="eyebrow qv-cat" id="qvCat"></span>
+      <h3 id="qvTitle"></h3>
+      <span class="price" id="qvPrice"></span>
+      <p class="qv-desc" id="qvDesc"></p>
+      <dl id="qvSpecs"></dl>
+      <div class="qv-actions">
+        <div class="qty"><button id="qvMinus" aria-label="Μείωση">−</button><span id="qvQty">1</span><button id="qvPlus" aria-label="Αύξηση">+</button></div>
+        <button class="btn btn-dark" style="flex:1" id="qvAdd">Προσθήκη στο Καλάθι</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ================= ADMIN ================= -->
+<!-- TOAST -->
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>
+  <span id="toastText">Προστέθηκε στο καλάθι</span>
+  <button id="toastView">Προβολή</button>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  
+  
+  
+  const U = (id, w = 1000) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
+
+  /* ---------- Product data ---------- */
+  const products = [
+    // Candles
+    { id:'c1', cat:'candle', catLabel:'Κερί Σόγιας', name:'Συκιά & Λινό', price:32, size:'220g · 50 ώρες', tag:'Best Seller',
+      img:U('1603006905003-be475563bc59'), notes:'Φύλλο συκιάς · Λευκό λινό · Κέδρος',
+      desc:'Ένα καλοκαιρινό απόγευμα σε κυκλαδίτικη αυλή: πράσινο φύλλο συκιάς, φρεσκοπλυμένα λινά και μια ζεστή βάση από κέδρο.',
+      specs:{ 'Κορυφή':'Φύλλο συκιάς, Περγαμόντο','Καρδιά':'Λινό, Γιασεμί','Βάση':'Κέδρος, Μόσχος','Φυτίλι':'Ξύλινο FSC' } },
+    { id:'c2', cat:'candle', catLabel:'Κερί Σόγιας', name:'Θυμάρι του Ψηλορείτη', price:29, size:'200g · 45 ώρες',
+      img:U('1572726729207-a78d6feb18d7'), notes:'Άγριο θυμάρι · Μέλι · Ρετσίνι πεύκου',
+      desc:'Εμπνευσμένο από τις πλαγιές του Ψηλορείτη — άγριο θυμάρι, κρητικό θυμαρίσιο μέλι και ρετσίνι πεύκου κάτω από τον ήλιο.',
+      specs:{ 'Κορυφή':'Θυμάρι, Λεμονόφυλλο','Καρδιά':'Μέλι, Λάδανο Κρήτης','Βάση':'Πεύκο, Αμπέρ','Φυτίλι':'Ξύλινο FSC' } },
+    { id:'c3', cat:'candle', catLabel:'Κερί Σόγιας', name:'Ελαιώνας στο Σούρουπο', price:34, size:'250g · 55 ώρες', tag:'Νέο',
+      img:U('1570823635306-250abb06d4b3'), notes:'Φύλλο ελιάς · Βασιλικός · Βετιβέρ',
+      desc:'Η ώρα που ο ήλιος δύει πίσω από τον ελαιώνα: πράσινο φύλλο ελιάς, βασιλικός από το περβάζι και γήινο βετιβέρ.',
+      specs:{ 'Κορυφή':'Βασιλικός, Μανταρίνι','Καρδιά':'Φύλλο ελιάς, Ίρις','Βάση':'Βετιβέρ, Σανταλόξυλο','Φυτίλι':'Ξύλινο FSC' } },
+    { id:'c4', cat:'candle', catLabel:'Κερί Σόγιας', name:'Μαστίχα & Αμπέρ', price:36, size:'250g · 55 ώρες',
+      img:U('1608181831718-c9ffd8c74c81'), notes:'Μαστίχα Χίου · Αμπέρ · Βανίλια',
+      desc:'Το δάκρυ της Χίου συναντά το ζεστό αμπέρ και μια υποψία βανίλιας Μαδαγασκάρης. Χειμωνιάτικο, τυλιχτό, αξέχαστο.',
+      specs:{ 'Κορυφή':'Μαστίχα, Ροζ πιπέρι','Καρδιά':'Λιβάνι, Κανέλα','Βάση':'Αμπέρ, Βανίλια','Φυτίλι':'Ξύλινο διπλό' } },
+    // Diffusers
+    { id:'d1', cat:'diffuser', catLabel:'Αρωματικό Χώρου', name:'Diffuser Αιγαίο', price:38, size:'200ml · 3–4 μήνες',
+      img:U('1608528577891-eb055944f2e7'), notes:'Θαλασσινό αλάτι · Αρμυρίκι · Δυόσμος',
+      desc:'Αρωματικό χώρου με στικς ρατάν σε κεχριμπαρένιο γυαλί. Φρέσκο, μινεραλικό, σαν αεράκι από τη θάλασσα.',
+      specs:{ 'Όγκος':'200ml','Διάρκεια':'3–4 μήνες','Στικς':'8 ρατάν','Βάση':'Φυτική, χωρίς αλκοόλη' } },
+    { id:'d2', cat:'diffuser', catLabel:'Αρωματικό Χώρου', name:'Diffuser Κήπος Λεμονιάς', price:38, size:'200ml · 3–4 μήνες', tag:'Νέο',
+      img:U('1600857544200-b2f666a9a2ec'), notes:'Άνθος λεμονιάς · Νερολί · Λευκό τσάι',
+      desc:'Ηλιόλουστο και καθαρό: άνθος λεμονιάς, νερολί και λευκό τσάι για ένα σπίτι που μυρίζει πάντα φρέσκο.',
+      specs:{ 'Όγκος':'200ml','Διάρκεια':'3–4 μήνες','Στικς':'8 ρατάν','Βάση':'Φυτική, χωρίς αλκοόλη' } },
+    { id:'d3', cat:'diffuser', catLabel:'Αρωματικό Χώρου', name:'Diffuser Ξύλο Ελιάς', price:42, size:'250ml · 4–5 μήνες',
+      img:U('1595425970377-c9703cf48b6d'), notes:'Ξύλο ελιάς · Δέρμα · Τόνκα',
+      desc:'Βαθύ και εκλεπτυσμένο, ιδανικό για σαλόνι και γραφείο. Με καπάκι από χειροποίητο ξύλο ελιάς.',
+      specs:{ 'Όγκος':'250ml','Διάρκεια':'4–5 μήνες','Στικς':'10 ρατάν','Καπάκι':'Ξύλο ελιάς' } },
+    // Gift boxes
+    { id:'g1', cat:'gift', catLabel:'Κουτί Δώρου', name:'Το Τελετουργικό του Βραδιού', price:68, size:'Κερί + Diffuser + Σπίρτα',
+      img:U('1607344645866-009c320b63e0'), notes:'Συκιά & Λινό · Diffuser Αιγαίο · Σπίρτα',
+      desc:'Σε άκαμπτο κουτί από ανακυκλωμένο χαρτί με λινή κορδέλα και χειρόγραφη κάρτα με το μήνυμά σας.',
+      specs:{ 'Περιέχει':'Κερί 220g, Diffuser 100ml, Σπίρτα','Συσκευασία':'Λινή κορδέλα & κάρτα','Ιδανικό για':'Γενέθλια, Housewarming' } },
+    { id:'g2', cat:'gift', catLabel:'Κουτί Δώρου', name:'Κρητικό Πρωινό', price:54, size:'2 Μίνι Κεριά + Λάδι 100ml',
+      img:U('1549465220-1a8b9238cd48'), notes:'Θυμάρι · Μαστίχα · Ελαιόλαδο EVOO',
+      desc:'Δύο μίνι κεριά και ένα μπουκαλάκι κρητικό εξαιρετικό παρθένο ελαιόλαδο — μια μικρή γεύση από την Κρήτη.',
+      specs:{ 'Περιέχει':'2×80g κεριά, 100ml ελαιόλαδο','Συσκευασία':'Κουτί με παράθυρο','Ιδανικό για':'Εταιρικά δώρα, Ευχαριστώ' } },
+    { id:'g3', cat:'gift', catLabel:'Κουτί Δώρου', name:'Το Μεγάλο Κουτί', price:96, size:'2 Κεριά + Diffuser + Δίσκος',
+      img:U('1512909006721-3d6018887383'), notes:'Επιλέξτε αρώματα · Κεραμικός δίσκος',
+      desc:'Δύο signature κεριά, ένας diffuser και ένας μικρός δίσκος από χειροποίητο κρητικό κεραμικό. Το απόλυτο δώρο.',
+      specs:{ 'Περιέχει':'2×220g κεριά, Diffuser 200ml, Δίσκος','Συσκευασία':'Premium κουτί με μαγνήτη','Ιδανικό για':'Γάμος, Επέτειος' } },
+    // Favors (μπομπονιέρες)
+    { id:'f1', cat:'favor', catLabel:'Μπομπονιέρα', name:'Μίνι Κερί με Μονόγραμμα', price:3.9, unit:'/τεμ.', min:30,
+      img:U('1636978950224-1d7b9b4c3c6e'), notes:'Γυάλινο βαζάκι 60g, κορδέλα & ετικέτα', desc:'', specs:{} },
+    { id:'f2', cat:'favor', catLabel:'Μπομπονιέρα', name:'Λαδάκι σε Αμφορέα', price:4.5, unit:'/τεμ.', min:30,
+      img:U('1601063476271-a159c71ab0b3'), notes:'Ελαιόλαδο 40ml, φελλός & σφραγίδα', desc:'', specs:{} },
+    { id:'f3', cat:'favor', catLabel:'Λαδοσέτ', name:'Λαδοσέτ Βάπτισης', price:145, unit:'/σετ', min:1,
+      img:U('1474979266404-7eaacbcd87c5'), notes:'Μπουκάλι, λαδόπανο, σαπούνι, πετσέτα', desc:'', specs:{} },
+  ];
+  const byId = Object.fromEntries(products.map(p => [p.id, p]));
+
+  /* ---------- Helpers ---------- */
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const eur = n => n.toLocaleString('el-GR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+  const eur0 = n => (Number.isInteger(n) ? n.toLocaleString('el-GR') : n.toLocaleString('el-GR', { minimumFractionDigits: 2 })) + ' €';
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+
+  // Image fallback: if an Unsplash photo fails, show a soft branded placeholder.
+  document.addEventListener('error', e => {
+    const img = e.target;
+    if (img.tagName === 'IMG' && !img.dataset.failed) {
+      img.dataset.failed = '1';
+      img.style.opacity = '0';
+      img.closest('.frame')?.classList.add('fallback');
+    }
+  }, true);
+
+  /* ---------- Render cards ---------- */
+  const cardHTML = (p, delay = 0) => `
+    <article class="card reveal" style="--d:${delay}s" data-cat="${p.cat}">
+      <div class="frame card-media" data-qv="${p.id}" role="button" tabindex="0" aria-label="Γρήγορη προβολή: ${esc(p.name)}">
+        ${p.tag ? `<span class="card-tag">${esc(p.tag)}</span>` : ''}
+        <img src="${p.img}" alt="${esc(p.name)} — ${esc(p.catLabel)}" loading="lazy">
+        <span class="card-quick">Γρήγορη Προβολή</span>
+      </div>
+      <div class="card-meta"><h3>${esc(p.name)}</h3><span class="price">${eur0(p.price)}</span></div>
+      <p class="notes">${esc(p.notes)}</p>
+      <p class="size">${esc(p.size)}</p>
+      <button class="btn btn-outline" data-add="${p.id}">Προσθήκη στο Καλάθι</button>
+    </article>`;
+
+  $('#candleGrid').innerHTML = products.filter(p => p.cat === 'candle').map((p, i) => cardHTML(p, i * .1)).join('');
+  $('#giftScroller').innerHTML = products.filter(p => p.cat === 'diffuser' || p.cat === 'gift').map(p => cardHTML(p).replace('reveal', '')).join('');
+  $('#favorGrid').innerHTML = products.filter(p => p.cat === 'favor').map((p, i) => `
+    <article class="favor reveal" style="--d:${i * .12}s">
+      <div class="frame"><img src="${p.img}" alt="${esc(p.name)}" loading="lazy"></div>
+      <div class="favor-body">
+        <div><h4>${esc(p.name)}</h4><p>${esc(p.notes)}</p></div>
+        <div class="from">από<b>${eur0(p.price)}</b>${p.unit}</div>
+      </div>
+    </article>`).join('');
+
+  /* ---------- Scroll: progress, nav, parallax, active link ---------- */
+  const bar = $('#progressBar'), nav = $('#nav'), heroMedia = $('#heroMedia'), craftBg = $('#craftBg'), craft = $('#craft');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let ticking = false;
+  const onScroll = () => {
+    const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${h > 0 ? y / h : 0})`;
+    nav.classList.toggle('scrolled', y > 40);
+    if (!reduce) {
+      if (y < innerHeight * 1.2) heroMedia.style.transform = `translate3d(0, ${y * .35}px, 0)`;
+      const r = craft.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < innerHeight) {
+        const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
+        craftBg.style.transform = `translate3d(0, ${p * -90}px, 0)`;
+      }
+    }
+    ticking = false;
+  };
+  addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, { passive: true });
+  onScroll();
+
+  const navAnchors = $$('.nav-links a');
+  const sectionObs = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  ['candles', 'baptism', 'diffusers', 'philosophy'].forEach(id => sectionObs.observe(document.getElementById(id)));
+
+  /* ---------- Reveal on scroll ---------- */
+  const revealObs = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); revealObs.unobserve(en.target); } });
+  }, { threshold: .12, rootMargin: '0px 0px -6% 0px' });
+  $$('.reveal, .reveal-img').forEach(el => revealObs.observe(el));
+
+  // Counters
+  const countObs = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      const el = en.target, target = +el.dataset.count, t0 = performance.now(), dur = 1800;
+      const step = t => {
+        const k = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - k, 3);
+        el.textContent = Math.round(target * e);
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+      countObs.unobserve(el);
+    });
+  }, { threshold: .6 });
+  $$('[data-count]').forEach(el => countObs.observe(el));
+
+  /* ---------- Mobile menu ---------- */
+  const mm = $('#mobileMenu');
+  $('#menuOpen').addEventListener('click', () => { mm.classList.add('open'); document.body.classList.add('locked'); });
+  const closeMM = () => { mm.classList.remove('open'); document.body.classList.remove('locked'); };
+  $('#menuClose').addEventListener('click', closeMM);
+  $$('a', mm).forEach(a => a.addEventListener('click', closeMM));
+
+  /* ---------- Gift scroller: tabs, arrows, drag, thumb ---------- */
+  const scroller = $('#giftScroller'), thumb = $('#scrollThumb');
+  const updateThumb = () => {
+    const max = scroller.scrollWidth - scroller.clientWidth;
+    const w = Math.max(scroller.clientWidth / scroller.scrollWidth * 100, 12);
+    thumb.style.width = w + '%';
+    thumb.style.left = (max > 0 ? scroller.scrollLeft / max * (100 - w) : 0) + '%';
+  };
+  scroller.addEventListener('scroll', updateThumb, { passive: true });
+  addEventListener('resize', updateThumb);
+  const stepW = () => (scroller.querySelector('.card:not([hidden])')?.offsetWidth || 300) + 28;
+  $('#scrollPrev').addEventListener('click', () => scroller.scrollBy({ left: -stepW(), behavior: 'smooth' }));
+  $('#scrollNext').addEventListener('click', () => scroller.scrollBy({ left: stepW(), behavior: 'smooth' }));
+  $$('.tab').forEach(t => t.addEventListener('click', () => {
+    $$('.tab').forEach(x => { x.classList.toggle('active', x === t); x.setAttribute('aria-selected', x === t); });
+    const f = t.dataset.filter;
+    $$('.card', scroller).forEach(c => c.hidden = !(f === 'all' || c.dataset.cat === f));
+    scroller.scrollTo({ left: 0 }); updateThumb();
+  }));
+  let drag = null;
+  scroller.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.target.closest('button')) return;
+    drag = { x: e.clientX, left: scroller.scrollLeft, moved: false };
+  });
+  addEventListener('pointermove', e => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    if (Math.abs(dx) > 5) { drag.moved = true; scroller.classList.add('dragging'); }
+    scroller.scrollLeft = drag.left - dx;
+  });
+  addEventListener('pointerup', () => {
+    if (drag?.moved) scroller.addEventListener('click', ev => { ev.stopPropagation(); ev.preventDefault(); }, { capture: true, once: true });
+    drag = null; scroller.classList.remove('dragging');
+  });
+  setTimeout(updateThumb, 100);
+
+  /* ---------- Overlay / modal / drawer management ---------- */
+  const overlay = $('#overlay'), drawer = $('#drawer');
+  let openEl = null, lastFocus = null;
+  const openLayer = el => {
+    if (openEl && openEl !== el) closeLayer(true);
+    lastFocus = document.activeElement;
+    openEl = el;
+    el.classList.add(el === drawer ? 'open' : 'open');
+    el.setAttribute('aria-hidden', 'false');
+    overlay.classList.add('show');
+    document.body.classList.add('locked');
+    setTimeout(() => el.querySelector('input:not([type=hidden]):not([type=checkbox]):not([type=radio]), button')?.focus({ preventScroll: true }), 350);
+  };
+  const closeLayer = (silent) => {
+    if (!openEl) return;
+    openEl.classList.remove('open');
+    openEl.setAttribute('aria-hidden', 'true');
+    const closed = openEl; openEl = null;
+    if (!silent) {
+      overlay.classList.remove('show');
+      document.body.classList.remove('locked');
+      lastFocus?.focus?.({ preventScroll: true });
+    }
+    if (closed === drawer) setTimeout(() => { if (!drawer.classList.contains('open') && currentView === 'done') showView('cart'); }, 700);
+  };
+  overlay.addEventListener('click', () => closeLayer());
+  $$('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m) closeLayer(); }));
+  document.addEventListener('click', e => {
+    if (e.target.closest('[data-close]')) closeLayer();
+    const op = e.target.closest('[data-open]');
+    if (op) openLayer(document.getElementById(op.dataset.open));
+  });
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape') { if (mm.classList.contains('open')) closeMM(); else closeLayer(); }
+    if (e.key === 'Tab' && openEl) { // focus trap
+      const f = $$('button, input, select, textarea, a[href], [tabindex="0"]', openEl).filter(x => x.offsetParent !== null && !x.disabled);
+      if (!f.length) return;
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+
+  /* ---------- Cart ---------- */
+  const FREE_SHIP = 60, SHIP = 4.5, WRAP = 3.5;
+  let cart = [];
+  try { cart = JSON.parse(localStorage.getItem('ao_cart') || '[]').filter(i => byId[i.id]); } catch (_) { cart = []; }
+  const save = () => { try { localStorage.setItem('ao_cart', JSON.stringify(cart)); } catch (_) {} };
+  const count = () => cart.reduce((s, i) => s + i.qty, 0);
+  const subtotal = () => cart.reduce((s, i) => s + byId[i.id].price * i.qty, 0);
+
+  const badge = $('#cartBadge');
+  const addToCart = (id, qty = 1) => {
+    const ex = cart.find(i => i.id === id);
+    ex ? ex.qty += qty : cart.push({ id, qty });
+    save(); renderCart();
+    badge.classList.remove('bump'); void badge.offsetWidth; badge.classList.add('bump');
+    toast(`«${byId[id].name}» προστέθηκε στο καλάθι`);
+  };
+  const setQty = (id, qty) => {
+    const it = cart.find(i => i.id === id); if (!it) return;
+    it.qty = qty; if (it.qty <= 0) cart = cart.filter(i => i.id !== id);
+    save(); renderCart();
+  };
+
+  const renderCart = () => {
+    const n = count(), sub = subtotal(), wrap = $('#giftWrap').checked && n ? WRAP : 0;
+    const ship = n === 0 ? 0 : sub >= FREE_SHIP ? 0 : SHIP;
+    badge.textContent = n; badge.classList.toggle('show', n > 0);
+    $('#drawerCount').textContent = `(${n})`;
+    $('#subTotal').textContent = eur(sub);
+    $('#shipCost').textContent = n === 0 ? '—' : ship === 0 ? 'Δωρεάν' : eur(ship);
+    $('#grandTotal').textContent = eur(sub + ship + wrap);
+    const left = Math.max(FREE_SHIP - sub, 0);
+    $('#shipText').innerHTML = left > 0 ? `Προσθέστε <b>${eur(left)}</b> για δωρεάν αποστολή` : `<b>Συγχαρητήρια!</b> Κερδίσατε δωρεάν αποστολή`;
+    $('#meterFill').style.width = Math.min(sub / FREE_SHIP * 100, 100) + '%';
+    $('#checkoutBtn').disabled = n === 0;
+    $('#checkoutBtn').style.opacity = n === 0 ? .4 : 1;
+
+    $('#cartItems').innerHTML = n === 0 ? `
+      <div class="empty">
+        <svg viewBox="0 0 24 24"><path d="M12 3c2 3 4 5 4 8a4 4 0 0 1-8 0c0-3 2-5 4-8Z"/><path d="M8 21h8"/></svg>
+        <h4>Το καλάθι σας είναι άδειο</h4>
+        <p>Ανακαλύψτε τα χειροποίητα κεριά μας και βρείτε το άρωμα που σας ταιριάζει.</p>
+        <a href="#candles" class="btn btn-outline" data-close>Αγορά Κεριών</a>
+      </div>` :
+      cart.map(i => { const p = byId[i.id]; return `
+      <div class="cart-item">
+        <div class="frame"><img src="${p.img.replace('w=1000', 'w=240')}" alt="${esc(p.name)}"></div>
+        <div>
+          <h4>${esc(p.name)}</h4>
+          <p class="ci-sub">${esc(p.catLabel)} · ${esc(p.size || '')}</p>
+          <div class="qty">
+            <button data-dec="${p.id}" aria-label="Μείωση ποσότητας">−</button>
+            <span>${i.qty}</span>
+            <button data-inc="${p.id}" aria-label="Αύξηση ποσότητας">+</button>
+          </div>
+        </div>
+        <div class="ci-right">
+          <span class="price">${eur(p.price * i.qty)}</span>
+          <button class="remove" data-rm="${p.id}">Αφαίρεση</button>
+        </div>
+      </div>`; }).join('');
+    $('#drawerFoot').style.display = currentView === 'done' || (n === 0 && currentView === 'cart') ? 'none' : '';
+  };
+
+  // Drawer views
+  let currentView = 'cart';
+  const showView = v => {
+    currentView = v;
+    $$('.drawer-view').forEach(el => el.classList.toggle('active', el.id === 'view' + v[0].toUpperCase() + v.slice(1)));
+    $('#drawerTitle').firstChild.textContent = v === 'checkout' ? 'Ολοκλήρωση ' : v === 'done' ? 'Επιτυχία ' : 'Το Καλάθι σας ';
+    $('#shipMeter').style.display = v === 'done' ? 'none' : '';
+    $('#checkoutBtn').textContent = v === 'checkout' ? 'Αποστολή Παραγγελίας' : 'Ολοκλήρωση Παραγγελίας';
+    $('.gift-wrap').style.display = v === 'checkout' ? 'none' : '';
+    renderCart();
+  };
+
+  $('#cartOpen').addEventListener('click', () => openLayer(drawer));
+  $('#giftWrap').addEventListener('change', renderCart);
+  $('#backToCart').addEventListener('click', () => showView('cart'));
+  $('#cartItems').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.inc) setQty(b.dataset.inc, cart.find(i => i.id === b.dataset.inc).qty + 1);
+    if (b.dataset.dec) setQty(b.dataset.dec, cart.find(i => i.id === b.dataset.dec).qty - 1);
+    if (b.dataset.rm) setQty(b.dataset.rm, 0);
+  });
+
+  // Validation helper
+  const validate = form => {
+    let ok = true;
+    $$('input, select, textarea', form).forEach(el => {
+      const f = el.closest('.field'); if (!f) return;
+      let valid = el.checkValidity();
+      if (el.type === 'date' && el.value) valid = valid && new Date(el.value) >= new Date(new Date().toDateString());
+      f.classList.toggle('invalid', !valid);
+      if (!valid && ok) { el.focus(); ok = false; }
+    });
+    return ok;
+  };
+  $$('form').forEach(f => f.addEventListener('input', e => e.target.closest('.field')?.classList.remove('invalid')));
+
+  $('#checkoutBtn').addEventListener('click', () => {
+    if (!count()) return;
+    if (currentView === 'cart') return showView('checkout');
+    const form = $('#checkoutForm');
+    if (!validate(form)) return;
+    const name = $('#coName').value.trim().split(' ')[0];
+    const total = $('#grandTotal').textContent;
+    const orderNo = 'AO-' + Math.floor(10000 + Math.random() * 89999);
+    const sub = subtotal(), wrapC = $('#giftWrap').checked ? WRAP : 0, shipC = sub >= FREE_SHIP ? 0 : SHIP;
+    saveRecord('orders', {
+      no: orderNo, type: 'order', status: 'new', seen: false, created: new Date().toISOString(),
+      customer: { name: $('#coName').value.trim(), phone: $('#coPhone').value.trim(), email: $('#coEmail').value.trim(),
+                  address: $('#coAddr').value.trim(), city: $('#coCity').value.trim(), zip: $('#coZip').value.trim() },
+      payment: ($('input[name=pay]:checked') || {}).value || 'card',
+      notes: $('#coNotes').value.trim(),
+      items: cart.map(i => ({ id: i.id, name: byId[i.id].name, qty: i.qty, price: byId[i.id].price })),
+      giftWrap: !!wrapC, subtotal: sub, shipping: shipC, total: sub + shipC + wrapC
+    });
+    $('#doneText').innerHTML = `${esc(name)}, λάβαμε την παραγγελία σας <b>${orderNo}</b> (σύνολο ${total}). Αυτή είναι δοκιμαστική παραγγελία. Δεν πραγματοποιήθηκε χρέωση.`;
+    cart = []; save(); form.reset(); $('#giftWrap').checked = false;
+    showView('done');
+  });
+
+  // Add buttons (delegated)
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-add]');
+    if (!b) return;
+    addToCart(b.dataset.add);
+    const old = b.textContent;
+    b.classList.add('added'); b.textContent = 'Προστέθηκε ✓';
+    setTimeout(() => { b.classList.remove('added'); b.textContent = old; }, 1600);
+  });
+
+  /* ---------- Toast ---------- */
+  const toastEl = $('#toast'); let toastT;
+  const toast = msg => {
+    $('#toastText').textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('show'), 3200);
+  };
+  $('#toastView').addEventListener('click', () => { toastEl.classList.remove('show'); openLayer(drawer); });
+
+  /* ---------- Quick view ---------- */
+  const qv = $('#qvModal'); let qvId = null, qvQty = 1;
+  const openQV = id => {
+    const p = byId[id]; qvId = id; qvQty = 1;
+    $('#qvFrame').classList.remove('fallback');
+    const img = $('#qvImg'); img.dataset.failed = ''; img.style.opacity = '';
+    img.src = p.img.replace('w=1000', 'w=1200'); img.alt = p.name;
+    $('#qvCat').textContent = p.catLabel;
+    $('#qvTitle').textContent = p.name;
+    $('#qvPrice').textContent = eur(p.price);
+    $('#qvDesc').textContent = p.desc;
+    $('#qvSpecs').innerHTML = Object.entries({ 'Νότες': p.notes, ...p.specs, 'Μέγεθος': p.size })
+      .map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
+    $('#qvQty').textContent = 1;
+    openLayer(qv);
+  };
+  document.addEventListener('click', e => { const t = e.target.closest('[data-qv]'); if (t && !e.defaultPrevented) openQV(t.dataset.qv); });
+  document.addEventListener('keydown', e => { const t = e.target.closest?.('[data-qv]'); if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openQV(t.dataset.qv); } });
+  $('#qvPlus').addEventListener('click', () => $('#qvQty').textContent = ++qvQty);
+  $('#qvMinus').addEventListener('click', () => $('#qvQty').textContent = qvQty = Math.max(1, qvQty - 1));
+  $('#qvAdd').addEventListener('click', () => { addToCart(qvId, qvQty); closeLayer(); });
+
+  /* ---------- Baptism modal ---------- */
+  const bQty = $('#bQty'), bOut = $('#bQtyOut');
+  const tier = q => q >= 200 ? 3.4 : q >= 100 ? 3.9 : 4.4;
+  const updEst = () => {
+    const q = +bQty.value, pp = tier(q);
+    bOut.textContent = q;
+    $('#perPiece').textContent = `${eur(pp)} / τεμ.${q >= 100 ? ' · έκπτωση ποσότητας' : ''}`;
+    $('#bEstimate').textContent = eur0(Math.round(q * pp));
+    bQty.style.background = `linear-gradient(90deg, var(--gold) ${(q - 30) / 370 * 100}%, rgba(35,32,30,.25) 0)`;
+  };
+  bQty.addEventListener('input', updEst); updEst();
+  const minDate = new Date(Date.now() + 14 * 864e5).toISOString().split('T')[0];
+  $('#bDate').min = minDate;
+
+  $('#baptismForm').addEventListener('submit', e => {
+    e.preventDefault();
+    if (!validate(e.target)) return;
+    const themes = $$('input[name=theme]:checked').map(i => i.value).join(', ') || '—';
+    const d = new Date($('#bDate').value).toLocaleDateString('el-GR', { day: 'numeric', month: 'long', year: 'numeric' });
+    $('#bapSuccessText').innerHTML = `Ευχαριστούμε, ${esc($('#bName').value.trim().split(' ')[0])}! Ετοιμάζουμε πρόταση για <b>${bQty.value} μπομπονιέρες</b> για τη βάπτιση της <b>${d}</b> σε αποχρώσεις <i>${esc(themes)}</i>. Αυτό είναι δοκιμαστικό αίτημα.`;
+    saveRecord('baptism', {
+      no: 'BP-' + Math.floor(10000 + Math.random() * 89999), type: 'baptism', status: 'new', seen: false, created: new Date().toISOString(),
+      customer: { name: $('#bName').value.trim(), role: $('#bRole').value, email: $('#bEmail').value.trim(), phone: $('#bPhone').value.trim() },
+      date: $('#bDate').value, child: $('#bChild').value.trim(), themes,
+      needs: $$('input[name=need]:checked').map(i => i.value).join(', '),
+      qty: +bQty.value, estimate: Math.round(+bQty.value * tier(+bQty.value)), message: $('#bMsg').value.trim()
+    });
+    $('#bapFormWrap').hidden = true; $('#bapSuccess').hidden = false;
+  });
+  // reset baptism modal after close
+  new MutationObserver(() => {
+    if (!$('#baptismModal').classList.contains('open') && !$('#bapSuccess').hidden) {
+      setTimeout(() => { $('#baptismForm').reset(); updEst(); $('#bapFormWrap').hidden = false; $('#bapSuccess').hidden = true; }, 500);
+    }
+  }).observe($('#baptismModal'), { attributes: true, attributeFilter: ['class'] });
+
+  /* ---------- Newsletter ---------- */
+  $('#nlForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const em = $('#nlEmail'), note = $('#nlNote');
+    if (!em.checkValidity() || !em.value) { note.textContent = 'Παρακαλούμε εισάγετε ένα έγκυρο email.'; note.style.color = '#d79a85'; return; }
+    note.style.color = 'var(--gold-soft)';
+    note.textContent = 'Δοκιμαστική εγγραφή newsletter.';
+    em.value = '';
+  });
+
+
+  /* ================= STORAGE (orders / inquiries) ================= */
+  // Showcase only: submissions remain in the current page session.
+  function saveRecord(kind, rec) { return true; }
+
+
+  renderCart();
+})();
+</script>
+</body>
+</html>
