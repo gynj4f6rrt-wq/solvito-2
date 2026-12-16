@@ -204,6 +204,15 @@ footer .soc a:hover{background:var(--htx);color:var(--gold);transform:rotate(-4d
 .small{font-size:.78rem;margin-top:26px;opacity:.72;display:flex;align-items:center;justify-content:space-between;gap:14px}.small a{color:var(--gold);font-size:.68rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;transition:opacity .25s,transform .25s}.small a:hover{opacity:1;transform:translateY(-2px)}@media(max-width:600px){.small{align-items:flex-start;flex-direction:column;gap:8px}}
 
 @media(max-width:700px){body::after{display:none;content:none;animation:none}#newG .pv-mobile-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;text-align:center;background:linear-gradient(145deg,#fff,var(--cream));color:var(--ink)}#newG .pv-mobile-placeholder span{font:800 clamp(1.05rem,5vw,1.5rem)/1.15 var(--sans);letter-spacing:-.03em}#newG .pv-mobile-placeholder small{font:600 .68rem/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}#newG .pv-page-frame.is-loaded .pv-mobile-placeholder{display:none}}
+.preview-dialog{width:min(1120px,100%);gap:12px;padding:clamp(14px,3vw,30px)}
+.preview-tools,.preview-devices{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.preview-tools{justify-content:space-between}
+.preview-dialog .frame{min-height:0;padding:clamp(5px,1vw,12px);background:#e8e8e8}
+.preview-dialog .frame iframe{height:min(64vh,680px);min-height:200px;transition:none}
+.preview-dialog .frame.m iframe{width:375px;max-width:100%}
+.preview-hint{margin:0;color:var(--mut);font-size:.82rem}
+#pvExternal[hidden]{display:none}
+@media(max-width:700px){#pvO{padding:8px}.preview-dialog{max-height:96dvh}.preview-dialog .frame iframe{height:55dvh}.preview-tools .btn{font-size:.78rem;padding:9px 12px}}
 </style>
 <style>
 /* ===== cards ===== */
@@ -385,9 +394,10 @@ table{width:100%;border-collapse:collapse;background:var(--cream);font-size:.8re
 <label><span data-i="fMail"></span><input name="email" type="email" required></label>
 <button class="btn" data-i="trGo"></button></form></div>
 
-<div class="ov" id="pvO"><div class="md big"><button type="button" class="x" data-close>&times;</button>
+<div class="ov" id="pvO" role="dialog" aria-modal="true" aria-labelledby="pvT"><div class="md big preview-dialog"><button type="button" class="x" data-close aria-label="Κλείσιμο / Close">&times;</button>
 <h3 id="pvT"></h3>
-<div style="display:flex;gap:8px"><button class="btn sm" data-dev="d" data-i="desk"></button><button class="btn ghost sm" data-dev="m" data-i="mob"></button></div>
+<div class="preview-tools"><div class="preview-devices"><button type="button" class="btn sm" data-dev="d" data-i="desk" aria-pressed="true"></button><button type="button" class="btn ghost sm" data-dev="m" data-i="mob" aria-pressed="false"></button></div><a id="pvExternal" class="btn ghost sm" target="_blank" rel="noopener noreferrer" hidden></a></div>
+<p class="preview-hint" id="pvHint"></p>
 <div class="frame" id="frame"><iframe id="pvF" title="Preview"></iframe></div></div></div>
 
 <div class="ov" id="loginO"><form class="md" id="loginF"><button type="button" class="x" data-close>&times;</button>
@@ -549,11 +559,25 @@ else if(x=g('[data-close]'))close(x);
 else if(x=g('.ov')){if(e.target===x)x.classList.remove('show')}
 if(x=g('[data-t]')){ideaType=+x.dataset.t;$$('.chip').forEach(c=>c.classList.toggle('on',c===x))}
 if(x=g('[data-interest]')){const s=S.sites.find(a=>a.id===x.dataset.interest);const v=$('#ideaF textarea[name="vision"]');v.value=lang==='gr'?`Με ενδιαφέρει η ιστοσελίδα «${s.title}». Θα ήθελα να συζητήσουμε τις προσαρμογές της.`:`I am interested in the “${s.title}” website. I would like to discuss customizations.`;$('#idea').scrollIntoView({behavior:'smooth'});setTimeout(()=>v.focus({preventScroll:true}),450)}
-if(x=g('[data-pv]')){const s=S.sites.find(a=>a.id===x.dataset.pv);S.views.sites[s.id]=(S.views.sites[s.id]||0)+1;save();if(s.url&&!s.html){window.open(s.url,'_blank','noopener,noreferrer');return}if(s.type==='demo'&&!s.html){toast(lang==='gr'?'Προσθέστε Demo URL από τον διαχειριστή.':'Add a Demo URL in Admin first.');return}$('#pvT').textContent=s.title;
-const f=$('#pvF');f.setAttribute('sandbox','allow-scripts allow-forms');if(s.html){f.removeAttribute('src');f.srcdoc=s.html}else if(s.url){f.removeAttribute('srcdoc');f.src=s.url}else{f.removeAttribute('src');f.srcdoc=mock(s)}
-$('#frame').classList.remove('m');open('#pvO')}
-if(x=g('[data-dev]'))$('#frame').classList.toggle('m',x.dataset.dev==='m');
+if(x=g('[data-pv]')){const site=S.sites.find(a=>a.id===x.dataset.pv);if(!site)return;
+S.views.sites[site.id]=(S.views.sites[site.id]||0)+1;save();
+if(site.type==='demo'&&!site.html&&!site.url){toast(lang==='gr'?'Προσθέστε Demo URL από τον διαχειριστή.':'Add a Demo URL in Admin first.');return}
+$('#pvT').textContent=site.title;const frame=$('#pvF'),link=$('#pvExternal');let url='';
+try{const parsed=new URL(site.url,location.href);if(site.url&&['https:','http:'].includes(parsed.protocol))url=parsed.href}catch(_){}
+link.hidden=!url;if(url)link.href=url;else link.removeAttribute('href');
+link.textContent=lang==='gr'?'Άνοιγμα σε νέα καρτέλα ↗':'Open in new tab ↗';
+$('#pvHint').textContent=lang==='gr'?'Δοκιμάστε την προβολή σε υπολογιστή ή κινητό. Αν η σελίδα δεν εμφανίζεται, ανοίξτε τη σε νέα καρτέλα.':'Switch between desktop and mobile. If the page does not appear, open it in a new tab.';
+frame.title=site.title;frame.setAttribute('sandbox','allow-scripts allow-forms');
+frame.removeAttribute('src');frame.removeAttribute('srcdoc');
+if(site.html)frame.srcdoc=site.html;else if(url)frame.src=url;else frame.srcdoc=mock(site);
+setPreviewDevice(matchMedia('(max-width:700px)').matches?'m':'d');previewTrigger=x;open('#pvO');$('#pvO [data-close]').focus()}
+if(x=g('[data-dev]'))setPreviewDevice(x.dataset.dev);
 });
+let previewTrigger=null;
+function setPreviewDevice(device){$('#frame').classList.toggle('m',device==='m');$('#pvO [data-dev]').forEach(b=>{const active=b.dataset.dev===device;b.classList.toggle('ghost',!active);b.setAttribute('aria-pressed',String(active))})}
+function closeWebsitePreview(){const frame=$('#pvF');$('#pvO').classList.remove('show');frame.removeAttribute('srcdoc');frame.removeAttribute('src');previewTrigger?.focus();previewTrigger=null}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#pvO').classList.contains('show'))closeWebsitePreview()});
+document.addEventListener('click',e=>{if($('#pvO').classList.contains('show')&&(e.target===$('#pvO')||e.target.closest('#pvO [data-close]')))closeWebsitePreview()});
 let trialSite=null;
 function mock(s){return `<body style="margin:0;font-family:Georgia,serif;background:#F8F6F2;color:#18181B;text-align:center"><div style="padding:18px;border-bottom:1px solid #e9e5dc;letter-spacing:.2em">${esc(s.title.toUpperCase())}</div><div style="padding:60px 20px"><h1 style="font-weight:400;font-size:28px;margin:0 0 12px">${esc(s.title)}</h1><p style="font:14px sans-serif;color:#777;max-width:380px;margin:0 auto 24px">${esc(s[lang]||s.en)}</p><span style="background:#18181B;color:#fff;padding:12px 24px;font:12px sans-serif">${lang==='gr'?'Κλείστε ραντεβού':'Book now'}</span></div><div style="display:flex;gap:10px;padding:0 20px 30px;justify-content:center"><div style="flex:1;max-width:120px;height:80px;background:#efe6d2"></div><div style="flex:1;max-width:120px;height:80px;background:#e6d9bb"></div><div style="flex:1;max-width:120px;height:80px;background:#efe6d2"></div></div></body>`}
 async function submitLead(data,form,success){try{const ref=await addDoc(collection(db,'leads'),data);S.leads.unshift({id:ref.id,...data});form.reset();$('#trialO').classList.remove('show');if(data.kind==='Idea'){ideaType='';i18n()}toast(success)}catch(err){console.error(err);toast('Δεν στάλθηκε. Δοκιμάστε ξανά.')}}
