@@ -355,6 +355,20 @@ table{width:100%;border-collapse:collapse;background:var(--cream);font-size:.8re
 .discovery :focus-visible{outline:2px solid #aa8300;outline-offset:3px}
 @media(max-width:680px){.discovery-tools{grid-template-columns:1fr 1fr}.discovery-search-wrap{grid-column:1/-1}.discovery-tools button{padding:9px}.discovery-panel{border-radius:22px}.discovery-results{grid-template-columns:1fr 1fr}}
 @media(max-width:420px){.discovery-results{grid-template-columns:1fr}.discovery-tools{grid-template-columns:1fr}.discovery-search-wrap{grid-column:auto}}
+</style><style>
+.discovery-results{grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:16px}
+.discovery-result{display:flex;flex-direction:column;align-items:stretch;gap:0;min-width:0;padding:0;overflow:hidden;background:#fff;border:1px solid #e3e1da;border-radius:20px;transition:box-shadow .2s,transform .2s}
+.discovery-result:hover{box-shadow:0 10px 24px #18181b12;transform:translateY(-2px)}
+.discovery-thumb{position:relative;display:block;width:100%;aspect-ratio:16/10;overflow:hidden;border:0;border-bottom:1px solid #e3e1da;padding:0;background:#f1eee8;cursor:pointer;text-align:left}
+.discovery-thumb iframe{position:absolute;top:0;left:0;width:1280px;height:800px;border:0;transform-origin:top left;pointer-events:none;background:white}
+.discovery-thumb img{width:100%;height:100%;object-fit:cover}
+.discovery-thumb-fallback{height:100%;display:grid;place-items:center;background:linear-gradient(135deg,#f9e465,#f2d13d);font:800 2.5rem var(--sans);color:#18181b}
+.discovery-result-body{padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px}
+.discovery-result strong{font-size:1rem;line-height:1.35;overflow-wrap:normal;min-width:0}
+.discovery-result .favorite-btn{position:static;box-shadow:none;width:36px;height:36px;flex:none}
+.discovery-result .btn{grid-column:1/-1;justify-self:start}
+@media(max-width:600px){.discovery-results{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.discovery-result-body{padding:10px;gap:7px}.discovery-result strong{font-size:.85rem}.discovery-result .favorite-btn{width:28px;height:28px;font-size:16px}.discovery-result .btn{font-size:.7rem;padding:6px 9px}}
+@media(max-width:380px){.discovery-results{grid-template-columns:1fr}}
 </style></head>
 <body>
 <div id="prog" aria-hidden="true"></div>
@@ -519,7 +533,9 @@ const categories=[
 function categoryOf(site){if(site.category&&categories.some(c=>c[0]===site.category))return site.category;const text=[site.title,site.url,site.gr,site.en].join(' ');return categories.find(c=>c[3].test(text))?.[0]||'other'}
 function favoriteButton(id){const on=favorites.has(String(id));return '<button type="button" class="favorite-btn" data-favorite="'+esc(String(id))+'" aria-pressed="'+on+'" aria-label="'+(lang==='gr'?'Αγαπημένο':'Favorite')+'">'+(on?'♥':'♡')+'</button>'}
 function normalizeSearch(x){return String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+const thumbObserver=new ResizeObserver(entries=>entries.forEach(entry=>{const frame=entry.target.querySelector('iframe');if(frame)frame.style.transform='scale('+(entry.contentRect.width/1280)+')'}));
 function renderDiscovery(){
+ thumbObserver.disconnect();
  const gr=lang==='gr',search=$('#discoverySearch'),select=$('#discoveryCategory'),fav=$('#discoveryFav'),host=$('#discoveryResults');
  if(!host)return;
  $('#discoveryTitle').textContent=gr?'Βρες την ιστοσελίδα σου':'Find your website';$('#discoveryIntro').textContent=gr?'Ανακάλυψε σχέδια για την επιχείρησή σου και κράτησε τα αγαπημένα σου.':'Explore designs for your business and save your favorites.';
@@ -530,7 +546,12 @@ function renderDiscovery(){
  const q=normalizeSearch(discoveryQuery.trim()),rows=S.sites.filter(x=>x.visible!==false&&(!discoveryOnly||favorites.has(String(x.id)))&&(discoveryCategory==='all'||categoryOf(x)===discoveryCategory)&&(!q||normalizeSearch([x.title,x.gr,x.en].join(' ')).includes(q)));
  $('#discoveryStatus').textContent=(gr?'Αποτελέσματα: ':'Results: ')+rows.length;
  const showAll=discoveryExpanded||!!q||discoveryCategory!=='all'||discoveryOnly;
- host.innerHTML=(showAll?rows:rows.slice(0,4)).map(x=>'<div class="discovery-result"><strong>'+esc(x.title)+'</strong>'+favoriteButton(x.id)+'<button type="button" class="btn ghost sm" data-pv="'+esc(String(x.id))+'">'+(gr?'Προεπισκόπηση':'Preview')+'</button></div>').join('');
+ host.innerHTML=(showAll?rows:rows.slice(0,4)).map(x=>{
+ let url='';try{const u=new URL(x.url,location.href);if(x.url&&['https:','http:'].includes(u.protocol))url=u.href}catch{}
+ const id=esc(String(x.id)),title=esc(x.title),thumb=url?'<iframe title="" aria-hidden="true" tabindex="-1" loading="lazy" sandbox="allow-scripts allow-forms" src="'+esc(url)+'"></iframe>':x.img?'<img loading="lazy" alt="" src="'+esc(x.img)+'">':'<span class="discovery-thumb-fallback">'+title+'</span>';
+ return '<article class="discovery-result"><button type="button" class="discovery-thumb" data-pv="'+id+'" aria-label="'+title+'">'+thumb+'</button><div class="discovery-result-body"><strong>'+title+'</strong>'+favoriteButton(x.id)+'<button type="button" class="btn ghost sm" data-pv="'+id+'">'+(gr?'Προεπισκόπηση':'Preview')+'</button></div></article>'
+ }).join('');
+ host.querySelectorAll('.discovery-thumb').forEach(el=>{const frame=el.querySelector('iframe');if(frame){const resize=()=>{frame.style.transform='scale('+(el.clientWidth/1280)+')'};resize();thumbObserver.observe(el)}});
  const more=$('#discoveryMore');more.hidden=rows.length<=4||!!q||discoveryCategory!=='all'||discoveryOnly;more.textContent=discoveryExpanded?(gr?'Λιγότερα':'Show less'):(gr?'Εμφάνιση όλων':'Show all');
 }
 function toggleFavorite(id){id=String(id);if(favorites.has(id))favorites.delete(id);else favorites.add(id);try{localStorage.setItem(favKey,JSON.stringify([...favorites]))}catch{};$('[data-favorite]').forEach(b=>{if(b.dataset.favorite===id){b.setAttribute('aria-pressed',String(favorites.has(id)));b.textContent=favorites.has(id)?'♥':'♡'}});renderDiscovery()}
