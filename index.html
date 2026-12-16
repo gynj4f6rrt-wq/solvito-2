@@ -188,18 +188,18 @@ footer .soc{display:flex;gap:8px;flex-wrap:wrap}
 footer .soc a{padding:11px 18px;border:2px solid var(--htx);border-radius:999px;font:700 .82rem var(--sans);transition:background .3s,color .3s,transform .4s var(--spring)}
 footer .soc a:hover{background:var(--htx);color:var(--gold);transform:rotate(-4deg)}
 .install-app{width:max-content;max-width:100%;margin:18px auto 0;padding:0;border:0;border-radius:0;background:transparent;color:var(--ink);box-shadow:none}
-.install-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:9px}
-.install-action{min-width:132px;display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 14px;border:1px solid rgba(255,255,255,.24);border-radius:999px;background:#171717;color:#ffe45c;text-align:center;cursor:pointer;box-shadow:0 6px 15px rgba(25,20,0,.14);transition:transform .25s,border-color .25s,box-shadow .25s,background .25s}
-.install-action:hover{transform:translateY(-3px);border-color:#fff1a3;background:#242424;box-shadow:0 12px 24px rgba(24,24,27,.22)}
-.install-action:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.install-action svg{width:17px;height:17px;flex:0 0 17px;color:#fff}
-.install-action.android svg{color:#9fe0bb}
-.install-action span{min-width:0}
-.install-action strong{font:700 .78rem/1.2 var(--sans);letter-spacing:.01em}
+.install-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+.install-action{min-width:116px;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:10px 17px;border:1px solid rgba(20,20,20,.16);border-radius:14px;background:#fff;color:#191919;cursor:pointer;box-shadow:0 2px 5px rgba(0,0,0,.06),0 7px 16px rgba(0,0,0,.07);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.install-action:hover{transform:translateY(-2px);border-color:rgba(20,20,20,.35);box-shadow:0 5px 12px rgba(0,0,0,.12)}
+.install-action:active{transform:translateY(0)}
+.install-action:focus-visible{outline:2px solid #191919;outline-offset:3px}
+.install-action svg{width:21px;height:21px;flex:0 0 21px;color:#191919}
+.install-action.android svg{color:#287449}
+.install-action strong{font:700 .88rem/1.2 var(--sans);letter-spacing:0}
 .install-help{max-width:460px}
 .install-help h3{margin:0 0 10px;font:800 1.35rem/1.2 var(--sans)}
 .install-help p{margin:0;color:var(--mut);font:400 .95rem/1.65 var(--sans)}
-@media(max-width:560px){.install-app{width:100%}.install-actions{gap:8px}.install-action{min-width:min(42vw,145px);padding:9px 11px}}
+@media(max-width:560px){.install-app{width:100%}.install-actions{gap:8px}.install-action{min-width:min(40vw,125px);padding:10px 13px}}
 
 .small{font-size:.78rem;margin-top:26px;opacity:.72;display:flex;align-items:center;justify-content:space-between;gap:14px}.small a{color:var(--gold);font-size:.68rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;transition:opacity .25s,transform .25s}.small a:hover{opacity:1;transform:translateY(-2px)}@media(max-width:600px){.small{align-items:flex-start;flex-direction:column;gap:8px}}
 
@@ -378,8 +378,8 @@ table{width:100%;border-collapse:collapse;background:var(--cream);font-size:.8re
 <div class="fr"><p data-i="fTag"></p><div class="soc"><a href="mailto:info.solvito@gmail.com">info.solvito@gmail.com</a><a href="https://www.instagram.com/solvito.web/?evlk=MW9ldW51OGlmc21oaw%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener noreferrer">Instagram</a></div></div>
 <section class="install-app" id="install-solvito" aria-label="Εγκατάσταση Solvito">
 <div class="install-actions">
-<button class="install-action" id="installIos" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5.5" y="2.5" width="13" height="19" rx="3.2"/><path d="M10 5.5h4M10.7 18.3h2.6"/></svg><span><strong data-i="installIos"></strong></span></button>
-<button class="install-action android" id="installAndroid" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5.5" y="2.5" width="13" height="19" rx="2.5"/><path d="M12 7v7m-2.5-2.5L12 14l2.5-2.5M10 18h4"/></svg><span><strong data-i="installAndroid"></strong></span></button>
+<button class="install-action" id="installIos" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 12.54c.02 2.4 2.1 3.2 2.12 3.21-.02.06-.33 1.15-1.1 2.28-.67.97-1.36 1.93-2.45 1.95-1.07.02-1.41-.64-2.64-.64-1.22 0-1.6.62-2.61.66-1.05.04-1.86-1.05-2.54-2.02-1.39-2-2.45-5.64-1.02-8.12a4 4 0 0 1 3.38-2.07c1.03-.02 2 .7 2.63.7.63 0 1.8-.87 3.03-.75 1.8.07 2.87.94 3.45 1.78-.09.06-2.27 1.32-2.25 3.03zM14.96 5.7c.56-.68.94-1.62.84-2.56-.81.03-1.8.55-2.39 1.23-.53.6-.99 1.57-.87 2.48.91.07 1.86-.47 2.42-1.15z" transform="translate(-1 0)"/></svg><strong data-i="installIos"></strong></button>
+<button class="install-action android" id="installAndroid" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13a7 7 0 0 1 14 0H5z" fill="currentColor" stroke="none"/><path d="M8 7 6.5 4M16 7l1.5-3"/><circle cx="9" cy="10" r=".75" fill="white" stroke="none"/><circle cx="15" cy="10" r=".75" fill="white" stroke="none"/></svg><strong data-i="installAndroid"></strong></button>
 </div>
 </section>
 <div class="small"><span>© 2026 SOLVITO</span><a href="https://solvito.gr/" aria-label="Σχεδιασμός από SOLVITO — επισκεφθείτε το solvito.gr"><span data-i="prov"></span></a></div>
