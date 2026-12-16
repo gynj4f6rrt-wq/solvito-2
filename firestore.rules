@@ -1,0 +1,28 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner() {
+      return request.auth != null && request.auth.token.email == 'janicenolli602@gmail.com' && request.auth.token.email_verified == true;
+    }
+    match /settings/{document} {
+      allow read: if true;
+      allow write: if isOwner();
+    }
+    match /leads/{document} {
+      allow create: if request.resource.data.keys().hasOnly(['kind','name','biz','email','phone','info','date','status','createdAt'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 120
+        && request.resource.data.email is string && request.resource.data.email.size() <= 254
+        && request.resource.data.info is string && request.resource.data.info.size() <= 3000;
+      allow read, update, delete: if isOwner();
+    }
+    match /visitors/{visitorId} {
+      allow create: if visitorId.matches('^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$')
+        && request.resource.data.keys().hasOnly(['firstSeen','excluded'])
+        && request.resource.data.firstSeen == request.time
+        && request.resource.data.excluded == false;
+    }
+    match /{document=**} {
+      allow read, write: if isOwner();
+    }
+  }
+}
