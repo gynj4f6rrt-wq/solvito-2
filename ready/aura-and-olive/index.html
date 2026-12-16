@@ -591,8 +591,8 @@ table.tbl{width:100%;border-collapse:collapse;min-width:760px}
   .announce{font-size:9px;letter-spacing:.18em}
 }
 </style>
-<style>.demo-notice{position:relative;text-align:center;padding:9px 16px;background:#23201e;color:#faf8f5;font:500 12px/1.5 Arial,sans-serif;letter-spacing:.03em}</style></head>
-<body><div class="demo-notice">Προεπισκόπηση SOLVITO · Οι παραγγελίες και τα αιτήματα είναι δοκιμαστικά.</div>
+<style>.demo-notice{text-align:center;padding:9px 16px;background:#23201e;color:#faf8f5;font:500 12px/1.5 Arial,sans-serif}</style></head>
+<body><div class="demo-notice">Προεπισκόπηση SOLVITO · Δοκιμαστική διαχείριση, χωρίς πραγματικές πληρωμές.</div>
 
 <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
 
@@ -875,7 +875,7 @@ table.tbl{width:100%;border-collapse:collapse;min-width:760px}
       </div>
     </div>
     <div class="foot-bottom">
-      <span>© 2026 AURA &amp; OLIVE. Με αγάπη από την Κρήτη.</span>
+      <span>© 2026 AURA &amp; OLIVE. Με αγάπη από την Κρήτη. · <a href="#admin" class="foot-admin">Διαχείριση</a></span>
       <div class="pay"><span>VISA</span><span>MC</span><span>IRIS</span><span>PAYPAL</span></div>
     </div>
   </div>
@@ -1016,6 +1016,57 @@ table.tbl{width:100%;border-collapse:collapse;min-width:760px}
 
 
 <!-- ================= ADMIN ================= -->
+<div class="admin" id="admin" aria-hidden="true">
+  <div class="admin-login" id="adminLogin">
+    <form class="login-card" id="adminLoginForm" novalidate>
+      <div class="logo"><span class="logo-mark">AURA<i>&amp;</i>OLIVE</span><span class="logo-sub">Διαχείριση</span></div>
+      <h2>Είσοδος Admin</h2>
+      <p>Πληκτρολογήστε τον κωδικό διαχειριστή για να δείτε τις παραγγελίες.</p>
+      <div class="field"><label for="adminPass">Κωδικός</label><input type="password" id="adminPass" autocomplete="current-password" required><span class="err">Λάθος κωδικός</span></div>
+      <button class="btn btn-dark btn-block" type="submit">Είσοδος</button>
+      <a href="#top" class="back">← Πίσω στο κατάστημα</a>
+    </form>
+  </div>
+
+  <div id="adminApp" hidden>
+    <header class="admin-top">
+      <div class="container">
+        <div class="brand"><span class="logo-mark">AURA<i style="color:var(--gold-soft)">&amp;</i>OLIVE</span><span class="tag">Πίνακας Διαχείρισης</span></div>
+        <div class="acts">
+          <button class="abtn" id="admExport">Εξαγωγή CSV</button>
+          <button class="abtn" id="admLogout">Αποσύνδεση</button>
+          <a class="abtn" href="#top">Κατάστημα ↗</a>
+        </div>
+      </div>
+    </header>
+    <main class="admin-main container">
+      <div class="admin-h">
+        <div><h1 id="admHello">Καλησπέρα</h1><small id="admDate"></small></div>
+      </div>
+      <div class="stats">
+        <div class="stat-card"><span>Νέες Παραγγελίες</span><b class="gold" id="stNew">0</b></div>
+        <div class="stat-card"><span>Σύνολο Παραγγελιών</span><b id="stOrders">0</b></div>
+        <div class="stat-card"><span>Τζίρος (χωρίς ακυρωμένες)</span><b id="stRevenue">0 €</b></div>
+        <div class="stat-card"><span>Αιτήματα Βάπτισης</span><b id="stBap">0</b></div>
+      </div>
+      <div class="toolbar">
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-atab="orders">Παραγγελίες<em id="tabOrdersN" hidden></em></button>
+          <button class="tab" data-atab="baptism">Αιτήματα Βάπτισης<em id="tabBapN" hidden></em></button>
+        </div>
+        <input type="search" id="admSearch" placeholder="Αναζήτηση: όνομα, τηλέφωνο, αριθμός, πόλη…">
+        <select id="admFilter">
+          <option value="">Όλες οι καταστάσεις</option>
+          <option value="new">Νέα</option><option value="proc">Σε επεξεργασία</option>
+          <option value="ship">Απεστάλη</option><option value="done">Ολοκληρώθηκε</option><option value="cancel">Ακυρώθηκε</option>
+        </select>
+      </div>
+      <div class="tbl-wrap"><table class="tbl" id="admTable"></table></div>
+      <p class="admin-note">Δοκιμαστική διαχείριση. Οι εγγραφές παραμένουν στον συγκεκριμένο browser και δεν συγχρονίζονται με άλλες συσκευές.</p>
+    </main>
+  </div>
+</div>
+
 <!-- TOAST -->
 <div class="toast" id="toast" role="status" aria-live="polite">
   <i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>
@@ -1026,9 +1077,12 @@ table.tbl{width:100%;border-collapse:collapse;min-width:760px}
 <script>
 (() => {
   'use strict';
-  
-  
-  
+  /* ================= ΡΥΘΜΙΣΕΙΣ =================
+     ADMIN_PASSWORD : κωδικός για τη σελίδα #admin (αλλάξτε τον!)
+     ORDER_WEBHOOK  : προαιρετικό URL (Google Apps Script / Formspree / δικός σας server).
+                      Κάθε παραγγελία & αίτημα βάπτισης στέλνεται εκεί ως JSON (POST). */
+  const ADMIN_PASSWORD = 'giannis';
+  const ORDER_WEBHOOK = '';
   const U = (id, w = 1000) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
 
   /* ---------- Product data ---------- */
@@ -1381,7 +1435,7 @@ table.tbl{width:100%;border-collapse:collapse;min-width:760px}
       items: cart.map(i => ({ id: i.id, name: byId[i.id].name, qty: i.qty, price: byId[i.id].price })),
       giftWrap: !!wrapC, subtotal: sub, shipping: shipC, total: sub + shipC + wrapC
     });
-    $('#doneText').innerHTML = `${esc(name)}, λάβαμε την παραγγελία σας <b>${orderNo}</b> (σύνολο ${total}). Αυτή είναι δοκιμαστική παραγγελία. Δεν πραγματοποιήθηκε χρέωση.`;
+    $('#doneText').innerHTML = `${esc(name)}, λάβαμε την παραγγελία σας <b>${orderNo}</b> (σύνολο ${total}). Δοκιμαστική παραγγελία, χωρίς χρέωση ή αποστολή email.`;
     cart = []; save(); form.reset(); $('#giftWrap').checked = false;
     showView('done');
   });
@@ -1446,7 +1500,7 @@ table.tbl{width:100%;border-collapse:collapse;min-width:760px}
     if (!validate(e.target)) return;
     const themes = $$('input[name=theme]:checked').map(i => i.value).join(', ') || '—';
     const d = new Date($('#bDate').value).toLocaleDateString('el-GR', { day: 'numeric', month: 'long', year: 'numeric' });
-    $('#bapSuccessText').innerHTML = `Ευχαριστούμε, ${esc($('#bName').value.trim().split(' ')[0])}! Ετοιμάζουμε πρόταση για <b>${bQty.value} μπομπονιέρες</b> για τη βάπτιση της <b>${d}</b> σε αποχρώσεις <i>${esc(themes)}</i>. Αυτό είναι δοκιμαστικό αίτημα.`;
+    $('#bapSuccessText').innerHTML = `Ευχαριστούμε, ${esc($('#bName').value.trim().split(' ')[0])}! Ετοιμάζουμε πρόταση για <b>${bQty.value} μπομπονιέρες</b> για τη βάπτιση της <b>${d}</b> σε αποχρώσεις <i>${esc(themes)}</i>. Δοκιμαστικό αίτημα στον ίδιο browser.`;
     saveRecord('baptism', {
       no: 'BP-' + Math.floor(10000 + Math.random() * 89999), type: 'baptism', status: 'new', seen: false, created: new Date().toISOString(),
       customer: { name: $('#bName').value.trim(), role: $('#bRole').value, email: $('#bEmail').value.trim(), phone: $('#bPhone').value.trim() },
@@ -1475,19 +1529,187 @@ table.tbl{width:100%;border-collapse:collapse;min-width:760px}
 
 
   /* ================= STORAGE (orders / inquiries) ================= */
-  // Showcase only: submissions remain in the current page session.
-  function saveRecord(kind, rec) { return true; }
+  function loadRecords(kind) { try { return JSON.parse(localStorage.getItem('ao_' + kind) || '[]'); } catch (_) { return []; } }
+  function storeRecords(kind, list) { try { localStorage.setItem('ao_' + kind, JSON.stringify(list)); } catch (_) {} }
+  function saveRecord(kind, rec) {
+    const list = loadRecords(kind); list.unshift(rec); storeRecords(kind, list);
+    if (ORDER_WEBHOOK) {
+      fetch(ORDER_WEBHOOK, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(rec) }).catch(() => {});
+    }
+    if (adminOpen()) renderAdmin();
+  }
 
+  /* ================= ADMIN PANEL ================= */
+  const adm = $('#admin');
+  const STATUS = { new: 'Νέα', proc: 'Σε επεξεργασία', ship: 'Απεστάλη', done: 'Ολοκληρώθηκε', cancel: 'Ακυρώθηκε' };
+  const PAY = { card: 'Κάρτα', bank: 'Τραπεζική κατάθεση', cod: 'Αντικαταβολή' };
+  let aTab = 'orders', openRow = null;
+  const authed = () => { try { return sessionStorage.getItem('ao_admin') === '1'; } catch (_) { return false; } };
+  const adminOpen = () => adm.classList.contains('open');
+  const fmtDT = iso => new Date(iso).toLocaleString('el-GR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  const fmtD = d => d ? new Date(d).toLocaleDateString('el-GR', { day: 'numeric', month: 'long', year: 'numeric' }) : '—';
 
-  renderCart();
-})();
-</script>
-<style>
+  const route = () => {
+    const want = location.hash === '#admin';
+    if (want && !adminOpen()) {
+      closeLayer(); adm.classList.add('open'); adm.setAttribute('aria-hidden', 'false'); document.body.classList.add('locked');
+      showAdmin();
+    } else if (!want && adminOpen()) {
+      adm.classList.remove('open'); adm.setAttribute('aria-hidden', 'true'); document.body.classList.remove('locked');
+    }
+  };
+  const showAdmin = () => {
+    const ok = authed();
+    $('#adminLogin').hidden = ok; $('#adminApp').hidden = !ok;
+    if (ok) renderAdmin(); else setTimeout(() => $('#adminPass').focus(), 100);
+  };
+  $('#adminLoginForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = $('#adminPass').closest('.field');
+    if ($('#adminPass').value === ADMIN_PASSWORD) {
+      try { sessionStorage.setItem('ao_admin', '1'); } catch (_) {}
+      f.classList.remove('invalid'); $('#adminPass').value = ''; showAdmin();
+    } else { f.classList.add('invalid'); $('#adminPass').select(); }
+  });
+  $('#admLogout').addEventListener('click', () => { try { sessionStorage.removeItem('ao_admin'); } catch (_) {} showAdmin(); });
+  addEventListener('hashchange', route);
+  addEventListener('storage', e => { if (e.key && e.key.startsWith('ao_') && adminOpen() && authed()) renderAdmin(); });
+
+  $$('[data-atab]').forEach(t => t.addEventListener('click', () => {
+    aTab = t.dataset.atab; openRow = null;
+    $$('[data-atab]').forEach(x => x.classList.toggle('active', x === t));
+    renderAdmin();
+  }));
+  $('#admSearch').addEventListener('input', () => renderAdmin());
+  $('#admFilter').addEventListener('change', () => renderAdmin());
+
+  function renderAdmin() {
+    const orders = loadRecords('orders'), baps = loadRecords('baptism');
+    const h = new Date().getHours();
+    $('#admHello').textContent = h < 12 ? 'Καλημέρα' : h < 18 ? 'Καλησπέρα' : 'Καλό βράδυ';
+    $('#admDate').textContent = new Date().toLocaleDateString('el-GR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + ' · Ηράκλειο';
+    $('#stNew').textContent = orders.filter(o => o.status === 'new').length;
+    $('#stOrders').textContent = orders.length;
+    $('#stRevenue').textContent = eur(orders.filter(o => o.status !== 'cancel').reduce((s, o) => s + o.total, 0));
+    $('#stBap').textContent = baps.length;
+    const un1 = orders.filter(o => !o.seen).length, un2 = baps.filter(o => !o.seen).length;
+    $('#tabOrdersN').hidden = !un1; $('#tabOrdersN').textContent = un1;
+    $('#tabBapN').hidden = !un2; $('#tabBapN').textContent = un2;
+
+    const q = $('#admSearch').value.trim().toLowerCase(), st = $('#admFilter').value;
+    const list = (aTab === 'orders' ? orders : baps).filter(r =>
+      (!st || r.status === st) &&
+      (!q || JSON.stringify([r.no, r.customer, r.child, r.items && r.items.map(i => i.name)]).toLowerCase().includes(q)));
+
+    const statusSel = r => `<select class="status" data-st="${r.no}">${Object.entries(STATUS).map(([k, v]) => `<option value="${k}"${k === r.status ? ' selected' : ''}>${v}</option>`).join('')}</select>`;
+    const t = $('#admTable');
+    if (!list.length) {
+      t.innerHTML = `<tr><td><div class="admin-empty"><b>${q || st ? 'Κανένα αποτέλεσμα' : aTab === 'orders' ? 'Δεν υπάρχουν παραγγελίες ακόμα' : 'Δεν υπάρχουν αιτήματα ακόμα'}</b>${q || st ? 'Δοκιμάστε άλλη αναζήτηση ή φίλτρο.' : 'Μόλις ένας πελάτης ολοκληρώσει παραγγελία, θα εμφανιστεί εδώ.'}</div></td></tr>`;
+      return;
+    }
+    if (aTab === 'orders') {
+      t.innerHTML = `<thead><tr><th>Αρ.</th><th>Ημερομηνία</th><th>Πελάτης</th><th>Πόλη</th><th>Είδη</th><th>Πληρωμή</th><th>Σύνολο</th><th>Κατάσταση</th></tr></thead><tbody>` +
+      list.map(o => `
+        <tr class="row${o.seen ? '' : ' unseen'}" data-row="${o.no}">
+          <td class="no">${esc(o.no)}</td><td class="muted">${fmtDT(o.created)}</td>
+          <td>${esc(o.customer.name)}<div class="muted">${esc(o.customer.phone)}</div></td>
+          <td>${esc(o.customer.city)}</td>
+          <td class="muted">${o.items.reduce((s, i) => s + i.qty, 0)} τεμ.</td>
+          <td class="muted">${PAY[o.payment] || o.payment}</td>
+          <td class="amt">${eur(o.total)}</td><td>${statusSel(o)}</td>
+        </tr>
+        ${openRow === o.no ? `<tr class="detail"><td colspan="8"><div class="detail-grid">
+          <div><h5>Προϊόντα</h5><ul class="items">${o.items.map(i => `<li><span>${i.qty} × ${esc(i.name)}</span><span>${eur(i.qty * i.price)}</span></li>`).join('')}
+            <li><span>Υποσύνολο</span><span>${eur(o.subtotal)}</span></li>
+            <li><span>Αποστολή</span><span>${o.shipping ? eur(o.shipping) : 'Δωρεάν'}</span></li>
+            ${o.giftWrap ? `<li><span>Συσκευασία δώρου</span><span>${eur(WRAP)}</span></li>` : ''}
+            <li><b>Σύνολο</b><b>${eur(o.total)}</b></li></ul></div>
+          <div><h5>Αποστολή σε</h5><ul><li>${esc(o.customer.name)}</li><li>${esc(o.customer.address)}</li><li>${esc(o.customer.zip)} ${esc(o.customer.city)}</li></ul>
+            ${o.notes ? `<h5 style="margin-top:16px">Σημείωση</h5><p style="font-size:13px">${esc(o.notes)}</p>` : ''}</div>
+          <div><h5>Επικοινωνία</h5><ul><li>${esc(o.customer.phone)}</li><li>${esc(o.customer.email)}</li><li>Πληρωμή: ${PAY[o.payment] || o.payment}</li></ul>
+            <div class="acts"><a href="tel:${esc(o.customer.phone)}">Κλήση</a><a href="mailto:${esc(o.customer.email)}?subject=${encodeURIComponent('Η παραγγελία σας ' + o.no + ' — AURA & OLIVE')}">Email</a><button data-print="${o.no}">Εκτύπωση</button><button class="del" data-del="${o.no}">Διαγραφή</button></div></div>
+        </div></td></tr>` : ''}`).join('') + '</tbody>';
+    } else {
+      t.innerHTML = `<thead><tr><th>Αρ.</th><th>Λήφθηκε</th><th>Πελάτης</th><th>Βάπτιση</th><th>Ποσότητα</th><th>Εκτίμηση</th><th>Κατάσταση</th></tr></thead><tbody>` +
+      list.map(b => `
+        <tr class="row${b.seen ? '' : ' unseen'}" data-row="${b.no}">
+          <td class="no">${esc(b.no)}</td><td class="muted">${fmtDT(b.created)}</td>
+          <td>${esc(b.customer.name)}<div class="muted">${esc(b.customer.role)}</div></td>
+          <td>${fmtD(b.date)}</td><td>${b.qty} τεμ.</td><td class="amt">${eur0(b.estimate)}</td><td>${statusSel(b)}</td>
+        </tr>
+        ${openRow === b.no ? `<tr class="detail"><td colspan="7"><div class="detail-grid">
+          <div><h5>Λεπτομέρειες</h5><ul><li>Παιδί / μονόγραμμα: <b>${esc(b.child || '—')}</b></li><li>Χρώματα: ${esc(b.themes)}</li><li>Χρειάζονται: ${esc(b.needs || '—')}</li><li>Μπομπονιέρες: ${b.qty} τεμ. (~${eur0(b.estimate)})</li></ul></div>
+          <div><h5>Ιδέες πελάτη</h5><p style="font-size:13px">${esc(b.message || '—')}</p></div>
+          <div><h5>Επικοινωνία</h5><ul><li>${esc(b.customer.email)}</li><li>${esc(b.customer.phone || '—')}</li></ul>
+            <div class="acts">${b.customer.phone ? `<a href="tel:${esc(b.customer.phone)}">Κλήση</a>` : ''}<a href="mailto:${esc(b.customer.email)}?subject=${encodeURIComponent('Προσφορά βάπτισης ' + b.no + ' — AURA & OLIVE')}">Αποστολή προσφοράς</a><button class="del" data-del="${b.no}">Διαγραφή</button></div></div>
+        </div></td></tr>` : ''}`).join('') + '</tbody>';
+    }
+  }
+
+  const updateRec = (no, fn) => {
+    const kind = aTab === 'orders' ? 'orders' : 'baptism';
+    const list = loadRecords(kind), r = list.find(x => x.no === no);
+    if (r) { fn(r, list); storeRecords(kind, list.filter(x => !x._del)); }
+  };
+  $('#admTable').addEventListener('change', e => {
+    const s = e.target.closest('[data-st]'); if (!s) return;
+    updateRec(s.dataset.st, r => { r.status = s.value; r.seen = true; }); renderAdmin();
+  });
+  $('#admTable').addEventListener('click', e => {
+    if (e.target.closest('select, a')) return;
+    const del = e.target.closest('[data-del]');
+    if (del) {
+      if (confirm(`Οριστική διαγραφή του ${del.dataset.del}; Δεν μπορεί να αναιρεθεί.`)) { updateRec(del.dataset.del, r => r._del = true); openRow = null; renderAdmin(); }
+      return;
+    }
+    const pr = e.target.closest('[data-print]');
+    if (pr) { printOrder(pr.dataset.print); return; }
+    const row = e.target.closest('[data-row]');
+    if (row) { const no = row.dataset.row; openRow = openRow === no ? null : no; updateRec(no, r => r.seen = true); renderAdmin(); }
+  });
+
+  function printOrder(no) {
+    const o = loadRecords('orders').find(x => x.no === no); if (!o) return;
+    const w = window.open('', '_blank'); if (!w) return;
+    w.document.write(`<html><head><meta charset="utf-8"><title>${o.no}</title><style>body{font-family:Arial,sans-serif;padding:40px;color:#23201E}h1{font-family:Georgia,serif;font-weight:400;letter-spacing:.2em}table{width:100%;border-collapse:collapse;margin:20px 0}td,th{border-bottom:1px solid #ddd;padding:8px;text-align:left}.r{text-align:right}</style></head><body>
+      <h1>AURA &amp; OLIVE</h1><p>Ηράκλειο, Κρήτη · hello@auraandolive.gr</p><hr>
+      <h2>Παραγγελία ${esc(o.no)}</h2><p>${fmtDT(o.created)} · Πληρωμή: ${PAY[o.payment] || ''}</p>
+      <p><b>${esc(o.customer.name)}</b><br>${esc(o.customer.address)}<br>${esc(o.customer.zip)} ${esc(o.customer.city)}<br>${esc(o.customer.phone)} · ${esc(o.customer.email)}</p>
+      <table><tr><th>Προϊόν</th><th>Ποσ.</th><th class="r">Ποσό</th></tr>${o.items.map(i => `<tr><td>${esc(i.name)}</td><td>${i.qty}</td><td class="r">${eur(i.qty * i.price)}</td></tr>`).join('')}
+      <tr><td colspan="2">Αποστολή</td><td class="r">${eur(o.shipping)}</td></tr>${o.giftWrap ? `<tr><td colspan="2">Συσκευασία δώρου</td><td class="r">${eur(WRAP)}</td></tr>` : ''}
+      <tr><th colspan="2">Σύνολο</th><th class="r">${eur(o.total)}</th></tr></table>${o.notes ? `<p><i>Σημείωση: ${esc(o.notes)}</i></p>` : ''}
+      <script>print()<\/script><style>
 #solvito-credit-badge{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:9998;display:inline-flex;align-items:center;gap:7px;padding:7px 12px 7px 7px;border:1px solid #b8976877;border-radius:999px;background:#faf8f5ed;color:#23201e;text-decoration:none;font:600 10px/1 Arial,sans-serif;letter-spacing:.06em;box-shadow:0 6px 20px #23201e25;transition:transform .2s}
 #solvito-credit-badge:hover{transform:translateY(-2px)}#solvito-credit-badge:focus-visible{outline:2px solid #9c7d44;outline-offset:3px}
 #solvito-credit-badge i{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#0f3d3e;color:#e4c18a;font:600 14px Georgia,serif}
 @media print{#solvito-credit-badge{display:none}}
 </style>
 <a id="solvito-credit-badge" href="https://solvito.gr/" target="_blank" rel="noopener noreferrer" aria-label="Provided by SOLVITO — visit solvito.gr"><i aria-hidden="true">S</i><span>Provided by <b>SOLVITO</b></span><span aria-hidden="true">↗</span></a>
+</body></html>`);
+    w.document.close();
+  }
+
+  $('#admExport').addEventListener('click', () => {
+    const csvEsc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    let rows;
+    if (aTab === 'orders') {
+      rows = [['Αριθμός', 'Ημερομηνία', 'Κατάσταση', 'Όνομα', 'Τηλέφωνο', 'Email', 'Διεύθυνση', 'Πόλη', 'ΤΚ', 'Πληρωμή', 'Προϊόντα', 'Υποσύνολο', 'Αποστολή', 'Σύνολο', 'Σημείωση']]
+        .concat(loadRecords('orders').map(o => [o.no, fmtDT(o.created), STATUS[o.status], o.customer.name, o.customer.phone, o.customer.email, o.customer.address, o.customer.city, o.customer.zip, PAY[o.payment], o.items.map(i => `${i.qty}x ${i.name}`).join('; '), o.subtotal.toFixed(2), o.shipping.toFixed(2), o.total.toFixed(2), o.notes]));
+    } else {
+      rows = [['Αριθμός', 'Λήφθηκε', 'Κατάσταση', 'Όνομα', 'Ιδιότητα', 'Email', 'Τηλέφωνο', 'Ημ. Βάπτισης', 'Παιδί', 'Χρώματα', 'Χρειάζονται', 'Ποσότητα', 'Εκτίμηση', 'Μήνυμα']]
+        .concat(loadRecords('baptism').map(b => [b.no, fmtDT(b.created), STATUS[b.status], b.customer.name, b.customer.role, b.customer.email, b.customer.phone, b.date, b.child, b.themes, b.needs, b.qty, b.estimate, b.message]));
+    }
+    const blob = new Blob(['﻿' + rows.map(r => r.map(csvEsc).join(',')).join('\n')], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `aura-olive-${aTab === 'orders' ? 'paraggelies' : 'vaptiseis'}-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+
+  route();
+
+  renderCart();
+})();
+</script>
 </body>
 </html>
