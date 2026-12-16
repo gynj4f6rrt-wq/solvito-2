@@ -329,13 +329,32 @@ table{width:100%;border-collapse:collapse;background:var(--cream);font-size:.8re
 @media print{.rv{opacity:1!important;transform:none!important}nav,.tapes,#cur,#prog,.blob{display:none}}
 </style>
 <style>
-.discovery{padding:42px 0 12px}.discovery-panel{background:var(--cream);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,34px)}
-.discovery h2{font-size:clamp(1.5rem,3vw,2.4rem);margin:0 0 12px;letter-spacing:-.04em}
-.discovery-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.discovery-tools input,.discovery-tools select{font:inherit;border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--bg);color:var(--ink);min-width:0}
-.discovery-tools input{flex:1;min-width:160px}.discovery-tools button,.favorite-btn{cursor:pointer;font:inherit;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:10px 15px}
-.discovery-tools button[aria-pressed=true],.favorite-btn[aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:var(--ink)}
-.favorite-btn{position:absolute;top:12px;right:12px;z-index:5;width:40px;height:40px;padding:0;display:grid;place-items:center;font-size:23px;box-shadow:0 3px 12px #0002}
-.card .pv{position:relative}.discovery-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:10px;margin-top:12px}.discovery-result{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--bg);display:flex;align-items:center;gap:8px;flex-wrap:wrap}.discovery-result strong{flex:1}.discovery-result .favorite-btn{position:static;box-shadow:none;width:34px;height:34px;font-size:19px}.discovery-status{font-size:.85rem;color:var(--mut);margin:12px 0 0}
+
+.discovery{padding:clamp(20px,4vw,48px) 0 0}
+.discovery-panel{position:relative;background:#fff;border:1px solid #e6e5e0;border-radius:28px;padding:clamp(20px,3.5vw,40px);box-shadow:0 12px 40px #18181b08;color:#18181b}
+.discovery-kicker{display:flex;align-items:center;gap:8px;color:#666;font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;margin-bottom:8px}
+.discovery-kicker:before{content:"";width:22px;height:4px;background:#fde047;border-radius:9px}
+.discovery h2{font-size:clamp(1.65rem,3vw,2.5rem);margin:0 0 6px;letter-spacing:-.045em;line-height:1.13}
+.discovery-intro{margin:0 0 22px;color:#626267;font-size:.95rem}
+.discovery-tools{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(160px,1fr) auto;gap:10px;align-items:center}
+.discovery-tools input,.discovery-tools select{font:inherit;border:1px solid #dfded9;border-radius:14px;padding:13px 15px;background:#f8f8f6;color:#18181b;min-width:0;width:100%;height:48px}
+.discovery-tools input{padding-left:42px}
+.discovery-search-wrap{position:relative}.discovery-search-wrap svg{position:absolute;left:15px;top:15px;width:18px;height:18px;color:#626267;pointer-events:none}
+.discovery-tools button,.favorite-btn{cursor:pointer;font:inherit;border:1px solid #dfded9;background:#fff;color:#18181b;border-radius:999px;padding:10px 15px}
+.discovery-tools button{height:48px;font-weight:650;white-space:nowrap}
+.discovery-tools button[aria-pressed=true],.favorite-btn[aria-pressed=true]{background:#fde047;color:#18181b;border-color:#e0c52b}
+.favorite-btn{position:absolute;top:12px;right:12px;z-index:5;width:40px;height:40px;padding:0;display:grid;place-items:center;font-size:23px}
+.card .pv{position:relative}
+.discovery-status{font-size:.8rem;color:#65656a;margin:22px 0 10px}
+.discovery-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:10px}
+.discovery-result{border:1px solid #e8e7e2;border-radius:16px;padding:14px 15px;background:#faf9f6;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.discovery-result strong{flex:1;font-size:.95rem;overflow-wrap:anywhere}
+.discovery-result .favorite-btn{position:static;width:32px;height:32px;font-size:18px}
+.discovery-result .btn{font-size:.75rem;padding:7px 11px;min-height:32px}
+.discovery-more{margin-top:14px;border:0;background:#18181b;color:#fde047;border-radius:999px;padding:11px 18px;font:inherit;font-weight:650;cursor:pointer}
+.discovery :focus-visible{outline:2px solid #aa8300;outline-offset:3px}
+@media(max-width:680px){.discovery-tools{grid-template-columns:1fr 1fr}.discovery-search-wrap{grid-column:1/-1}.discovery-tools button{padding:9px}.discovery-panel{border-radius:22px}.discovery-results{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.discovery-results{grid-template-columns:1fr}.discovery-tools{grid-template-columns:1fr}.discovery-search-wrap{grid-column:auto}}
 </style></head>
 <body>
 <div id="prog" aria-hidden="true"></div>
@@ -369,7 +388,7 @@ table{width:100%;border-collapse:collapse;background:var(--cream);font-size:.8re
 <div class="wy rv"><b>04</b><h3 data-i="w4t"></h3><p data-i="w4d"></p></div>
 </div></div></section>
 
-<section class="discovery" id="discovery"><div class="wrap"><div class="discovery-panel"><h2 id="discoveryTitle"></h2><div class="discovery-tools"><input id="discoverySearch" type="search"><select id="discoveryCategory"></select><button id="discoveryFav" type="button" aria-pressed="false"></button></div><p class="discovery-status" id="discoveryStatus" aria-live="polite"></p><div class="discovery-results" id="discoveryResults"></div></div></div></section>
+<section class="discovery" id="discovery"><div class="wrap"><div class="discovery-panel"><div class="discovery-kicker">SOLVITO COLLECTION</div><h2 id="discoveryTitle"></h2><p class="discovery-intro" id="discoveryIntro"></p><div class="discovery-tools"><div class="discovery-search-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="discoverySearch" type="search"></div><select id="discoveryCategory"></select><button id="discoveryFav" type="button" aria-pressed="false"></button></div><p class="discovery-status" id="discoveryStatus" aria-live="polite"></p><div class="discovery-results" id="discoveryResults"></div><button id="discoveryMore" class="discovery-more" type="button" hidden></button></div></div></section>
 <section id="new" style="padding-top:0"><div class="wrap"><div class="head rv" data-n="02"><h2 data-i="newT"></h2><p data-i="newS"></p></div><div class="new-scroller" id="newScroller"><div class="new-scroller__pin"><div class="new-scroller__toolbar"><span class="new-scroller__count" id="newStepCount" aria-live="polite">01 / 01</span><div class="new-scroller__progress" aria-hidden="true"><i id="newStepProgress"></i></div><div class="new-scroller__controls"><button type="button" id="newPrev" aria-label="Προηγούμενη ιστοσελίδα">‹</button><button type="button" id="newNext" aria-label="Επόμενη ιστοσελίδα">›</button></div></div><div class="grid" id="newG"></div></div><div id="newScrollSteps" aria-hidden="true"></div></div></div></section>
 <section id="portfolio" class="alt"><div class="wrap"><div class="head rv" data-n="03"><h2 data-i="pT"></h2><p data-i="pS"></p></div><div class="portfolio-showcase portfolio-mode-scroll" id="portfolioShowcase"><div class="portfolio-pin"><div class="portfolio-toolbar"><span class="portfolio-count" id="portfolioCount" aria-live="polite">01 / 01</span><div class="portfolio-progress" aria-hidden="true"><i id="portfolioProgress"></i></div><div class="portfolio-controls"><button type="button" id="portfolioPrev" aria-label="Προηγούμενο demo">‹</button><button type="button" id="portfolioPause" aria-label="Παύση αυτόματης εναλλαγής" hidden>Ⅱ</button><button type="button" id="portfolioNext" aria-label="Επόμενο demo">›</button></div></div><div class="portfolio-stage"><div class="grid" id="portG"></div></div><div class="portfolio-dots" id="portfolioDots" aria-label="Επιλογή demo"></div></div><div id="portfolioScrollSteps" aria-hidden="true"></div></div></div></section>
 <section id="partners"><div class="wrap"><div class="head rv" data-n="04"><h2 data-i="paT"></h2><p data-i="paS"></p></div><div class="partners" id="partG"></div></div></section>
@@ -490,7 +509,7 @@ const mobileNewPreviews=matchMedia('(max-width:700px)').matches;
 const pvHTML=s=>s.url?((mobileNewPreviews&&s.type==='new')?`<div class="pv-page-frame" data-preview-src="${esc(s.url)}" data-preview-title="${esc(s.title)}"><div class="pv-mobile-placeholder"><span>${esc(s.title)}</span><small>Ζωντανή προεπισκόπηση</small></div></div>`:`<div class="pv-page-frame"><iframe src="${esc(s.url)}" title="${esc(s.title)} live preview" loading="lazy" sandbox="allow-scripts allow-forms" tabindex="-1"></iframe></div>`):s.img?`<img src="${esc(s.img)}" alt="${esc(s.title)}">`:esc(s.title.trim()[0]||'S');
 const favKey='solvito_favorites_v1';
 let favorites=new Set();try{favorites=new Set(JSON.parse(localStorage.getItem(favKey)||'[]').map(String))}catch{}
-let discoveryOnly=false,discoveryCategory='all',discoveryQuery='';
+let discoveryExpanded=false,discoveryOnly=false,discoveryCategory='all',discoveryQuery='';
 const categories=[
  ['hospitality','Φιλοξενία & Τουρισμός','Hospitality & Travel',/resort|hotel|yacht|charter|suite|villa|ξενοδοχ|διαμον|σκαφ|τουρισ|aetheria|lithos/i],
  ['beauty','Ομορφιά & Wellness','Beauty & Wellness',/hair|barber|spa|beauty|salon|κομμω|κουρει|ομορφι/i],
@@ -503,14 +522,16 @@ function normalizeSearch(x){return String(x||'').normalize('NFD').replace(/[\u03
 function renderDiscovery(){
  const gr=lang==='gr',search=$('#discoverySearch'),select=$('#discoveryCategory'),fav=$('#discoveryFav'),host=$('#discoveryResults');
  if(!host)return;
- $('#discoveryTitle').textContent=gr?'Βρες την ιστοσελίδα σου':'Find your website';
+ $('#discoveryTitle').textContent=gr?'Βρες την ιστοσελίδα σου':'Find your website';$('#discoveryIntro').textContent=gr?'Ανακάλυψε σχέδια για την επιχείρησή σου και κράτησε τα αγαπημένα σου.':'Explore designs for your business and save your favorites.';
  search.placeholder=gr?'Αναζήτηση ιστοσελίδων…':'Search websites…';search.setAttribute('aria-label',search.placeholder);
  select.setAttribute('aria-label',gr?'Κατηγορία':'Category');
  select.innerHTML='<option value="all">'+(gr?'Όλες οι κατηγορίες':'All categories')+'</option>'+categories.map(c=>'<option value="'+c[0]+'">'+c[gr?1:2]+'</option>').join('')+'<option value="other">'+(gr?'Άλλα':'Other')+'</option>';
  select.value=discoveryCategory;fav.textContent=(gr?'♥ Αγαπημένα':'♥ Favorites')+' ('+favorites.size+')';fav.setAttribute('aria-pressed',String(discoveryOnly));
  const q=normalizeSearch(discoveryQuery.trim()),rows=S.sites.filter(x=>x.visible!==false&&(!discoveryOnly||favorites.has(String(x.id)))&&(discoveryCategory==='all'||categoryOf(x)===discoveryCategory)&&(!q||normalizeSearch([x.title,x.gr,x.en].join(' ')).includes(q)));
  $('#discoveryStatus').textContent=(gr?'Αποτελέσματα: ':'Results: ')+rows.length;
- host.innerHTML=rows.map(x=>'<div class="discovery-result"><strong>'+esc(x.title)+'</strong>'+favoriteButton(x.id)+'<button type="button" class="btn ghost sm" data-pv="'+esc(String(x.id))+'">'+(gr?'Προεπισκόπηση':'Preview')+'</button></div>').join('');
+ const showAll=discoveryExpanded||!!q||discoveryCategory!=='all'||discoveryOnly;
+ host.innerHTML=(showAll?rows:rows.slice(0,4)).map(x=>'<div class="discovery-result"><strong>'+esc(x.title)+'</strong>'+favoriteButton(x.id)+'<button type="button" class="btn ghost sm" data-pv="'+esc(String(x.id))+'">'+(gr?'Προεπισκόπηση':'Preview')+'</button></div>').join('');
+ const more=$('#discoveryMore');more.hidden=rows.length<=4||!!q||discoveryCategory!=='all'||discoveryOnly;more.textContent=discoveryExpanded?(gr?'Λιγότερα':'Show less'):(gr?'Εμφάνιση όλων':'Show all');
 }
 function toggleFavorite(id){id=String(id);if(favorites.has(id))favorites.delete(id);else favorites.add(id);try{localStorage.setItem(favKey,JSON.stringify([...favorites]))}catch{};$('[data-favorite]').forEach(b=>{if(b.dataset.favorite===id){b.setAttribute('aria-pressed',String(favorites.has(id)));b.textContent=favorites.has(id)?'♥':'♡'}});renderDiscovery()}
 function card(s){const b=s.type==='new',d=s.type==='demo';return `<article class="card rv"><div class="pv">${pvHTML(s)}${favoriteButton(s.id)}${s.flag?`<span class="badge">${t('partner')}</span>`:''}</div><div class="cb"><h3>${esc(s.title)}</h3><p>${esc(s[lang]||s.en)}</p>${s.price?`<div class="price">${esc(s.price)}</div>`:''}<div class="row">${b?`<button class="btn sm" data-interest="${s.id}">${t('try')}</button>`:''}<button class="btn ${b?'ghost ':''}sm" data-pv="${s.id}" ${d?'data-demo="1"':''}>${d?t('demo'):t('prev')}</button></div></div></article>`}
@@ -806,6 +827,7 @@ async function loadUniqueVisitors(){const el=document.getElementById('uniqueVisi
 /* init */
 async function init(){applyTheme();i18n();try{const snap=await getDoc(siteRef);if(snap.exists()){const d=snap.data();S={...S,...d,leads:[]};S.partners=Array.isArray(d.partners)?d.partners:[];S.set=structuredClone(DEF.set)}else S.partners=[]}catch(e){console.error('Firebase settings unavailable',e);S.partners=[]}S.set=structuredClone(DEF.set);publicSettingsReady=true;S.views.total++;applyTheme();i18n()}
 startVisitorCounter();
+$('#discoveryMore').addEventListener('click',()=>{discoveryExpanded=!discoveryExpanded;renderDiscovery()});
 $('#discoverySearch').addEventListener('input',e=>{discoveryQuery=e.target.value;renderDiscovery()});
 $('#discoveryCategory').addEventListener('change',e=>{discoveryCategory=e.target.value;renderDiscovery()});
 window.__rvOK=true;
