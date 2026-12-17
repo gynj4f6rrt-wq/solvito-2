@@ -21,6 +21,32 @@ service cloud.firestore {
         && request.resource.data.firstSeen == request.time
         && request.resource.data.excluded == false;
     }
+    match /formaBooking/settings {
+      allow read: if true;
+      allow write: if isOwner();
+    }
+    match /formaBooking/site/slots/{slot} {
+      allow get: if true;
+      allow list: if isOwner();
+      allow create: if slot.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}_[0-9]{4}$')
+        && request.resource.data.keys().hasOnly(['date','time'])
+        && request.resource.data.date is string && request.resource.data.time is string
+        && !exists(/databases/$(database)/documents/formaBooking/site/appointments/$(slot))
+        && existsAfter(/databases/$(database)/documents/formaBooking/site/appointments/$(slot));
+      allow update, delete: if isOwner();
+    }
+    match /formaBooking/site/appointments/{slot} {
+      allow create: if slot.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}_[0-9]{4}$')
+        && request.resource.data.keys().hasOnly(['date','time','treatment','name','phone','email','status','createdAt'])
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 100
+        && request.resource.data.phone is string && request.resource.data.phone.size() <= 25
+        && request.resource.data.email is string && request.resource.data.email.size() <= 254
+        && request.resource.data.treatment is string && request.resource.data.treatment.size() <= 120
+        && request.resource.data.date is string && request.resource.data.time is string
+        && request.resource.data.status == 'pending'
+        && existsAfter(/databases/$(database)/documents/formaBooking/site/slots/$(slot));
+      allow read, update, delete: if isOwner();
+    }
     match /{document=**} {
       allow read, write: if isOwner();
     }

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ραντεβού | Forma Hair Atelier</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#171015;color:#fff4e8;font:16px/1.5 system-ui,sans-serif}main{max-width:760px;margin:36px auto;padding:24px}h1,h2{font-family:Georgia,serif;font-weight:400}h1{font-size:clamp(2rem,6vw,3.5rem);margin:.3em 0}a{color:#e6c690}section,article{background:#291b23;border:1px solid #684b4c;border-radius:20px;padding:20px;margin:18px 0}label{display:block;margin:12px 0 5px}input,select,textarea,button{font:inherit;border-radius:10px;padding:11px;width:100%;border:1px solid #765961;background:#21171d;color:inherit}button{cursor:pointer;background:#e6c690;color:#24151a;border:0;font-weight:650;margin-top:12px}button:disabled{opacity:.45;cursor:default}.times{display:flex;flex-wrap:wrap;gap:8px}.times button{width:auto;margin:0;background:#3a2730;color:#fff4e8;border:1px solid #765961}.times button[aria-pressed=true]{background:#e6c690;color:#24151a}.muted{color:#cfbdb8;font-size:.92rem}#message{min-height:1.5em;color:#f3d9a8}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}[hidden]{display:none!important}footer{margin-top:30px;font-size:.85rem}button:focus-visible,a:focus-visible{outline:2px solid white;outline-offset:3px}
+</style></head><body><main>
+<a href="./">← Forma Hair Atelier</a>
+<h1 id="title">Κλείσε ραντεβού</h1><p class="muted">Διάλεξε υπηρεσία, ημερομηνία και διαθέσιμη ώρα.</p>
+<p class="muted">Προεπισκόπηση συστήματος SOLVITO. Η αποθήκευση απαιτεί ενεργοποίηση της βάσης κρατήσεων.</p>
+<section id="customer">
+<form id="booking"><label for="service">Υπηρεσία</label><select id="service" required></select>
+<label for="date">Ημερομηνία</label><input id="date" type="date" required>
+<label>Διαθέσιμες ώρες</label><div id="times" class="times"></div>
+<label for="name">Ονοματεπώνυμο</label><input id="name" autocomplete="name" maxlength="100" required>
+<label for="phone">Τηλέφωνο</label><input id="phone" type="tel" autocomplete="tel" maxlength="25" required>
+<label for="email">Email (προαιρετικό)</label><input id="email" type="email" autocomplete="email" maxlength="254">
+<button id="submit" disabled>Κράτηση ραντεβού</button></form></section>
+<p id="message" role="status" aria-live="polite"></p>
+<details id="owner"><summary>Πρόσβαση ιδιοκτήτη</summary>
+<section id="login"><label for="ownerEmail">Email ιδιοκτήτη</label><input id="ownerEmail" type="email" autocomplete="username"><label for="password">Κωδικός</label><input id="password" type="password" autocomplete="current-password"><button id="signIn">Σύνδεση</button><button id="google">Σύνδεση με Google</button></section>
+<section id="admin" hidden><button id="signOut">Αποσύνδεση</button><h2>Ρυθμίσεις</h2>
+<label for="servicesEdit">Υπηρεσίες, μία ανά γραμμή</label><textarea id="servicesEdit" rows="4"></textarea>
+<label for="days">Ημέρες λειτουργίας</label><div id="days"></div>
+<label for="hours">Ώρες, μία ανά γραμμή (π.χ. 10:00)</label><textarea id="hours" rows="5"></textarea>
+<label for="closed">Κλειστές ημερομηνίες YYYY-MM-DD</label><textarea id="closed" rows="3"></textarea>
+<button id="save">Αποθήκευση ρυθμίσεων</button><h2>Ραντεβού</h2><div id="appointments"></div></section></details>
+<footer><a href="https://solvito.gr/">Provided by SOLVITO</a></footer>
+</main><script type="module" src="./booking.js"></script></body></html>
