@@ -319,8 +319,13 @@ render();
 $$("img").forEach(i=>i.addEventListener("error",()=>{i.style.visibility="hidden"}));
 </script>
 
-<style id="solvito-credit-style">#solvito-credit-badge:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(15,61,62,.24)}#solvito-credit-badge:focus-visible{outline:3px solid #B89768;outline-offset:3px}</style>
-<a id="solvito-credit-badge" href="https://solvito.gr/" target="_blank" rel="noopener noreferrer" aria-label="Σχεδιασμός από SOLVITO — επισκεφθείτε το solvito.gr" style="position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:2147483647;display:inline-flex;align-items:center;gap:9px;padding:7px 12px 7px 7px;border:1px solid rgba(184,151,104,.48);border-radius:999px;background:rgba(250,248,245,.94);color:#1C1917;text-decoration:none;font:500 9px/1.1 Arial,sans-serif;letter-spacing:.085em;text-transform:uppercase;box-shadow:0 8px 24px rgba(15,61,62,.16);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:transform .22s ease,box-shadow .22s ease"><span aria-hidden="true" style="width:28px;height:28px;flex:0 0 28px;border-radius:50%;display:grid;place-items:center;background:#0F3D3E;color:#E4C18A;font:600 13px/1 Georgia,serif;letter-spacing:0">S</span><span style="display:grid;gap:3px"><span style="font-size:7px;letter-spacing:.12em;color:#6D655A">ΣΧΕΔΙΑΣΜΟΣ ΑΠΟ</span><strong style="font:700 11px/1 Arial,sans-serif;letter-spacing:.12em;color:#0F3D3E">SOLVITO</strong></span><span aria-hidden="true" style="font-size:13px;color:#B89768;margin-left:1px">↗</span></a>
+<style id="solvito-credit-style">
+#solvito-credit-badge{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:2147483647;display:inline-flex;align-items:center;gap:7px;padding:7px 11px 7px 7px;border:1px solid #b8976877;border-radius:999px;background:rgba(250,248,245,.96);color:#1c1917;text-decoration:none;font:600 10px/1.1 Arial,sans-serif;letter-spacing:.04em;box-shadow:0 6px 20px #23201e25;transition:transform .2s}
+#solvito-credit-badge:hover{transform:translateY(-2px)}#solvito-credit-badge:focus-visible{outline:2px solid #9c7d44;outline-offset:3px}
+#solvito-credit-badge i{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#0f3d3e;color:#e4c18a;font:600 14px Georgia,serif}
+@media print{#solvito-credit-badge{display:none}}
+</style>
+<a id="solvito-credit-badge" href="https://solvito.gr/" target="_blank" rel="noopener noreferrer" aria-label="Provided by SOLVITO — visit solvito.gr"><i aria-hidden="true">S</i><span>Provided by <b>SOLVITO</b></span><span aria-hidden="true">↗</span></a>
 </body>
 </html>
 

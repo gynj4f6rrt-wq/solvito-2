@@ -290,6 +290,13 @@ const chk=()=>$$('.rv:not(.in)').forEach(el=>{if(el.getBoundingClientRect().top<
 window.__rvOK=true;
 }
 </script>
+<style id="solvito-credit-style">
+#solvito-credit-badge{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:2147483647;display:inline-flex;align-items:center;gap:7px;padding:7px 11px 7px 7px;border:1px solid #b8976877;border-radius:999px;background:rgba(250,248,245,.96);color:#1c1917;text-decoration:none;font:600 10px/1.1 Arial,sans-serif;letter-spacing:.04em;box-shadow:0 6px 20px #23201e25;transition:transform .2s}
+#solvito-credit-badge:hover{transform:translateY(-2px)}#solvito-credit-badge:focus-visible{outline:2px solid #9c7d44;outline-offset:3px}
+#solvito-credit-badge i{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#0f3d3e;color:#e4c18a;font:600 14px Georgia,serif}
+@media print{#solvito-credit-badge{display:none}}
+</style>
+<a id="solvito-credit-badge" href="https://solvito.gr/" target="_blank" rel="noopener noreferrer" aria-label="Provided by SOLVITO — visit solvito.gr"><i aria-hidden="true">S</i><span>Provided by <b>SOLVITO</b></span><span aria-hidden="true">↗</span></a>
 </body>
 </html>
 
