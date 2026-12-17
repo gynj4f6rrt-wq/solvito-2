@@ -520,7 +520,8 @@ $('#hT').textContent=S.set.hT[lang]||t('hT');$('#hS').textContent=S.set.hS[lang]
 $('#chips').innerHTML=t('types').map((x,i)=>`<span class="chip ${ideaType===i?'on':''}" data-t="${i}">${esc(x)}</span>`).join('');
 renderAll()}
 const mobileNewPreviews=matchMedia('(max-width:700px)').matches;
-const pvHTML=s=>s.url?((mobileNewPreviews&&s.type==='new')?`<div class="pv-page-frame" data-preview-src="${esc(s.url)}" data-preview-title="${esc(s.title)}"><div class="pv-mobile-placeholder"><span>${esc(s.title)}</span><small>Ζωντανή προεπισκόπηση</small></div></div>`:`<div class="pv-page-frame"><iframe src="${esc(s.url)}" title="${esc(s.title)} live preview" loading="lazy" sandbox="allow-scripts allow-forms" tabindex="-1"></iframe></div>`):s.img?`<img src="${esc(s.img)}" alt="${esc(s.title)}">`:esc(s.title.trim()[0]||'S');
+const previewVersionUrl=value=>{try{const u=new URL(value,location.href);if(u.hostname==='solvito.gr' && ['ready','demos','parkare'].includes(u.pathname.split('/')[1]))u.searchParams.set('sv','credit-20261217');return u.href}catch{return value}};
+const pvHTML=s=>s.url?((mobileNewPreviews&&s.type==='new')?`<div class="pv-page-frame" data-preview-src="${esc(previewVersionUrl(s.url))}" data-preview-title="${esc(s.title)}"><div class="pv-mobile-placeholder"><span>${esc(s.title)}</span><small>Ζωντανή προεπισκόπηση</small></div></div>`:`<div class="pv-page-frame"><iframe src="${esc(previewVersionUrl(s.url))}" title="${esc(s.title)} live preview" loading="lazy" sandbox="allow-scripts allow-forms" tabindex="-1"></iframe></div>`):s.img?`<img src="${esc(s.img)}" alt="${esc(s.title)}">`:esc(s.title.trim()[0]||'S');
 const favKey='solvito_favorites_v1';
 let favorites=new Set();try{favorites=new Set(JSON.parse(localStorage.getItem(favKey)||'[]').map(String))}catch{}
 let discoveryExpanded=false,discoveryOnly=false,discoveryCategory='all',discoveryQuery='';
@@ -548,7 +549,7 @@ function renderDiscovery(){
  const showAll=discoveryExpanded||!!q||discoveryCategory!=='all'||discoveryOnly;
  host.innerHTML=(showAll?rows:rows.slice(0,4)).map(x=>{
  let url='';try{const u=new URL(x.url,location.href);if(x.url&&['https:','http:'].includes(u.protocol))url=u.href}catch{}
- const id=esc(String(x.id)),title=esc(x.title),thumb=url?'<iframe title="" aria-hidden="true" tabindex="-1" loading="lazy" sandbox="allow-scripts allow-forms" src="'+esc(url)+'"></iframe>':x.img?'<img loading="lazy" alt="" src="'+esc(x.img)+'">':'<span class="discovery-thumb-fallback">'+title+'</span>';
+ const id=esc(String(x.id)),title=esc(x.title),thumb=url?'<iframe title="" aria-hidden="true" tabindex="-1" loading="lazy" sandbox="allow-scripts allow-forms" src="'+esc(previewVersionUrl(url))+'"></iframe>':x.img?'<img loading="lazy" alt="" src="'+esc(x.img)+'">':'<span class="discovery-thumb-fallback">'+title+'</span>';
  return '<article class="discovery-result"><button type="button" class="discovery-thumb" data-pv="'+id+'" aria-label="'+title+'">'+thumb+'</button><div class="discovery-result-body"><strong>'+title+'</strong>'+favoriteButton(x.id)+'<button type="button" class="btn ghost sm" data-pv="'+id+'">'+(gr?'Προεπισκόπηση':'Preview')+'</button></div></article>'
  }).join('');
  host.querySelectorAll('.discovery-thumb').forEach(el=>{const frame=el.querySelector('iframe');if(frame){const resize=()=>{frame.style.transform='scale('+(el.clientWidth/1280)+')'};resize();thumbObserver.observe(el)}});
@@ -645,7 +646,7 @@ link.textContent=lang==='gr'?'Άνοιγμα σε νέα καρτέλα ↗':'Op
 $('#pvHint').textContent=lang==='gr'?'Δοκιμάστε την προβολή σε υπολογιστή ή κινητό. Αν η σελίδα δεν εμφανίζεται, ανοίξτε τη σε νέα καρτέλα.':'Switch between desktop and mobile. If the page does not appear, open it in a new tab.';
 frame.title=site.title;frame.setAttribute('sandbox','allow-scripts allow-forms');
 frame.removeAttribute('src');frame.removeAttribute('srcdoc');
-if(site.html)frame.srcdoc=site.html;else if(url)frame.src=url;else frame.srcdoc=mock(site);
+if(site.html)frame.srcdoc=site.html;else if(url)frame.src=previewVersionUrl(url);else frame.srcdoc=mock(site);
 setPreviewDevice(matchMedia('(max-width:700px)').matches?'m':'d');previewTrigger=x;open('#pvO');$('#pvO [data-close]').focus()}
 if(x=g('[data-dev]'))setPreviewDevice(x.dataset.dev);
 });
