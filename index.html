@@ -610,6 +610,7 @@ function setupPortfolioShowcase(){
 }
 
 function renderAll(){
+if(!S.sites.some(x=>x.id==='pulse-studio'||String(x.url||'').includes('/ready/pulse-studio')))S.sites.push({"id":"pulse-studio","title":"Pulse Studio","gr":"Boutique γυμναστήριο με προγράμματα Strength, HIIT και Mobility και αίτημα δοκιμαστικής προπόνησης.","en":"Boutique fitness studio with Strength, HIIT and Mobility programs and trial requests.","img":"","url":"https://solvito.gr/ready/pulse-studio/","price":"","type":"new","visible":true,"category":"other"});
 renderDiscovery();
 if(!S.sites.some(x=>x.id==='aura-olive'||String(x.url||'').includes('/ready/aura-and-olive')))S.sites.push({"id":"aura-olive","title":"AURA & OLIVE","gr":"Κεριά σόγιας, αρωματικά χώρου, λάδια βάπτισης και χειροποίητες μπομπονιέρες.","en":"Handmade soy candles, home fragrances, baptism oils and favors.","img":"","url":"https://solvito.gr/ready/aura-and-olive/","price":"","type":"new","visible":true,"category":"food"});
 const n=S.sites.filter(s=>s.visible!==false&&s.type==='new'),p=S.sites.filter(s=>s.visible!==false&&s.type!=='new'),visiblePartners=publicSettingsReady&&Array.isArray(S.partners)?S.partners.filter(x=>x.visible!==false):[];
