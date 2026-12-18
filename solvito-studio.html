@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#09090b">
+<meta name="theme-color" content="#ffffff">
+<script>if(location.hash==="#embed")document.documentElement.classList.add("embed-root")</script>
 <title>Solvito — Live Website Studio</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -63,6 +64,12 @@ body.embed .drawer input,body.embed .drawer textarea{background:#faf9f4;color:#1
 body.embed .drawer .gold{background:#f6dc47;color:#18181b}
 body.embed .drawer .close{border-color:#ddd8c9}
 @media(max-width:500px){body.embed .search-box{padding:8px 8px 8px 11px;gap:8px;border-radius:16px}body.embed .search-box .gold{padding:11px 10px}body.embed .tag{font-size:11px;padding:7px 9px}}
+</style>
+<style id="embed-white-root">
+html.embed-root,html.embed-root body{background:#fff!important;color:#18181b!important;color-scheme:light!important}
+html.embed-root body:before,html.embed-root body:after{display:none!important;content:none!important}
+html.embed-root body .hero{background:#fff!important}
+html.embed-root body .hero>*{animation:none!important;opacity:1!important;transform:none!important}
 </style>
 </head>
 <body><script>if(location.hash==="#embed")document.body.classList.add("embed")</script>
