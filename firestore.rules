@@ -47,6 +47,14 @@ service cloud.firestore {
         && existsAfter(/databases/$(database)/documents/formaBooking/site/slots/$(slot));
       allow read, update, delete: if isOwner();
     }
+    // Anonymous QR visits. Only the owner can read analytics.
+    match /qrVisits/{visitId} {
+      allow create: if visitId.matches('^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$')
+        && request.resource.data.keys().hasOnly(['seenAt','source'])
+        && request.resource.data.seenAt == request.time
+        && request.resource.data.source == 'qr';
+      allow read, update, delete: if isOwner();
+    }
     match /{document=**} {
       allow read, write: if isOwner();
     }
