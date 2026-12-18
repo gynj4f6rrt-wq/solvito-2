@@ -71,6 +71,11 @@ html.embed-root body:before,html.embed-root body:after{display:none!important;co
 html.embed-root body .hero{background:#fff!important}
 html.embed-root body .hero>*{animation:none!important;opacity:1!important;transform:none!important}
 </style>
+<style id="hide-search-controls">
+body.embed .search-area{display:none!important}
+body.embed .tags{margin:0;gap:9px}
+body.embed .hero{padding:8px 2px 12px}
+</style>
 </head>
 <body><script>if(location.hash==="#embed")document.body.classList.add("embed")</script>
 <header class="nav"><a href="#" class="brand" aria-label="Solvito αρχική">Solvito<b>.</b></a><div class="nav-right"><span class="nav-note">Website studio</span><button class="outline" id="contact"><i class="ico" data-lucide="calendar-days"></i> Επικοινωνία</button></div></header>
@@ -191,7 +196,7 @@ list.addEventListener('click',e=>{let b=e.target.closest('button');if(b)launch(b
 $('#searchForm').onsubmit=e=>{e.preventDefault();let q=query.value.trim();if(q)launch(active===matches.length&&active>=0?custom(q):active>=0&&matches[active]?matches[active]:find(q)[0]||custom(q));else query.focus()};
 query.addEventListener('keydown',e=>{if(['ArrowDown','ArrowUp'].includes(e.key)&&!list.hidden){e.preventDefault();let buttons=[...list.querySelectorAll('button')];active=(active+(e.key==='ArrowDown'?1:-1)+buttons.length)%buttons.length;buttons.forEach((b,i)=>b.classList.toggle('active',i===active));if(buttons[active]?.dataset.custom)active=matches.length}if(e.key==='Escape')hideList()});
 document.addEventListener('click',e=>{if(!e.target.closest('.search-area'))hideList()});
-document.addEventListener('keydown',e=>{if(e.key==='/'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)&&$('#studio').hidden&&$('#shade').hidden){e.preventDefault();query.focus()}if(e.key==='Escape'){if(!$('#shade').hidden)closeDrawer();else if(!$('#studio').hidden)back() }});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!document.body.classList.contains('embed')&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)&&$('#studio').hidden&&$('#shade').hidden){e.preventDefault();query.focus()}if(e.key==='Escape'){if(!$('#shade').hidden)closeDrawer();else if(!$('#studio').hidden)back() }});
 $('#tags').innerHTML=catalog.slice(0,6).map((c,i)=>'<button class="tag" data-tag="'+i+'">'+icon(c.icon)+esc(c.name)+'</button>').join('');
 $('#tags').onclick=e=>{let b=e.target.closest('[data-tag]');if(b)launch(catalog[+b.dataset.tag])};
 document.querySelectorAll('[data-size]').forEach(b=>b.onclick=()=>{size=b.dataset.size;updateControls()});
