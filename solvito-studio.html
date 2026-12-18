@@ -76,7 +76,12 @@ body.embed .search-area{display:none!important}
 body.embed .tags{margin:0;gap:9px}
 body.embed .hero{padding:8px 2px 12px}
 </style>
-</head>
+<script>if(location.hash==="#embed")document.documentElement.classList.add("tags-only")</script><style>
+html.tags-only .search-area{display:none!important}
+html.tags-only body{background:#fff!important}
+html.tags-only .hero{padding:8px 2px 12px!important}
+html.tags-only .tags{margin:0!important;gap:9px!important}
+</style></head>
 <body><script>if(location.hash==="#embed")document.body.classList.add("embed")</script>
 <header class="nav"><a href="#" class="brand" aria-label="Solvito αρχική">Solvito<b>.</b></a><div class="nav-right"><span class="nav-note">Website studio</span><button class="outline" id="contact"><i class="ico" data-lucide="calendar-days"></i> Επικοινωνία</button></div></header>
 <main class="hero">
