@@ -985,6 +985,7 @@ m.innerHTML='<style>'+
 '<div class="analytics-card"><p class="analytics-kpi-label">Αιτήματα ιστοσελίδας</p><p class="analytics-kpi-value">'+tr+'</p></div>'+
 '<div class="analytics-card"><p class="analytics-kpi-label">Ιδέες πελατών</p><p class="analytics-kpi-value">'+id+'</p></div>'+
 '</div>'+
+ '<section class="analytics-card" id="qrAnalytics"><p class="analytics-title">Επισκέψεις από QR</p><p class="analytics-note">Πιο δημοφιλής ημέρα</p><p class="analytics-kpi-value" data-qr-peak>…</p><p class="analytics-note" data-qr-status>Φόρτωση…</p><div class="analytics-bars" data-qr-bars style="margin-top:14px"></div><p class="analytics-note">Σύνδεσμος για το QR σου</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><input aria-label="Σύνδεσμος QR" data-qr-link readonly value="https://solvito.gr/?source=qr" style="flex:1;min-width:150px;padding:8px"><button type="button" class="btn ghost sm" data-qr-copy>Αντιγραφή</button></div><p class="analytics-note">Μία καταγραφή ανά browser την ημέρα. Ο σύνδεσμος πρέπει να περιέχεται στο QR.</p></section>'+
 '<div class="analytics-split">'+
 '<section class="analytics-card"><p class="analytics-title">Προβολές ανά ιστοσελίδα <span class="analytics-filter" id="analyticsSiteFilter"><button type="button" class="on" data-filter="all">Όλες</button><button type="button" data-filter="ready">Ready-made</button><button type="button" data-filter="demo">Demo</button></span></p><div class="analytics-bars" id="analyticsBars"></div></section>'+
 '<section class="analytics-card"><p class="analytics-title">Pipeline πελατών <button class="analytics-link" type="button" data-go-leads>Όλα τα αιτήματα →</button></p><div class="analytics-pipeline">'+
@@ -997,6 +998,7 @@ let analyticsFilter='all',analyticsExpanded=false;
 function drawAnalyticsSites(){const host=document.getElementById('analyticsBars');if(!host)return;host.innerHTML='';const rows=S.sites.filter(s=>analyticsFilter==='all'||(analyticsFilter==='demo'?(s.type==='demo'||String(s.url||'').includes('/demos/')):(s.type!=='demo'&&!String(s.url||'').includes('/demos/')))).map(s=>({name:s.title||'',value:Number((S.views.sites||{})[s.id])||0}));const max=Math.max(1,...rows.map(x=>x.value));(analyticsExpanded?rows:rows.slice(0,6)).forEach(x=>{const row=document.createElement('div');row.className='analytics-bar';const name=document.createElement('span');name.className='analytics-bar-name';name.textContent=x.name;const track=document.createElement('div');track.className='analytics-track';const fill=document.createElement('div');fill.className='analytics-fill';fill.style.width=Math.round(x.value/max*100)+'%';track.appendChild(fill);const value=document.createElement('span');value.className='analytics-count';value.textContent=String(x.value);row.append(name,track,value);host.appendChild(row)});if(!rows.length){host.innerHTML='<p class="analytics-empty">Δεν υπάρχουν ιστοσελίδες για εμφάνιση.</p>';return}if(rows.length>6){const more=document.createElement('button');more.type='button';more.className='btn ghost analytics-more';more.textContent=analyticsExpanded?'Λιγότερα':'Εμφάνιση όλων ('+rows.length+')';more.onclick=()=>{analyticsExpanded=!analyticsExpanded;drawAnalyticsSites()};host.appendChild(more)}}
 drawAnalyticsSites();
 loadUniqueVisitors();
+loadQrAnalytics();
 document.querySelectorAll('#analyticsSiteFilter button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#analyticsSiteFilter button').forEach(x=>x.classList.remove('on'));b.classList.add('on');analyticsFilter=b.dataset.filter;analyticsExpanded=false;drawAnalyticsSites()});
 m.querySelector('[data-go-leads]').onclick=()=>tab('le');
 }
@@ -1119,6 +1121,46 @@ function startVisitorCounter(){if(!auth||!db||!onAuthStateChanged)return;onAuthS
 async function loadUniqueVisitors(){const el=document.getElementById('uniqueVisitors');if(!el)return;try{const result=await getCountFromServer(query(collection(db,'visitors'),where('excluded','==',false)));el.textContent=String(result.data().count)}catch{el.textContent='—';el.title='Η μέτρηση δεν είναι διαθέσιμη ακόμη.'}}
 /* init */
 async function init(){applyTheme();i18n();try{const snap=await getDoc(siteRef);if(snap.exists()){const d=snap.data();S={...S,...d,leads:[]};S.partners=Array.isArray(d.partners)?d.partners:[];S.set=structuredClone(DEF.set)}else S.partners=[]}catch(e){console.error('Firebase settings unavailable',e);S.partners=[]}S.set=structuredClone(DEF.set);publicSettingsReady=true;S.views.total++;applyTheme();i18n()}
+
+function qrDay(date){return new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Athens',year:'numeric',month:'2-digit',day:'2-digit'}).format(date)}
+function recordQrVisit(){
+ if(!db||!auth)return;
+ onAuthStateChanged(auth,async user=>{
+  try{
+   if(user?.email===OWNER_EMAIL&&user.emailVerified||localStorage.getItem(ownerBrowserKey)==='1')return;
+   const p=new URLSearchParams(location.search);
+   if(p.get('source')!=='qr'&&p.get('utm_source')!=='qr')return;
+   const key='solvito_qr_day_v1',day=qrDay(new Date());
+   if(localStorage.getItem(key)===day)return;
+   await setDoc(doc(db,'qrVisits',crypto.randomUUID()),{seenAt:serverTimestamp(),source:'qr'});
+   localStorage.setItem(key,day);
+  }catch(err){console.warn('QR analytics unavailable',err.code)}
+ });
+}
+async function loadQrAnalytics(){
+ const host=document.getElementById('qrAnalytics');if(!host)return;
+ const status=host.querySelector('[data-qr-status]'),bars=host.querySelector('[data-qr-bars]'),peak=host.querySelector('[data-qr-peak]');
+ const copy=host.querySelector('[data-qr-copy]');
+ copy.onclick=async()=>{try{await navigator.clipboard.writeText('https://solvito.gr/?source=qr');copy.textContent='Αντιγράφηκε ✓'}catch{host.querySelector('[data-qr-link]').select()}};
+ try{
+  const snap=await getDocs(collection(db,'qrVisits')),days=new Map();
+  snap.forEach(d=>{const t=d.data().seenAt;if(!t?.toDate)return;const day=qrDay(t.toDate());days.set(day,(days.get(day)||0)+1)});
+  const rows=[...days].sort((a,b)=>b[0].localeCompare(a[0]));
+  if(!rows.length){status.textContent='Δεν έχουν καταγραφεί ακόμη επισκέψεις από QR.';peak.textContent='—';return}
+  const max=Math.max(...rows.map(x=>x[1])),best=rows.filter(x=>x[1]===max);
+  const label=d=>new Intl.DateTimeFormat('el-GR',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Athens'}).format(new Date(d+'T12:00:00Z'));
+  peak.textContent=best.map(x=>label(x[0])).join(' / ')+' · '+max;
+  status.textContent='Σύνολο ημερήσιων επισκέψεων QR: '+rows.reduce((n,x)=>n+x[1],0)+' · Ώρα Ελλάδας';
+  for(const [day,count] of rows.slice(0,30)){
+   const row=document.createElement('div');row.className='analytics-bar';
+   const name=document.createElement('span');name.className='analytics-bar-name';name.textContent=label(day);
+   const track=document.createElement('div');track.className='analytics-track';const fill=document.createElement('div');fill.className='analytics-fill';fill.style.width=(count/max*100)+'%';track.append(fill);
+   const value=document.createElement('span');value.className='analytics-count';value.textContent=count;row.append(name,track,value);bars.append(row);
+  }
+ }catch{status.textContent='Η καταγραφή QR δεν είναι ακόμη διαθέσιμη.';peak.textContent='—'}
+}
+recordQrVisit();
+
 startVisitorCounter();
 $('#discoveryMore').addEventListener('click',()=>{discoveryExpanded=!discoveryExpanded;renderDiscovery()});
 $('#discoverySearch').addEventListener('input',e=>{discoveryQuery=e.target.value;renderDiscovery()});
