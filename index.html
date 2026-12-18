@@ -657,50 +657,7 @@ function closeWebsitePreview(){const frame=$('#pvF');$('#pvO').classList.remove(
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#pvO').classList.contains('show'))closeWebsitePreview()});
 document.addEventListener('click',e=>{if($('#pvO').classList.contains('show')&&(e.target===$('#pvO')||e.target.closest('#pvO [data-close]')))closeWebsitePreview()});
 let trialSite=null;
-function mock(s){return `<body style="margin:0;font-family:Georgia,serif;background:#F8F6F2;color:#18181B;text-align:center"><div style="padding:18px;border-bottom:1px solid #e9e5dc;letter-spacing:.2em">${esc(s.title.toUpperCase())}</div><div style="padding:60px 20px"><h1 style="font-weight:400;font-size:28px;margin:0 0 12px">${esc(s.title)}</h1><p style="font:14px sans-serif;color:#777;max-width:380px;margin:0 auto 24px">${esc(s[lang]||s.en)}</p><span style="background:#18181B;color:#fff;padding:12px 24px;font:12px sans-serif">${lang==='gr'?'Κλείστε ραντεβού':'Book now'}</span></div><div style="display:flex;gap:10px;padding:0 20px 30px;justify-content:center"><div style="flex:1;max-width:120px;height:80px;background:#efe6d2"></div><div style="flex:1;max-width:120px;height:80px;background:#e6d9bb"></div><div style="flex:1;max-width:120px;height:80px;background:#efe6d2"></div></div><style id="sv-help-style">
-#sv-help{position:fixed;right:18px;bottom:18px;z-index:9000;font:15px/1.45 Arial,sans-serif;color:#18181b}
-#sv-help *{box-sizing:border-box}
-#sv-help-toggle{border:0;border-radius:28px;background:#fde047;color:#18181b;padding:13px 19px;font:700 15px Arial;box-shadow:0 5px 22px #0003;cursor:pointer}
-#sv-help-panel{position:absolute;right:0;bottom:60px;width:min(350px,calc(100vw - 32px));background:white;color:#18181b;border:1px solid #ddd;border-radius:20px;box-shadow:0 12px 45px #0003;overflow:hidden}
-#sv-help-panel[hidden]{display:none}
-#sv-help-head{background:#18181b;color:white;padding:16px;display:flex;align-items:center;justify-content:space-between}
-#sv-help-close{border:0;background:transparent;color:white;font-size:23px;cursor:pointer}
-#sv-help-log{max-height:min(300px,38vh);overflow:auto;padding:14px;display:grid;gap:9px}
-#sv-help-log p{margin:0;padding:10px 12px;border-radius:12px;background:#f3f4f6;white-space:pre-line}
-#sv-help-log .sv-user{background:#fff0a0;margin-left:20px}
-#sv-help-actions{padding:0 14px 14px;display:flex;flex-wrap:wrap;gap:7px}
-#sv-help-actions button,#sv-help-actions a{border:1px solid #ccc;border-radius:18px;padding:8px 11px;background:white;color:#18181b;font:600 13px Arial;text-decoration:none;cursor:pointer}
-#sv-help-actions button:hover,#sv-help-actions a:hover{background:#fde047}
-@media(max-width:600px){#sv-help{right:12px;bottom:12px}}
-</style>
-<div id="sv-help">
-<section id="sv-help-panel" aria-label="SOLVITO Assistant" hidden>
-<div id="sv-help-head"><strong>SOLVITO Assistant</strong><button id="sv-help-close" type="button" aria-label="Close">×</button></div>
-<div id="sv-help-log" role="log" aria-live="polite"></div><div id="sv-help-actions"></div>
-</section>
-<button id="sv-help-toggle" type="button" aria-expanded="false" aria-controls="sv-help-panel">✦ Βοήθεια</button>
-</div>
-<script id="sv-help-script">
-(()=>{
-const panel=document.getElementById('sv-help-panel'),toggle=document.getElementById('sv-help-toggle'),log=document.getElementById('sv-help-log'),actions=document.getElementById('sv-help-actions'),close=document.getElementById('sv-help-close');
-let language='';
-const content={
-gr:{label:'✦ Βοήθεια',welcome:'Γεια σου! Πώς μπορούμε να βοηθήσουμε;',questions:['Υπηρεσίες','Κόστος','Έτοιμες ιστοσελίδες','Επικοινωνία'],answers:['Σχεδιάζουμε ιστοσελίδες για επιχειρήσεις, με προσαρμογή για κινητά και δυνατότητες όπως φόρμες ενδιαφέροντος και αιτήματα ραντεβού.','Το κόστος εξαρτάται από τις σελίδες και τις λειτουργίες που χρειάζεσαι. Στείλε μας μια περιγραφή για να σου δώσουμε προσφορά.','Στη συλλογή θα βρεις σχέδια για διαφορετικούς κλάδους. Άνοιξε την προεπισκόπηση που σου αρέσει.','Μπορείς να μας γράψεις στο info.solvito@gmail.com ή να υποβάλεις την ιδέα σου.'],contact:'Στείλε email',collection:'Άνοιξε τη συλλογή',idea:'Υπόβαλε ιδέα',back:'Αρχικό μενού'},
-en:{label:'✦ Help',welcome:'Hello! How can we help?',questions:['Services','Cost','Ready-made websites','Contact'],answers:['We design mobile-friendly business websites, with options such as enquiry forms and appointment requests.','Cost depends on the pages and features you need. Send us a description for a quote.','Explore designs for different industries in our collection and open a preview you like.','Email info.solvito@gmail.com or submit your idea.'],contact:'Email us',collection:'Open collection',idea:'Submit an idea',back:'Main menu'}
-};
-const lang=()=>document.documentElement.lang.startsWith('en')?'en':'gr';
-function message(t,user=false){const p=document.createElement('p');p.textContent=t;if(user)p.className='sv-user';log.append(p);log.scrollTop=log.scrollHeight}
-function button(t,fn,href){const b=document.createElement(href?'a':'button');b.textContent=t;if(href){b.href=href;if(href.startsWith('#'))b.onclick=()=>setOpen(false)}else{b.type='button';b.onclick=fn}actions.append(b)}
-function menu(){actions.replaceChildren();let c=content[lang()];c.questions.forEach((q,i)=>button(q,()=>answer(i)))}
-function answer(i){const c=content[lang()];message(c.questions[i],true);message(c.answers[i]);actions.replaceChildren();if(i===2)button(c.collection,null,'#discovery');if(i===3){button(c.contact,null,'mailto:info.solvito@gmail.com');button(c.idea,null,'#idea')}if(i===1)button(c.contact,null,'mailto:info.solvito@gmail.com');button(c.back,menu)}
-function setOpen(open){panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open));if(open){if(language!==lang()){language=lang();log.replaceChildren();message(content[language].welcome);menu()}close.focus()}else toggle.focus()}
-toggle.textContent=content[lang()].label;toggle.onclick=()=>setOpen(panel.hidden);close.onclick=()=>setOpen(false);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)setOpen(false)});
-new MutationObserver(()=>{toggle.textContent=content[lang()].label}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-})();
-</script>
-
-</body>`}
+function mock(s){return `<body style="margin:0;font-family:Georgia,serif;background:#F8F6F2;color:#18181B;text-align:center"><div style="padding:18px;border-bottom:1px solid #e9e5dc;letter-spacing:.2em">${esc(s.title.toUpperCase())}</div><div style="padding:60px 20px"><h1 style="font-weight:400;font-size:28px;margin:0 0 12px">${esc(s.title)}</h1><p style="font:14px sans-serif;color:#777;max-width:380px;margin:0 auto 24px">${esc(s[lang]||s.en)}</p><span style="background:#18181B;color:#fff;padding:12px 24px;font:12px sans-serif">${lang==='gr'?'Κλείστε ραντεβού':'Book now'}</span></div><div style="display:flex;gap:10px;padding:0 20px 30px;justify-content:center"><div style="flex:1;max-width:120px;height:80px;background:#efe6d2"></div><div style="flex:1;max-width:120px;height:80px;background:#e6d9bb"></div><div style="flex:1;max-width:120px;height:80px;background:#efe6d2"></div></div></body>`}
 async function submitLead(data,form,success){try{const ref=await addDoc(collection(db,'leads'),data);S.leads.unshift({id:ref.id,...data});form.reset();$('#trialO').classList.remove('show');if(data.kind==='Idea'){ideaType='';i18n()}toast(success)}catch(err){console.error(err);toast('Δεν στάλθηκε. Δοκιμάστε ξανά.')}}
 $('#trialF').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);await submitLead({kind:'Trial',name:f.get('name'),biz:f.get('biz'),email:f.get('email'),phone:'',info:trialSite.title,date:new Date().toLocaleDateString(),status:'New',createdAt:Date.now()},e.target,t('ok2'))};
 $('#ideaF').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);await submitLead({kind:'Idea',name:f.get('name'),biz:T.en.types[ideaType]||'—',email:f.get('email'),phone:f.get('phone')||'',info:f.get('vision'),date:new Date().toLocaleDateString(),status:'New',createdAt:Date.now()},e.target,t('ok1'))};
@@ -900,6 +857,49 @@ $('#discoveryCategory').addEventListener('change',e=>{discoveryCategory=e.target
 window.__rvOK=true;
 init();
 </script>
+<style id="sv-help-style">
+#sv-help{position:fixed;right:18px;bottom:18px;z-index:9000;font:15px/1.45 Arial,sans-serif;color:#18181b}
+#sv-help *{box-sizing:border-box}
+#sv-help-toggle{border:0;border-radius:28px;background:#fde047;color:#18181b;padding:13px 19px;font:700 15px Arial;box-shadow:0 5px 22px #0003;cursor:pointer}
+#sv-help-panel{position:absolute;right:0;bottom:60px;width:min(350px,calc(100vw - 32px));background:white;color:#18181b;border:1px solid #ddd;border-radius:20px;box-shadow:0 12px 45px #0003;overflow:hidden}
+#sv-help-panel[hidden]{display:none}
+#sv-help-head{background:#18181b;color:white;padding:16px;display:flex;align-items:center;justify-content:space-between}
+#sv-help-close{border:0;background:transparent;color:white;font-size:23px;cursor:pointer}
+#sv-help-log{max-height:min(300px,38vh);overflow:auto;padding:14px;display:grid;gap:9px}
+#sv-help-log p{margin:0;padding:10px 12px;border-radius:12px;background:#f3f4f6;white-space:pre-line}
+#sv-help-log .sv-user{background:#fff0a0;margin-left:20px}
+#sv-help-actions{padding:0 14px 14px;display:flex;flex-wrap:wrap;gap:7px}
+#sv-help-actions button,#sv-help-actions a{border:1px solid #ccc;border-radius:18px;padding:8px 11px;background:white;color:#18181b;font:600 13px Arial;text-decoration:none;cursor:pointer}
+#sv-help-actions button:hover,#sv-help-actions a:hover{background:#fde047}
+@media(max-width:600px){#sv-help{right:12px;bottom:12px}}
+</style>
+<div id="sv-help">
+<section id="sv-help-panel" aria-label="SOLVITO Assistant" hidden>
+<div id="sv-help-head"><strong>SOLVITO Assistant</strong><button id="sv-help-close" type="button" aria-label="Close">×</button></div>
+<div id="sv-help-log" role="log" aria-live="polite"></div><div id="sv-help-actions"></div>
+</section>
+<button id="sv-help-toggle" type="button" aria-expanded="false" aria-controls="sv-help-panel">✦ Βοήθεια</button>
+</div>
+<script id="sv-help-script">
+(()=>{
+const panel=document.getElementById('sv-help-panel'),toggle=document.getElementById('sv-help-toggle'),log=document.getElementById('sv-help-log'),actions=document.getElementById('sv-help-actions'),close=document.getElementById('sv-help-close');
+let language='';
+const content={
+gr:{label:'✦ Βοήθεια',welcome:'Γεια σου! Πώς μπορούμε να βοηθήσουμε;',questions:['Υπηρεσίες','Κόστος','Έτοιμες ιστοσελίδες','Επικοινωνία'],answers:['Σχεδιάζουμε ιστοσελίδες για επιχειρήσεις, με προσαρμογή για κινητά και δυνατότητες όπως φόρμες ενδιαφέροντος και αιτήματα ραντεβού.','Το κόστος εξαρτάται από τις σελίδες και τις λειτουργίες που χρειάζεσαι. Στείλε μας μια περιγραφή για να σου δώσουμε προσφορά.','Στη συλλογή θα βρεις σχέδια για διαφορετικούς κλάδους. Άνοιξε την προεπισκόπηση που σου αρέσει.','Μπορείς να μας γράψεις στο info.solvito@gmail.com ή να υποβάλεις την ιδέα σου.'],contact:'Στείλε email',collection:'Άνοιξε τη συλλογή',idea:'Υπόβαλε ιδέα',back:'Αρχικό μενού'},
+en:{label:'✦ Help',welcome:'Hello! How can we help?',questions:['Services','Cost','Ready-made websites','Contact'],answers:['We design mobile-friendly business websites, with options such as enquiry forms and appointment requests.','Cost depends on the pages and features you need. Send us a description for a quote.','Explore designs for different industries in our collection and open a preview you like.','Email info.solvito@gmail.com or submit your idea.'],contact:'Email us',collection:'Open collection',idea:'Submit an idea',back:'Main menu'}
+};
+const lang=()=>document.documentElement.lang.startsWith('en')?'en':'gr';
+function message(t,user=false){const p=document.createElement('p');p.textContent=t;if(user)p.className='sv-user';log.append(p);log.scrollTop=log.scrollHeight}
+function button(t,fn,href){const b=document.createElement(href?'a':'button');b.textContent=t;if(href){b.href=href;if(href.startsWith('#'))b.onclick=()=>setOpen(false)}else{b.type='button';b.onclick=fn}actions.append(b)}
+function menu(){actions.replaceChildren();let c=content[lang()];c.questions.forEach((q,i)=>button(q,()=>answer(i)))}
+function answer(i){const c=content[lang()];message(c.questions[i],true);message(c.answers[i]);actions.replaceChildren();if(i===2)button(c.collection,null,'#discovery');if(i===3){button(c.contact,null,'mailto:info.solvito@gmail.com');button(c.idea,null,'#idea')}if(i===1)button(c.contact,null,'mailto:info.solvito@gmail.com');button(c.back,menu)}
+function setOpen(open){panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open));if(open){if(language!==lang()){language=lang();log.replaceChildren();message(content[language].welcome);menu()}close.focus()}else toggle.focus()}
+toggle.textContent=content[lang()].label;toggle.onclick=()=>setOpen(panel.hidden);close.onclick=()=>setOpen(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)setOpen(false)});
+new MutationObserver(()=>{toggle.textContent=content[lang()].label}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+})();
+</script>
+
 </body>
 </html>
 
