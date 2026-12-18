@@ -71,16 +71,11 @@ html.embed-root body:before,html.embed-root body:after{display:none!important;co
 html.embed-root body .hero{background:#fff!important}
 html.embed-root body .hero>*{animation:none!important;opacity:1!important;transform:none!important}
 </style>
-<style id="hide-search-controls">
-body.embed .search-area{display:none!important}
-body.embed .tags{margin:0;gap:9px}
-body.embed .hero{padding:8px 2px 12px}
-</style>
-<script>if(location.hash==="#embed")document.documentElement.classList.add("tags-only")</script><style>
-html.tags-only .search-area{display:none!important}
-html.tags-only body{background:#fff!important}
-html.tags-only .hero{padding:8px 2px 12px!important}
-html.tags-only .tags{margin:0!important;gap:9px!important}
+
+<style id="search-restored">
+html.embed-root .search-area{display:block!important}
+html.embed-root .tags{margin:12px 0 0!important;gap:8px!important}
+html.embed-root .hero{padding:8px 2px 12px!important}
 </style></head>
 <body><script>if(location.hash==="#embed")document.body.classList.add("embed")</script>
 <header class="nav"><a href="#" class="brand" aria-label="Solvito αρχική">Solvito<b>.</b></a><div class="nav-right"><span class="nav-note">Website studio</span><button class="outline" id="contact"><i class="ico" data-lucide="calendar-days"></i> Επικοινωνία</button></div></header>
@@ -88,7 +83,7 @@ html.tags-only .tags{margin:0!important;gap:9px!important}
 <div class="eyebrow"><span class="spark"></span> Solvito Live Studio</div>
 <h1>Γράψε τι επιχείρηση έχεις.<br><em>Δες τη σελίδα σου</em><br>έτοιμη μπροστά σου.</h1>
 <p class="sub">Από περίπτερο και ενοικιαζόμενα σπίτια μέχρι ξενοδοχείο ή rent a car — πληκτρολόγησε τον κλάδο σου.</p>
-<div class="search-area"><div class="search-glow"></div><form class="search-box" id="searchForm" autocomplete="off"><i class="ico" data-lucide="search"></i><input id="query" type="search" placeholder="π.χ. Περίπτερο, Ξενοδοχείο, rent a car…" aria-label="Αναζήτηση επιχείρησης" role="combobox" aria-controls="suggestions" aria-expanded="false"><span class="key">/</span><button class="gold" type="submit">Live demo <i class="ico" data-lucide="arrow-up-right"></i></button></form>
+<div class="search-area"><div class="search-glow"></div><form class="search-box" id="searchForm" autocomplete="off"><i class="ico" data-lucide="search"></i><input id="query" type="search" placeholder="π.χ. Περίπτερο, Ξενοδοχείο, rent a car…" aria-label="Αναζήτηση επιχείρησης" role="combobox" aria-controls="suggestions" aria-expanded="false"><button class="gold" type="submit">Live demo <i class="ico" data-lucide="arrow-up-right"></i></button></form>
 <div class="suggest" id="suggestions" role="listbox" hidden></div></div>
 <div class="tags" id="tags"></div>
 <div class="trust"><span><i class="ico" data-lucide="monitor-smartphone"></i> Προσαρμογή σε κάθε οθόνη</span><span><i class="ico" data-lucide="palette"></i> Ζωντανές παλέτες</span><span><i class="ico" data-lucide="mouse-pointer-click"></i> Διαδραστική προεπισκόπηση</span></div>
