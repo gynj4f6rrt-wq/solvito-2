@@ -430,6 +430,21 @@ window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==
 #top.hero .studio-art img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 20px #4c370c24)}
 #top.hero .glass{margin:0 auto 10px;width:100%;padding:10px 14px;background:#ffffff80;border:1px solid #d9d5ca;border-radius:18px;box-shadow:none}
 #top.hero .glass .pill{color:var(--ink)}
+</style><style id="solvito-partner-card">
+#top.hero .glass{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:12px;width:100%;margin:0 auto 10px;padding:15px 18px 16px;border:1px solid #ded9cc;border-radius:22px;background:linear-gradient(125deg,#fff 5%,#faf8f1 100%);box-shadow:0 10px 26px #332a1410;overflow:hidden}
+#top.hero .glass::before{content:"";position:absolute;top:0;left:18px;width:42px;height:3px;background:#d2aa39;border-radius:0 0 4px 4px}
+#top.hero .glass:has(.hero-partner-empty:not([hidden])){display:none}
+#top.hero .glass .pill{position:static;transform:none;display:flex;align-items:center;gap:9px;align-self:flex-start;background:none;padding:0;color:#686052;font:700 .65rem/1.3 var(--sans);letter-spacing:.15em;text-decoration:none}
+#top.hero .glass .pill::before{content:"";width:7px;height:7px;border-radius:50%;background:#c9a53b;box-shadow:0 0 0 3px #e9d89655}
+#top.hero .glass .pill::after{content:"↗";font-size:.85rem;letter-spacing:0;color:#8a702d}
+#top.hero .glass .pill:hover{color:#1b1913}
+#top.hero .hero-partner-logos{width:100%;min-height:74px;display:grid;place-items:stretch;overflow:hidden}
+#top.hero .hero-partner-logos[hidden]{display:none}
+#top.hero .hero-partner{width:100%;min-height:74px;padding:10px 16px;flex-direction:row;justify-content:flex-start;gap:15px;border:1px solid #e8e3d8;border-radius:14px;background:#fff;color:#25221c;text-decoration:none;text-align:left}
+#top.hero .hero-partner img{width:62px;height:48px;object-fit:contain;flex:0 0 62px}
+#top.hero .hero-partner span{font:700 clamp(.85rem,1.3vw,1.05rem)/1.3 var(--sans);letter-spacing:-.02em;color:#25221c;overflow-wrap:anywhere}
+#top.hero .hero-partner:focus-visible,#top.hero .glass .pill:focus-visible{outline:2px solid #a78326;outline-offset:3px}
+#top.hero .hero-partner.partner-image-missing span{padding:8px 0}
 </style></head>
 <body>
 <div id="prog" aria-hidden="true"></div>
