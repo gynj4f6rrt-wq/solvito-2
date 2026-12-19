@@ -48,6 +48,15 @@ service cloud.firestore {
       allow read, update, delete: if isOwner();
     }
     // Anonymous QR visits. Only the owner can read analytics.
+    match /visitDurations/{id} {
+      allow create: if id.matches('^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$')
+        && request.resource.data.keys().hasOnly(['session','seconds','at'])
+        && request.resource.data.session is string
+        && request.resource.data.session.matches('^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$')
+        && request.resource.data.seconds is int && request.resource.data.seconds > 0 && request.resource.data.seconds <= 60
+        && request.resource.data.at == request.time;
+      allow read, update, delete: if isOwner();
+    }
     match /qrVisits/{visitId} {
       allow create: if visitId.matches('^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$')
         && request.resource.data.keys().hasOnly(['seenAt','source'])
