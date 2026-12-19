@@ -971,6 +971,9 @@ function setupPortfolioShowcase(){
  if(PORTFOLIO_MODE==='scroll')updateFromScroll();else paint(Math.min(portfolioIndex,Math.max(0,cards.length-1)),true);if(PORTFOLIO_MODE==='auto')$('#portfolioPause').hidden=cards.length<2;
 }
 
+function partnerWebLink(value){let v=String(value||'').trim();if(!v)return '';if(/^@[a-zA-Z0-9._]+$/.test(v))v='https://www.instagram.com/'+v.slice(1);else if(!/^[a-z][a-z0-9+.-]*:/i.test(v))v='https://'+v;try{const u=new URL(v);return ['https:','http:'].includes(u.protocol)&&u.hostname.includes('.')&&!u.username&&!u.password?u.href:''}catch(_){return ''}}
+const partnerHref=x=>partnerWebLink(x.link)||(String(x.name||'').trim().toLowerCase()==='the clippers'?'https://www.the-clippers.gr/book-reservation/date':'');
+const partnerMarkup=(x,cls)=>{const inner=`<img src="${esc(x.logo)}" alt="${esc(x.name)}"><span>${esc(x.name)}</span>`,href=partnerHref(x),variant=href?' partner-clippers':'';return href?`<a class="${cls}${variant} rv" href="${esc(href)}" target="_blank" rel="noopener noreferrer" aria-label="Επίσκεψη: ${esc(x.name)}">${inner}</a>`:`<div class="${cls} rv">${inner}</div>`};
 function renderAll(){
 if(!S.sites.some(x=>x.id==='pulse-studio'||String(x.url||'').includes('/ready/pulse-studio')))S.sites.push({"id":"pulse-studio","title":"Pulse Studio","gr":"Boutique γυμναστήριο με προγράμματα Strength, HIIT και Mobility και αίτημα δοκιμαστικής προπόνησης.","en":"Boutique fitness studio with Strength, HIIT and Mobility programs and trial requests.","img":"","url":"https://solvito.gr/ready/pulse-studio/","price":"","type":"new","visible":true,"category":"other"});
 renderDiscovery();
@@ -980,9 +983,7 @@ $('#newG').innerHTML=n.map(card).join('')||`<p style="grid-column:1/-1;text-alig
 setupNewScroller();
 $('#portG').innerHTML=p.map(card).join('')||`<p style="grid-column:1/-1;text-align:center;color:var(--mut)">${t('none')}</p>`;
 setupPortfolioShowcase();window.__observeSolvitoPreviews?.();
-function partnerWebLink(value){let v=String(value||'').trim();if(!v)return '';if(/^@[a-zA-Z0-9._]+$/.test(v))v='https://www.instagram.com/'+v.slice(1);else if(!/^[a-z][a-z0-9+.-]*:/i.test(v))v='https://'+v;try{const u=new URL(v);return ['https:','http:'].includes(u.protocol)&&u.hostname.includes('.')&&!u.username&&!u.password?u.href:''}catch(_){return ''}}
-const partnerHref=x=>partnerWebLink(x.link)||(String(x.name||'').trim().toLowerCase()==='the clippers'?'https://www.the-clippers.gr/book-reservation/date':'');
-const partnerMarkup=(x,cls)=>{const inner=`<img src="${esc(x.logo)}" alt="${esc(x.name)}"><span>${esc(x.name)}</span>`,href=partnerHref(x),variant=href?' partner-clippers':'';return href?`<a class="${cls}${variant} rv" href="${esc(href)}" target="_blank" rel="noopener noreferrer" aria-label="Επίσκεψη: ${esc(x.name)}">${inner}</a>`:`<div class="${cls} rv">${inner}</div>`};
+
 {const rail=$('#partG'),items=visiblePartners.map(x=>partnerMarkup(x,'pt').replace(' rv"','"')).join('');if(!items){rail.innerHTML=''}else{const copies=Array.from({length:6},(_,i)=>'<div class="partner-marquee-group"'+(i?' aria-hidden="true" inert':'')+'>'+items+'</div>').join('');rail.innerHTML='<div class="partner-marquee-track">'+copies+'</div>';}}
 const heroPartners=visiblePartners.filter(x=>x.logo&&x.name),heroLogos=$('#heroPartnerLogos');if(heroPartnerTimer)clearInterval(heroPartnerTimer);if(heroPartnerSwapTimeout)clearTimeout(heroPartnerSwapTimeout);heroPartnerTimer=null;heroPartnerSwapTimeout=null;heroLogos.hidden=!heroPartners.length;$('#heroPartnerEmpty').hidden=heroPartners.length>0;
 const heroItems=heroPartners.map(x=>partnerMarkup(x,'hero-partner').replace(' rv"','"')).join('');
