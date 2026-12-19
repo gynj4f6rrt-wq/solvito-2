@@ -1143,6 +1143,8 @@ $('#ideaF').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target)
 /* admin */
 async function openAdmin(user){
  if(!isOwnerEmail(user.email)||!user.emailVerified){await signOut(auth);$('#loginO').classList.add('show');showSecurityAlert();return}
+ // Refresh the verified Firebase identity before requesting protected data.
+ try{await user.getIdToken(true)}catch(err){console.error('Session refresh',err.code);$('#loginO').classList.add('show');toast('Η συνεδρία έληξε. Συνδέσου ξανά με Google.');return}
  currentUser=user;excludeOwnerBrowser();
  $('#loginO').classList.remove('show');$('#adm').classList.add('show');
  tab('an');
