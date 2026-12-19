@@ -540,6 +540,20 @@ window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==
 #top.hero .hp-arch .hp-photo{background-image:linear-gradient(0deg,#14202a95,transparent 75%),url('https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=800&q=85'),linear-gradient(135deg,#222,#58616a)}
 #top.hero .hp-olive .hp-photo{background-image:linear-gradient(0deg,#172e1ba0,transparent 75%),url('https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=800&q=85'),linear-gradient(135deg,#30432d,#72905c)}
 @media(max-width:700px){#top.hero .hero-project-art{aspect-ratio:1.38;max-width:520px;margin:12px auto 0;padding:7% 4%;gap:10px}#top.hero .hero-yellow-panel{inset:2% 0;clip-path:polygon(20% 0,100% 0,100% 100%,0 100%)}#top.hero .hp-photo span{font-size:clamp(11px,3.4vw,18px)}#top.hero .hp-bar{font-size:7px;height:15px}}
+</style><style id="solvito-mobile-tapes">
+@media(max-width:700px){
+ .tapes{height:94px;margin:12px 0 0;display:flex;flex-direction:column;justify-content:center;gap:4px;overflow:hidden;padding:0;box-sizing:border-box}
+ .tapes .tape{position:relative;inset:auto;top:auto;width:100%;padding:9px 0;border:0;transform:none;box-shadow:none;line-height:1;overflow:hidden}
+ .tapes .tape.t1{order:0;background:#f8da32;color:#171816;border-block:1px solid #e6c729}
+ .tapes .tape.t2{order:1;background:#24251f;color:#fff}
+ .tapes .tape .mq-in{width:max-content;white-space:nowrap;animation-duration:50s;will-change:transform}
+ .tapes .tape.t2 .mq-in{animation-duration:65s}
+ .tapes .tape span{font-size:clamp(15px,4.2vw,22px);font-weight:800;letter-spacing:0;gap:12px;padding-right:12px;line-height:1.15}
+ .tapes .tape span::after{font-size:.72em}
+}
+@media(max-width:700px) and (prefers-reduced-motion:reduce){
+ .tapes .tape .mq-in{animation:none;will-change:auto}
+}
 </style></head>
 <body>
 <div id="prog" aria-hidden="true"></div>
