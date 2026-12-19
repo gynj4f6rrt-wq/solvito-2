@@ -2,17 +2,25 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     function isOwner() {
-      return request.auth != null && request.auth.token.email == 'janicenolli602@gmail.com' && request.auth.token.email_verified == true;
+      return request.auth != null && request.auth.token.email is string
+        && hashing.sha256(request.auth.token.email.utf8()).toHexString() == '694c1ae01e537bb4020b93229dc659d0be06e0707a5a7fac51bfce0338c7fa03' && request.auth.token.email_verified == true;
     }
     match /settings/{document} {
-      allow read: if true;
+      allow read: if document in ['site', 'partners'] || isOwner();
       allow write: if isOwner();
     }
     match /leads/{document} {
       allow create: if request.resource.data.keys().hasOnly(['kind','name','biz','email','phone','info','date','status','createdAt'])
-        && request.resource.data.name is string && request.resource.data.name.size() <= 120
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 120
         && request.resource.data.email is string && request.resource.data.email.size() <= 254
-        && request.resource.data.info is string && request.resource.data.info.size() <= 3000;
+        && request.resource.data.email.matches('^[^@ ]+@[^@ ]+[.][^@ ]+$')
+        && request.resource.data.info is string && request.resource.data.info.size() <= 3000
+        && request.resource.data.kind in ['Trial', 'Idea']
+        && request.resource.data.status == 'New'
+        && request.resource.data.biz is string && request.resource.data.biz.size() <= 200
+        && request.resource.data.phone is string && request.resource.data.phone.size() <= 40
+        && request.resource.data.date is string && request.resource.data.date.size() <= 40
+        && request.resource.data.createdAt is int;
       allow read, update, delete: if isOwner();
     }
     match /visitors/{visitorId} {
@@ -63,9 +71,6 @@ service cloud.firestore {
         && request.resource.data.seenAt == request.time
         && request.resource.data.source == 'qr';
       allow read, update, delete: if isOwner();
-    }
-    match /{document=**} {
-      allow read, write: if isOwner();
     }
   }
 }
