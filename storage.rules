@@ -4,7 +4,8 @@ service firebase.storage {
     function isOwner(userId) {
       return request.auth != null
         && request.auth.uid == userId
-        && request.auth.token.email == 'janicenolli602@gmail.com'
+        && request.auth.token.email is string
+        && hashing.sha256(request.auth.token.email.utf8()).toHexString() == '694c1ae01e537bb4020b93229dc659d0be06e0707a5a7fac51bfce0338c7fa03'
         && request.auth.token.email_verified == true;
     }
 
