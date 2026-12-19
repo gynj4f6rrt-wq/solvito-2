@@ -499,7 +499,29 @@ window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==
 @media(max-width:900px){#top.hero h1{font-size:clamp(42px,7.2vw,70px)}#top.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:700px){#top.hero{min-height:0;padding:calc(var(--nav-h) + 28px) 0 32px}#top.hero .wrap{grid-template-columns:1fr;gap:20px}#top.hero h1{font-size:clamp(43px,11vw,74px)}#top.hero p{font-size:17px;margin-top:16px}#top.hero .cta{margin-top:20px}#top.hero .hero-project-art{aspect-ratio:1.4;max-width:520px;margin:auto}#top.hero .hp-photo span{font-size:clamp(9px,3vw,18px)}#top.hero .hero-yellow-panel{inset:0 -12% 0 0}#top.hero .hp-olive{right:0}}
 </style>
-</head>
+<style id="solvito-hero-polish">
+#top.hero{isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 86% 32%,#fff5b4 0%,transparent 42%),#f7f6f2}
+#top.hero .wrap{position:relative;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(24px,4vw,70px)}
+#top.hero h1{letter-spacing:-.065em;line-height:.98;font-size:clamp(48px,6.1vw,108px);max-width:10ch;text-wrap:balance;color:#171816}
+#top.hero p{max-width:48ch;line-height:1.55;color:#454641}
+#top.hero .cta{gap:10px;align-items:center}
+#top.hero .cta .btn{border-radius:12px;min-height:48px;transition:transform .2s,box-shadow .2s}
+#top.hero .cta .btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px #2b260e18}
+#top.hero .hero-project-art{aspect-ratio:1.12;isolation:isolate}
+#top.hero .hero-yellow-panel{inset:2% -28% 2% -9%;background:repeating-linear-gradient(169deg,transparent 0 30%,#fff5 30.2% 30.7%,transparent 31% 62%),linear-gradient(135deg,#ffe861,#f4c900 72%,#eab900);clip-path:polygon(47% 0,100% 0,100% 100%,0 100%,9% 76%,22% 76%,29% 51%,37% 51%,43% 25%,47% 25%)}
+#top.hero .hero-project-window{border:3px solid #fffdf6;border-top:0;border-radius:7px;box-shadow:0 16px 27px #30240e38,0 3px 6px #30240e20;transform:perspective(1000px) rotateY(-7deg) rotate(-5deg);transform-origin:center}
+#top.hero .hp-bar{height:13%;min-height:13px;padding:0 6%;gap:3px;background:#fff;color:#555}
+#top.hero .hp-bar i{width:3px;height:3px;border-radius:50%;background:#a5a39a}
+#top.hero .hp-photo{padding:7%;background-position:center}
+#top.hero .hp-photo span{font-size:clamp(10px,1.7vw,29px);line-height:1.08}
+#top.hero .hp-villa{top:5%;right:2%;width:57%;height:28%;z-index:2}
+#top.hero .hp-studio{top:37%;left:18%;width:57%;height:27%;z-index:3;transform:perspective(1000px) rotateY(-7deg) rotate(-4deg)}
+#top.hero .hp-arch{bottom:2%;left:0;width:49%;height:27%;z-index:2;transform:perspective(1000px) rotateY(-7deg) rotate(-4deg)}
+#top.hero .hp-olive{bottom:4%;right:-2%;width:49%;height:27%;z-index:4;transform:perspective(1000px) rotateY(-7deg) rotate(-4deg)}
+@media(max-width:900px){#top.hero h1{font-size:clamp(43px,6.3vw,64px)}#top.hero .wrap{gap:20px}}
+@media(max-width:700px){#top.hero .wrap{grid-template-columns:1fr;gap:24px}#top.hero h1{font-size:clamp(42px,11vw,70px)}#top.hero .hero-project-art{aspect-ratio:1.35;max-width:500px;margin:auto}#top.hero .hero-yellow-panel{inset:1% -10% 1% 0}#top.hero .hp-olive{right:0}#top.hero .hp-photo span{font-size:clamp(9px,3vw,17px)}}
+@media(prefers-reduced-motion:reduce){#top.hero .cta .btn{transition:none}}
+</style></head>
 <body>
 <div id="prog" aria-hidden="true"></div>
 <nav><div class="wrap">
