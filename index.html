@@ -1141,7 +1141,38 @@ async function submitLead(data,form,success){try{const ref=await addDoc(collecti
 $('#trialF').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);await submitLead({kind:'Trial',name:f.get('name'),biz:f.get('biz'),email:f.get('email'),phone:'',info:trialSite.title,date:new Date().toLocaleDateString(),status:'New',createdAt:Date.now()},e.target,t('ok2'))};
 $('#ideaF').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);await submitLead({kind:'Idea',name:f.get('name'),biz:T.en.types[ideaType]||'—',email:f.get('email'),phone:f.get('phone')||'',info:f.get('vision'),date:new Date().toLocaleDateString(),status:'New',createdAt:Date.now()},e.target,t('ok1'))};
 /* admin */
-async function openAdmin(user){if(!isOwnerEmail(user.email)||!user.emailVerified){await signOut(auth);$('#loginO').classList.add('show');showSecurityAlert();return}currentUser=user;excludeOwnerBrowser();try{const snap=await getDoc(siteRef);if(snap.exists()){const d=snap.data();S={...S,...d,leads:[]};S.set=Object.assign({},DEF.set,d.set||{});applyTheme();i18n()}else await setDoc(siteRef,{sites:S.sites,partners:S.partners,views:S.views,set:S.set});await loadPartnerStore();const leads=await getDocs(collection(db,'leads'));S.leads=leads.docs.map(x=>({id:x.id,...x.data()}))}catch(err){console.error(err);toast('Δεν φορτώθηκαν τα δεδομένα cloud');return}$('#loginO').classList.remove('show');$('#adm').classList.add('show');tab('an')}
+async function openAdmin(user){
+ if(!isOwnerEmail(user.email)||!user.emailVerified){await signOut(auth);$('#loginO').classList.add('show');showSecurityAlert();return}
+ currentUser=user;excludeOwnerBrowser();
+ $('#loginO').classList.remove('show');$('#adm').classList.add('show');
+ tab('an');
+ const banner=document.getElementById('cloudConnectionNotice')||document.createElement('div');
+ banner.id='cloudConnectionNotice';banner.setAttribute('role','status');
+ banner.style.cssText='padding:14px 18px;margin:12px;border:1px solid #d5ad3c;border-radius:12px;background:#fff3cb;color:#282318;font:500 14px/1.5 system-ui;';
+ $('.ab').before(banner);banner.textContent='Φόρτωση δεδομένων cloud…';
+ const area=$('#main'),side=$('#side');area.inert=true;side.inert=true;
+ const tasks=[
+  ['Ρυθμίσεις',()=>getDoc(siteRef)],
+  ['Συνεργάτες',()=>getDoc(doc(db,'settings','partners'))],
+  ['Αιτήματα',()=>getDocs(collection(db,'leads'))]
+ ];
+ const results=await Promise.allSettled(tasks.map(([,fn])=>fn()));
+ const errors=[];
+ results.forEach((result,i)=>{
+  if(result.status==='rejected'){errors.push(tasks[i][0]+': '+(result.reason?.code||'σφάλμα σύνδεσης'));return}
+  const snap=result.value;
+  if(i===0&&snap.exists()){const d=snap.data();S={...S,...d,leads:[]};S.set=Object.assign({},DEF.set,d.set||{});applyTheme();i18n()}
+  if(i===1&&snap.exists()&&Array.isArray(snap.data().partners))S.partners=snap.data().partners;
+  if(i===2)S.leads=snap.docs.map(x=>({id:x.id,...x.data()}));
+ });
+ if(errors.length){
+  banner.replaceChildren();const msg=document.createElement('span');msg.textContent='Δεν φορτώθηκαν όλα τα δεδομένα cloud. '+errors.join(' · ')+' ';banner.append(msg);
+  const retry=document.createElement('button');retry.type='button';retry.className='btn ghost sm';retry.textContent='Δοκιμή ξανά';retry.onclick=()=>openAdmin(user);banner.append(retry);
+  // Keep editing paused until all cloud data is available, avoiding overwrites.
+  return;
+ }
+ banner.remove();area.inert=false;side.inert=false;tab('an');
+}
 $('#adminBtn').onclick=()=>{if(!auth){toast('Η σύνδεση διαχειριστή δεν είναι διαθέσιμη αυτή τη στιγμή.');return}if(currentUser)openAdmin(currentUser);else open('#loginO')};
 function showSecurityAlert(){const el=$('#adminSecurityAlert');el.hidden=false}
 function clearSecurityAlert(){$('#adminSecurityAlert').hidden=true}
