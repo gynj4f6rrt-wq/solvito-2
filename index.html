@@ -379,6 +379,35 @@ function close(){if(!active)return;active=false;f.classList.remove('studio-activ
 window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==f.contentWindow)return;const d=e.data||{};if(d.type==='solvito-studio-height'&&Number.isFinite(d.height)){f.dataset.height=Math.max(110,Math.min(800,d.height))+'px';if(!active)f.style.height=f.dataset.height;}if(d.type==='solvito-studio-open'&&!active){active=true;previous=document.body.style.overflow;document.body.style.overflow='hidden';f.classList.add('studio-active');}if(d.type==='solvito-studio-close')close();});
 }if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();})();
 </script>
+<style id="solvito-hero-refinement">
+/* Homepage hero */
+#top.hero{min-height:clamp(550px,78svh,790px);padding:calc(var(--nav-h) + 52px) 0 74px;display:flex;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at 50% 12%,color-mix(in srgb,var(--gold) 19%,var(--bg)),transparent 52%),var(--bg)}
+#top.hero .blob,#top.hero .seal{display:none}
+#top.hero::after{z-index:-1;opacity:.5;background:repeating-linear-gradient(90deg,transparent 0 119px,color-mix(in srgb,var(--ink) 5%,transparent) 119px 120px);mask-image:linear-gradient(to bottom,#000,transparent 88%);pointer-events:none}
+#top.hero .wrap{width:min(100%,1120px);display:flex;flex-direction:column;align-items:center;gap:28px}
+#top.hero .wrap>div:first-child{width:100%;display:flex;flex-direction:column;align-items:center}
+#top.hero .eb{padding:9px 16px;letter-spacing:.16em;background:var(--bg);border-color:var(--line);backdrop-filter:none}
+#top.hero .eb::before{animation:none;box-shadow:none}
+#top.hero h1{font-size:calc(clamp(2.5rem,5.6vw,5.5rem)*var(--hs));line-height:1.08;letter-spacing:-.05em;font-weight:800;max-width:950px;margin:24px auto 0;text-wrap:balance;text-shadow:none;overflow-wrap:break-word}
+#top.hero p{max-width:690px;margin:22px auto 0;font-size:clamp(1rem,1.7vw,1.25rem);line-height:1.65;color:var(--mut);opacity:1;text-wrap:pretty}
+#top.hero .cta{justify-content:center;gap:12px;margin-top:30px}
+#top.hero .cta .btn{min-height:48px;padding:12px 22px}
+.js #top.hero h1,.js #top.hero p,.js #top.hero .cta,.js #top.hero .glass{animation:none}
+#top.hero .glass{position:relative;inset:auto;width:auto;min-height:0;margin:0;padding:12px 18px;transform:none;box-shadow:none;border:1px solid var(--line);border-radius:20px;background:var(--bg);color:var(--ink);display:flex;flex-direction:row;gap:16px}
+#top.hero .glass:has(.hero-partner-empty:not([hidden])){display:none}
+#top.hero .glass .pill{position:static;transform:none;background:color-mix(in srgb,var(--gold) 28%,var(--bg));color:var(--ink)}
+#top.hero .hero-partner-logos{width:auto;min-height:0}
+#top.hero .hero-partner{min-height:56px;width:130px;padding:4px}
+#top.hero .hero-partner img{height:36px}
+@media(max-width:600px){
+ #top.hero{min-height:0;padding:calc(var(--nav-h) + 38px) 0 48px}
+ #top.hero .wrap{gap:20px}
+ #top.hero h1{font-size:calc(clamp(2.15rem,9vw,3rem)*var(--hs));margin-top:20px;letter-spacing:-.045em}
+ #top.hero p{margin-top:16px}
+ #top.hero .cta{width:100%;margin-top:22px;gap:8px}
+ #top.hero .cta .btn{padding:11px 16px;min-height:44px}
+}
+</style>
 </head>
 <body>
 <div id="prog" aria-hidden="true"></div>
