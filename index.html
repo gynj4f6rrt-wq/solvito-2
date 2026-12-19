@@ -445,6 +445,18 @@ window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==
 #top.hero .hero-partner span{font:700 clamp(.85rem,1.3vw,1.05rem)/1.3 var(--sans);letter-spacing:-.02em;color:#25221c;overflow-wrap:anywhere}
 #top.hero .hero-partner:focus-visible,#top.hero .glass .pill:focus-visible{outline:2px solid #a78326;outline-offset:3px}
 #top.hero .hero-partner.partner-image-missing span{padding:8px 0}
+</style><style id="solvito-partner-marquee">
+#partG.partners{display:block;position:relative;overflow:hidden;max-width:100%;padding:14px 0;mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent)}
+#partG .partner-marquee-track{display:flex;width:max-content;animation:solvitoPartnerRoll 28s linear infinite;will-change:transform}
+#partG .partner-marquee-group{display:flex;flex:none;gap:14px;padding-right:14px;align-items:center}
+#partG .pt{display:flex;flex:none;width:168px;min-height:126px;border:1px solid #e3dfd4;border-radius:20px;background:linear-gradient(145deg,#fff,#faf8f1);box-shadow:0 6px 16px #211b0d0a;text-decoration:none;transform:none;opacity:1;gap:7px;padding:12px}
+#partG .pt img{width:85px;height:62px;object-fit:contain}
+#partG .pt span{font-size:.77rem;letter-spacing:.02em}
+#partG .pt:hover{transform:translateY(-3px);box-shadow:0 8px 18px #211b0d18}
+#partG:hover .partner-marquee-track,#partG:focus-within .partner-marquee-track{animation-play-state:paused}
+@keyframes solvitoPartnerRoll{to{transform:translateX(-16.6666667%)}}
+@media(max-width:600px){#partG .pt{width:138px;min-height:108px}#partG .pt img{height:48px;width:70px}#partG .partner-marquee-group{gap:10px;padding-right:10px}}
+@media(prefers-reduced-motion:reduce){#partG .partner-marquee-track{animation:none;will-change:auto;flex-wrap:wrap;width:100%}#partG .partner-marquee-group[aria-hidden]{display:none}#partG{mask-image:none!important}}
 </style></head>
 <body>
 <div id="prog" aria-hidden="true"></div>
@@ -951,7 +963,7 @@ $('#portG').innerHTML=p.map(card).join('')||`<p style="grid-column:1/-1;text-ali
 setupPortfolioShowcase();window.__observeSolvitoPreviews?.();
 const partnerHref=x=>String(x.name||'').trim().toLowerCase()==='the clippers'?'https://www.the-clippers.gr/book-reservation/date':'';
 const partnerMarkup=(x,cls)=>{const inner=`<img src="${esc(x.logo)}" alt="${esc(x.name)}"><span>${esc(x.name)}</span>`,href=partnerHref(x),variant=href?' partner-clippers':'';return href?`<a class="${cls}${variant} rv" href="${href}" aria-label="Κράτηση στο ${esc(x.name)}">${inner}</a>`:`<div class="${cls} rv">${inner}</div>`};
-$('#partG').innerHTML=visiblePartners.map(x=>partnerMarkup(x,'pt')).join('');
+{const rail=$('#partG'),items=visiblePartners.map(x=>partnerMarkup(x,'pt').replace(' rv"','"')).join('');if(!items){rail.innerHTML=''}else{const copies=Array.from({length:6},(_,i)=>'<div class="partner-marquee-group"'+(i?' aria-hidden="true" inert':'')+'>'+items+'</div>').join('');rail.innerHTML='<div class="partner-marquee-track">'+copies+'</div>';}}
 const heroPartners=visiblePartners.filter(x=>x.logo&&x.name),heroLogos=$('#heroPartnerLogos');if(heroPartnerTimer)clearInterval(heroPartnerTimer);if(heroPartnerSwapTimeout)clearTimeout(heroPartnerSwapTimeout);heroPartnerTimer=null;heroPartnerSwapTimeout=null;heroPartnerIndex=0;heroLogos.innerHTML='';heroLogos.hidden=!heroPartners.length;$('#heroPartnerEmpty').hidden=heroPartners.length>0;const showHeroPartner=()=>{const markup=partnerMarkup(heroPartners[heroPartnerIndex],'hero-partner').replace(' rv\"','\"');heroLogos.innerHTML=markup;const item=heroLogos.firstElementChild;if(!item)return;item.classList.add('partner-entering');requestAnimationFrame(()=>requestAnimationFrame(()=>item.classList.add('partner-visible')));item.querySelector('img')?.addEventListener('error',()=>{item.classList.add('partner-image-missing')},{once:true})};if(heroPartners.length){showHeroPartner();if(heroPartners.length>1)heroPartnerTimer=setInterval(()=>{const item=heroLogos.firstElementChild;if(item){item.classList.remove('partner-visible');item.classList.add('partner-leaving')}heroPartnerSwapTimeout=setTimeout(()=>{heroPartnerIndex=(heroPartnerIndex+1)%heroPartners.length;showHeroPartner()},430)},3300)}
 renderMarquee();reveal()}
 function renderMarquee(){const el=$('#mq');if(!el)return;const n=S.sites.filter(s=>s.visible!==false).map(s=>`<span>${esc(s.title)}</span>`).join('');el.innerHTML=n+n}
