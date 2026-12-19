@@ -457,6 +457,19 @@ window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==
 @keyframes solvitoPartnerRoll{to{transform:translateX(-16.6666667%)}}
 @media(max-width:600px){#partG .pt{width:138px;min-height:108px}#partG .pt img{height:48px;width:70px}#partG .partner-marquee-group{gap:10px;padding-right:10px}}
 @media(prefers-reduced-motion:reduce){#partG .partner-marquee-track{animation:none;will-change:auto;flex-wrap:wrap;width:100%}#partG .partner-marquee-group[aria-hidden]{display:none}#partG{mask-image:none!important}}
+</style><style id="solvito-hero-logo-motion">
+#top.hero .glass{overflow:hidden;gap:10px}
+#top.hero .hero-partner-logos{display:block;width:100%;min-height:60px;overflow:hidden;mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent)}
+#top.hero .hero-partner-logos[hidden]{display:none}
+#top.hero .hero-logo-track{display:flex;width:max-content;animation:heroLogoRoll 20s linear infinite;will-change:transform}
+#top.hero .hero-logo-group{display:flex;flex:none;gap:10px;padding-right:10px;align-items:center}
+#top.hero .hero-partner{opacity:1;transform:none;width:auto;min-width:142px;min-height:56px;padding:7px 12px;gap:8px;display:flex;flex-direction:row;align-items:center;justify-content:center;border:1px solid #e6e1d5;border-radius:12px;background:#fff;color:#25221c;text-decoration:none}
+#top.hero .hero-partner img{width:36px;height:36px;flex:0 0 36px;object-fit:contain}
+#top.hero .hero-partner span{font:700 .72rem/1.2 var(--sans);white-space:nowrap;color:#25221c}
+#top.hero .hero-partner.partner-image-missing img{display:none}
+#top.hero .hero-partner-logos:hover .hero-logo-track,#top.hero .hero-partner-logos:focus-within .hero-logo-track{animation-play-state:paused}
+@keyframes heroLogoRoll{to{transform:translateX(-16.6666667%)}}
+@media(prefers-reduced-motion:reduce){#top.hero .hero-logo-track{animation:none;will-change:auto;width:100%}#top.hero .hero-logo-group{flex-wrap:wrap;padding:0}#top.hero .hero-logo-group[aria-hidden]{display:none}#top.hero .hero-partner-logos{mask-image:none}}
 </style></head>
 <body>
 <div id="prog" aria-hidden="true"></div>
@@ -964,7 +977,10 @@ setupPortfolioShowcase();window.__observeSolvitoPreviews?.();
 const partnerHref=x=>String(x.name||'').trim().toLowerCase()==='the clippers'?'https://www.the-clippers.gr/book-reservation/date':'';
 const partnerMarkup=(x,cls)=>{const inner=`<img src="${esc(x.logo)}" alt="${esc(x.name)}"><span>${esc(x.name)}</span>`,href=partnerHref(x),variant=href?' partner-clippers':'';return href?`<a class="${cls}${variant} rv" href="${href}" aria-label="Κράτηση στο ${esc(x.name)}">${inner}</a>`:`<div class="${cls} rv">${inner}</div>`};
 {const rail=$('#partG'),items=visiblePartners.map(x=>partnerMarkup(x,'pt').replace(' rv"','"')).join('');if(!items){rail.innerHTML=''}else{const copies=Array.from({length:6},(_,i)=>'<div class="partner-marquee-group"'+(i?' aria-hidden="true" inert':'')+'>'+items+'</div>').join('');rail.innerHTML='<div class="partner-marquee-track">'+copies+'</div>';}}
-const heroPartners=visiblePartners.filter(x=>x.logo&&x.name),heroLogos=$('#heroPartnerLogos');if(heroPartnerTimer)clearInterval(heroPartnerTimer);if(heroPartnerSwapTimeout)clearTimeout(heroPartnerSwapTimeout);heroPartnerTimer=null;heroPartnerSwapTimeout=null;heroPartnerIndex=0;heroLogos.innerHTML='';heroLogos.hidden=!heroPartners.length;$('#heroPartnerEmpty').hidden=heroPartners.length>0;const showHeroPartner=()=>{const markup=partnerMarkup(heroPartners[heroPartnerIndex],'hero-partner').replace(' rv\"','\"');heroLogos.innerHTML=markup;const item=heroLogos.firstElementChild;if(!item)return;item.classList.add('partner-entering');requestAnimationFrame(()=>requestAnimationFrame(()=>item.classList.add('partner-visible')));item.querySelector('img')?.addEventListener('error',()=>{item.classList.add('partner-image-missing')},{once:true})};if(heroPartners.length){showHeroPartner();if(heroPartners.length>1)heroPartnerTimer=setInterval(()=>{const item=heroLogos.firstElementChild;if(item){item.classList.remove('partner-visible');item.classList.add('partner-leaving')}heroPartnerSwapTimeout=setTimeout(()=>{heroPartnerIndex=(heroPartnerIndex+1)%heroPartners.length;showHeroPartner()},430)},3300)}
+const heroPartners=visiblePartners.filter(x=>x.logo&&x.name),heroLogos=$('#heroPartnerLogos');if(heroPartnerTimer)clearInterval(heroPartnerTimer);if(heroPartnerSwapTimeout)clearTimeout(heroPartnerSwapTimeout);heroPartnerTimer=null;heroPartnerSwapTimeout=null;heroLogos.hidden=!heroPartners.length;$('#heroPartnerEmpty').hidden=heroPartners.length>0;
+const heroItems=heroPartners.map(x=>partnerMarkup(x,'hero-partner').replace(' rv"','"')).join('');
+heroLogos.innerHTML=heroItems?'<div class="hero-logo-track">'+Array.from({length:6},(_,i)=>'<div class="hero-logo-group"'+(i?' aria-hidden="true" inert':'')+'>'+heroItems+'</div>').join('')+'</div>':'';
+heroLogos.querySelectorAll('img').forEach(img=>img.addEventListener('error',()=>img.closest('.hero-partner')?.classList.add('partner-image-missing'),{once:true}));
 renderMarquee();reveal()}
 function renderMarquee(){const el=$('#mq');if(!el)return;const n=S.sites.filter(s=>s.visible!==false).map(s=>`<span>${esc(s.title)}</span>`).join('');el.innerHTML=n+n}
 let io;function reveal(){io&&io.disconnect();if(!('IntersectionObserver' in window)){$$('.rv').forEach(e=>e.classList.add('in'));return}io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});$$('.rv:not(.in)').forEach(e=>io.observe(e));setTimeout(revealChk,300)}
