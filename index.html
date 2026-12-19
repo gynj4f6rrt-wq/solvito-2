@@ -380,33 +380,47 @@ window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==
 }if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();})();
 </script>
 <style id="solvito-hero-refinement">
-/* Homepage hero */
-#top.hero{min-height:clamp(550px,78svh,790px);padding:calc(var(--nav-h) + 52px) 0 74px;display:flex;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at 50% 12%,color-mix(in srgb,var(--gold) 19%,var(--bg)),transparent 52%),var(--bg)}
+#top.hero{min-height:clamp(530px,73svh,740px);padding:calc(var(--nav-h) + 52px) 0 64px;display:flex;align-items:center;text-align:left;background:radial-gradient(ellipse at 86% 28%,color-mix(in srgb,var(--gold) 16%,var(--bg)),transparent 42%),var(--bg)}
 #top.hero .blob,#top.hero .seal{display:none}
-#top.hero::after{z-index:-1;opacity:.5;background:repeating-linear-gradient(90deg,transparent 0 119px,color-mix(in srgb,var(--ink) 5%,transparent) 119px 120px);mask-image:linear-gradient(to bottom,#000,transparent 88%);pointer-events:none}
-#top.hero .wrap{width:min(100%,1120px);display:flex;flex-direction:column;align-items:center;gap:28px}
-#top.hero .wrap>div:first-child{width:100%;display:flex;flex-direction:column;align-items:center}
-#top.hero .eb{padding:9px 16px;letter-spacing:.16em;background:var(--bg);border-color:var(--line);backdrop-filter:none}
+#top.hero::after{z-index:-1;opacity:.5;background:repeating-linear-gradient(90deg,transparent 0 119px,color-mix(in srgb,var(--ink) 5%,transparent) 119px 120px);mask-image:linear-gradient(to bottom,#000,transparent 90%);pointer-events:none}
+#top.hero .wrap{width:100%;max-width:1280px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:clamp(32px,5vw,76px)}
+#top.hero .wrap>div:first-child{min-width:0}
+#top.hero .eb{padding:9px 14px;letter-spacing:.15em;background:var(--bg);border-color:var(--line);backdrop-filter:none}
 #top.hero .eb::before{animation:none;box-shadow:none}
-#top.hero h1{font-size:calc(clamp(2.5rem,5.6vw,5.5rem)*var(--hs));line-height:1.08;letter-spacing:-.05em;font-weight:800;max-width:950px;margin:24px auto 0;text-wrap:balance;text-shadow:none;overflow-wrap:break-word}
-#top.hero p{max-width:690px;margin:22px auto 0;font-size:clamp(1rem,1.7vw,1.25rem);line-height:1.65;color:var(--mut);opacity:1;text-wrap:pretty}
-#top.hero .cta{justify-content:center;gap:12px;margin-top:30px}
-#top.hero .cta .btn{min-height:48px;padding:12px 22px}
+#top.hero h1{font-size:calc(clamp(2.65rem,5.1vw,5.15rem)*var(--hs));line-height:1.07;letter-spacing:-.05em;font-weight:800;max-width:740px;margin:22px 0 0;text-wrap:balance;text-shadow:none;overflow-wrap:break-word}
+#top.hero p{max-width:590px;margin:22px 0 0;font-size:clamp(1rem,1.5vw,1.18rem);line-height:1.7;color:var(--mut);opacity:1;text-wrap:pretty}
+#top.hero .cta{justify-content:flex-start;gap:10px;margin-top:28px}
+#top.hero .cta .btn{min-height:48px;padding:13px 20px}
 .js #top.hero h1,.js #top.hero p,.js #top.hero .cta,.js #top.hero .glass{animation:none}
-#top.hero .glass{position:relative;inset:auto;width:auto;min-height:0;margin:0;padding:12px 18px;transform:none;box-shadow:none;border:1px solid var(--line);border-radius:20px;background:var(--bg);color:var(--ink);display:flex;flex-direction:row;gap:16px}
+#top.hero .hero-visual{position:relative;min-width:0;display:grid;gap:16px}
+#top.hero .studio-art{position:relative;aspect-ratio:1.12;overflow:hidden;border-radius:26px;background:#1a1b1e;border:1px solid #ffffff24;box-shadow:0 22px 55px #18181b20;isolation:isolate}
+#top.hero .art-grid{position:absolute;inset:0;background:linear-gradient(135deg,#ffffff0b,transparent 55%),repeating-linear-gradient(0deg,#ffffff0a 0 1px,transparent 1px 32px),repeating-linear-gradient(90deg,#ffffff0a 0 1px,transparent 1px 32px)}
+#top.hero .art-window{position:absolute;inset:13% 8% 15% 8%;border-radius:14px;background:#f7f5ef;overflow:hidden;box-shadow:0 18px 35px #0005;transform:rotate(-3deg);border:1px solid #ffffff70;display:flex;flex-direction:column}
+#top.hero .art-bar{height:9%;min-height:20px;display:flex;align-items:center;gap:5px;padding:0 10px;background:#fff;border-bottom:1px solid #dedbd4}
+#top.hero .art-bar i{width:5px;height:5px;border-radius:50%;background:#c9c5bc}
+#top.hero .art-bar span{height:5px;width:36%;background:#e8e5de;border-radius:8px;margin:auto}
+#top.hero .art-scene{position:relative;flex:1;min-height:0;background:#e8dfcb;overflow:hidden}
+#top.hero .art-scene svg{width:100%;height:100%;display:block}
+#top.hero .art-caption{height:15%;display:flex;align-items:center;gap:7px;padding:0 9%;background:#f7f5ef}
+#top.hero .art-caption i{display:block;width:24%;height:5px;background:#242424;border-radius:4px}
+#top.hero .art-caption i+ i{width:13%;background:#c9b986}
+#top.hero .art-label{position:absolute;bottom:5%;left:0;right:0;text-align:center;color:#e8d494;font:700 clamp(8px,.75vw,11px)/1.2 var(--sans);letter-spacing:.19em;text-transform:uppercase}
+#top.hero .glass{position:relative;inset:auto;width:auto;min-height:0;margin:0;padding:10px 14px;transform:none;box-shadow:none;border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink);display:flex;flex-direction:row;gap:14px}
 #top.hero .glass:has(.hero-partner-empty:not([hidden])){display:none}
 #top.hero .glass .pill{position:static;transform:none;background:color-mix(in srgb,var(--gold) 28%,var(--bg));color:var(--ink)}
 #top.hero .hero-partner-logos{width:auto;min-height:0}
 #top.hero .hero-partner{min-height:56px;width:130px;padding:4px}
 #top.hero .hero-partner img{height:36px}
-@media(max-width:600px){
- #top.hero{min-height:0;padding:calc(var(--nav-h) + 38px) 0 48px}
- #top.hero .wrap{gap:20px}
- #top.hero h1{font-size:calc(clamp(2.15rem,9vw,3rem)*var(--hs));margin-top:20px;letter-spacing:-.045em}
+@media(max-width:760px){
+ #top.hero{min-height:0;padding:calc(var(--nav-h) + 30px) 0 42px}
+ #top.hero .wrap{grid-template-columns:1fr;gap:26px}
+ #top.hero h1{font-size:calc(clamp(2.15rem,8.5vw,3.8rem)*var(--hs));margin-top:18px}
  #top.hero p{margin-top:16px}
- #top.hero .cta{width:100%;margin-top:22px;gap:8px}
- #top.hero .cta .btn{padding:11px 16px;min-height:44px}
+ #top.hero .cta{margin-top:20px;gap:8px}
+ #top.hero .cta .btn{padding:11px 15px;min-height:44px}
+ #top.hero .studio-art{aspect-ratio:1.65;max-width:520px;width:100%;margin:auto}
 }
+@media(prefers-reduced-motion:reduce){#top.hero .btn{transition:none}}
 </style>
 </head>
 <body>
@@ -423,7 +437,29 @@ window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==
 <div><div class="eb" data-i="eb"></div>
 <h1 id="hT">SOLVITO — Κατασκευή ιστοσελίδων για επιχειρήσεις</h1><p id="hS">Σχεδιάζουμε σύγχρονες ιστοσελίδες για επιχειρήσεις στην Ελλάδα, με προσαρμογή σε κινητά, ελληνικά και αγγλικά και δυνατότητες κρατήσεων ή παραγγελιών.</p>
 <div class="cta"><a class="btn" href="#new" data-i="c1"></a><a class="btn ghost" href="#idea" data-i="c2"></a><a class="btn ghost" href="/prosfora/"><span class="quote-el">Υπολόγισε το κόστος</span><span class="quote-en">Estimate your cost</span></a></div><style>.quote-en{display:none}html[lang^="en"] .quote-en{display:inline}html[lang^="en"] .quote-el{display:none}</style></div>
+<div class="hero-visual">
+<div class="studio-art" aria-hidden="true">
+<div class="art-grid"></div>
+<div class="art-window"><div class="art-bar"><i></i><i></i><i></i><span></span></div>
+<div class="art-scene"><svg viewBox="0 0 400 270" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="svArtBg" x2="1" y2="1"><stop stop-color="#f4ead5"/><stop offset="1" stop-color="#c5a565"/></linearGradient>
+<linearGradient id="svArtArch" x2="1" y2=".8"><stop stop-color="#fff5d9"/><stop offset=".48" stop-color="#d5aa51"/><stop offset="1" stop-color="#806026"/></linearGradient>
+<linearGradient id="svArtDark" x2="1" y2="1"><stop stop-color="#38352d"/><stop offset="1" stop-color="#151615"/></linearGradient>
+<filter id="svArtShadow" x="-30%" y="-30%" width="170%" height="170%"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<rect width="400" height="270" fill="url(#svArtBg)"/>
+<path d="M0 224 L400 198 V270 H0Z" fill="#b69960" opacity=".45"/>
+<ellipse cx="273" cy="228" rx="99" ry="15" fill="#443011" opacity=".34" filter="url(#svArtShadow)"/>
+<path d="M204 224 V111 A78 78 0 0 1 360 111 V224 L335 231 V112 A53 53 0 0 0 229 112 V231Z" fill="url(#svArtArch)"/>
+<path d="M229 231 V112 A53 53 0 0 1 335 112 V231 L318 225 V114 A36 36 0 0 0 246 114 V225Z" fill="url(#svArtDark)"/>
+<path d="M204 224 V111 A78 78 0 0 1 360 111" fill="none" stroke="#fff1ce" stroke-width="2" opacity=".7"/>
+<g fill="#28251e"><rect x="28" y="46" width="46" height="5" rx="2"/><rect x="28" y="72" width="130" height="10" rx="3"/><rect x="28" y="89" width="109" height="10" rx="3"/><rect x="28" y="117" width="107" height="4" rx="2" opacity=".55"/><rect x="28" y="126" width="82" height="4" rx="2" opacity=".55"/><rect x="28" y="148" width="68" height="20" rx="10"/></g>
+<rect x="40" y="156" width="43" height="3" rx="1.5" fill="#f3d16e"/>
+</svg></div><div class="art-caption"><i></i><i></i></div></div>
+<div class="art-label">SOLVITO · WEB DESIGN</div></div>
 <div class="glass"><a class="pill" href="#partners" data-i="heroPill"></a><div class="hero-partner-logos" id="heroPartnerLogos" aria-label="Λογότυπα συνεργατών"></div><span class="hero-partner-empty" id="heroPartnerEmpty" data-i="heroPartnerEmpty"></span></div>
+</div>
 </div>
 <a class="seal" href="#new" aria-label="Ready-made websites"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="sc" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0"/></defs><text><textPath href="#sc" textLength="236" lengthAdjust="spacingAndGlyphs">READY-MADE · WEBSITES · SOLVITO · </textPath></text></svg><b>↓</b></a>
 </header>
