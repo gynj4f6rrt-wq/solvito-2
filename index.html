@@ -512,7 +512,7 @@ window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==
 <div class="blob" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
 <div class="wrap">
 <div><div class="eb" data-i="eb"></div>
-<h1 id="hT">SOLVITO — Κατασκευή ιστοσελίδων για επιχειρήσεις</h1><p id="hS">Σχεδιάζουμε σύγχρονες ιστοσελίδες για επιχειρήσεις στην Ελλάδα, με προσαρμογή σε κινητά, ελληνικά και αγγλικά και δυνατότητες κρατήσεων ή παραγγελιών.</p>
+<h1 id="hT">Κατασκευή ιστοσελίδων</h1><p id="hS">Σχεδιάζουμε σύγχρονες ιστοσελίδες για επιχειρήσεις στην Ελλάδα, με προσαρμογή σε κινητά, ελληνικά και αγγλικά και δυνατότητες κρατήσεων ή παραγγελιών.</p>
 <div class="cta"><a class="btn" href="#new" data-i="c1"></a><a class="btn ghost" href="#idea" data-i="c2"></a><a class="btn ghost" href="/prosfora/"><span class="quote-el">Υπολόγισε το κόστος</span><span class="quote-en">Estimate your cost</span></a></div><style>.quote-en{display:none}html[lang^="en"] .quote-en{display:inline}html[lang^="en"] .quote-el{display:none}</style></div>
 <div class="hero-visual">
 <div class="studio-art hero-project-art" aria-hidden="true">
@@ -904,7 +904,7 @@ function i18n(){
 $$('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
 $$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
 document.documentElement.lang=lang==='gr'?'el':'en';
-$('#hT').textContent=S.set.hT[lang]||(lang==='gr'?'Κατασκευή ιστοσελίδων':'Website design');$('#hS').textContent=S.set.hS[lang]||t('hS');$$('[data-i=c1]').forEach(e=>e.textContent=S.set.b1[lang]||t('c1'));$$('[data-i=c2]').forEach(e=>e.textContent=S.set.b2[lang]||t('c2'));
+$('#hT').textContent=(!S.set.hT[lang]||S.set.hT[lang]===t('hT'))?(lang==='gr'?'Κατασκευή ιστοσελίδων':'Website design'):S.set.hT[lang];$('#hS').textContent=S.set.hS[lang]||t('hS');$$('[data-i=c1]').forEach(e=>e.textContent=S.set.b1[lang]||t('c1'));$$('[data-i=c2]').forEach(e=>e.textContent=S.set.b2[lang]||t('c2'));
 $('#chips').innerHTML=t('types').map((x,i)=>`<span class="chip ${ideaType===i?'on':''}" data-t="${i}">${esc(x)}</span>`).join('');
 renderAll()}
 
