@@ -635,6 +635,7 @@ window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==
 }
 @media(max-width:700px){#top.hero{padding-bottom:48px}}
 </style>
+<style id="solvito-portfolio-visibility">.portfolio-mode-scroll #portG .card{opacity:0;visibility:hidden;transform:translateY(38px) scale(.93)}.portfolio-mode-scroll #portG .card.is-current{opacity:1;visibility:visible;transform:none}</style>
 </head>
 <body>
 <div id="prog" aria-hidden="true"></div>
@@ -1163,7 +1164,7 @@ function setupPortfolioShowcase(){
  portfolioPaintCurrent=paint;portfolioUpdateCurrent=updateFromScroll;
  if(!portfolioBound){portfolioBound=true;$('#portfolioPrev')?.addEventListener('click',()=>portfolioPaintCurrent?.(portfolioIndex-1));$('#portfolioNext')?.addEventListener('click',()=>portfolioPaintCurrent?.(portfolioIndex+1));$('#portfolioDots')?.addEventListener('click',e=>{const b=e.target.closest('[data-portfolio-dot]');if(b)portfolioPaintCurrent?.(+b.dataset.portfolioDot)});$('#portfolioPause')?.addEventListener('click',()=>{portfolioPaused=!portfolioPaused;const b=$('#portfolioPause');b.textContent=portfolioPaused?'▶':'Ⅱ';b.setAttribute('aria-label',portfolioPaused?'Συνέχιση αυτόματης εναλλαγής':'Παύση αυτόματης εναλλαγής')});window.addEventListener('scroll',()=>{if(!portfolioFrame)portfolioFrame=requestAnimationFrame(()=>{portfolioFrame=0;portfolioUpdateCurrent?.()})},{passive:true});window.addEventListener('resize',()=>{syncHeights();portfolioUpdateCurrent?.()},{passive:true});if(PORTFOLIO_MODE==='auto')portfolioTimer=setInterval(()=>{if(!portfolioPaused&&!document.hidden&&portfolioTotal>1)paint((portfolioIndex+1)%portfolioTotal)},4800)}
  if(PORTFOLIO_MODE==='gallery'){grid.onscroll=()=>{const left=grid.getBoundingClientRect().left;let nearest=0,dist=Infinity;cards.forEach((c,i)=>{const d=Math.abs(c.getBoundingClientRect().left-left);if(d<dist){dist=d;nearest=i}});portfolioIndex=nearest;$('#portfolioCount').textContent=String(nearest+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');$('#portfolioProgress').style.width=(cards.length<2?100:nearest/(cards.length-1)*100)+'%';const prev=$('#portfolioPrev'),next=$('#portfolioNext');if(prev)prev.disabled=nearest===0;if(next)next.disabled=nearest===cards.length-1;const dots=$('#portfolioDots');if(dots)[...dots.children].forEach((b,i)=>b.setAttribute('aria-current',String(i===nearest)))}}
- if(PORTFOLIO_MODE==='scroll')updateFromScroll();else paint(Math.min(portfolioIndex,Math.max(0,cards.length-1)),true);if(PORTFOLIO_MODE==='auto')$('#portfolioPause').hidden=cards.length<2;
+ if(PORTFOLIO_MODE==='scroll'){paint(Math.min(portfolioIndex,Math.max(0,cards.length-1)),true);updateFromScroll()}else paint(Math.min(portfolioIndex,Math.max(0,cards.length-1)),true);if(PORTFOLIO_MODE==='auto')$('#portfolioPause').hidden=cards.length<2;
 }
 
 
