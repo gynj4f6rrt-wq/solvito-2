@@ -670,6 +670,22 @@ footer #install-solvito .official-badge small{font-size:11px}
 @media(max-width:850px){footer .solvito-footer-contact{grid-template-columns:1fr;gap:18px}footer .footer-links{justify-content:flex-start}}
 @media(max-width:480px){footer .footer-links{display:grid;grid-template-columns:1fr}footer .footer-links a{justify-content:center;overflow-wrap:anywhere}footer #install-solvito{padding-top:16px}}
 </style>
+<style id="solvito-compact-benefits">
+#why{padding:clamp(28px,4vw,58px) 0}
+#why .head{margin:0 0 22px;gap:12px;align-items:end}
+#why .head::before{display:none}
+#why .head h2{font-size:clamp(27px,3.3vw,48px);line-height:1.08;letter-spacing:-.045em;max-width:none;text-wrap:balance}
+#why .head p{font-size:clamp(14px,1.3vw,18px);line-height:1.45;max-width:48ch}
+#why .why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;perspective:none}
+#why .wy{min-height:0;padding:16px 18px 18px;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;border-radius:16px;transform:none!important;transition:border-color .2s,box-shadow .2s}
+#why .wy b{position:static;color:#6b5b19;-webkit-text-stroke:0;opacity:1;font:700 12px/1.2 var(--sans,Arial);letter-spacing:.1em;margin:0 0 12px}
+#why .wy h3{font-size:clamp(16px,1.55vw,23px);line-height:1.2;letter-spacing:-.035em;margin:0}
+#why .wy p{margin:8px 0 0;font-size:clamp(13px,1.1vw,16px);line-height:1.45}
+#why .wy::before{display:none}
+@media(min-width:900px){#why .head{grid-template-columns:1.1fr 1fr;gap:24px}}
+@media(max-width:899px){#why .why{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){#why .why{gap:8px}#why .wy{padding:12px;border-radius:12px}#why .wy b{margin-bottom:8px}#why .head{margin-bottom:16px}}
+</style>
 </head>
 <body>
 <div id="prog" aria-hidden="true"></div>
