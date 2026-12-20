@@ -686,6 +686,7 @@ footer #install-solvito .official-badge small{font-size:11px}
 @media(max-width:899px){#why .why{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){#why .why{gap:8px}#why .wy{padding:12px;border-radius:12px}#why .wy b{margin-bottom:8px}#why .head{margin-bottom:16px}}
 </style>
+<style id="solvito-browser-link">.card .demo-browser-link{display:inline-flex;align-items:center;gap:7px;text-decoration:none}.demo-browser-link svg{width:17px;height:17px;flex:none}.card .row{flex-wrap:wrap}</style>
 </head>
 <body>
 <div id="prog" aria-hidden="true"></div>
@@ -1168,7 +1169,12 @@ function renderDiscovery(){
  const more=$('#discoveryMore');more.hidden=rows.length<=4||!!q||discoveryCategory!=='all'||discoveryOnly;more.textContent=discoveryExpanded?(gr?'Λιγότερα':'Show less'):(gr?'Εμφάνιση όλων':'Show all');
 }
 function toggleFavorite(id){id=String(id);if(favorites.has(id))favorites.delete(id);else favorites.add(id);try{localStorage.setItem(favKey,JSON.stringify([...favorites]))}catch{};$('[data-favorite]').forEach(b=>{if(b.dataset.favorite===id){b.setAttribute('aria-pressed',String(favorites.has(id)));b.textContent=favorites.has(id)?'♥':'♡'}});renderDiscovery()}
-function card(s){const b=s.type==='new',d=s.type==='demo';return `<article class="card rv"><div class="pv">${pvHTML(s)}${favoriteButton(s.id)}${s.flag?`<span class="badge">${t('partner')}</span>`:''}</div><div class="cb"><h3>${esc(s.title)}</h3><p>${esc(s[lang]||s.en)}</p>${s.price?`<div class="price">${esc(s.price)}</div>`:''}<div class="row">${b?`<button class="btn sm" data-interest="${s.id}">${t('try')}</button>`:''}<button class="btn ${b?'ghost ':''}sm" data-pv="${s.id}" ${d?'data-demo="1"':''}>${d?t('demo'):t('prev')}</button></div></div></article>`}
+function externalDemoLink(s){
+ let url='';try{const u=new URL(s.url,location.href);if(s.url&&['https:','http:'].includes(u.protocol))url=u.href}catch{}
+ if(!url)return '';
+ return `<a class="btn sm demo-browser-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(s.title)} — ${lang==='gr'?'Άνοιγμα σε νέα καρτέλα':'Open in new tab'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 5h6v6M19 5l-9 9"/><path d="M10 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4"/></svg>${lang==='gr'?'Άνοιγμα στον browser':'Open in browser'}</a>`;
+}
+function card(s){const b=s.type==='new',d=s.type==='demo';return `<article class="card rv"><div class="pv">${pvHTML(s)}${favoriteButton(s.id)}${s.flag?`<span class="badge">${t('partner')}</span>`:''}</div><div class="cb"><h3>${esc(s.title)}</h3><p>${esc(s[lang]||s.en)}</p>${s.price?`<div class="price">${esc(s.price)}</div>`:''}<div class="row">${b?`<button class="btn sm" data-interest="${s.id}">${t('try')}</button>`:''}<button class="btn ${b?'ghost ':''}sm" data-pv="${s.id}" ${d?'data-demo="1"':''}>${d?t('demo'):t('prev')}</button>${externalDemoLink(s)}</div></div></article>`}
 let heroPartnerTimer=null,heroPartnerSwapTimeout=null,heroPartnerIndex=0;
 
 let newScrollerBound=false,newScrollerFrame=0,newSlideIndex=0,newSlideCount=0;
