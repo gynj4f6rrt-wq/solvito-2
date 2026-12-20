@@ -587,6 +587,14 @@ window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==
 </style><style id="solvito-golden-frame-label">
 #top.hero .hp-arch .hp-photo .golden-frame-label{font:700 clamp(11px,1vw,15px)/1.2 Arial,sans-serif;letter-spacing:.04em;text-shadow:none;color:#191a18;background:#fffdf6;padding:10px 15px;border-radius:99px}
 #top.hero .hp-arch .hp-photo{background-image:linear-gradient(0deg,#17232b20,transparent 55%),url('https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1600&q=88'),linear-gradient(135deg,#bdcbd3,#697986)}
+</style><style id="solvito-golden-transition">
+/* Continue the golden hero behind the moving strips. */
+#top.hero{padding-bottom:24px}
+#top.hero + .tapes{margin:0;height:clamp(125px,15vw,220px);background:linear-gradient(180deg,#f6d63c 0%,#f8e279 46%,#f7f6f2 100%);isolation:isolate}
+#top.hero + .tapes .tape.t1{background:#ffdf28;color:#191a18;box-shadow:0 10px 24px #70550035}
+#top.hero + .tapes .tape.t2{background:#24251f;color:#faf8ec}
+@media(min-width:701px){#top.hero + .tapes .tape.t1{transform:translateY(-42%) rotate(-3deg)}#top.hero + .tapes .tape.t2{transform:translateY(-62%) rotate(2deg)}}
+@media(max-width:700px){#top.hero{padding-bottom:12px}#top.hero + .tapes{height:92px;margin:0;gap:4px;padding:8px 0 12px;background:linear-gradient(180deg,#f6d63c,#f7e785 65%,#f7f6f2)}}
 </style></head>
 <body>
 <div id="prog" aria-hidden="true"></div>
