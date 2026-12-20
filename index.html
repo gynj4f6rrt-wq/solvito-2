@@ -595,7 +595,25 @@ window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==
 #top.hero + .tapes .tape.t2{background:#24251f;color:#faf8ec}
 @media(min-width:701px){#top.hero + .tapes .tape.t1{transform:translateY(-42%) rotate(-3deg)}#top.hero + .tapes .tape.t2{transform:translateY(-62%) rotate(2deg)}}
 @media(max-width:700px){#top.hero{padding-bottom:12px}#top.hero + .tapes{height:92px;margin:0;gap:4px;padding:8px 0 12px;background:linear-gradient(180deg,#f6d63c,#f7e785 65%,#f7f6f2)}}
-</style></head>
+</style><style id="solvito-depth-transition">
+#discovery{display:none!important}
+#top.hero + .tapes .tape.t1{
+ background:linear-gradient(180deg,#fff078 0%,#ffe342 12%,#ffdf28 55%,#edc21c 100%);
+ border-top:2px solid #fff4ad;border-bottom:4px solid #ae860b;
+ box-shadow:0 4px 0 #bd9616,0 8px 0 #95720d,0 15px 20px #59430055,0 26px 28px #57460035;
+ color:#171812
+}
+#top.hero + .tapes .tape.t1 .mq-in span{
+ text-shadow:0 1px 0 #fff08c,0 2px 0 #b18b12,0 3px 0 #9b7710,0 5px 5px #70550055
+}
+#top.hero + .tapes .tape.t2{
+ background:linear-gradient(180deg,#41423b,#24251f 55%,#171813);
+ border-top:2px solid #57584e;border-bottom:3px solid #10110e;
+ box-shadow:0 4px 0 #181913,0 11px 20px #25240f45
+}
+#top.hero + .tapes .tape.t2 .mq-in span{text-shadow:0 2px 0 #868579,0 3px 0 #56564c,0 5px 6px #0005}
+</style>
+</head>
 <body>
 <div id="prog" aria-hidden="true"></div>
 <nav><div class="wrap">
@@ -637,7 +655,7 @@ window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==
 <div class="wy rv"><b>04</b><h3 data-i="w4t"></h3><p data-i="w4d"></p></div>
 </div></div></section>
 
-<section class="discovery" id="discovery"><div class="wrap"><div class="discovery-panel"><div class="discovery-kicker">SOLVITO COLLECTION</div><h2 id="discoveryTitle">Βρες την ιστοσελίδα σου</h2><p class="discovery-intro" id="discoveryIntro">Ανακάλυψε σχέδια για την επιχείρησή σου και κράτησε τα αγαπημένα σου.</p>
+<section hidden class="discovery" id="discovery"><div class="wrap"><div class="discovery-panel"><div class="discovery-kicker">SOLVITO COLLECTION</div><h2 id="discoveryTitle">Βρες την ιστοσελίδα σου</h2><p class="discovery-intro" id="discoveryIntro">Ανακάλυψε σχέδια για την επιχείρησή σου και κράτησε τα αγαπημένα σου.</p>
 <iframe id="solvitoSmartStudio" title="Έξυπνη αναζήτηση και ζωντανά demos" srcdoc="&lt;!doctype html&gt;
 &lt;html lang=&quot;el&quot;&gt;
 &lt;head&gt;
