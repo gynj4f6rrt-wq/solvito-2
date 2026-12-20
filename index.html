@@ -627,6 +627,14 @@ window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==
 @media(max-width:700px){#top.hero + .tapes{gap:6px;padding:12px 0 15px}#top.hero + .tapes .tape{padding:9px 0}#top.hero + .tapes .tape span{font-size:clamp(16px,4vw,24px);letter-spacing:.06em;gap:10px;padding-right:14px}}
 @media(prefers-reduced-motion:reduce){#top.hero + .tapes .tape::after{animation:none;background:none}}
 </style><style id="solvito-no-tapes">#top.hero + .tapes{display:none!important;animation:none!important;height:0!important;margin:0!important;padding:0!important}#top.hero + .tapes *{animation:none!important}</style>
+<style id="solvito-hero-soft-fade">
+#top.hero{
+ background:radial-gradient(ellipse at 82% 18%,rgba(246,205,29,.34) 0%,rgba(255,220,63,.18) 35%,transparent 73%),
+ linear-gradient(180deg,#fff1a7 0%,#ffe679 32%,#ffea94 53%,#fff2c2 72%,#f8f6ec 88%,#f7f6f2 100%)!important;
+ padding-bottom:clamp(54px,7vw,110px);
+}
+@media(max-width:700px){#top.hero{padding-bottom:48px}}
+</style>
 </head>
 <body>
 <div id="prog" aria-hidden="true"></div>
