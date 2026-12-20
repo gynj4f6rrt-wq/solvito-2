@@ -613,7 +613,21 @@ window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==
 }
 #top.hero + .tapes .tape.t2 .mq-in span{text-shadow:0 2px 0 #868579,0 3px 0 #56564c,0 5px 6px #0005}
 </style>
-</head>
+<style id="solvito-readable-tapes">
+#top.hero + .tapes{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;height:auto;min-height:0;padding:24px 0 30px;margin:0;overflow:hidden}
+#top.hero + .tapes .tape{position:relative;inset:auto;top:auto;left:auto;right:auto;width:104%;padding:12px 0;line-height:1.15;flex:none;overflow:hidden;white-space:nowrap}
+#top.hero + .tapes .tape.t2{order:0;transform:rotate(1deg);background:linear-gradient(180deg,#373831,#22231e);color:#fffdf2;border-top:1px solid #67675b;border-bottom:3px solid #141510;box-shadow:0 3px 0 #181913,0 8px 12px #22231e38}
+#top.hero + .tapes .tape.t1{order:1;transform:rotate(-1deg);border-bottom-width:3px;box-shadow:0 3px 0 #b99211,0 7px 12px #70550040}
+#top.hero + .tapes .tape .mq-in{width:max-content;white-space:nowrap}
+#top.hero + .tapes .tape span{font-size:clamp(20px,3vw,42px);line-height:1.15;gap:22px;padding-right:22px;letter-spacing:-.025em}
+#top.hero + .tapes .tape.t2 .mq-in span{text-shadow:0 1px 0 #8e8d7f,0 2px 3px #0006}
+@media(max-width:700px){
+ #top.hero + .tapes{gap:7px;padding:12px 0 16px}
+ #top.hero + .tapes .tape{padding:9px 0;transform:none;width:100%}
+ #top.hero + .tapes .tape span{font-size:clamp(16px,4.4vw,25px);gap:12px;padding-right:12px;line-height:1.2}
+}
+@media(prefers-reduced-motion:reduce){#top.hero + .tapes .mq-in{animation:none!important}}
+</style></head>
 <body>
 <div id="prog" aria-hidden="true"></div>
 <nav><div class="wrap">
