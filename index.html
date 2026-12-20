@@ -1268,7 +1268,7 @@ if(site.type==='demo'&&!site.html&&!site.url){toast(lang==='gr'?'Προσθέσ�
 $('#pvT').textContent=site.title;const frame=$('#pvF'),link=$('#pvExternal');let url='';
 try{const parsed=new URL(site.url,location.href);if(site.url&&['https:','http:'].includes(parsed.protocol))url=parsed.href}catch(_){}
 link.hidden=!url;if(url)link.href=url;else link.removeAttribute('href');
-link.textContent=lang==='gr'?'Άνοιγμα σε νέα καρτέλα ↗':'Open in new tab ↗';
+link.textContent=lang==='gr'?'Άνοιγμα σε νέα καρτέλα':'Open in new tab';
 $('#pvHint').textContent=lang==='gr'?'Δοκιμάστε την προβολή σε υπολογιστή ή κινητό. Αν η σελίδα δεν εμφανίζεται, ανοίξτε τη σε νέα καρτέλα.':'Switch between desktop and mobile. If the page does not appear, open it in a new tab.';
 frame.title=site.title;frame.setAttribute('sandbox','allow-scripts allow-forms');
 frame.removeAttribute('src');frame.removeAttribute('srcdoc');
