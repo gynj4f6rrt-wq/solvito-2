@@ -613,7 +613,20 @@ window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==
 }
 #top.hero + .tapes .tape.t2 .mq-in span{text-shadow:0 2px 0 #868579,0 3px 0 #56564c,0 5px 6px #0005}
 </style>
-</head>
+<style id="solvito-editorial-shine">
+#top.hero + .tapes{display:flex;flex-direction:column;justify-content:center;gap:8px;height:auto;min-height:0;padding:16px 0 20px;overflow:hidden}
+#top.hero + .tapes .tape{position:relative;inset:auto;top:auto;width:100%;transform:none;padding:11px 0;line-height:1.15;overflow:hidden;border-radius:0;flex:none}
+#top.hero + .tapes .tape.t2{order:0;background:linear-gradient(180deg,#38382e,#22231c);color:#fff9dd;border:0;border-bottom:1px solid #494635;box-shadow:0 3px 8px #332b1725}
+#top.hero + .tapes .tape.t1{order:1;background:linear-gradient(180deg,#fff094,#f6d63b 40%,#ebc328);color:#252318;border:0;border-top:1px solid #fff3a7;border-bottom:1px solid #b79221;box-shadow:0 4px 9px #79591835}
+#top.hero + .tapes .tape span{font-size:clamp(20px,2.7vw,34px);line-height:1.15;letter-spacing:.085em;font-weight:800;gap:18px;padding-right:24px;text-shadow:none}
+#top.hero + .tapes .tape span::after{content:"／";font-size:.85em;color:#a78a30}
+#top.hero + .tapes .tape.t2 span::after{color:#f3d54b}
+#top.hero + .tapes .tape::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 36%,#fff5b930 44%,#fff9d175 49%,#fff5b930 54%,transparent 62%);background-size:230% 100%;animation:solvitoEditorialLight 8s ease-in-out infinite}
+#top.hero + .tapes .tape.t2::after{opacity:.42;animation-delay:-3s}
+@keyframes solvitoEditorialLight{0%,15%{background-position:100% 0}75%,100%{background-position:0 0}}
+@media(max-width:700px){#top.hero + .tapes{gap:6px;padding:12px 0 15px}#top.hero + .tapes .tape{padding:9px 0}#top.hero + .tapes .tape span{font-size:clamp(16px,4vw,24px);letter-spacing:.06em;gap:10px;padding-right:14px}}
+@media(prefers-reduced-motion:reduce){#top.hero + .tapes .tape::after{animation:none;background:none}}
+</style></head>
 <body>
 <div id="prog" aria-hidden="true"></div>
 <nav><div class="wrap">
