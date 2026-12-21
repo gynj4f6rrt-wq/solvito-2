@@ -332,4 +332,31 @@ document.addEventListener('submit',e=>{if(e.target.id==='contact-form'){e.preven
 .services-feature{background:#101010;border-color:#ffffff20}
 .services-feature .services-inner{background:transparent}
 </style>
+<style>
+.d3 .hero{position:sticky;top:76px}
+@media(max-width:760px){.d3 .hero{top:64px}}
+.d3 main>section:not(.hero),.d3 footer{position:relative;z-index:1}
+.d3 .section.work,.d3 footer{background-color:var(--bg)}
+.d3 .hero h1,.d3 .hero .sub{transform:perspective(900px) translateZ(var(--z,0px));opacity:var(--o,1)}
+.d3 .hero .scroll{opacity:var(--o,1)}
+.d3 .project,.d3 .studio-photo,.d3 .concept-grid figure{perspective:1100px}
+.d3 .project-image,.d3 .studio-photo img,.d3 .concept-grid figure>a{transform:translateZ(calc(var(--a,0)*-320px)) rotateX(calc(var(--d,0)*22deg)) rotateY(calc(var(--a,0)*var(--s,1)*14deg));will-change:transform}
+.d3 .project:nth-of-type(even) .project-image{--s:-1}
+</style>
+<script>(()=>{
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+document.documentElement.classList.add('d3');
+const intro=document.querySelector('.hero'),els=[...document.querySelectorAll('.project-image,.studio-photo img,.concept-grid figure>a')];
+let t=0;
+const f=()=>{t=0;
+const p=Math.min(1,scrollY/(innerHeight*.85));
+intro.style.setProperty('--z',p*620+'px');
+intro.style.setProperty('--o',Math.max(0,1-p*1.15));
+els.forEach(e=>{const r=e.parentElement.getBoundingClientRect();
+const d=Math.max(-1,Math.min(1,(r.top+r.height/2-innerHeight/2)/innerHeight));
+e.style.setProperty('--d',d.toFixed(3));e.style.setProperty('--a',Math.abs(d).toFixed(3))})};
+const q=()=>{t||(t=requestAnimationFrame(f))};
+addEventListener('scroll',q,{passive:true});addEventListener('resize',q);f();
+document.querySelectorAll('a[href="#intro"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'})}));
+})();</script>
 </body></html>
