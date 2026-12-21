@@ -841,9 +841,13 @@ window.__rvOK=true;
 </script>
 
 <style id="solvito-credit-style">
-#solvito-credit-badge{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:2147483647;display:inline-flex;align-items:center;gap:7px;padding:7px 11px 7px 7px;border:1px solid #b8976877;border-radius:999px;background:rgba(250,248,245,.96);color:#1c1917;text-decoration:none;font:600 10px/1.1 Arial,sans-serif;letter-spacing:.04em;box-shadow:0 6px 20px #23201e25;transition:transform .2s}
-#solvito-credit-badge:hover{transform:translateY(-2px)}#solvito-credit-badge:focus-visible{outline:2px solid #9c7d44;outline-offset:3px}
-#solvito-credit-badge i{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#0f3d3e;color:#e4c18a;font:600 14px Georgia,serif}
+#solvito-credit-badge{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:2147483647;display:inline-flex;align-items:center;gap:8px;padding:5px 10px 5px 5px;border:1px solid var(--kraft,#FFC72C);border-radius:3px;background:var(--ink,#0A0F1C);color:var(--paper,#EEF1F5);text-decoration:none;font:500 10px/1.2 var(--mono,ui-monospace,monospace);letter-spacing:.025em;box-shadow:3px 3px 0 var(--kraft,#FFC72C);transition:transform .18s ease,box-shadow .18s ease}
+#solvito-credit-badge i{display:grid;place-items:center;width:25px;height:25px;border-radius:1px;background:var(--kraft,#FFC72C);color:var(--ink,#0A0F1C);font:800 17px/1 var(--head,sans-serif);font-style:normal}
+#solvito-credit-badge b{color:var(--white,#FFF);font-weight:700}
+#solvito-credit-badge span:last-child{color:var(--kraft,#FFC72C);font-size:15px}
+#solvito-credit-badge:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--kraft,#FFC72C)}
+#solvito-credit-badge:focus-visible{outline:2px solid var(--kraft,#FFC72C);outline-offset:4px}
+@media(prefers-reduced-motion:reduce){#solvito-credit-badge{transition:none}}
 @media print{#solvito-credit-badge{display:none}}
 </style>
 <a id="solvito-credit-badge" href="https://solvito.gr/" target="_blank" rel="noopener noreferrer" aria-label="Provided by SOLVITO — visit solvito.gr"><i aria-hidden="true">S</i><span>Provided by <b>SOLVITO</b></span><span aria-hidden="true">↗</span></a>
