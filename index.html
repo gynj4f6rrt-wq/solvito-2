@@ -127,6 +127,7 @@ dialog{border:1px solid #ffffff55;background:#181818;color:var(--ink);padding:0;
 <p class="contact-subtitle" data-el="ΤΗΝ ΧΤΙΖΟΥΜΕ ΜΑΖΙ." data-en="WE BUILD IT TOGETHER.">ΤΗΝ ΧΤΙΖΟΥΜΕ ΜΑΖΙ.</p>
 <button class="contact-arrow" id="open" aria-label="Ας μιλήσουμε"><span aria-hidden="true">→</span></button>
 <a class="email" href="mailto:info.solvito@gmail.com">info.solvito@gmail.com</a>
+<a class="contact-instagram" href="https://www.instagram.com/solvito.web/" target="_blank" rel="noopener noreferrer" aria-label="SOLVITO στο Instagram">Instagram ↗</a>
 </div></section></main>
 <footer class="footer"><a class="brand" href="#intro">SOLVITO.</a><p>WEB DESIGN / DIGITAL EXPERIENCES / BRAND IDENTITY</p><div class="copyright"><span>© 2026 SOLVITO</span><button type="button" id="sm-open" data-el="Διαχείριση" data-en="Manage">Διαχείριση</button></div></footer>
 <dialog id="contact-dialog" aria-labelledby="dialog-title"><form id="contact-form" method="post"><button type="button" class="close" aria-label="Κλείσιμο">×</button><p class="eyebrow">SOLVITO.</p><h2 id="dialog-title" data-el="Ας μιλήσουμε." data-en="Let’s talk.">Ας μιλήσουμε.</h2><label><span data-el="Ονοματεπώνυμο" data-en="Full name">Ονοματεπώνυμο</span><input name="name" autocomplete="name" maxlength="120" required></label><label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required></label><label><span data-el="Πες μας για το project σου" data-en="Tell us about your project">Πες μας για το project σου</span><textarea name="message" rows="4" maxlength="3000" required></textarea></label><button class="pill" type="submit"><span data-el="Αποστολή αιτήματος" data-en="Send enquiry">Αποστολή αιτήματος</span></button><p class="note" data-el="Το αίτημά σου θα σταλεί στην ομάδα SOLVITO." data-en="Your enquiry will be sent to SOLVITO.">Το αίτημά σου θα σταλεί στην ομάδα SOLVITO.</p></form></dialog>
@@ -359,4 +360,8 @@ const q=()=>{t||(t=requestAnimationFrame(f))};
 addEventListener('scroll',q,{passive:true});addEventListener('resize',q);f();
 document.querySelectorAll('a[href="#intro"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'})}));
 })();</script>
+<style id="solvito-instagram-link">
+.contact-instagram{display:inline-block;margin-top:12px;color:#dedbd4;font-size:15px;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#ffffff60;transition:color .2s}
+.contact-instagram:hover,.contact-instagram:focus-visible{color:#fff;text-decoration-color:#fff}
+</style>
 </body></html>
