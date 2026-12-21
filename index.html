@@ -286,7 +286,7 @@ document.addEventListener('submit',e=>{if(e.target.id==='contact-form'){e.preven
  window.openSolvitoAdminPanel=()=>{
    if(dialog.open)return;
    previousFocus=document.activeElement;
-   frame.src='/?admin=leads#leads';
+   frame.src='/?admin=leads&panel=dark-2#leads';
    dialog.showModal();close.focus();
  };
 })();
