@@ -687,8 +687,15 @@ footer #install-solvito .official-badge small{font-size:11px}
 @media(max-width:480px){#why .why{gap:8px}#why .wy{padding:12px;border-radius:12px}#why .wy b{margin-bottom:8px}#why .head{margin-bottom:16px}}
 </style>
 <style id="solvito-browser-link">.card .demo-browser-link{display:inline-flex;align-items:center;gap:7px;text-decoration:none}.demo-browser-link svg{width:17px;height:17px;flex:none}.card .row{flex-wrap:wrap}</style>
+<style id="solvito-admin-only-style">
+html,body.admin-only{background:#141414!important;color:#f5f2e9;min-height:100vh;margin:0}
+body.admin-only > :not(.ov):not(#adm):not(#toast):not(script):not(style){display:none!important}
+body.admin-only #loginO{background:rgba(20,20,20,.96);backdrop-filter:none;-webkit-backdrop-filter:none}
+body.admin-only #loginO .md{background:#222;color:#f5f2e9;border-color:#444;box-shadow:0 20px 70px #0007}
+body.admin-only #loginO .md p{color:#c3bfb5}
+</style>
 </head>
-<body>
+<body class="admin-only">
 <div id="prog" aria-hidden="true"></div>
 <nav><div class="wrap">
 <a href="#top" class="logo">SOLVITO<i>.</i></a>
