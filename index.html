@@ -144,6 +144,7 @@ async function sendContactLead(e){
  }catch(err){console.error('Contact submission failed',err);note.textContent=en?'Could not send. Please try again.':'Η αποστολή απέτυχε. Δοκίμασε ξανά.'}finally{button.disabled=false}
 }
 function bindContact(){const form=document.querySelector('#contact-form');if(form)form.onsubmit=sendContactLead}
+bindContact();
 
 function progress(){const h=document.documentElement;$('.progress').style.transform='scaleX('+Math.min(1,scrollY/Math.max(1,h.scrollHeight-innerHeight))+')'}addEventListener('scroll',progress,{passive:true});addEventListener('resize',progress);progress();
 if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pending');ob.unobserve(e.target)}}),{threshold:.08});document.documentElement.classList.add('motion');all('.reveal').forEach(el=>{el.classList.add('pending');ob.observe(el)})}
