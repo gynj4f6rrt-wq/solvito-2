@@ -632,12 +632,15 @@ window.__rvOK=true})();
 </script>
 
 <style id="solvito-credit-style">
-#solvito-credit-badge{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:2147483647;display:inline-flex;align-items:center;gap:7px;padding:7px 11px 7px 7px;border:1px solid #b8976877;border-radius:999px;background:rgba(250,248,245,.96);color:#1c1917;text-decoration:none;font:600 10px/1.1 Arial,sans-serif;letter-spacing:.04em;box-shadow:0 6px 20px #23201e25;transition:transform .2s}
-#solvito-credit-badge:hover{transform:translateY(-2px)}#solvito-credit-badge:focus-visible{outline:2px solid #9c7d44;outline-offset:3px}
-#solvito-credit-badge i{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#0f3d3e;color:#e4c18a;font:600 14px Georgia,serif}
+#solvito-credit-badge{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:2147483647;display:inline-flex;align-items:center;gap:9px;padding:9px 13px;border:1px solid rgba(235,230,218,.25);border-radius:999px;background:rgba(20,21,21,.94);color:#e9e7e1;text-decoration:none;font:500 10px/1.2 Arial,sans-serif;letter-spacing:.07em;box-shadow:0 6px 22px rgba(0,0,0,.24);transition:background .2s,border-color .2s,transform .2s;backdrop-filter:blur(10px)}
+#solvito-credit-badge i{display:grid;place-items:center;width:25px;height:25px;border:1px solid rgba(235,230,218,.4);border-radius:50%;background:transparent;color:#f2efe9;font:400 15px/1 Georgia,serif;font-style:normal}
+#solvito-credit-badge b{font-weight:600;letter-spacing:.17em;color:#f2efe9}
+#solvito-credit-badge:hover{background:#242525;border-color:rgba(235,230,218,.6);transform:translateY(-2px)}
+#solvito-credit-badge:focus-visible{outline:2px solid #e9e7e1;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){#solvito-credit-badge{transition:none}}
 @media print{#solvito-credit-badge{display:none}}
 </style>
-<a id="solvito-credit-badge" href="https://solvito.gr/" target="_blank" rel="noopener noreferrer" aria-label="Provided by SOLVITO — visit solvito.gr"><i aria-hidden="true">S</i><span>Provided by <b>SOLVITO</b></span><span aria-hidden="true">↗</span></a>
+<a id="solvito-credit-badge" href="https://solvito.gr/" target="_blank" rel="noopener noreferrer" aria-label="Designed by SOLVITO — visit solvito.gr"><i aria-hidden="true">S</i><span>Designed by <b>SOLVITO.</b></span></a>
 </body>
 </html>
 
