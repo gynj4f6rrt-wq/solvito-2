@@ -168,7 +168,7 @@ const gate=document.createElement('dialog');gate.id='sm-login';gate.innerHTML=`
 <label>Κωδικός<input type="password" name="pin" inputmode="numeric" autocomplete="current-password" required></label>
 <p role="status" id="sm-login-status"></p><div><button type="button" id="sm-login-cancel">Ακύρωση</button> <button type="submit">Σύνδεση</button></div></form>`;
 document.body.append(gate);
-$('#sm-open').onclick=()=>{location.href='/?admin=leads#leads'};
+$('#sm-open').onclick=()=>window.openSolvitoAdminPanel();
 $('#sm-login-cancel').onclick=()=>gate.close();
 gate.querySelector('form').onsubmit=e=>{e.preventDefault();let pin=new FormData(e.target).get('pin');if(pin!=='1177'){$('#sm-login-status').textContent='Λάθος κωδικός.';e.target.reset();gate.querySelector('input').focus();return}gate.close();ui.showModal();tab('texts');if(!ready)status('Η τοπική αποθήκευση δεν είναι διαθέσιμη.')};
 $('#sm-close').onclick=()=>ui.close();
@@ -257,4 +257,38 @@ async function sendContactLead(e){
 document.addEventListener('submit',e=>{if(e.target.id==='contact-form'){e.preventDefault();e.stopImmediatePropagation();sendContactLead(e)}},true);
 </script>
 
+
+<style id="solvito-admin-overlay-style">
+#solvito-admin-dialog{box-sizing:border-box;width:min(1440px,96vw);height:min(920px,94dvh);max-width:96vw;max-height:94dvh;padding:0;border:1px solid #444;border-radius:16px;background:#141414;color:#f5f2e9;overflow:hidden;box-shadow:0 24px 90px #0009}
+#solvito-admin-dialog[open]{display:flex;flex-direction:column}
+#solvito-admin-dialog::backdrop{background:#000b;backdrop-filter:blur(5px)}
+#solvito-admin-dialog .admin-overlay-bar{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;gap:12px;border-bottom:1px solid #383838;font:600 14px/1.3 system-ui;background:#191919}
+#solvito-admin-dialog .admin-overlay-close{border:1px solid #555;border-radius:8px;background:#282828;color:#fff;font:24px/1 system-ui;width:38px;height:36px;cursor:pointer}
+#solvito-admin-dialog .admin-overlay-close:focus-visible{outline:2px solid #dfc587;outline-offset:2px}
+#solvito-admin-dialog iframe{display:block;width:100%;flex:1;min-height:0;border:0;background:#141414}
+@media(max-width:600px){#solvito-admin-dialog{width:100vw;height:100dvh;max-width:100vw;max-height:100dvh;border:0;border-radius:0}}
+</style>
+<script id="solvito-admin-overlay">
+(()=>{
+ const dialog=document.createElement('dialog');
+ dialog.id='solvito-admin-dialog';dialog.setAttribute('aria-labelledby','solvito-admin-overlay-title');
+ dialog.innerHTML='<div class="admin-overlay-bar"><span id="solvito-admin-overlay-title">SOLVITO · Διαχείριση</span><button type="button" class="admin-overlay-close" aria-label="Κλείσιμο διαχείρισης">×</button></div><iframe title="Πίνακας διαχείρισης SOLVITO"></iframe>';
+ document.body.append(dialog);
+ const frame=dialog.querySelector('iframe'),close=dialog.querySelector('button');
+ let previousFocus;
+ const dismiss=()=>{if(dialog.open)dialog.close()};
+ close.addEventListener('click',dismiss);
+ dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dismiss()}});
+ frame.addEventListener('load',()=>{
+   try{frame.contentDocument.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();dismiss()}})}catch{}
+ });
+ dialog.addEventListener('close',()=>{frame.removeAttribute('src');previousFocus?.focus()});
+ window.openSolvitoAdminPanel=()=>{
+   if(dialog.open)return;
+   previousFocus=document.activeElement;
+   frame.src='/?admin=leads#leads';
+   dialog.showModal();close.focus();
+ };
+})();
+</script>
 </body></html>
