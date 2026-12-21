@@ -688,11 +688,20 @@ footer #install-solvito .official-badge small{font-size:11px}
 </style>
 <style id="solvito-browser-link">.card .demo-browser-link{display:inline-flex;align-items:center;gap:7px;text-decoration:none}.demo-browser-link svg{width:17px;height:17px;flex:none}.card .row{flex-wrap:wrap}</style>
 <style id="solvito-admin-only-style">
-html,body.admin-only{background:#141414!important;color:#f5f2e9;min-height:100vh;margin:0}
+html,body.admin-only{background:#101010!important;color:#f1eee8;min-height:100vh;margin:0}
 body.admin-only > :not(.ov):not(#adm):not(#toast):not(script):not(style){display:none!important}
-body.admin-only #loginO{background:rgba(20,20,20,.96);backdrop-filter:none;-webkit-backdrop-filter:none}
-body.admin-only #loginO .md{background:#222;color:#f5f2e9;border-color:#444;box-shadow:0 20px 70px #0007}
-body.admin-only #loginO .md p{color:#c3bfb5}
+body.admin-only #loginO{background:radial-gradient(ellipse at 75% 15%,#242320 0%,#111 55%,#0d0d0d 100%);backdrop-filter:none;-webkit-backdrop-filter:none;padding:20px}
+body.admin-only #loginO .md{--ink:#f2eee6;--mut:#aaa59a;--line:#393730;--cream:#191918;position:relative;width:min(100%,480px);max-width:480px;box-sizing:border-box;background:#191918;color:var(--ink);border:1px solid #393730;border-radius:20px;padding:clamp(24px,5vw,42px);gap:16px;box-shadow:0 24px 80px #0006;animation:fi .25s ease}
+body.admin-only #loginO .md::before{content:"SOLVITO.";display:block;color:#ede8df;font:500 15px/1.2 Arial,sans-serif;letter-spacing:.22em;padding-bottom:19px;border-bottom:1px solid #393730}
+body.admin-only #loginO .md h3{margin:0;color:#f4efe5;font:400 clamp(36px,6vw,52px)/1.08 Georgia,serif;letter-spacing:-.045em}
+body.admin-only #loginO .md p,body.admin-only #loginO .md label{color:#b4afa4!important;font:400 15px/1.55 system-ui,sans-serif}
+body.admin-only #loginO .md .x{color:#d1c9b9;top:17px;right:17px;background:#252421;border:1px solid #444139;border-radius:50%;width:32px;height:32px;display:grid;place-items:center;cursor:pointer}
+body.admin-only #loginO .md .btn{width:100%;border-radius:999px;min-height:46px;font:600 14px/1.3 system-ui,sans-serif;letter-spacing:.01em;box-shadow:none}
+body.admin-only #loginO .md .btn:not(.ghost){background:#dfc587;color:#211b0e;border:1px solid #dfc587}
+body.admin-only #loginO .md .btn.ghost{color:#e9e3d7;background:#232220;border:1px solid #49443a}
+body.admin-only #loginO .md input{background:#111;color:#f4efe5;border:1px solid #49443a;border-radius:9px;padding:12px;width:100%;box-sizing:border-box}
+body.admin-only #loginO .md button:focus-visible,body.admin-only #loginO .md input:focus-visible{outline:2px solid #dfc587;outline-offset:3px}
+body.admin-only #loginO .md .btn:hover{filter:brightness(1.1)}
 </style>
 </head>
 <body class="admin-only">
