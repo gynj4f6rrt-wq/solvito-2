@@ -1410,6 +1410,7 @@ function editorialApply(root,g,data){
 
 let editorialDraft=null, editorialBase=null, editorialChanged=false, editorialGroup='hero';
 async function editorialSource(){
+ try{if(window.parent!==window&&window.parent.document.querySelector('main .hero'))return window.parent.document}catch{}
  const r=await fetch('/index.html?content=editorial-8',{cache:'no-store',signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error('Δεν φορτώθηκε η σελίδα');
  return new DOMParser().parseFromString(await r.text(),'text/html');
 }
@@ -1738,6 +1739,7 @@ $('#discoveryMore').addEventListener('click',()=>{discoveryExpanded=!discoveryEx
 $('#discoverySearch').addEventListener('input',e=>{discoveryQuery=e.target.value;renderDiscovery()});
 $('#discoveryCategory').addEventListener('change',e=>{discoveryCategory=e.target.value;renderDiscovery()});
 window.__rvOK=true;
+if(auth&&onAuthStateChanged)onAuthStateChanged(auth,user=>{if(user&&user.emailVerified&&isOwnerEmail(user.email)&&!currentUser&&['#editorial','#leads'].includes(location.hash))openAdmin(user).catch(e=>console.warn('Admin session unavailable',e.code))});
 init();
 </script>
 <style id="sv-help-style">
