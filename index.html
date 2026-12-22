@@ -114,6 +114,23 @@ dialog{border:1px solid #ffffff55;background:#181818;color:var(--ink);padding:0;
 #solvito-manager textarea{resize:vertical}.sm-foot{margin-top:14px}.sm-note{font-size:12px;margin-top:14px}.sm-page{padding:10px 0;border-bottom:1px solid #ffffff25;overflow-wrap:anywhere}.sm-page button{margin:5px}.sm-public-link{text-decoration:underline}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=GFS+Didot&display=swap"><style id="solvito-editorial-visibility">[hidden]{display:none!important}</style>
 <style id="solvito-contact-icons">.contact-feature .email,.contact-feature .contact-instagram{display:flex;align-items:center;gap:10px;width:fit-content;text-decoration:none}.contact-feature .email span,.contact-feature .contact-instagram span{text-decoration:underline;text-underline-offset:5px;text-decoration-color:#ffffff60}.contact-icon{width:22px;height:22px;flex:none}.contact-feature a:hover span,.contact-feature a:focus-visible span{text-decoration-color:currentColor}</style>
+<style id="solvito-contact-refinement">
+.contact-feature .contact-inner a.email,.contact-feature .contact-inner a.contact-instagram{
+ display:flex;align-items:center;gap:12px;box-sizing:border-box;width:min(100%,290px);
+ min-height:48px;padding:10px 15px;margin-top:8px;border:1px solid rgba(238,234,225,.19);
+ border-radius:8px;background:rgba(22,22,22,.72);color:#e8e4dc;text-decoration:none;
+ font:500 14px/1.35 Arial,sans-serif;letter-spacing:.01em;
+ transition:background .2s,border-color .2s,transform .2s;
+}
+.contact-feature .contact-inner a.email{margin-top:24px}
+.contact-feature .contact-inner a span{text-decoration:none;overflow-wrap:anywhere}
+.contact-feature .contact-inner .contact-icon{width:20px;height:20px;flex:0 0 20px}
+.contact-feature .contact-inner a.email:hover,.contact-feature .contact-inner a.contact-instagram:hover,
+.contact-feature .contact-inner a.email:focus-visible,.contact-feature .contact-inner a.contact-instagram:focus-visible{
+ background:#272624;border-color:rgba(238,234,225,.48);transform:translateX(3px);outline-offset:3px
+}
+@media(prefers-reduced-motion:reduce){.contact-feature .contact-inner a.email,.contact-feature .contact-inner a.contact-instagram{transition:none;transform:none!important}}
+</style>
 </head><body>
 <div class="progress" aria-hidden="true"></div>
 <header class="top"><a class="brand" href="#intro">SOLVITO.</a><nav id="nav" aria-label="Πλοήγηση"><a href="#studio"><span data-el="Το Studio" data-en="The Studio">Το Studio</span></a><a href="#work"><span data-el="Έργα" data-en="Projects">Έργα</span></a><a href="#services"><span data-el="Υπηρεσίες" data-en="Services">Υπηρεσίες</span></a><a href="#contact" id="nav-contact"><span data-el="Επικοινωνία" data-en="Contact">Επικοινωνία</span></a></nav><div class="languages" aria-label="Language"><button type="button" data-lang="el" aria-pressed="true">GR</button>/<button type="button" data-lang="en" aria-pressed="false">EN</button><button class="menu" aria-label="Μενού" aria-expanded="false" aria-controls="nav">☰</button></div></header>
