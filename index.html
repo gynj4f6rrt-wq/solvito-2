@@ -305,7 +305,7 @@ function editorialApply(root,g,data){
    if(typeof v.en==='string')el.dataset.en=format(v.en);
    el.innerHTML=el.dataset[root.documentElement.lang.startsWith('en')?'en':'el']||'';
   }else if(typeof v.el==='string'){if(multiline)el.innerHTML=format(v.el);else el.textContent=v.el}
- }else if(f.type==='link'&&editorialSafeUrl(v))el.setAttribute('href',v);
+ }else if(f.type==='link'&&editorialSafeUrl(v)){el.setAttribute('href',v);if(el.matches('.email')&&v.startsWith('mailto:')){const label=el.querySelector('span');if(label)label.textContent=v.slice(7);else el.textContent=v.slice(7)}}
  else if(f.type==='image'&&editorialSafeUrl(v,true))el.setAttribute('src',v);
  else if(f.type==='background'&&editorialSafeUrl(v,true))el.style.backgroundImage='url('+JSON.stringify(v)+')';
  });
