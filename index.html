@@ -165,6 +165,7 @@ dialog{border:1px solid #ffffff55;background:#121416;color:var(--ink);padding:0;
 .hero:has(.reference-hero-art) .sub,.hero:has(.reference-hero-art) .scroll{color:#d4d4d1}
 .hero .reference-hero-art:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,16,18,.28),rgba(14,16,18,.14) 60%,rgba(14,16,18,.08))}
 </style>
+<style>dialog select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid #ffffff40;padding:11px;width:100%;border-radius:0}dialog .note a{color:inherit;text-decoration:underline}dialog .pill{background:#eac54f;color:#0e1012;border-color:#eac54f}dialog .pill:hover{background:#f3d87c;border-color:#f3d87c}</style>
 </head><body>
 <div class="progress" aria-hidden="true"></div>
 <header class="top"><a class="brand" href="#intro">SOLVITO<span class="brand-dot">.</span></a><nav id="nav" aria-label="Πλοήγηση"><a href="#studio"><span data-el="Το Studio" data-en="The Studio">Το Studio</span></a><a href="#work"><span data-el="Έργα" data-en="Projects">Έργα</span></a><a href="#services"><span data-el="Υπηρεσίες" data-en="Services">Υπηρεσίες</span></a><a href="#contact" id="nav-contact"><span data-el="Επικοινωνία" data-en="Contact">Επικοινωνία</span></a></nav><div class="languages" aria-label="Language"><button type="button" data-lang="el" aria-pressed="true">GR</button>/<button type="button" data-lang="en" aria-pressed="false">EN</button><button class="menu" aria-label="Μενού" aria-expanded="false" aria-controls="nav">☰</button></div></header>
@@ -188,13 +189,19 @@ dialog{border:1px solid #ffffff55;background:#121416;color:var(--ink);padding:0;
 <a class="sf-top" href="#intro" aria-label="Back to top"><span data-el="Πίσω στην αρχή" data-en="Back to top">Πίσω στην αρχή</span><span aria-hidden="true">↑</span></a></div>
 <div class="copyright sf-bottom"><span>© 2026 SOLVITO</span><button type="button" id="sm-open" data-el="Διαχείριση" data-en="Manage">Διαχείριση</button></div>
 </div></footer>
-<dialog id="contact-dialog" aria-labelledby="dialog-title"><form id="contact-form" method="post"><button type="button" class="close" aria-label="Κλείσιμο">×</button><p class="eyebrow">SOLVITO.</p><h2 id="dialog-title" data-el="Ας μιλήσουμε." data-en="Let’s talk.">Ας μιλήσουμε.</h2><label><span data-el="Ονοματεπώνυμο" data-en="Full name">Ονοματεπώνυμο</span><input name="name" autocomplete="name" maxlength="120" required></label><label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required></label><label><span data-el="Πες μας για το project σου" data-en="Tell us about your project">Πες μας για το project σου</span><textarea name="message" rows="4" maxlength="3000" required></textarea></label><button class="pill" type="submit"><span data-el="Αποστολή αιτήματος" data-en="Send enquiry">Αποστολή αιτήματος</span></button><p class="note" data-el="Το αίτημά σου θα σταλεί στην ομάδα SOLVITO." data-en="Your enquiry will be sent to SOLVITO.">Το αίτημά σου θα σταλεί στην ομάδα SOLVITO.</p></form></dialog>
+<dialog id="contact-dialog" aria-labelledby="dialog-title"><form id="contact-form" method="post"><button type="button" class="close" aria-label="Κλείσιμο">×</button><p class="eyebrow">SOLVITO.</p><h2 id="dialog-title" data-el="Ας μιλήσουμε." data-en="Let’s talk.">Ας μιλήσουμε.</h2>
+<label><span data-el="Ονοματεπώνυμο" data-en="Full name">Ονοματεπώνυμο</span><input name="name" autocomplete="name" maxlength="120" required></label>
+<label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+<label><span data-el="Ποια σελίδα σε ενδιαφέρει;" data-en="Which page interests you?">Ποια σελίδα σε ενδιαφέρει;</span><select name="page"><option value="" data-el="Επίλεξε σελίδα (προαιρετικό)" data-en="Select a page (optional)">Επίλεξε σελίδα (προαιρετικό)</option><option>Γη &amp; Άρωμα</option><option>Kalma</option><option>Afterhours</option><option>Frostline</option><option>FORMA Hair Atelier</option><option>Polis Express</option><option>AETHERIA RESORTS</option><option value="other" data-el="Άλλη σελίδα / νέα ιδέα" data-en="Other page / new idea">Άλλη σελίδα / νέα ιδέα</option></select></label>
+<label><span data-el="Πες μας τι θέλεις" data-en="Tell us what you need">Πες μας τι θέλεις</span><textarea name="message" rows="4" maxlength="3000"></textarea></label>
+<button class="pill" type="submit"><span data-el="Αποστολή αιτήματος" data-en="Send enquiry">Αποστολή αιτήματος</span></button><p class="note" role="status" aria-live="polite" data-el="Το αίτημά σου θα σταλεί στην ομάδα SOLVITO." data-en="Your enquiry will be sent to SOLVITO.">Το αίτημά σου θα σταλεί στην ομάδα SOLVITO.</p>
+<p class="note"><span data-el="Τηλέφωνο επικοινωνίας" data-en="Contact phone">Τηλέφωνο επικοινωνίας</span> <a href="tel:+306942635006">694 263 5006</a></p></form></dialog>
 <script>
 (()=>{const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];let lang='el';const dialog=$('#contact-dialog'),nav=$('#nav'),menu=$('.menu');
 function closeMenu(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}
 menu.onclick=()=>{menu.setAttribute('aria-expanded',String(nav.classList.toggle('open')))};
 all('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;document.documentElement.lang=lang;all('[data-el][data-en]').forEach(el=>el.innerHTML=el.dataset[lang]);all('[data-lang]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('.close').setAttribute('aria-label',lang==='el'?'Κλείσιμο':'Close');menu.setAttribute('aria-label',lang==='el'?'Μενού':'Menu')});
-$('#nav-contact').onclick=e=>{e.preventDefault();closeMenu();dialog.showModal()};all('#nav a').forEach(a=>a.addEventListener('click',closeMenu));$('#open').onclick=()=>dialog.showModal();$('.close').onclick=()=>dialog.close();dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
+$('#nav-contact').onclick=e=>{e.preventDefault();closeMenu();dialog.showModal()};all('#nav a').forEach(a=>a.addEventListener('click',closeMenu));$('#open').onclick=()=>dialog.showModal();$('.contact-inner .email').addEventListener('click',e=>{e.preventDefault();dialog.showModal()});$('.close').onclick=()=>dialog.close();dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
 
 function progress(){const h=document.documentElement;$('.progress').style.transform='scaleX('+Math.min(1,scrollY/Math.max(1,h.scrollHeight-innerHeight))+')'}addEventListener('scroll',progress,{passive:true});addEventListener('resize',progress);progress();
 if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pending');ob.unobserve(e.target)}}),{threshold:.08});document.documentElement.classList.add('motion');all('.reveal').forEach(el=>{el.classList.add('pending');ob.observe(el)})}
@@ -203,16 +210,16 @@ if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce
 <script id="solvito-contact-cloud">
 async function sendContactLead(e){
  e.preventDefault();const form=e.target, f=new FormData(form), button=form.querySelector('[type=submit]'), note=form.querySelector('.note');
- const en=document.documentElement.lang==='en', name=String(f.get('name')||'').trim(), email=String(f.get('email')||'').trim(), info=String(f.get('message')||'').trim();
- if(!name||!email||!info||name.length>120||email.length>254||info.length>3000){note.textContent=en?'Please check your details.':'Έλεγξε τα στοιχεία σου.';return}
+ const en=document.documentElement.lang==='en', page=String(f.get('page')||'').trim(), name=String(f.get('name')||'').trim(), email=String(f.get('email')||'').trim(), info=String(f.get('message')||'').trim();
+ if(!name||!email||(!info&&!page)||name.length>120||email.length>254||info.length>3000){note.textContent=en?'Please check your details.':'Έλεγξε τα στοιχεία σου.';return}
  button.disabled=true;note.textContent=en?'Sending…':'Αποστολή…';
  try{
  const base='https://www.gstatic.com/firebasejs/13.5.0/';
  const [app,fs]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-firestore.js')]);
  const config={apiKey:'AIzaSyArs_XtPjd_Jrur2a1sMwqyjFCnzK1WxmM',authDomain:'solvito-admin.firebaseapp.com',projectId:'solvito-admin',storageBucket:'solvito-admin.firebasestorage.app',messagingSenderId:'733390887070',appId:'1:733390887070:web:fa24b6f21627cd78d1438f'};
  const instance=app.getApps().find(a=>a.name==='solvito-contact')||app.initializeApp(config,'solvito-contact');
- await fs.addDoc(fs.collection(fs.getFirestore(instance),'leads'),{kind:'Idea',name,biz:'Landing page project',email,phone:'',info,date:new Date().toLocaleDateString('el-GR'),status:'New',createdAt:Date.now()});
- form.reset();note.textContent=en?'Your enquiry was sent to SOLVITO.':'Το αίτημά σου στάλθηκε στο SOLVITO.';
+ await fs.addDoc(fs.collection(fs.getFirestore(instance),'leads'),{kind:page&&page!=='other'?'Trial':'Idea',name,biz:page==='other'?'Νέα ιδέα':page||'Νέο αίτημα',email,phone:'',info:info||('Ενδιαφέρον για: '+page),date:new Date().toLocaleDateString('el-GR'),status:'New',createdAt:Date.now()});
+ form.reset();note.textContent=en?'Thank you! Your enquiry was sent to SOLVITO. We will be in touch soon.':'Ευχαριστούμε! Το αίτημά σου στάλθηκε στη SOLVITO. Θα επικοινωνήσουμε σύντομα.';
  }catch(err){console.error('Contact submission failed',err);note.textContent=en?'Could not send. Please try again.':'Η αποστολή απέτυχε. Δοκίμασε ξανά.'}finally{button.disabled=false}
 }
 
