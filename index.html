@@ -188,7 +188,7 @@ dialog{border:1px solid #ffffff55;background:#121416;color:var(--ink);padding:0;
 <div class="sf-inner">
 <div class="sf-main"><div><a class="brand sf-brand" href="#intro" aria-label="SOLVITO — αρχή">SOLVITO.</a><p class="sf-tag">WEB DESIGN / DIGITAL EXPERIENCES / BRAND IDENTITY</p></div>
 <a class="sf-top" href="#intro" aria-label="Back to top"><span data-el="Πίσω στην αρχή" data-en="Back to top">Πίσω στην αρχή</span><span aria-hidden="true">↑</span></a></div>
-<div class="copyright sf-bottom"><span>© 2026 SOLVITO</span><button type="button" id="sm-open" data-el="Διαχείριση" data-en="Manage">Διαχείριση</button></div>
+<div class="copyright sf-bottom"><span>© 2026 SOLVITO</span><nav class="sf-legal-links" aria-label="Νομικές πληροφορίες"><button type="button" data-legal="privacy" data-el="Απόρρητο" data-en="Privacy">Απόρρητο</button><button type="button" data-legal="cookies" data-el="Cookies" data-en="Cookies">Cookies</button><button type="button" data-legal="terms" data-el="Όροι χρήσης" data-en="Terms of use">Όροι χρήσης</button><button type="button" data-legal="security" data-el="Ασφάλεια" data-en="Security">Ασφάλεια</button></nav><button type="button" id="sm-open" data-el="Διαχείριση" data-en="Manage">Διαχείριση</button></div>
 </div></footer>
 
 <dialog id="contact-dialog" aria-labelledby="dialog-title"><form id="contact-form" method="post"><button type="button" class="close" aria-label="Κλείσιμο">×</button><p class="eyebrow">SOLVITO.</p><h2 id="dialog-title" data-el="Ας μιλήσουμε." data-en="Let’s talk.">Ας μιλήσουμε.</h2>
@@ -397,4 +397,68 @@ function editorialApply(root,g,data){
 })();
 </script>
 <style>.contact-feature .contact-inner a.email,.contact-feature .contact-inner a.contact-instagram{display:flex;align-items:center;gap:10px}</style>
+
+<style id="solvito-legal-style">
+.sf-legal-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+.sf-legal-links button{background:none;border:0;color:#a6a6a2;font:inherit;font-size:13px;padding:8px 0;cursor:pointer;text-underline-offset:4px}
+.sf-legal-links button:hover,.sf-legal-links button:focus-visible{color:#eac54f;text-decoration:underline}
+#solvito-legal{box-sizing:border-box;width:min(650px,calc(100% - 28px));max-height:85dvh;overflow:auto;background:#151719;color:#f4f3ef;border:1px solid #ffffff30;padding:clamp(22px,5vw,44px);border-radius:16px}
+#solvito-legal::backdrop{background:#000b;backdrop-filter:blur(4px)}
+#solvito-legal h2{font-size:clamp(26px,5vw,38px);margin:12px 30px 20px 0;line-height:1.15}
+#solvito-legal h3{font-size:17px;margin:22px 0 6px;color:#eac54f}
+#solvito-legal p{font-size:15px;line-height:1.65;color:#c5c5c0;margin:6px 0}
+#solvito-legal a{color:#eac54f;text-decoration:underline;overflow-wrap:anywhere}
+#solvito-legal .legal-close{position:absolute;right:15px;top:15px;color:#f4f3ef;background:#ffffff0d;border:1px solid #ffffff30;border-radius:50%;width:36px;height:36px;font-size:22px;cursor:pointer}
+@media(max-width:900px){.solvito-footer .sf-bottom{gap:14px;flex-wrap:wrap}.sf-legal-links{order:3;width:100%}}
+</style>
+<dialog id="solvito-legal" aria-labelledby="solvito-legal-title"><button type="button" class="legal-close" aria-label="Κλείσιμο / Close">×</button><p class="eyebrow">SOLVITO.</p><h2 id="solvito-legal-title"></h2><div class="legal-content"></div></dialog>
+<script id="solvito-legal-script">
+(()=>{
+const content={
+el:{
+privacy:['Πολιτική απορρήτου',[
+['Υπεύθυνος επικοινωνίας','Για θέματα προσωπικών δεδομένων επικοινωνήστε με τη SOLVITO στο <a href="mailto:info.solvito@gmail.com">info.solvito@gmail.com</a>.'],
+['Δεδομένα και σκοπός','Όταν υποβάλλετε αίτημα, επεξεργαζόμαστε το όνομα, το email, τη σελίδα ενδιαφέροντος και το μήνυμά σας για να απαντήσουμε και να διαχειριστούμε πιθανή συνεργασία. Νομική βάση είναι η λήψη προσυμβατικών μέτρων κατόπιν αιτήματός σας ή το έννομο συμφέρον για γενικές ερωτήσεις.'],
+['Πρόσβαση και υπηρεσίες','Τα αιτήματα μπορούν να αποθηκεύονται στο Firebase της Google για τη διαχείρισή τους. Η αποστολή email εξαρτάται από την εφαρμογή email που επιλέγετε. Εξωτερικές υπηρεσίες όπως Google Fonts και Instagram λαμβάνουν τεχνικά στοιχεία όταν συνδέεστε σε αυτές. Ενδέχεται να γίνεται επεξεργασία εκτός ΕΟΧ με τις κατάλληλες εγγυήσεις του παρόχου.'],
+['Διατήρηση','Διατηρούμε τα στοιχεία όσο χρειάζεται για τη διεκπεραίωση του αιτήματος και τυχόν συνεργασία ή όσο απαιτεί ο νόμος.'],
+['Τα δικαιώματά σας','Μπορείτε να ζητήσετε πρόσβαση, διόρθωση, διαγραφή, περιορισμό ή φορητότητα, όπου εφαρμόζεται, και να αντιταχθείτε στην επεξεργασία. Επικοινωνήστε στο παραπάνω email. Έχετε επίσης δικαίωμα καταγγελίας στην <a href="https://www.dpa.gr/" target="_blank" rel="noopener noreferrer">Αρχή Προστασίας Δεδομένων</a>.']]],
+cookies:['Cookies και αποθήκευση',[
+['Λειτουργία ιστοσελίδας','Η ιστοσελίδα και η διαχείριση μπορεί να χρησιμοποιούν τοπική αποθήκευση και τεχνολογίες σύνδεσης για τις προτιμήσεις και τη συνεδρία σας. Εξωτερικοί πάροχοι μπορεί να χρησιμοποιούν δικές τους τεχνολογίες όταν ενεργοποιούνται.'],
+['Οι επιλογές σας','Μπορείτε να διαχειριστείτε cookies και δεδομένα ιστοσελίδων στις ρυθμίσεις του browser. Η απενεργοποίηση απαραίτητων δεδομένων μπορεί να επηρεάσει τη σύνδεση στη διαχείριση.']]],
+terms:['Όροι χρήσης',[
+['Περιεχόμενο','Το περιεχόμενο της SOLVITO παρέχεται για ενημέρωση σχετικά με τις υπηρεσίες και τα έργα μας. Τα ενδεικτικά σχέδια παρουσιάζονται ως concepts. Τα δικαιώματα των αντίστοιχων δημιουργών και σημάτων παραμένουν στους κατόχους τους.'],
+['Ορθή χρήση','Μην επιχειρείτε μη εξουσιοδοτημένη πρόσβαση, παρεμβολή ή κατάχρηση της υπηρεσίας. Για ερωτήσεις σχετικά με συνεργασία ή περιεχόμενο γράψτε στο <a href="mailto:info.solvito@gmail.com">info.solvito@gmail.com</a>.']]],
+security:['Ασφάλεια',[
+['Προστασία λογαριασμών','Η διαχείριση προορίζεται για εξουσιοδοτημένους χρήστες. Χρησιμοποιείτε ισχυρούς, μοναδικούς κωδικούς και ενεργοποιήστε επαλήθευση δύο βημάτων στον λογαριασμό σας όπου υποστηρίζεται.'],
+['Αναφορά προβλήματος','Αν εντοπίσετε πιθανό πρόβλημα ασφάλειας, ενημερώστε μας στο <a href="mailto:info.solvito@gmail.com">info.solvito@gmail.com</a>. Αποφύγετε την αποστολή κωδικών ή ευαίσθητων δεδομένων.']]]
+},
+en:{
+privacy:['Privacy policy',[
+['Contact','For privacy requests contact SOLVITO at <a href="mailto:info.solvito@gmail.com">info.solvito@gmail.com</a>.'],
+['Data and purpose','When you submit an enquiry, we process your name, email, page of interest and message to respond and manage potential work. The legal basis is taking pre-contractual steps at your request or legitimate interest for general enquiries.'],
+['Access and services','Enquiries may be stored in Google Firebase for management. Email delivery depends on your chosen email application. External services such as Google Fonts and Instagram receive technical information when you connect to them. Processing outside the EEA may occur under the provider’s applicable safeguards.'],
+['Retention','We keep information as needed to handle the enquiry and any resulting work or legal obligations.'],
+['Your rights','You may request access, correction, deletion, restriction or portability where applicable, and object to processing. Contact us at the email above. You may also complain to the <a href="https://www.dpa.gr/" target="_blank" rel="noopener noreferrer">Greek data protection authority</a>.']]],
+cookies:['Cookies and storage',[
+['Site functionality','The site and admin area may use local storage and sign-in technologies for preferences and sessions. External providers may use their own technologies when activated.'],
+['Your choices','Manage cookies and site data in your browser settings. Disabling essential data may affect admin sign-in.']]],
+terms:['Terms of use',[
+['Content','SOLVITO content provides information about our services and work. Illustrative designs are presented as concepts. Rights in third-party content and trademarks belong to their owners.'],
+['Acceptable use','Do not attempt unauthorized access, interference or misuse. For questions contact <a href="mailto:info.solvito@gmail.com">info.solvito@gmail.com</a>.']]],
+security:['Security',[
+['Account protection','Administration is intended for authorized users. Use strong, unique passwords and enable two-step verification where supported.'],
+['Report a concern','Report potential security issues to <a href="mailto:info.solvito@gmail.com">info.solvito@gmail.com</a>. Avoid sending passwords or sensitive data.']]]
+}};
+const dialog=document.getElementById('solvito-legal');
+document.querySelectorAll('[data-legal]').forEach(button=>button.addEventListener('click',()=>{
+const lang=document.documentElement.lang.startsWith('en')?'en':'el';
+const [title,sections]=content[lang][button.dataset.legal];
+dialog.querySelector('h2').textContent=title;
+dialog.querySelector('.legal-content').innerHTML=sections.map(([heading,body])=>'<h3>'+heading+'</h3><p>'+body+'</p>').join('');
+dialog.showModal();
+}));
+dialog.querySelector('.legal-close').addEventListener('click',()=>dialog.close());
+dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
+})();
+</script>
 </body></html>
