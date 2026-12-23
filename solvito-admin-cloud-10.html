@@ -1535,18 +1535,38 @@ function renderNewLeads(m){
  };draw();
 }
 function renderNewOverview(m){
- const root=edNode('div','ed-host'),head=edNode('div','ed-head');head.append(edNode('p','ed-kicker','SOLVITO / ADMIN'),edNode('h2','','Επισκόπηση'),edNode('p','ed-muted','Η νέα σελίδα και τα αιτήματα επικοινωνίας.'));
- const grid=edNode('div','ed-overview-grid');
- for(const [label,value] of [['Επιλεγμένα έργα',4],['Design concepts',3],['Νέα αιτήματα',S.leads.filter(l=>(l.status||'New')==='New').length]]){
-  const card=edNode('div','ed-card');card.append(edNode('p','ed-muted',label),edNode('h3','ed-number',String(value)));grid.append(card)
- }
- const recent=edNode('div','ed-card');recent.append(edNode('h3','','Πρόσφατα αιτήματα'));
+ const root=edNode('div','ed-host'),head=edNode('div','ed-head');
+ head.append(edNode('p','ed-kicker','SOLVITO / ADMIN'),edNode('h2','','Πίνακας στατιστικών'),edNode('p','ed-muted','Μετρήσεις με συγκατάθεση επισκέπτη.'));
+ const grid=edNode('div','ed-overview-grid'),values={};
+ function metric(key,label,value='…'){const card=edNode('div','ed-card'),n=edNode('h3','ed-number',String(value));card.append(edNode('p','ed-muted',label),n);grid.append(card);values[key]=n}
+ metric('visitors','Μοναδικά προγράμματα περιήγησης');metric('duration','Μέσος ενεργός χρόνος');
+ metric('new','Νέα αιτήματα',S.leads.filter(l=>(l.status||'New')==='New').length);metric('total','Συνολικά αιτήματα',S.leads.length);
+ const popular=edNode('section','ed-card'),chart=edNode('div','ed-host');popular.append(edNode('h3','','Δημοφιλή έργα'),edNode('p','ed-muted','Πατήματα συνδέσμων έργων μετά τη συγκατάθεση.'),chart);
+ const recent=edNode('section','ed-card');recent.append(edNode('h3','','Πρόσφατα αιτήματα'));
  const leads=[...S.leads].sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)).slice(0,5);
  if(!leads.length)recent.append(edNode('p','ed-muted','Δεν υπάρχουν ακόμη αιτήματα.'));
  for(const l of leads)recent.append(edNode('p','ed-muted',[l.name,l.date].filter(Boolean).join(' · ')));
  for(const [label,tabId] of [['Επεξεργασία σελίδας','ed'],['Διαχείριση αιτημάτων','le']]){const b=edNode('button','ed-save',label);b.type='button';b.onclick=()=>tab(tabId);recent.append(b)}
- root.append(head,grid,recent);m.replaceChildren(root)
+ const refresh=edNode('button','ed-save','Ανανέωση');refresh.type='button';refresh.onclick=()=>renderNewOverview(m);head.append(refresh);
+ root.append(head,grid,popular,recent);m.replaceChildren(root);
+ const names={'gi-kai-aroma':'Γη & Άρωμα',kalma:'Kalma',nocturne:'Afterhours',frostline:'Frostline',forma:'FORMA Hair Atelier',polis:'Polis Express',aetheria:'AETHERIA RESORTS'};
+ const active=()=>root.isConnected&&curTab==='an'&&!!auth?.currentUser;
+ (async()=>{
+  try{const r=await getCountFromServer(query(collection(db,'visitors'),where('excluded','==',false)));if(active())values.visitors.textContent=String(r.data().count)}catch{if(active())values.visitors.textContent='—'}
+ })();
+ (async()=>{
+  try{const snap=await getDocsFromServer(collection(db,'visitDurations')),sessions=new Map();snap.forEach(d=>{const v=d.data();if(typeof v.seconds==='number')sessions.set(v.session,(sessions.get(v.session)||0)+v.seconds)});if(active()){const avg=sessions.size?Math.round([...sessions.values()].reduce((a,b)=>a+b,0)/sessions.size):0;values.duration.textContent=sessions.size?Math.floor(avg/60)+'′ '+String(avg%60).padStart(2,'0')+'″':'—'}}catch{if(active())values.duration.textContent='—'}
+ })();
+ (async()=>{
+  chart.textContent='Φόρτωση…';
+  try{const snap=await getDocsFromServer(collection(db,'projectViews')),counts={};snap.forEach(d=>{const id=d.data().project;if(Object.hasOwn(names,id))counts[id]=(counts[id]||0)+1});if(!active())return;
+   const rows=Object.entries(counts).sort((a,b)=>b[1]-a[1]);chart.replaceChildren();
+   if(!rows.length){chart.textContent='Δεν υπάρχουν ακόμη μετρήσεις έργων.';return}
+   const max=rows[0][1];for(const [id,n] of rows){const row=edNode('div','ed-host'),label=edNode('p','ed-muted',names[id]+' · '+n),bar=edNode('div','');bar.style.cssText='height:8px;border-radius:8px;background:var(--gold);width:'+(100*n/max)+'%';row.append(label,bar);chart.append(row)}
+  }catch{if(active())chart.textContent='Η μέτρηση έργων δεν είναι διαθέσιμη. Ελέγξτε τους κανόνες Firebase.'}
+ })();
 }
+
 
 
 function tab(k){curTab=k;$$('#side button').forEach(b=>b.classList.toggle('on',b.dataset.tab===k));const m=$('#main');

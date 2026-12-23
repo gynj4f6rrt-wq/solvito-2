@@ -47,6 +47,36 @@ service cloud.firestore {
         && existsAfter(/databases/$(database)/documents/formaBooking/site/slots/$(slot));
       allow read, update, delete: if isOwner();
     }
+    // Consented project link clicks. Only the owner may read them.
+    match /projectViews/{id} {
+      allow create: if id.matches('^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12} Only the owner can read analytics.
+    match /visitDurations/{id} {
+      allow create: if id.matches('^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$')
+        && request.resource.data.keys().hasOnly(['session','seconds','at'])
+        && request.resource.data.session is string
+        && request.resource.data.session.matches('^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$')
+        && request.resource.data.seconds is int && request.resource.data.seconds > 0 && request.resource.data.seconds <= 60
+        && request.resource.data.at == request.time;
+      allow read, update, delete: if isOwner();
+    }
+    match /qrVisits/{visitId} {
+      allow create: if visitId.matches('^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$')
+        && request.resource.data.keys().hasOnly(['seenAt','source'])
+        && request.resource.data.seenAt == request.time
+        && request.resource.data.source == 'qr';
+      allow read, update, delete: if isOwner();
+    }
+    match /{document=**} {
+      allow read, write: if isOwner();
+    }
+  }
+}
+)
+        && request.resource.data.keys().hasOnly(['project','at'])
+        && request.resource.data.project in ['gi-kai-aroma','kalma','nocturne','frostline','forma','polis','aetheria']
+        && request.resource.data.at == request.time;
+      allow read, update, delete: if isOwner();
+    }
     // Anonymous QR visits. Only the owner can read analytics.
     match /visitDurations/{id} {
       allow create: if id.matches('^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$')

@@ -497,6 +497,9 @@ en:{title:'Your privacy choices',desc:'Essential storage supports site functions
 function translate(){const l=labels[document.documentElement.lang.startsWith('en')?'en':'el'];for(const [id,t] of [['consent-title',l.title],['consent-description',l.desc],['consent-settings-title',l.settings],['consent-settings-description',l.detail],['consent-essential',l.essential],['consent-analytics-label',l.analytics]])document.getElementById(id).textContent=t;document.querySelectorAll('[data-choice]').forEach(b=>b.textContent=l[b.dataset.choice])}
 let choice=null;try{const v=JSON.parse(localStorage.getItem(key));if(v&&typeof v.analytics==='boolean')choice=v.analytics}catch{}
 let stop=null,started=false;
+const projectIds={'/demos/gi-kai-aroma':'gi-kai-aroma','/ready/kalma':'kalma','/ready/nocturne':'nocturne','/ready/frostline':'frostline','/ready/forma-hair-atelier':'forma','/ready/courier-site':'polis','/ready/aetheria-resorts':'aetheria'};
+let trackProject=null;
+document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||choice!==true||!trackProject)return;let u;try{u=new URL(a.href,location.href)}catch{return}if(u.origin!==location.origin)return;const id=projectIds[u.pathname.replace(/\/$/,'')];if(id)trackProject(id)},true);
 async function start(){
  if(started||choice!==true)return;started=true;
  try{
@@ -506,6 +509,7 @@ async function start(){
  const cfg={apiKey:'AIzaSyArs_XtPjd_Jrur2a1sMwqyjFCnzK1WxmM',authDomain:'solvito-admin.firebaseapp.com',projectId:'solvito-admin',storageBucket:'solvito-admin.firebasestorage.app',messagingSenderId:'733390887070',appId:'1:733390887070:web:fa24b6f21627cd78d1438f'};
  const instance=app.getApps().find(a=>a.name==='solvito-analytics')||app.initializeApp(cfg,'solvito-analytics'),db=fs.getFirestore(instance);
  if(localStorage.getItem('solvito_owner_browser_v1')==='1')return;
+ trackProject=id=>{if(choice!==true||localStorage.getItem('solvito_owner_browser_v1')==='1')return;fs.setDoc(fs.doc(db,'projectViews',crypto.randomUUID()),{project:id,at:fs.serverTimestamp()}).catch(()=>{})};
  let id=localStorage.getItem('solvito_visitor_id_v1');if(!id){id=crypto.randomUUID();localStorage.setItem('solvito_visitor_id_v1',id)}
  if(!localStorage.getItem('solvito_counted_v1')){await fs.setDoc(fs.doc(db,'visitors',id),{firstSeen:fs.serverTimestamp(),excluded:false});if(choice===true)localStorage.setItem('solvito_counted_v1','1')}
  if(choice!==true)return;
@@ -517,7 +521,7 @@ async function start(){
  }catch(e){started=false;console.warn('Analytics unavailable',e.code||'')}
 }
 function apply(value){choice=value;try{localStorage.setItem(key,JSON.stringify({analytics:value,at:Date.now()}))}catch{}
- if(!value){stop?.();stop=null;started=false;try{for(const k of ['solvito_visitor_id_v1','solvito_counted_v1'])localStorage.removeItem(k)}catch{}}
+ if(!value){trackProject=null;stop?.();stop=null;started=false;try{for(const k of ['solvito_visitor_id_v1','solvito_counted_v1'])localStorage.removeItem(k)}catch{}}
  banner.hidden=true;if(dialog.open)dialog.close();if(value)start();
 }
 function settings(){check.checked=choice===true;dialog.showModal()}
