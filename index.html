@@ -665,37 +665,4 @@ if(choice===null)banner.hidden=false;else if(choice)start();
 })();
 </script>
 
-<style>
-#solvito-music{position:fixed;right:16px;bottom:16px;z-index:90;width:min(290px,calc(100vw - 32px));padding:12px;background:#171717;color:#f3f1eb;border:1px solid #ffffff36;border-radius:14px;box-shadow:0 8px 35px #0008;font:13px/1.4 Arial,sans-serif}
-#solvito-music .mh,#solvito-music .mc{display:flex;align-items:center;justify-content:space-between;gap:8px}
-#solvito-music button{background:#292929;border:1px solid #ffffff35;color:#f3f1eb;border-radius:20px;padding:7px 12px;font:inherit;cursor:pointer}
-#solvito-music .mb{margin-top:10px}#solvito-music iframe{display:block;width:100%;height:200px;border:0}
-#solvito-music .mc{margin-top:8px}#solvito-music input{width:95px;accent-color:#eac54f}
-#solvito-music small{display:block;color:#b9b7b1;margin-top:6px}#solvito-music.collapsed{width:auto}#solvito-music.collapsed .mb{display:none}
-#solvito-music :focus-visible{outline:2px solid #eac54f;outline-offset:3px}
-</style>
-<aside id="solvito-music" class="" aria-label="Μουσική SOLVITO">
-<div class="mh"><strong>♫ SOLVITO Music</strong><button id="music-fold" type="button" aria-expanded="true" aria-label="Κλείσιμο μουσικής">−</button></div>
-<div class="mb"><div id="music-player"></div><div class="mc"><button id="music-toggle" type="button" disabled>▶ Play</button><input id="music-volume" aria-label="Ένταση μουσικής" type="range" min="0" max="100" value="15"></div><small id="music-status" role="status">Πατήστε Play για μουσική.</small></div>
-</aside>
-<script>
-(()=>{
-const box=document.querySelector('#solvito-music'),toggle=document.querySelector('#music-toggle'),fold=document.querySelector('#music-fold'),volume=document.querySelector('#music-volume'),status=document.querySelector('#music-status');
-let player,ready=false,playing=false,collapsed=false,loading=false;
-function load(){
- if(loading)return;loading=true;
- window.onYouTubeIframeAPIReady=()=>{player=new YT.Player('music-player',{width:'100%',height:200,videoId:'LEEx_UkHmBU',playerVars:{playsinline:1,start:1143,controls:1,rel:0,origin:location.origin},events:{
- onReady:e=>{ready=true;toggle.disabled=false;e.target.setVolume(Number(volume.value));status.textContent='Πατήστε Play αν δεν ακούγεται μουσική.';if(!collapsed)e.target.playVideo()},
- onStateChange:e=>{playing=e.data===YT.PlayerState.PLAYING;toggle.textContent=playing?'Ⅱ Pause':'▶ Play';if(playing&&collapsed)player.pauseVideo();status.textContent=playing?'Αναπαραγωγή':'Πατήστε Play για μουσική.'},
- onAutoplayBlocked:()=>{status.textContent='Πάτησε Play για να ακουστεί η μουσική.'},
- onError:()=>{status.textContent='Το βίντεο δεν είναι διαθέσιμο για ενσωμάτωση.';toggle.disabled=true}
- }})};
- const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{status.textContent='Δεν φορτώθηκε το YouTube.';loading=false;s.remove()};document.head.append(s);
-}
-fold.onclick=()=>{collapsed=!collapsed;box.classList.toggle('collapsed',collapsed);fold.textContent=collapsed?'+':'−';fold.setAttribute('aria-expanded',String(!collapsed));fold.setAttribute('aria-label',collapsed?'Άνοιγμα μουσικής':'Κλείσιμο μουσικής');if(collapsed&&ready)player.pauseVideo();if(!collapsed)load()};
-toggle.onclick=()=>{if(!ready)return;if(playing)player.pauseVideo();else{player.setVolume(Number(volume.value));player.playVideo()}};
-volume.oninput=()=>{if(ready)player.setVolume(Number(volume.value))};
-load();
-})();
-</script>
 </body></html>
