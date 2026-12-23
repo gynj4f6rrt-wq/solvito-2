@@ -1373,6 +1373,8 @@ function editorialGroups(){
  ['FORMA Hair Atelier','Polis Express','AETHERIA RESORTS'].forEach((name,i)=>{const p='.concept-grid figure:nth-child('+(i+1)+')';add('concept'+i,'Concept · '+name,[t('Λεζάντα',p+' figcaption span'),t('Κατηγορία',p+' figcaption small'),ln('Σύνδεσμος',p+' a'),im('Εικόνα',p+' img')],p)});
  add('services','Υπηρεσίες',[t('Τίτλος','#services h2 span'),...['UI / UX','Development','Brand Identity'].map((n,i)=>t(n+' · Περιγραφή','#services details:nth-child('+(i+1)+') p')),bg('Φόντο','#services .services-art')]);
  add('contact','Επικοινωνία',[t('Πρώτη γραμμή','#contact h2 span:first-child'),t('Δεύτερη γραμμή','#contact h2 span:last-child'),t('Υπότιτλος','#contact .contact-subtitle'),ln('Email','#contact .email'),ln('Instagram','#contact .contact-instagram'),bg('Φόντο','#contact .contact-art')]);
+ add('testimonials','Κριτικές · Εισαγωγή',[t('Τίτλος','#testimonials h2 span'),t('Περιγραφή','#testimonials .review-intro')]);
+ [0,1,2].forEach(i=>{const p='#review-'+i;add('review'+i,'Κριτική · '+(i+1),[t('Κείμενο',p+' .review-quote'),t('Όνομα πελάτη',p+' .review-name'),t('Εταιρεία / ιδιότητα',p+' .review-role')],p)});
  return groups;
 }
 
