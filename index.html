@@ -665,4 +665,23 @@ if(choice===null)banner.hidden=false;else if(choice)start();
 })();
 </script>
 
+<script id="solvito-background-audio">
+(()=>{
+ const tracks=['deep-work-00.mp3','deep-work-01.mp3','deep-work-02.mp3','deep-work-03.mp3'];
+ const audio=new Audio();audio.volume=0.15;audio.preload='none';
+ let index=0,started=false;
+ function source(){audio.src=new URL('audio/'+tracks[index],document.baseURI).href}
+ function play(){
+  if(started||!audio.paused)return;
+  if(!audio.src)source();
+  const attempt=audio.play();
+  if(attempt)attempt.then(()=>{started=true;removeUnlock()}).catch(()=>{});
+ }
+ function removeUnlock(){document.removeEventListener('pointerdown',play);document.removeEventListener('keydown',play)}
+ audio.addEventListener('ended',()=>{index=(index+1)%tracks.length;started=false;source();play()});
+ document.addEventListener('pointerdown',play);
+ document.addEventListener('keydown',play);
+ play();
+})();
+</script>
 </body></html>
