@@ -668,9 +668,9 @@ if(choice===null)banner.hidden=false;else if(choice)start();
 <script id="solvito-background-audio">
 (()=>{
  const tracks=['deep-work-00.mp3','deep-work-01.mp3','deep-work-02.mp3','deep-work-03.mp3'];
- const audio=new Audio();audio.volume=0.15;audio.preload='none';
+ const audio=new Audio();audio.volume=1;audio.preload='none';
  let index=0,started=false;
- function source(){audio.src=new URL('audio/'+tracks[index],document.baseURI).href}
+ function source(){audio.src=new URL('audio/'+tracks[index]+'?v=quiet24',document.baseURI).href}
  function play(){
   if(started||!audio.paused)return;
   if(!audio.src)source();
