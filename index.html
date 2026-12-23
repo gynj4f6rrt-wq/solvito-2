@@ -215,6 +215,24 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .review-name{margin-top:auto;color:#f4f3ef;font-weight:600;overflow-wrap:anywhere}
 .review-role{color:#a6a6a2;font-size:14px;overflow-wrap:anywhere}
 </style>
+<style id="solvito-quote-style">
+.sv-quote-open,.svq-submit{border:1px solid #eac54f;background:#eac54f;color:#0e1012;border-radius:28px;padding:13px 22px;font:600 15px/1.3 Arial,sans-serif;cursor:pointer}
+.sv-quote-open{display:block;margin:24px 0 0}.sv-quote-open:hover,.svq-submit:hover{background:#f3d87c}
+#sv-quote-dialog{width:min(650px,calc(100vw - 28px));max-height:92dvh;overflow:auto;background:#121416;color:#f4f3ef;border:1px solid #ffffff33;padding:clamp(22px,4vw,44px);border-radius:16px}
+#sv-quote-dialog::backdrop{background:#000b;backdrop-filter:blur(5px)}
+#solvito-quote-form{display:grid;gap:15px;position:relative}
+.svq-close{position:absolute;right:0;top:0;background:transparent;color:#f4f3ef;border:0;font:28px/1 Arial;cursor:pointer}
+.svq-kicker{color:#eac54f;font:11px/1.4 Arial;letter-spacing:.2em;margin:0}
+#sv-quote-title{font:400 clamp(32px,5vw,52px)/1.1 Georgia,serif;margin:0}
+.svq-intro,.svq-summary,.svq-status{color:#a6a6a2;margin:0;font:14px/1.5 Arial,sans-serif}
+.svq-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#solvito-quote-form label{display:grid;gap:6px;color:#f4f3ef;font:14px/1.4 Arial,sans-serif}
+#solvito-quote-form input,#solvito-quote-form select,#solvito-quote-form textarea{box-sizing:border-box;width:100%;min-width:0;background:#0e1012;color:#f4f3ef;border:1px solid #ffffff33;border-radius:6px;padding:11px;font:16px/1.4 Arial,sans-serif}
+#solvito-quote-form :focus-visible,.sv-quote-open:focus-visible{outline:2px solid #eac54f;outline-offset:3px}
+.svq-submit:disabled{opacity:.6;cursor:wait}.svq-status a{color:#eac54f;text-decoration:underline}
+@media(max-width:480px){.svq-grid{grid-template-columns:1fr}}
+</style>
+
 </head><body>
 <div class="progress" aria-hidden="true"></div>
 <header class="top"><a class="brand" href="#intro">SOLVITO<span class="brand-dot">.</span></a><nav id="nav" aria-label="Πλοήγηση"><a href="#studio"><span data-el="Το Studio" data-en="The Studio">Το Studio</span></a><a href="#work"><span data-el="Έργα" data-en="Projects">Έργα</span></a><a href="#services"><span data-el="Υπηρεσίες" data-en="Services">Υπηρεσίες</span></a><a href="#contact" id="nav-contact"><span data-el="Επικοινωνία" data-en="Contact">Επικοινωνία</span></a></nav><div class="languages" aria-label="Language"><button type="button" data-lang="el" aria-pressed="true">GR</button>/<button type="button" data-lang="en" aria-pressed="false">EN</button><button class="menu" aria-label="Μενού" aria-expanded="false" aria-controls="nav">☰</button></div></header>
@@ -229,6 +247,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div class="contact-inner reveal">
 <h2><span data-el="Πες μας" data-en="Tell us">Πες μας</span><br><span data-el="την ιδέα σου." data-en="your idea.">την ιδέα σου.</span></h2>
 <p class="contact-subtitle" data-el="ΤΗΝ ΧΤΙΖΟΥΜΕ ΜΑΖΙ." data-en="WE BUILD IT TOGETHER.">ΤΗΝ ΧΤΙΖΟΥΜΕ ΜΑΖΙ.</p>
+<button type="button" class="sv-quote-open" id="sv-quote-open" data-el="Ζήτησε προσφορά" data-en="Request a quote">Ζήτησε προσφορά</button>
 <button class="contact-arrow" id="open" aria-label="Ας μιλήσουμε"><span aria-hidden="true">→</span></button>
 <a class="email" href="mailto:info.solvito@gmail.com?subject=SOLVITO" aria-label="Στείλε email στη SOLVITO"><svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M2 6.5 6.5 10v10H3.5A1.5 1.5 0 0 1 2 18.5z"/><path fill="#34A853" d="M22 6.5 17.5 10v10h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#EA4335" d="m2 6.5 10 7.3 10-7.3v3.8l-10 7.3L2 10.3z"/><path fill="#C5221F" d="M2 6.5V5.8a2 2 0 0 1 3.2-1.6l1.3 1v5.5z"/><path fill="#FBBC04" d="M22 6.5V5.8a2 2 0 0 0-3.2-1.6l-1.3 1v5.5z"/></svg><span>Gmail</span></a>
 <a class="contact-instagram" href="https://www.instagram.com/solvito.web/" target="_blank" rel="noopener noreferrer" aria-label="SOLVITO στο Instagram"><svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="solvito-ig-gradient" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#FFD65A"/><stop offset=".35" stop-color="#F74742"/><stop offset=".67" stop-color="#C12FA5"/><stop offset="1" stop-color="#635BDA"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#solvito-ig-gradient)"/><g fill="none" stroke="#fff" stroke-width="1.8"><rect x="4.5" y="4.5" width="15" height="15" rx="4.5"/><circle cx="12" cy="12" r="3.6"/></g><circle cx="16.8" cy="7.5" r="1.1" fill="#fff"/></svg><span>Instagram</span></a>
@@ -241,6 +260,34 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div class="copyright sf-bottom"><span>© 2026 SOLVITO</span><nav class="sf-legal-links" aria-label="Νομικές πληροφορίες"><button type="button" data-legal="privacy" data-el="Απόρρητο" data-en="Privacy">Απόρρητο</button><button type="button" id="cookie-settings" data-el="Ρυθμίσεις cookies" data-en="Cookie settings">Ρυθμίσεις cookies</button><button type="button" data-legal="cookies" data-el="Cookies" data-en="Cookies">Cookies</button><button type="button" data-legal="terms" data-el="Όροι χρήσης" data-en="Terms of use">Όροι χρήσης</button><button type="button" data-legal="security" data-el="Ασφάλεια" data-en="Security">Ασφάλεια</button></nav><button type="button" id="sm-open" data-el="Διαχείριση" data-en="Manage">Διαχείριση</button></div>
 </div></footer>
 
+<dialog id="sv-quote-dialog" aria-labelledby="sv-quote-title">
+<form id="solvito-quote-form">
+<button type="button" class="svq-close" aria-label="Κλείσιμο / Close">×</button>
+<p class="svq-kicker">SOLVITO / PROJECT BRIEF</p>
+<h2 id="sv-quote-title" data-el="Ζήτησε προσφορά." data-en="Request a quote.">Ζήτησε προσφορά.</h2>
+<p class="svq-intro" data-el="Πες μας λίγα για το έργο σου." data-en="Tell us a little about your project.">Πες μας λίγα για το έργο σου.</p>
+<div class="svq-grid">
+<label><span data-el="Ονοματεπώνυμο" data-en="Full name">Ονοματεπώνυμο</span><input name="name" autocomplete="name" maxlength="120" required></label>
+<label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+<label><span data-el="Επιχείρηση" data-en="Business">Επιχείρηση</span><input name="business" autocomplete="organization" maxlength="120"></label>
+<label><span data-el="Είδος έργου" data-en="Project type">Είδος έργου</span><select name="type" required>
+<option value="" data-el="Επίλεξε" data-en="Select">Επίλεξε</option>
+<option value="Website" data-el="Εταιρική ιστοσελίδα" data-en="Business website">Εταιρική ιστοσελίδα</option>
+<option value="E-commerce">E-commerce</option>
+<option value="Landing page">Landing page</option>
+<option value="Redesign" data-el="Ανανέωση ιστοσελίδας" data-en="Website redesign">Ανανέωση ιστοσελίδας</option>
+<option value="Brand identity">Brand identity</option>
+<option value="Other" data-el="Άλλο" data-en="Other">Άλλο</option></select></label>
+<label><span data-el="Ενδεικτικό budget" data-en="Estimated budget">Ενδεικτικό budget</span><select name="budget">
+<option value="" data-el="Δεν έχω αποφασίσει" data-en="Undecided">Δεν έχω αποφασίσει</option><option>€500–€1.000</option><option>€1.000–€2.500</option><option>€2.500–€5.000</option><option>€5.000+</option></select></label>
+<label><span data-el="Χρόνος υλοποίησης" data-en="Timeline">Χρόνος υλοποίησης</span><select name="timeline">
+<option value="" data-el="Ευέλικτο" data-en="Flexible">Ευέλικτο</option><option value="1 month" data-el="Μέσα σε 1 μήνα" data-en="Within 1 month">Μέσα σε 1 μήνα</option><option value="1–3 months" data-el="1–3 μήνες" data-en="1–3 months">1–3 μήνες</option><option value="3+ months" data-el="3+ μήνες" data-en="3+ months">3+ μήνες</option></select></label>
+</div>
+<label><span data-el="Περιγραφή έργου" data-en="Project details">Περιγραφή έργου</span><textarea name="details" rows="3" maxlength="2000" required></textarea></label>
+<p class="svq-summary" aria-live="polite"></p>
+<button type="submit" class="svq-submit" data-el="Αποστολή αιτήματος" data-en="Send request">Αποστολή αιτήματος</button>
+<p class="svq-status" role="status" aria-live="polite"></p>
+</form></dialog>
 <dialog id="contact-dialog" aria-labelledby="dialog-title"><form id="contact-form" method="post"><button type="button" class="close" aria-label="Κλείσιμο">×</button><p class="eyebrow">SOLVITO.</p><h2 id="dialog-title" data-el="Ας μιλήσουμε." data-en="Let’s talk.">Ας μιλήσουμε.</h2>
 <label><span data-el="Ονοματεπώνυμο" data-en="Full name">Ονοματεπώνυμο</span><input name="name" autocomplete="name" maxlength="120" required></label>
 <label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
@@ -577,6 +624,35 @@ document.querySelectorAll('[data-choice]').forEach(b=>b.addEventListener('click'
 document.getElementById('cookie-settings').addEventListener('click',settings);
 translate();new MutationObserver(translate).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 if(choice===null)banner.hidden=false;else if(choice)start();
+})();
+</script>
+<script id="solvito-quote-script">
+(()=>{
+ const dialog=document.getElementById('sv-quote-dialog'),form=document.getElementById('solvito-quote-form'),status=form.querySelector('.svq-status'),summary=form.querySelector('.svq-summary'),submit=form.querySelector('[type=submit]');
+ const en=()=>document.documentElement.lang==='en';
+ document.getElementById('sv-quote-open').addEventListener('click',()=>dialog.showModal());
+ form.querySelector('.svq-close').onclick=()=>dialog.close();
+ function describe(){const f=new FormData(form);return [f.get('type'),f.get('budget'),f.get('timeline')].filter(Boolean).join(' · ')}
+ form.addEventListener('change',()=>{summary.textContent=describe()});
+ form.addEventListener('submit',async e=>{
+  e.preventDefault();if(submit.disabled||!form.reportValidity())return;
+  const f=new FormData(form),name=String(f.get('name')||'').trim(),email=String(f.get('email')||'').trim(),business=String(f.get('business')||'').trim(),type=String(f.get('type')||''),details=String(f.get('details')||'').trim(),budget=String(f.get('budget')||''),timeline=String(f.get('timeline')||'');
+  if(!name||!email||!type||!details){status.textContent=en()?'Please complete the required fields.':'Συμπλήρωσε τα υποχρεωτικά πεδία.';return}
+  const info=['Project: '+type,'Business: '+(business||'—'),'Budget: '+(budget||'—'),'Timeline: '+(timeline||'—'),'Details: '+details].join('\n');
+  submit.disabled=true;status.textContent=en()?'Sending…':'Αποστολή…';
+  try{
+   const base='https://www.gstatic.com/firebasejs/13.5.0/';
+   const [app,fs]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-firestore.js')]);
+   const config={apiKey:'AIzaSyArs_XtPjd_Jrur2a1sMwqyjFCnzK1WxmM',authDomain:'solvito-admin.firebaseapp.com',projectId:'solvito-admin',storageBucket:'solvito-admin.firebasestorage.app',messagingSenderId:'733390887070',appId:'1:733390887070:web:fa24b6f21627cd78d1438f'};
+   const instance=app.getApps().find(a=>a.name==='solvito-contact')||app.initializeApp(config,'solvito-contact');
+   await fs.addDoc(fs.collection(fs.getFirestore(instance),'leads'),{kind:'Idea',name,biz:business||type,email,phone:'',info,date:new Date().toLocaleDateString('el-GR'),status:'New',createdAt:Date.now()});
+   status.textContent=en()?'Your request was sent. Thank you!':'Το αίτημά σου στάλθηκε. Ευχαριστούμε!';
+   form.reset();summary.textContent='';
+  }catch(err){
+   status.textContent=en()?'Could not confirm delivery. Please try again or email us. ':'Δεν επιβεβαιώθηκε η αποστολή. Δοκίμασε ξανά ή στείλε email. ';
+   const a=document.createElement('a');a.href='mailto:info.solvito@gmail.com?subject='+encodeURIComponent('SOLVITO — Quote')+'&body='+encodeURIComponent('Name: '+name+'\nEmail: '+email+'\n'+info);a.textContent='Gmail';status.append(a);
+  }finally{submit.disabled=false}
+ });
 })();
 </script>
 </body></html>
