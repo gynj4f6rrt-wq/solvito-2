@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101113"><title>SOLVITO — Digital Business Card</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--gold:#e5c27b;--muted:#a9a7a1;--ink:#f4f1e9;--line:#ffffff22}
+body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 75% 0%,#30271c 0%,#171719 35%,#0b0c0e 75%);color:var(--ink);font:16px/1.5 Arial,sans-serif}
+main{width:min(980px,100%);margin:auto;padding:clamp(22px,5vw,70px) 20px 36px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:clamp(28px,5vw,65px)}
+.word{font:400 23px Georgia,serif;letter-spacing:.23em}.word b{color:var(--gold);font-weight:400}.edition,.eyebrow{font-size:10px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.card{position:relative;overflow:hidden;isolation:isolate;border:1px solid #e5c27b55;border-radius:20px;padding:clamp(26px,5vw,65px);background:linear-gradient(125deg,#222326,#121315 62%,#211b14);box-shadow:0 28px 80px #0007}
+.card:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-radial-gradient(ellipse at 100% 0%,transparent 0 23px,#e5c27b14 24px 25px,transparent 26px 37px);mask-image:linear-gradient(110deg,transparent 20%,#000 85%);pointer-events:none}
+.card:after{content:"";position:absolute;top:0;left:-80%;width:45%;height:100%;background:linear-gradient(90deg,transparent,#ffffff0d,transparent);transform:skewX(-20deg);animation:shine 1.8s ease-out 1;pointer-events:none}
+@keyframes shine{to{left:130%}}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px}.seal{width:50px;height:50px;border:1px solid #e5c27b88;display:grid;place-items:center;border-radius:50%;font:italic 30px Georgia,serif;color:var(--gold)}
+h1{font:400 clamp(49px,10vw,112px)/1 Georgia,serif;letter-spacing:.09em;margin:28px 0 8px}h1 b{color:var(--gold);font-weight:400}
+.subtitle{font:italic 400 clamp(23px,3.8vw,39px)/1.2 Georgia,serif;color:#e3d4b7}.desc{color:var(--muted);max-width:510px;margin:17px 0 0}
+.rule{height:1px;background:linear-gradient(90deg,#e5c27b88,transparent);margin:28px 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+button,a{font:inherit;cursor:pointer}a{text-decoration:none;color:inherit}button,.action{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 19px;border-radius:30px;border:1px solid #ffffff36;background:#ffffff08;color:var(--ink);transition:background .2s,transform .2s}
+button:hover,.action:hover{background:#ffffff17;transform:translateY(-2px)}.primary{background:linear-gradient(135deg,#f3d996,#d9ac60);color:#241b0e;border-color:#e5c27b;font-weight:700}.primary:hover{background:#f3d996}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.below{display:grid;grid-template-columns:1fr 250px;gap:16px;margin-top:18px}.panel{border:1px solid var(--line);border-radius:16px;background:#171719;padding:22px}
+h2{font:400 27px Georgia,serif;margin:5px 0 12px}.links{display:grid;gap:0}.links a{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.links a:last-child{border:0}.links a span:last-child{color:var(--gold)}
+.qr{display:grid;place-items:center;text-align:center}.qr svg{width:145px;height:145px;background:#fff;border-radius:8px;margin:10px}.muted{color:var(--muted);font-size:13px}.qr button{font-size:13px;padding:8px 14px;margin-top:10px}
+footer{text-align:center;color:var(--muted);font-size:12px;letter-spacing:.12em;margin-top:26px}
+@media(max-width:620px){.below{grid-template-columns:1fr}.edition{font-size:8px;letter-spacing:.12em}.card{border-radius:15px}.actions .primary{width:100%}.actions .action{flex:1}.qr{display:grid}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style></head>
+<body><main>
+<header><div class="word">SOLVITO<b>.</b></div><div class="edition">Digital business card</div></header>
+<section class="card"><div class="topline"><span class="eyebrow">Digital Design Studio</span><span class="seal" aria-hidden="true">S</span></div>
+<h1>SOLVITO<b>.</b></h1><p class="subtitle">Digital Design Studio</p>
+<p class="desc">Σχεδιασμός ιστοσελίδων, ψηφιακές εμπειρίες και brand identity.</p><div class="rule"></div>
+<div class="actions"><button class="primary" id="save">↓ Αποθήκευση επαφής</button><a class="action" href="mailto:info.solvito@gmail.com">✉ Email</a><a class="action" href="tel:+306942635006">Κλήση</a></div>
+</section>
+<div class="below"><section class="panel"><div class="eyebrow">Επικοινωνία</div><h2>Βρες μας</h2><div class="links">
+<a href="mailto:info.solvito@gmail.com"><span>info.solvito@gmail.com</span><span>↗</span></a>
+<a href="https://www.instagram.com/solvito.web/" target="_blank" rel="noopener noreferrer"><span>Instagram</span><span>↗</span></a>
+<a href="https://solvito.gr/" target="_blank" rel="noopener noreferrer"><span>Website &amp; Portfolio</span><span>↗</span></a>
+</div></section>
+<section class="panel qr"><div class="eyebrow">Scan to connect</div><div id="qr"></div><p class="muted">solvito.gr/card/</p><button id="share">Κοινοποίηση</button></section></div>
+<footer>© SOLVITO · DIGITAL DESIGN STUDIO</footer>
+</main>
+<script>
+document.querySelector('#save').onclick=()=>{
+ const vcf=['BEGIN:VCARD','VERSION:3.0','FN:SOLVITO','N:SOLVITO;;;;','ORG:SOLVITO','TITLE:Digital Design Studio','EMAIL:info.solvito@gmail.com','TEL;TYPE=WORK,VOICE:+306942635006','URL:https://solvito.gr/','END:VCARD'].join('\r\n')+'\r\n';
+ const url=URL.createObjectURL(new Blob([vcf],{type:'text/vcard;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='SOLVITO.vcf';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+};
+document.querySelector('#share').onclick=async()=>{try{if(navigator.share)await navigator.share({title:'SOLVITO',url:'https://solvito.gr/card/'});else if(navigator.clipboard){await navigator.clipboard.writeText('https://solvito.gr/card/');document.querySelector('#share').textContent='Ο σύνδεσμος αντιγράφηκε'}else location.href='https://solvito.gr/card/'}catch{}};
+// QR version 2, byte mode, level L, mask 0.
+function makeQR(){
+ const bytes=[...new TextEncoder().encode('https://solvito.gr/card/')],bits=[];
+ const put=(v,n)=>{for(let i=n-1;i>=0;i--)bits.push((v>>>i)&1)};
+ put(4,4);put(bytes.length,8);bytes.forEach(b=>put(b,8));put(0,4);while(bits.length%8)bits.push(0);
+ const data=[];for(let i=0;i<bits.length;i+=8)data.push(bits.slice(i,i+8).reduce((a,b)=>(a<<1)|b,0));
+ for(let i=0;data.length<34;i++)data.push(i%2?17:236);
+ const mul=(x,y)=>{let z=0;for(;y;y>>>=1){if(y&1)z^=x;x<<=1;if(x&256)x^=285}return z};
+ let gen=[1],root=1;for(let i=0;i<10;i++){let g=Array(gen.length+1).fill(0);gen.forEach((v,j)=>{g[j]^=v;g[j+1]^=mul(v,root)});gen=g;root=mul(root,2)}
+ let rem=Array(10).fill(0);for(const b of data){let f=b^rem.shift();rem.push(0);for(let j=0;j<10;j++)rem[j]^=mul(gen[j+1],f)}
+ const stream=[...data,...rem].flatMap(b=>Array.from({length:8},(_,i)=>(b>>>(7-i))&1));
+ const n=25,m=Array.from({length:n},()=>Array(n).fill(null));
+ const set=(x,y,v)=>{if(x>=0&&y>=0&&x<n&&y<n)m[y][x]=v};
+ for(const [cx,cy] of [[3,3],[21,3],[3,21]])for(let y=-4;y<=4;y++)for(let x=-4;x<=4;x++){let d=Math.max(Math.abs(x),Math.abs(y));set(cx+x,cy+y,d!==2&&d!==4?1:0)}
+ for(let i=8;i<n-8;i++){set(6,i,i%2===0?1:0);set(i,6,i%2===0?1:0)}
+ for(let y=-2;y<=2;y++)for(let x=-2;x<=2;x++)set(18+x,18+y,Math.max(Math.abs(x),Math.abs(y))!==1?1:0);
+ const fmt=0x77c4,bit=i=>(fmt>>>i)&1;
+ for(let i=0;i<6;i++)set(8,i,bit(i));set(8,7,bit(6));set(8,8,bit(7));set(7,8,bit(8));
+ for(let i=9;i<15;i++)set(14-i,8,bit(i));
+ for(let i=0;i<8;i++)set(n-1-i,8,bit(i));for(let i=8;i<15;i++)set(8,n-15+i,bit(i));set(8,n-8,1);
+ let k=0,up=true;for(let right=n-1;right>=1;right-=2){if(right===6)right=5;for(let v=0;v<n;v++){let y=up?n-1-v:v;for(let j=0;j<2;j++){let x=right-j;if(m[y][x]===null){let b=stream[k++]||0;m[y][x]=b^((x+y)%2===0?1:0)}}}up=!up}
+ let d='';m.forEach((row,y)=>row.forEach((v,x)=>{if(v)d+='M'+(x+4)+' '+(y+4)+'h1v1h-1z'}));
+ document.querySelector('#qr').innerHTML='<svg viewBox="0 0 33 33" role="img" aria-label="QR για την κάρτα SOLVITO" shape-rendering="crispEdges"><path fill="#111" d="'+d+'"/></svg>';
+}
+makeQR();
+</script></body></html>
