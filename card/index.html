@@ -24,7 +24,23 @@ h2{font:400 27px Georgia,serif;margin:5px 0 12px}.links{display:grid;gap:0}.link
 footer{text-align:center;color:var(--muted);font-size:12px;letter-spacing:.12em;margin-top:26px}
 @media(max-width:620px){.below{grid-template-columns:1fr}.edition{font-size:8px;letter-spacing:.12em}.card{border-radius:15px}.actions .primary{width:100%}.actions .action{flex:1}.qr{display:grid}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
-.actions{align-items:center;justify-content:space-between}.social-icons{display:flex;gap:9px;flex-wrap:wrap}.icon-link{width:46px;height:46px;padding:0;border:1px solid #e5c27b55;border-radius:50%;display:grid;place-items:center;color:var(--gold);background:#ffffff06;transition:background .2s,transform .2s}.icon-link svg{width:22px;height:22px}.icon-link:hover{background:#e5c27b25;transform:translateY(-2px)}.below{grid-template-columns:1fr;margin-top:18px}.qr{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px}.qr svg{margin:0}.qr button{margin:0}.qr .eyebrow{width:100%;text-align:center}@media(max-width:620px){.actions .primary{width:100%}.social-icons{width:100%;justify-content:center;margin-top:7px}}</style></head>
+.actions{align-items:center;justify-content:space-between}.social-icons{display:flex;gap:9px;flex-wrap:wrap}.icon-link{width:46px;height:46px;padding:0;border:1px solid #e5c27b55;border-radius:50%;display:grid;place-items:center;color:var(--gold);background:#ffffff06;transition:background .2s,transform .2s}.icon-link svg{width:22px;height:22px}.icon-link:hover{background:#e5c27b25;transform:translateY(-2px)}.below{grid-template-columns:1fr;margin-top:18px}.qr{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px}.qr svg{margin:0}.qr button{margin:0}.qr .eyebrow{width:100%;text-align:center}@media(max-width:620px){.actions .primary{width:100%}.social-icons{width:100%;justify-content:center;margin-top:7px}}
+/* Compact layout for phones */
+.qr{display:grid;grid-template-columns:repeat(3,auto);justify-content:center;align-items:center;gap:12px 18px;padding:24px}
+.qr .eyebrow{grid-column:1/-1}.qr #qr{grid-column:1;grid-row:2}.qr #qr svg{display:block;width:132px;height:132px;background:#fff;border-radius:8px;padding:4px}
+.qr .muted{grid-column:2;grid-row:2}.qr button{grid-column:3;grid-row:2}
+@media(max-width:620px){
+ main{padding:20px 16px 25px}header{margin-bottom:24px}.word{font-size:20px}.edition{font-size:8px}
+ .card{padding:24px 20px}.seal{width:38px;height:38px;font-size:23px}
+ h1{font-size:clamp(38px,11vw,65px);letter-spacing:.07em;margin:23px 0 7px}
+ .subtitle{font-size:clamp(20px,6vw,29px)}.desc{font-size:15px;margin-top:12px}
+ .rule{margin:19px 0}.actions{gap:14px;justify-content:center}
+ .actions .primary{width:100%;padding:12px}.social-icons{width:100%;justify-content:center;gap:12px;margin:0}
+ .icon-link{width:44px;height:44px;flex:none}
+ .below{margin-top:12px}.qr{display:flex;flex-direction:column;gap:10px;padding:20px 16px}
+ .qr .eyebrow{width:auto}.qr #qr svg{width:132px;height:132px}.qr button{min-width:145px;margin:0}
+ footer{margin-top:20px;font-size:10px}
+}</style></head>
 <body><main>
 <header><div class="word">SOLVITO<b>.</b></div><div class="edition">Digital business card</div></header>
 <section class="card"><div class="topline"><span class="eyebrow">Digital Design Studio</span><span class="seal" aria-hidden="true">S</span></div>
