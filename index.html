@@ -194,7 +194,7 @@ dialog{border:1px solid #ffffff55;background:#121416;color:var(--ink);padding:0;
 <label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
 <label><span data-el="Ποια σελίδα σε ενδιαφέρει;" data-en="Which page interests you?">Ποια σελίδα σε ενδιαφέρει;</span><select name="page"><option value="" data-el="Επίλεξε σελίδα (προαιρετικό)" data-en="Select a page (optional)">Επίλεξε σελίδα (προαιρετικό)</option><option>Γη &amp; Άρωμα</option><option>Kalma</option><option>Afterhours</option><option>Frostline</option><option>FORMA Hair Atelier</option><option>Polis Express</option><option>AETHERIA RESORTS</option><option value="other" data-el="Άλλη σελίδα / νέα ιδέα" data-en="Other page / new idea">Άλλη σελίδα / νέα ιδέα</option></select></label>
 <label><span data-el="Πες μας τι θέλεις" data-en="Tell us what you need">Πες μας τι θέλεις</span><textarea name="message" rows="4" maxlength="3000"></textarea></label>
-<button class="pill" type="submit"><span data-el="Αποστολή αιτήματος" data-en="Send enquiry">Αποστολή αιτήματος</span></button><p class="note" role="status" aria-live="polite" data-el="Το αίτημά σου θα σταλεί στην ομάδα SOLVITO." data-en="Your enquiry will be sent to SOLVITO.">Το αίτημά σου θα σταλεί στην ομάδα SOLVITO.</p>
+<button class="pill" type="submit"><span data-el="Συνέχεια στο Gmail" data-en="Continue to Gmail">Συνέχεια στο Gmail</span></button><p class="note" role="status" aria-live="polite" data-el="Θα ανοίξει το Gmail με έτοιμο μήνυμα προς info.solvito@gmail.com." data-en="Gmail will open with a message addressed to info.solvito@gmail.com.">Θα ανοίξει το Gmail με έτοιμο μήνυμα προς info.solvito@gmail.com.</p>
 <p class="note"><span data-el="Τηλέφωνο επικοινωνίας" data-en="Contact phone">Τηλέφωνο επικοινωνίας</span> <a href="tel:+306942635006">694 263 5006</a></p></form></dialog>
 <script>
 (()=>{const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];let lang='el';const dialog=$('#contact-dialog'),nav=$('#nav'),menu=$('.menu');
@@ -209,18 +209,24 @@ if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce
 </script><script>document.getElementById("sm-open").onclick=()=>window.openSolvitoAdminPanel();</script>
 <script id="solvito-contact-cloud">
 async function sendContactLead(e){
- e.preventDefault();const form=e.target,f=new FormData(form),button=form.querySelector('[type=submit]'),note=form.querySelector('.note');
+ e.preventDefault();const form=e.target,f=new FormData(form),note=form.querySelector('.note');
  const en=document.documentElement.lang==='en',page=String(f.get('page')||'').trim(),name=String(f.get('name')||'').trim(),email=String(f.get('email')||'').trim(),info=String(f.get('message')||'').trim();
  if(!name||!email||(!info&&!page)||name.length>120||email.length>254||info.length>3000){note.textContent=en?'Please check your details.':'Έλεγξε τα στοιχεία σου.';return}
- button.disabled=true;note.textContent=en?'Sending…':'Αποστολή…';
+ const topic=page==='other'?(en?'New idea':'Νέα ιδέα'):page||(en?'General enquiry':'Γενικό αίτημα');
+ const subject='SOLVITO — '+topic;
+ const body=en?'Hello SOLVITO,\n\nName: '+name+'\nEmail: '+email+'\nPage: '+topic+'\n\nMessage:\n'+(info||'—'):'Γεια σας SOLVITO,\n\nΟνοματεπώνυμο: '+name+'\nEmail: '+email+'\nΣελίδα: '+topic+'\n\nΜήνυμα:\n'+(info||'—');
+ const url='https://mail.google.com/mail/?'+new URLSearchParams({view:'cm',fs:'1',to:'info.solvito@gmail.com',su:subject,body}).toString();
+ window.open(url,'_blank','noopener,noreferrer');
+ note.textContent=en?'Press Send in Gmail to deliver your message. ':'Πάτησε Αποστολή στο Gmail για να σταλεί το μήνυμα. ';
+ const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=en?'Open Gmail again':'Άνοιγμα Gmail ξανά';note.append(link);
  try{
  const base='https://www.gstatic.com/firebasejs/13.5.0/';
  const [app,fs]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-firestore.js')]);
  const config={apiKey:'AIzaSyArs_XtPjd_Jrur2a1sMwqyjFCnzK1WxmM',authDomain:'solvito-admin.firebaseapp.com',projectId:'solvito-admin',storageBucket:'solvito-admin.firebasestorage.app',messagingSenderId:'733390887070',appId:'1:733390887070:web:fa24b6f21627cd78d1438f'};
  const instance=app.getApps().find(a=>a.name==='solvito-contact')||app.initializeApp(config,'solvito-contact');
  await fs.addDoc(fs.collection(fs.getFirestore(instance),'leads'),{kind:page&&page!=='other'?'Trial':'Idea',name,biz:page==='other'?'Νέα ιδέα':page||'Νέο αίτημα',email,phone:'',info:info||('Ενδιαφέρον για: '+page),date:new Date().toLocaleDateString('el-GR'),status:'New',createdAt:Date.now()});
- form.reset();note.textContent=en?'Thank you! Your enquiry was saved for SOLVITO.':'Ευχαριστούμε! Το αίτημά σου καταχωρίστηκε στη SOLVITO.';
- }catch(err){console.error('Contact submission failed',err);note.textContent=en?'Could not send. Please try again.':'Η αποστολή απέτυχε. Δοκίμασε ξανά.'}finally{button.disabled=false}
+ }catch(err){console.warn('Admin record unavailable',err)}
+
 }
 
 document.addEventListener('submit',e=>{if(e.target.id==='contact-form'){e.preventDefault();e.stopImmediatePropagation();sendContactLead(e)}},true);
