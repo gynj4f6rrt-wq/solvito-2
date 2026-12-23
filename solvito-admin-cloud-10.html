@@ -1338,7 +1338,7 @@ async function openAdmin(user){
  editorialDraft=null;editorialBase=null;editorialChanged=false;
  $('#loginO').classList.remove('show');$('#adm').classList.add('show');
  $('#cloudConnectionNotice')?.remove();$('#main').inert=false;$('#side').inert=false;
- tab(location.hash==='#leads'?'le':'ed');
+ tab(location.hash==='#leads'?'le':location.hash==='#reviews'?'reviews':'ed');
 }
 $('#adminBtn').onclick=()=>{if(!auth){toast('Η σύνδεση διαχειριστή δεν είναι διαθέσιμη αυτή τη στιγμή.');return}if(currentUser)openAdmin(currentUser);else open('#loginO')};
 function showSecurityAlert(){const el=$('#adminSecurityAlert');el.hidden=false}
@@ -1424,15 +1424,15 @@ async function renderEditorial(m){
    const [snap,source]=await Promise.all([cloudDeadline(getDocFromServer(siteRef),'Περιεχόμενο'),cloudDeadline(editorialSource(),'Σελίδα')]);
    editorialBase=source;editorialDraft=structuredClone(snap.exists()?snap.data().editorial?.groups||{}:{}); 
   }
-  if(curTab!=='ed')return;
+  if(!['ed','reviews'].includes(curTab))return;
   drawEditorial(m);
- }catch(e){if(curTab==='ed'){m.replaceChildren(edNode('p','ed-muted','Δεν φορτώθηκε το περιεχόμενο. '+(e.code==='timeout'?'Η σύνδεση καθυστέρησε. Δοκίμασε ξανά.':(e.code||e.message||''))));const b=edNode('button','btn','Δοκιμή ξανά');b.onclick=()=>renderEditorial(m);m.append(b)}}
+ }catch(e){if(['ed','reviews'].includes(curTab)){m.replaceChildren(edNode('p','ed-muted','Δεν φορτώθηκε το περιεχόμενο. '+(e.code==='timeout'?'Η σύνδεση καθυστέρησε. Δοκίμασε ξανά.':(e.code||e.message||''))));const b=edNode('button','btn','Δοκιμή ξανά');b.onclick=()=>renderEditorial(m);m.append(b)}}
 }
 function drawEditorial(m){
  const groups=editorialGroups(),g=groups.find(x=>x.id===editorialGroup)||groups[0];
  m.replaceChildren();const host=edNode('div','ed-host');m.append(host);
  const head=edNode('div','ed-head');head.append(edNode('p','ed-kicker','SOLVITO / WEBSITE'),edNode('h2','','Περιεχόμενο σελίδας'),edNode('p','ed-muted','Επεξεργάσου τη νέα σελίδα. Οι αλλαγές εμφανίζονται μετά τη δημοσίευση.'));host.append(head);
- const picker=edNode('label','ed-label','Ενότητα'),select=edNode('select','ed-input');groups.forEach(x=>{const o=edNode('option','',x.label);o.value=x.id;select.append(o)});select.value=g.id;select.onchange=()=>{editorialGroup=select.value;drawEditorial(m)};picker.append(select);host.append(picker);
+ const picker=edNode('label','ed-label','Ενότητα'),select=edNode('select','ed-input');(curTab==='reviews'?groups.filter(x=>['testimonials','review0','review1','review2'].includes(x.id)):groups).forEach(x=>{const o=edNode('option','',x.label);o.value=x.id;select.append(o)});select.value=g.id;select.onchange=()=>{editorialGroup=select.value;if(curTab==='reviews'&&!['testimonials','review0','review1','review2'].includes(editorialGroup)){tab('ed');return}drawEditorial(m)};picker.append(select);host.append(picker);
  const section=edNode('div','ed-card');host.append(section);section.append(edNode('h3','',g.label));
  const current=()=>editorialDraft[g.id]??(editorialDraft[g.id]={fields:{}});
  const mark=()=>{editorialChanged=true;status.textContent='Υπάρχουν αλλαγές που δεν έχουν δημοσιευτεί.'};
@@ -1476,7 +1476,7 @@ function drawEditorial(m){
  };
 }
 
-const TABS=[['ed','Περιεχόμενο σελίδας'],['an','Επισκόπηση'],['le','Αιτήματα']];
+const TABS=[['ed','Περιεχόμενο σελίδας'],['reviews','Κριτικές πελατών'],['an','Επισκόπηση'],['le','Αιτήματα']];
 let curTab='an',editId=null;
 function renderUploadCenter(m){
  m.innerHTML='<h2>Βιβλιοθήκη συνδέσμων</h2><p>Οι σύνδεσμοι από τις ιστοσελίδες και τους συνεργάτες σου.</p><div id="linkLibrary" class="box"></div>';
@@ -1572,6 +1572,7 @@ function renderNewOverview(m){
 
 
 function tab(k){curTab=k;$$('#side button').forEach(b=>b.classList.toggle('on',b.dataset.tab===k));const m=$('#main');
+if(k==='reviews'){editorialGroup='review0';renderEditorial(m);return}
 if(k==='ed'){renderEditorial(m);return}
 if(k==='le'){if(!leadsReady){showLeadLoading(m);return}renderNewLeads(m);return}
 if(k==='an'){if(!leadsReady){showLeadLoading(m,true);return}renderNewOverview(m);return}
