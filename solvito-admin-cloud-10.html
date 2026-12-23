@@ -1732,9 +1732,9 @@ async function loadVisitDuration(){
   el.title='Μέσος ενεργός χρόνος σε '+sessions.size+' επισκέψεις';
  }catch{el.textContent='—';el.title='Η μέτρηση δεν είναι διαθέσιμη ακόμη.'}
 }
-startVisitDuration();
+/* Public site manages consent-based analytics. */
 
-startVisitorCounter();
+/* Public site manages consent-based analytics. */
 $('#discoveryMore').addEventListener('click',()=>{discoveryExpanded=!discoveryExpanded;renderDiscovery()});
 $('#discoverySearch').addEventListener('input',e=>{discoveryQuery=e.target.value;renderDiscovery()});
 $('#discoveryCategory').addEventListener('change',e=>{discoveryCategory=e.target.value;renderDiscovery()});
