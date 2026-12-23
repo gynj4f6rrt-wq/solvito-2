@@ -112,7 +112,7 @@ dialog{border:1px solid #ffffff55;background:#121416;color:var(--ink);padding:0;
 #solvito-manager label{display:grid;gap:5px;margin:10px 0;color:#f4f3ef}
 #solvito-manager input,#solvito-manager textarea,#solvito-manager select{width:100%;background:#0e1012;color:#f4f3ef;border:1px solid #ffffff40;border-radius:3px;padding:10px;font:inherit}
 #solvito-manager textarea{resize:vertical}.sm-foot{margin-top:14px}.sm-note{font-size:12px;margin-top:14px}.sm-page{padding:10px 0;border-bottom:1px solid #ffffff22;overflow-wrap:anywhere}.sm-page button{margin:5px}.sm-public-link{text-decoration:underline}
-</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=GFS+Didot&display=swap"><style id="solvito-editorial-visibility">[hidden]{display:none!important}</style>
+</style><style id="solvito-editorial-visibility">[hidden]{display:none!important}</style>
 <style id="solvito-contact-icons">.contact-feature .email,.contact-feature .contact-instagram{display:flex;align-items:center;gap:10px;width:fit-content;text-decoration:none}.contact-feature .email span,.contact-feature .contact-instagram span{text-decoration:underline;text-underline-offset:5px;text-decoration-color:#ffffff60}.contact-icon{width:22px;height:22px;flex:none}.contact-feature a:hover span,.contact-feature a:focus-visible span{text-decoration-color:currentColor}</style>
 <style id="solvito-contact-refinement">
 .contact-feature .contact-inner a.email,.contact-feature .contact-inner a.contact-instagram{
@@ -188,7 +188,7 @@ dialog{border:1px solid #ffffff55;background:#121416;color:var(--ink);padding:0;
 <div class="sf-inner">
 <div class="sf-main"><div><a class="brand sf-brand" href="#intro" aria-label="SOLVITO — αρχή">SOLVITO.</a><p class="sf-tag">WEB DESIGN / DIGITAL EXPERIENCES / BRAND IDENTITY</p></div>
 <a class="sf-top" href="#intro" aria-label="Back to top"><span data-el="Πίσω στην αρχή" data-en="Back to top">Πίσω στην αρχή</span><span aria-hidden="true">↑</span></a></div>
-<div class="copyright sf-bottom"><span>© 2026 SOLVITO</span><nav class="sf-legal-links" aria-label="Νομικές πληροφορίες"><button type="button" data-legal="privacy" data-el="Απόρρητο" data-en="Privacy">Απόρρητο</button><button type="button" data-legal="cookies" data-el="Cookies" data-en="Cookies">Cookies</button><button type="button" data-legal="terms" data-el="Όροι χρήσης" data-en="Terms of use">Όροι χρήσης</button><button type="button" data-legal="security" data-el="Ασφάλεια" data-en="Security">Ασφάλεια</button></nav><button type="button" id="sm-open" data-el="Διαχείριση" data-en="Manage">Διαχείριση</button></div>
+<div class="copyright sf-bottom"><span>© 2026 SOLVITO</span><nav class="sf-legal-links" aria-label="Νομικές πληροφορίες"><button type="button" data-legal="privacy" data-el="Απόρρητο" data-en="Privacy">Απόρρητο</button><button type="button" id="cookie-settings" data-el="Ρυθμίσεις cookies" data-en="Cookie settings">Ρυθμίσεις cookies</button><button type="button" data-legal="cookies" data-el="Cookies" data-en="Cookies">Cookies</button><button type="button" data-legal="terms" data-el="Όροι χρήσης" data-en="Terms of use">Όροι χρήσης</button><button type="button" data-legal="security" data-el="Ασφάλεια" data-en="Security">Ασφάλεια</button></nav><button type="button" id="sm-open" data-el="Διαχείριση" data-en="Manage">Διαχείριση</button></div>
 </div></footer>
 
 <dialog id="contact-dialog" aria-labelledby="dialog-title"><form id="contact-form" method="post"><button type="button" class="close" aria-label="Κλείσιμο">×</button><p class="eyebrow">SOLVITO.</p><h2 id="dialog-title" data-el="Ας μιλήσουμε." data-en="Let’s talk.">Ας μιλήσουμε.</h2>
@@ -459,6 +459,67 @@ dialog.showModal();
 }));
 dialog.querySelector('.legal-close').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
+})();
+</script>
+
+<style id="solvito-consent-style">
+#consent-banner,#consent-dialog{box-sizing:border-box;background:#151719;color:#f4f3ef;border:1px solid #ffffff35;border-radius:16px;padding:24px;box-shadow:0 12px 48px #0008;font:15px/1.5 Arial,sans-serif}
+#consent-banner{position:fixed;z-index:10000;bottom:16px;left:16px;width:min(470px,calc(100vw - 32px))}
+#consent-banner[hidden]{display:none!important}
+#consent-dialog{width:min(470px,calc(100vw - 32px));max-height:85dvh;overflow:auto}
+#consent-dialog::backdrop{background:#000a}
+#consent-banner h2,#consent-dialog h2{font:400 25px Georgia,serif;margin:0 0 10px}
+#consent-banner p,#consent-dialog p{color:#c5c5c0;margin:0 0 16px}
+.consent-actions{display:flex;flex-wrap:wrap;gap:8px}
+.consent-actions button{border:1px solid #ffffff40;border-radius:24px;background:transparent;color:#f4f3ef;padding:10px 15px;font:inherit;cursor:pointer}
+.consent-actions button.primary{background:#eac54f;color:#151719;border-color:#eac54f}
+#consent-dialog label{display:flex;align-items:center;gap:10px;margin:14px 0}
+</style>
+<aside id="consent-banner" hidden aria-labelledby="consent-title">
+<h2 id="consent-title"></h2><p id="consent-description"></p>
+<div class="consent-actions"><button type="button" data-choice="reject"></button><button type="button" data-choice="settings"></button><button type="button" class="primary" data-choice="accept"></button></div>
+</aside>
+<dialog id="consent-dialog" aria-labelledby="consent-settings-title"><h2 id="consent-settings-title"></h2><p id="consent-settings-description"></p>
+<label><input type="checkbox" checked disabled><span id="consent-essential"></span></label>
+<label><input type="checkbox" id="consent-analytics"><span id="consent-analytics-label"></span></label>
+<div class="consent-actions"><button type="button" data-choice="cancel"></button><button type="button" class="primary" data-choice="save"></button></div></dialog>
+<script id="solvito-consent-script">
+(()=>{
+const key='solvito_consent_v1',banner=document.getElementById('consent-banner'),dialog=document.getElementById('consent-dialog'),check=document.getElementById('consent-analytics');
+const labels={
+el:{title:'Οι επιλογές απορρήτου σας',desc:'Χρησιμοποιούμε απαραίτητη αποθήκευση για τη λειτουργία της σελίδας. Με τη συγκατάθεσή σας μετράμε επισκέψεις και χρόνο παραμονής.',reject:'Μόνο απαραίτητα',settings:'Ρυθμίσεις',accept:'Αποδοχή μέτρησης',cancel:'Ακύρωση',save:'Αποθήκευση επιλογών',essential:'Απαραίτητα · πάντα ενεργά',analytics:'Στατιστικά επισκέψεων',detail:'Μπορείτε να αλλάξετε την επιλογή σας οποιαδήποτε στιγμή από το υποσέλιδο.'},
+en:{title:'Your privacy choices',desc:'Essential storage supports site functions. With your consent we measure visits and time spent on the site.',reject:'Essential only',settings:'Settings',accept:'Accept analytics',cancel:'Cancel',save:'Save choices',essential:'Essential · always active',analytics:'Visit analytics',detail:'You can change your choice at any time using the footer settings.'}};
+function translate(){const l=labels[document.documentElement.lang.startsWith('en')?'en':'el'];for(const [id,t] of [['consent-title',l.title],['consent-description',l.desc],['consent-settings-title',l.settings],['consent-settings-description',l.detail],['consent-essential',l.essential],['consent-analytics-label',l.analytics]])document.getElementById(id).textContent=t;document.querySelectorAll('[data-choice]').forEach(b=>b.textContent=l[b.dataset.choice])}
+let choice=null;try{const v=JSON.parse(localStorage.getItem(key));if(v&&typeof v.analytics==='boolean')choice=v.analytics}catch{}
+let stop=null,started=false;
+async function start(){
+ if(started||choice!==true)return;started=true;
+ try{
+ const base='https://www.gstatic.com/firebasejs/13.5.0/';
+ const [app,fs]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-firestore.js')]);
+ if(choice!==true){started=false;return}
+ const cfg={apiKey:'AIzaSyArs_XtPjd_Jrur2a1sMwqyjFCnzK1WxmM',authDomain:'solvito-admin.firebaseapp.com',projectId:'solvito-admin',storageBucket:'solvito-admin.firebasestorage.app',messagingSenderId:'733390887070',appId:'1:733390887070:web:fa24b6f21627cd78d1438f'};
+ const instance=app.getApps().find(a=>a.name==='solvito-analytics')||app.initializeApp(cfg,'solvito-analytics'),db=fs.getFirestore(instance);
+ if(localStorage.getItem('solvito_owner_browser_v1')==='1')return;
+ let id=localStorage.getItem('solvito_visitor_id_v1');if(!id){id=crypto.randomUUID();localStorage.setItem('solvito_visitor_id_v1',id)}
+ if(!localStorage.getItem('solvito_counted_v1')){await fs.setDoc(fs.doc(db,'visitors',id),{firstSeen:fs.serverTimestamp(),excluded:false});if(choice===true)localStorage.setItem('solvito_counted_v1','1')}
+ if(choice!==true)return;
+ const session=crypto.randomUUID();let since=document.visibilityState==='visible'?performance.now():null;
+ function flush(){if(choice!==true||since===null)return;const now=performance.now(),seconds=Math.min(60,Math.floor((now-since)/1000));since=now;if(seconds>0)fs.setDoc(fs.doc(db,'visitDurations',crypto.randomUUID()),{session,seconds,at:fs.serverTimestamp()}).catch(()=>{})}
+ function visibility(){if(document.visibilityState==='hidden'){flush();since=null}else since=performance.now()}
+ const timer=setInterval(flush,15000);document.addEventListener('visibilitychange',visibility);window.addEventListener('pagehide',flush);
+ stop=()=>{clearInterval(timer);document.removeEventListener('visibilitychange',visibility);window.removeEventListener('pagehide',flush)};
+ }catch(e){started=false;console.warn('Analytics unavailable',e.code||'')}
+}
+function apply(value){choice=value;try{localStorage.setItem(key,JSON.stringify({analytics:value,at:Date.now()}))}catch{}
+ if(!value){stop?.();stop=null;started=false;try{for(const k of ['solvito_visitor_id_v1','solvito_counted_v1'])localStorage.removeItem(k)}catch{}}
+ banner.hidden=true;if(dialog.open)dialog.close();if(value)start();
+}
+function settings(){check.checked=choice===true;dialog.showModal()}
+document.querySelectorAll('[data-choice]').forEach(b=>b.addEventListener('click',()=>{switch(b.dataset.choice){case 'reject':apply(false);break;case 'accept':apply(true);break;case 'settings':settings();break;case 'cancel':dialog.close();break;case 'save':apply(check.checked);break}}));
+document.getElementById('cookie-settings').addEventListener('click',settings);
+translate();new MutationObserver(translate).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+if(choice===null)banner.hidden=false;else if(choice)start();
 })();
 </script>
 </body></html>
