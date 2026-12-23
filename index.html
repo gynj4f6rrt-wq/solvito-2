@@ -209,27 +209,18 @@ if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce
 </script><script>document.getElementById("sm-open").onclick=()=>window.openSolvitoAdminPanel();</script>
 <script id="solvito-contact-cloud">
 async function sendContactLead(e){
- e.preventDefault();const form=e.target, f=new FormData(form), button=form.querySelector('[type=submit]'), note=form.querySelector('.note');
- const en=document.documentElement.lang==='en', page=String(f.get('page')||'').trim(), name=String(f.get('name')||'').trim(), email=String(f.get('email')||'').trim(), info=String(f.get('message')||'').trim();
+ e.preventDefault();const form=e.target,f=new FormData(form),button=form.querySelector('[type=submit]'),note=form.querySelector('.note');
+ const en=document.documentElement.lang==='en',page=String(f.get('page')||'').trim(),name=String(f.get('name')||'').trim(),email=String(f.get('email')||'').trim(),info=String(f.get('message')||'').trim();
  if(!name||!email||(!info&&!page)||name.length>120||email.length>254||info.length>3000){note.textContent=en?'Please check your details.':'Έλεγξε τα στοιχεία σου.';return}
- const pageName=page==='other'?(en?'New idea':'Νέα ιδέα'):page||(en?'General enquiry':'Γενικό αίτημα');
- const subject='SOLVITO — '+pageName;
- const body=en?'Hello SOLVITO,\n\nName: '+name+'\nEmail: '+email+'\nPage: '+pageName+'\n\nMessage:\n'+(info||'—'):'Γεια σας SOLVITO,\n\nΟνοματεπώνυμο: '+name+'\nEmail: '+email+'\nΣελίδα: '+pageName+'\n\nΜήνυμα:\n'+(info||'—');
- const gmail='https://mail.google.com/mail/?'+new URLSearchParams({view:'cm',fs:'1',to:'info.solvito@gmail.com',su:subject,body}).toString();
- const tab=window.open(gmail,'_blank');
- if(tab){try{tab.opener=null}catch{}}
- note.textContent=en?'Gmail is ready. Press Send in Gmail to deliver your message.':'Το Gmail άνοιξε με το αίτημά σου. Πάτησε Αποστολή στο Gmail για να σταλεί.';
- if(!tab){note.textContent=en?'Open Gmail to send your message. ':'Άνοιξε το Gmail για να στείλεις το μήνυμα. ';const link=document.createElement('a');link.href=gmail;link.target='_blank';link.rel='noopener noreferrer';link.textContent=en?'Open Gmail':'Άνοιγμα Gmail';note.append(link)}
- // Keep the existing enquiry record in Admin independently of Gmail delivery.
- button.disabled=true;
+ button.disabled=true;note.textContent=en?'Sending…':'Αποστολή…';
  try{
  const base='https://www.gstatic.com/firebasejs/13.5.0/';
  const [app,fs]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-firestore.js')]);
  const config={apiKey:'AIzaSyArs_XtPjd_Jrur2a1sMwqyjFCnzK1WxmM',authDomain:'solvito-admin.firebaseapp.com',projectId:'solvito-admin',storageBucket:'solvito-admin.firebasestorage.app',messagingSenderId:'733390887070',appId:'1:733390887070:web:fa24b6f21627cd78d1438f'};
  const instance=app.getApps().find(a=>a.name==='solvito-contact')||app.initializeApp(config,'solvito-contact');
  await fs.addDoc(fs.collection(fs.getFirestore(instance),'leads'),{kind:page&&page!=='other'?'Trial':'Idea',name,biz:page==='other'?'Νέα ιδέα':page||'Νέο αίτημα',email,phone:'',info:info||('Ενδιαφέρον για: '+page),date:new Date().toLocaleDateString('el-GR'),status:'New',createdAt:Date.now()});
- }catch(err){console.error('Contact record failed',err);note.append(document.createElement('br'),document.createTextNode(en?'Admin record could not be saved. You can still send via Gmail.':'Δεν αποθηκεύτηκε στο Admin. Μπορείς να στείλεις μέσω Gmail.'))}
- finally{button.disabled=false}
+ form.reset();note.textContent=en?'Thank you! Your enquiry was saved for SOLVITO.':'Ευχαριστούμε! Το αίτημά σου καταχωρίστηκε στη SOLVITO.';
+ }catch(err){console.error('Contact submission failed',err);note.textContent=en?'Could not send. Please try again.':'Η αποστολή απέτυχε. Δοκίμασε ξανά.'}finally{button.disabled=false}
 }
 
 document.addEventListener('submit',e=>{if(e.target.id==='contact-form'){e.preventDefault();e.stopImmediatePropagation();sendContactLead(e)}},true);
