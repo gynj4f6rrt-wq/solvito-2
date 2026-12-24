@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Green Valley Campsite</title>
+<meta name="description" content="Σκηνή, δάσος,ησυχία. Κάμπινγκ δίπλα στη λίμνη.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;500;600;800&amp;display=swap">
+<style>
+:root{--bg:#141B2B;--fg:#FFF7E8;--mut:#D9D6CC;--acc:#F6E9CF;--acc2:#fff;--acc-ink:#23301A;--soft:#F1F0E8;--soft-fg:#23301A;--soft-mut:#5D6A52;--bar:transparent;--barfg:#FFF7E8;--r:7px;--disp:"Sofia Sans",Arial,sans-serif;--sans:"Sofia Sans",Arial,sans-serif;--ls:26px;--logo:800 var(--ls)/1 var(--disp);--h1w:800;--h2w:800;--pw:100%;--pos:55% 75%;}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body:has(dialog[open]){overflow:hidden}
+h1,h2,h3,p,ul,ol,dl,dd,fieldset{margin:0;padding:0;border:0}
+ul,ol{list-style:none}
+main{overflow-x:clip}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{padding:0;border:0;background:none;cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{width:min(1320px,100% - 2*clamp(20px,5vw,80px));margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:1px solid var(--acc);border-radius:var(--r);background:var(--acc);color:var(--acc-ink);font-weight:600;font-size:15px;line-height:1.2;text-align:center;transition:background-color .25s,color .25s,border-color .25s,transform .25s}
+.btn:hover{background:var(--acc2);border-color:var(--acc2)}
+.btn:active{transform:translateY(1px)}
+.btn.line{background:transparent;color:inherit;border-color:currentColor}
+.btn.line:hover{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+/* Hero */
+.hero{position:relative;background:var(--bg);display:flex;flex-direction:column;min-height:min(780px,82svh);overflow:hidden;isolation:isolate}
+.pic{position:absolute;inset:0 0 0 auto;z-index:-1;width:var(--pw,68%);background-size:cover;background-position:var(--pos,50% 50%)}
+.pic img{object-position:var(--pos,50% 50%)}
+.pic::after{content:"";position:absolute;inset:-1px;background:linear-gradient(90deg,var(--bg) 0,color-mix(in srgb,var(--bg) 70%,transparent) 14%,color-mix(in srgb,var(--bg) 18%,transparent) 36%,transparent 54%),linear-gradient(180deg,color-mix(in srgb,var(--bg) 78%,transparent),transparent 26%)}
+.top{display:flex;align-items:center;gap:clamp(14px,2.2vw,34px);padding-block:24px}
+.logo{display:block;margin-right:auto;line-height:1.05;text-align:center}
+.logo b{display:block;font:var(--logo);white-space:nowrap}
+.logo small{display:block;margin-top:5px;font-size:10.5px;letter-spacing:.2em;white-space:nowrap}
+.logo svg{display:block;margin:0 auto 3px}
+.top nav{display:flex;gap:clamp(14px,2vw,32px);font-size:15px;font-weight:500}
+.top nav a{padding:10px 0;white-space:nowrap;background:linear-gradient(currentColor,currentColor) 0 80%/0 1px no-repeat;transition:background-size .35s}
+.top nav a:hover{background-size:100% 1px}
+.lang{display:flex;font-size:13px;font-weight:600}
+.lang button{min-width:34px;height:44px;opacity:.6}
+.lang button[aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px;text-decoration-color:var(--acc)}
+.top .btn{min-height:44px;padding-inline:20px;font-size:14px;white-space:nowrap}
+.say{margin-block:auto;padding-block:26px 70px}
+.say>*{max-width:46%}
+h1{font:var(--h1w,400) clamp(42px,5.3vw,82px)/1.05 var(--disp);letter-spacing:-.022em;text-wrap:balance}
+.sub{margin:20px 0 30px;font-size:16px;color:var(--mut)}
+/* Τίτλος ενότητας με γραμμές, όπως στο σχέδιο */
+.soft{background:var(--soft);color:var(--soft-fg)}
+.sec{padding-block:clamp(40px,5vw,72px) clamp(64px,8vw,120px)}
+.rule{display:flex;align-items:center;justify-content:center;gap:24px;margin-bottom:clamp(28px,3.4vw,48px)}
+.rule::before,.rule::after{content:"";width:clamp(28px,6vw,84px);height:1px;background:var(--rule,currentColor);opacity:.6}
+h2{font:var(--h2w,400) clamp(30px,3.3vw,50px)/1.14 var(--disp);letter-spacing:-.015em;text-wrap:balance}
+.rule h2{font-size:clamp(23px,2.1vw,32px);letter-spacing:0;text-align:center}
+h3{font:var(--h2w,400) 24px/1.22 var(--disp)}
+.price{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.2vw,34px)}
+.card{display:flex;flex-direction:column}
+.ph{overflow:hidden;aspect-ratio:4/3;border-radius:var(--r);background:color-mix(in srgb,currentColor 10%,transparent)}
+.ph img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.card:hover .ph img{transform:scale(1.05)}
+.card .hd{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin:18px 0 6px}
+.card p{color:var(--soft-mut);font-size:15px;margin-bottom:18px}
+.card .btn{margin-top:auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,100px);align-items:center}
+.two .ph{aspect-ratio:5/4}
+.two p{margin-top:18px;max-width:34em}
+.info{margin-top:28px;border-top:1px solid color-mix(in srgb,currentColor 22%,transparent);font-size:15px}
+.info div{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid color-mix(in srgb,currentColor 22%,transparent)}
+.info dt{opacity:.75}
+footer{padding-block:30px;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 30px}
+footer a{text-decoration:underline;text-underline-offset:3px}
+/* Dialogs */
+dialog{width:min(560px,100vw - 28px);max-width:none;max-height:calc(100dvh - 28px);padding:0;border:0;border-radius:calc(var(--r) + 4px);background:var(--dlg,#fff);color:var(--dlg-fg,#1d1a18);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(0,0,0,.62);backdrop-filter:blur(4px)}
+dialog[open]{animation:in .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(22px)}}
+#cart{width:min(460px,100vw);height:100dvh;max-height:none;margin:0 0 0 auto;border-radius:0}
+#cart[open]{animation-name:side}
+@keyframes side{from{transform:translateX(100%)}}
+.dl{padding:28px clamp(20px,4vw,34px) 34px}
+.dl .t{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}
+.dl h2{font-size:32px}
+.x{flex:none;width:44px;height:44px;font-size:26px;line-height:1;border-radius:50%}
+.x:hover{background:color-mix(in srgb,currentColor 9%,transparent)}
+.dl label,.dl legend{display:block;margin:16px 0 6px;font-size:14px;font-weight:600}
+.dl :is(input:not([type=radio]),select,textarea){width:100%;min-height:48px;padding:10px 14px;border:1px solid color-mix(in srgb,currentColor 45%,transparent);border-radius:var(--r);background:transparent}
+.dl select option{color:#111}
+.dl [aria-invalid=true]{border-color:#b3261e;border-width:2px}
+.err{color:var(--bad,#b3261e);font-size:14px}
+.err:not(:empty){margin-top:6px}
+.dl .btn{width:100%;margin-top:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;margin:0;font-weight:500}
+.chips input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chips span{display:block;padding:10px 15px;border:1px solid color-mix(in srgb,currentColor 35%,transparent);border-radius:var(--r);transition:background-color .2s,color .2s}
+.chips input:checked+span{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.chips input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
+fieldset{margin-top:16px}
+.dl legend{margin-top:0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:40px;height:40px;border:1px solid color-mix(in srgb,currentColor 35%,transparent);border-radius:50%;font-size:19px;line-height:1}
+.qty b{min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums}
+.line-i{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:15px 0;border-bottom:1px solid color-mix(in srgb,currentColor 16%,transparent)}
+.line-i small{display:block;opacity:.78;font-size:14px}
+.sum{display:flex;justify-content:space-between;padding:18px 0 4px;font-size:19px;font-weight:600}
+.done{text-align:center;padding:26px 0 6px}
+.done p{margin:14px auto 0;max-width:30em}
+.done .code{display:inline-block;margin-top:20px;padding:10px 20px;border:1px dashed currentColor;border-radius:var(--r);font-weight:600;letter-spacing:.06em}
+.toast{position:fixed;z-index:9;left:50%;bottom:24px;width:max-content;max-width:calc(100vw - 32px);padding:14px 22px;border-radius:var(--r);background:var(--acc);color:var(--acc-ink);font-weight:600;font-size:15px;translate:-50% 0;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .3s,transform .3s,visibility 0s .3s}
+.toast.on{opacity:1;visibility:visible;transform:none;transition:opacity .3s,transform .3s}
+@media(max-width:1000px){
+  .top nav{position:absolute;inset:auto 0 0;justify-content:center;gap:24px;padding:4px 16px;overflow-x:auto;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(8px)}
+  .say{padding-bottom:84px}
+  .say>*{max-width:62%}
+}
+@media(max-width:720px){
+  .top{gap:8px;padding-block:16px}
+  .logo{min-width:0}
+  .logo b{font-size:calc(var(--ls,26px)*.76);white-space:normal;text-wrap:balance}
+  .lang button{min-width:30px}
+  .logo small{font-size:9.5px;letter-spacing:.14em}
+  .top .btn{padding-inline:14px}
+  .top nav{gap:18px;font-size:14px;justify-content:safe center}
+  .hero{min-height:86svh}
+  .pic{width:100%;inset:auto 0 0;height:66%}
+  .pic::after{background:linear-gradient(180deg,var(--bg) 0,color-mix(in srgb,var(--bg) 66%,transparent) 30%,transparent 62%)}
+  .say{margin-block:0;padding-block:22px 0}
+  .say>*{max-width:none}
+  .sub{margin:12px 0 20px}
+  .cards,.two{grid-template-columns:1fr}
+  .cards{gap:40px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Λωρίδα κάτω από το hero, όπως στο σχέδιο */
+.strip .wrap{display:grid;grid-template-columns:minmax(150px,.8fr) 3fr;align-items:center;min-height:128px}
+.strip h2{font-size:clamp(20px,1.6vw,25px);letter-spacing:0}
+.strip ul{display:grid;grid-template-columns:repeat(var(--n,3),1fr)}
+.strip li{border-left:1px solid color-mix(in srgb,currentColor 20%,transparent)}
+.strip li>a{display:flex;align-items:center;justify-content:center;gap:14px;min-height:92px;padding:12px;font-weight:600;font-size:16px;transition:color .25s,background-color .25s}
+.strip li>a:hover{background:color-mix(in srgb,currentColor 6%,transparent)}
+.strip svg{width:34px;height:34px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.strip img{width:92px;height:66px;flex:none}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 60px;margin-bottom:clamp(26px,3.4vw,50px)}
+.head p{max-width:34em;opacity:.85}
+.tool{display:grid;grid-template-columns:minmax(280px,1fr) 1.7fr;gap:clamp(28px,5vw,84px);align-items:center}
+.tool .ctl{display:grid;gap:22px}.tool legend,.tool .lb{display:flex;justify-content:space-between;width:100%;margin-bottom:9px;font-size:15px;font-weight:600}
+.tool fieldset{margin:0}.tool .chips label{font-size:15px}
+input[type=range]{display:block;width:100%;height:32px;margin:0;accent-color:var(--rng,var(--acc))}
+.big{font:var(--h2w,400) clamp(40px,4.6vw,70px)/1.05 var(--disp);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.art{display:block;width:100%;height:auto}
+@media(max-width:900px){.tool{grid-template-columns:1fr}.tool>:last-child{order:-1}}
+@media(max-width:720px){.strip .wrap{grid-template-columns:1fr;padding-block:20px 12px}.strip li>a{flex-direction:column;gap:8px;font-size:14px;text-align:center;padding:12px 4px;justify-content:flex-start}.strip li:first-child{border:0}.strip img{width:100%;height:70px}}
+
+.logo.side,.logo:has(svg+b){display:grid;grid-template-columns:auto auto;column-gap:11px;align-items:center;text-align:left}.logo:has(svg+b) svg{grid-row:1/3;margin:0}
+h1 em{font-style:italic}
+.pair{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(18px,2.4vw,36px)}
+@media(max-width:720px){.pair{grid-template-columns:1fr}.strip li>a{font-size:12.5px}}
+
+/* Μπάρα κεφαλίδας σε όλο το πλάτος */
+.top.wrap{border:0 solid;border-image:conic-gradient(var(--bar) 0 0) fill 0/0/0 100vw;color:var(--barfg)}
+.pic{top:92px}
+.cards.four{grid-template-columns:repeat(4,1fr)}
+.chips.sw span{display:flex;align-items:center;gap:9px}.chips.sw b{width:22px;height:22px;border-radius:50%;border:1px solid #0004}
+.tool input[type=text]{width:100%;min-height:48px;padding:0 14px;border:1px solid color-mix(in srgb,currentColor 50%,transparent);border-radius:var(--r);background:transparent;font:400 22px var(--disp)}
+.note{margin-top:20px;max-width:54em;font-size:14.5px;opacity:.85}
+.ph>svg{display:block;width:100%;height:100%}
+@media(max-width:1000px){.cards.four{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){.pic{top:auto}.cards.four{gap:28px 14px}.cards.four h3{font-size:19px}.cards.four .btn{padding-inline:10px;font-size:14px}}
+@media(max-width:1000px){.top nav{color:var(--fg)}}
+
+/* Υπηρεσίες: βαριά γραμματοσειρά, έμφαση με χρώμα, λίστα με τικ */
+h1{letter-spacing:-.03em;font-size:clamp(40px,4.9vw,76px)}
+h1 em,.logo em{font-style:normal;color:var(--hi,var(--acc))}
+.ticks{display:flex;flex-wrap:wrap;gap:10px 28px;margin:24px 0 32px;font-weight:600;font-size:16px}
+.ticks li{display:flex;align-items:center;gap:9px}
+.ticks svg{width:21px;height:21px;fill:none;stroke:var(--hi,var(--acc));stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.logo:has(svg+b) svg{color:var(--hi,var(--acc))}
+.btn{border-radius:var(--r)}
+.logo:has(svg+b) svg{grid-row:auto}
+.plist{border-top:1px solid color-mix(in srgb,currentColor 22%,transparent)}
+.plist li{display:grid;grid-template-columns:1.1fr 1.6fr 170px 104px;gap:8px 28px;align-items:center;padding:18px 0;border-bottom:1px solid color-mix(in srgb,currentColor 22%,transparent)}
+.plist p{color:var(--soft-mut);font-size:15.5px}
+.plist .price{font-size:19px;font-weight:700}
+.plist .btn{min-height:44px;padding-inline:20px;font-size:14.5px}
+.tool .art{border-radius:calc(var(--r) + 4px)}
+@media(max-width:720px){.plist li{grid-template-columns:1fr auto;gap:6px 16px}.plist p{grid-column:1/-1;order:3}.plist .btn{grid-column:1/-1;order:4;margin-top:6px}.ticks{gap:8px 18px;margin:14px 0 20px;font-size:15px}}
+
+/* Τουρισμός: φωτογραφία σε όλο το hero, γραμμή κάτω από τον τίτλο */
+.pic{top:0}
+h1::after{content:"";display:block;width:74px;height:2px;margin:26px 0 34px;background:var(--hi,currentColor)}
+.trioS .wrap{display:grid;grid-template-columns:3fr 1fr;align-items:stretch;min-height:140px}
+.trioS ul{align-items:center}.trioS li:first-child{border:0}
+.trioS li>a{flex-direction:column;gap:9px;font-size:15.5px;text-align:center}
+.trioS img{width:100%;height:100%;min-height:140px;max-height:150px}
+.card .btn{align-self:start}
+@media(max-width:1000px){.top nav{color:var(--barfg)}}
+@media(max-width:720px){.pic{top:auto}h1::after{margin:16px 0 20px}.trioS .wrap{grid-template-columns:1fr;padding-block:12px 0}.trioS img{height:130px;min-height:0;margin-inline:calc(-1*clamp(20px,5vw,80px));width:calc(100% + 2*clamp(20px,5vw,80px));max-width:none}}
+.logo:has(svg+b) small{grid-column:1/-1;justify-self:start}
+.logo:has(svg+b):has(small){grid-template-columns:auto 1fr;justify-items:start}
+@media(max-width:720px){.logo:has(svg+b){column-gap:8px}.logo:has(svg+b) svg{width:30px}.top .logo small{display:none}.top .logo b{font-size:calc(var(--ls,26px)*.7)}}
+
+/* ---------- Green Valley Campsite ---------- */
+body{font-size:17px}.soft{--acc:#3B5A27;--acc-ink:#fff;--acc2:#4e7535}.top .btn{--acc:#4B6E2E;--acc-ink:#fff;--acc2:#5f8a3b}.pack{background:#22331B;color:#FFF7E8;--acc:#E9A23B;--acc2:#F5B857;--acc-ink:#1E1604}.pack .art{border-radius:8px}.cl{columns:2;column-gap:26px}.cl label{display:flex;gap:11px;align-items:center;padding:8px 0;break-inside:avoid;cursor:pointer;font-size:16px}.cl input{width:21px;height:21px;margin:0;accent-color:#E9A23B;flex:none}.cl input:checked+span{opacity:.6;text-decoration:line-through}.pb{height:9px;border-radius:6px;background:#ffffff2b;overflow:hidden}.pb i{display:block;height:100%;background:#E9A23B;transition:width .3s}@media(max-width:480px){.cl{columns:1}}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+<div class="pic"><img src="https://images.unsplash.com/photo-1478827536114-da961b7f86d2?auto=format&amp;fit=crop&amp;w=1800&amp;q=75" alt="Φωτισμένη σκηνή κάτω από έναστρο ουρανό" fetchpriority="high"></div>
+<div class="wrap top"><a class="logo" href="#top"><svg width="46" height="34" viewBox="0 0 46 34" fill="currentColor" stroke="none" stroke-width="1.800" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 32 14 13l5 8L28 5l15 27Z"/><path d="M20 32l8-14 8 14" fill="#141B2B"/></svg><b>Green Valley</b><small data-en="campsite">κάμπινγκ</small></a><nav data-aria="Πλοήγηση|Navigation" aria-label="Πλοήγηση"><a href="#pitch"><span data-en="Pitches">Θέσεις</span></a><a href="#pack"><span data-en="What to pack">Τι να πάρω</span></a><a href="#visit"><span data-en="Contact">Πού είμαστε</span></a></nav><div class="lang"><button type="button" data-lang="el" aria-label="Ελληνικά">GR</button><button type="button" data-lang="en" aria-label="English">EN</button></div><button type="button" class="btn" data-book><span data-en="Book a Pitch">Κλείστε θέση</span></button></div>
+<div class="wrap say"><h1 data-en="Camp&lt;br&gt;Nature&lt;br&gt;Recharge">Σκηνή, δάσος,<br>ησυχία</h1><button type="button" class="btn" data-book><span data-en="Book Your Spot">Κλείστε θέση</span></button></div>
+</header>
+<main>
+<section class="strip trioS soft" id="items" style="--n:3"><div class="wrap"><ul><li><a href="#pitch"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 5 3 29h28ZM17 5l-3-3M17 5l3-3M17 14l-7 15M17 14l7 15"/></svg><span data-en="Camping &amp; Pitches">Θέσεις για σκηνή</span></a></li><li><a href="#pitch"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M3 15 17 5l14 10M7 13v16h20V13M13 29v-9h8v9"/></svg><span data-en="Glamping Stays">Έτοιμες σκηνές</span></a></li><li><a href="#visit"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 4c6 6 8 9 8 14a8 8 0 0 1-16 0c0-3 1-5 3-7 1 3 2 4 3 4 2-4 0-7 2-11ZM5 30l24-3M5 27l24 3"/></svg><span data-en="Outdoor Activities">Δραστηριότητες</span></a></li></ul><img src="https://images.unsplash.com/photo-1601134917279-ef70a0a90f18?auto=format&amp;fit=crop&amp;w=700&amp;q=75" alt="Σκηνή τη νύχτα με αστέρια" loading="lazy"></div></section><section class="sec soft" id="pitch" style="padding-top:clamp(44px,5vw,76px)"><div class="wrap"><div class="rule"><h2 data-en="Three ways to stay">Τρεις τρόποι να μείνετε</h2></div><div class="cards"><article class="card"><div class="ph" ><img src="https://images.unsplash.com/photo-1619890744915-7cf634bc332b?auto=format&amp;fit=crop&amp;w=900&amp;q=75" loading="lazy" alt="Έτοιμη σκηνή"></div><div class="hd"><h3 data-en="Bell tent">Έτοιμη σκηνή</h3><span class=price data-en="€70">70 €</span></div><p data-en="Beds, lamp, table. You only bring clothes.">Κρεβάτια, φωτιστικό, τραπέζι. Φέρνετε μόνο ρούχα.</p><button type="button" class="btn line" data-book data-note="Έτοιμη σκηνή|Bell tent"><span data-en="Book it">Κλείστε το</span></button></article><article class="card"><div class="ph" ><img src="https://images.unsplash.com/photo-1601134917279-ef70a0a90f18?auto=format&amp;fit=crop&amp;w=900&amp;q=75" loading="lazy" alt="Θέση για σκηνή"></div><div class="hd"><h3 data-en="Tent pitch">Θέση για σκηνή</h3><span class=price data-en="€18">18 €</span></div><p data-en="Grass, shade and a tap nearby.">Χορτάρι, σκιά και βρύση δίπλα.</p><button type="button" class="btn line" data-book data-note="Θέση για σκηνή|Tent pitch"><span data-en="Book it">Κλείστε το</span></button></article><article class="card"><div class="ph" ><img src="https://images.unsplash.com/photo-1478827536114-da961b7f86d2?auto=format&amp;fit=crop&amp;w=900&amp;q=75" loading="lazy" alt="Μεγάλη σκηνή για παρέα"></div><div class="hd"><h3 data-en="Group tent">Μεγάλη σκηνή για παρέα</h3><span class=price data-en="€160">160 €</span></div><p data-en="For ten, with its own fire pit.">Για δέκα, με δική της φωτιά.</p><button type="button" class="btn line" data-book data-note="Μεγάλη σκηνή για παρέα|Group tent"><span data-en="Book it">Κλείστε το</span></button></article></div></div></section><section class="sec pack" id="pack"><div class="wrap"><div class="head"><h2 data-en="What should I pack?">Τι να βάλω στο σακίδιο;</h2><p data-en="The list changes with your trip. When everything is packed, the fire lights up.">Η λίστα αλλάζει με το ταξίδι σας. Όταν τα μαζέψετε όλα, ανάβει η φωτιά.</p></div><div class="tool"><div class="ctl"><fieldset><legend data-en="I am staying in">Θα μείνω σε</legend><div class="chips" id="c0"></div></fieldset><fieldset><legend data-en="Season">Εποχή</legend><div class="chips" id="c1"></div></fieldset><fieldset><legend data-en="With me">Μαζί μου</legend><div class="chips" id="c2"></div></fieldset><div class="cl" id="cl"></div><div><p class="lb" id="cp" aria-live="polite"></p><div class="pb"><i id="cb"></i></div></div><button type="button" class="btn" data-book id="cgo"><span data-en="Book a spot">Κλείστε θέση</span></button></div><svg class="art" viewBox="0 0 760 520" role="img" aria-label="Η κατασκήνωσή σας"><g id="cs"></g></svg></div></div></section><section class="sec " id="visit"><div class="wrap"><div class="two"><div><h2 data-en="Fires only in the pits">Φωτιά μόνο στις εστίες</h2><p data-en="From May to October we light no fires at all. We lend you lanterns and there is a shared gas kitchen.">Από τον Μάιο ως τον Οκτώβριο δεν ανάβουμε φωτιά καθόλου. Σας δίνουμε φανάρια και υπάρχει κοινή κουζίνα με γκάζι.</p></div><dl class="info"><div><dt data-en="Address">Διεύθυνση</dt><dd data-en="Lake Plastira, Karditsa">Λίμνη Πλαστήρα, Καρδίτσα</dd></div><div><dt data-en="Hours">Ώρες</dt><dd data-en="All year, reception until 22:00">Όλο τον χρόνο, υποδοχή ως τις 22:00</dd></div><div><dt data-en="For children">Για τα παιδιά</dt><dd data-en="Canoes, archery and an evening cinema">Κανό, τοξοβολία και βραδινό σινεμά</dd></div></dl></div></div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 Green Valley Campsite</span><span data-en="Demonstration website. Photos from &lt;a href=&#x27;https://unsplash.com&#x27;&gt;Unsplash&lt;/a&gt;.">Ιστοσελίδα επίδειξης. Φωτογραφίες από το <a href='https://unsplash.com'>Unsplash</a>.</span><span><span data-en="Design">Σχεδιασμός</span> SOLVITO</span></div></footer>
+<dialog id="book" data-aria="Κράτηση|Booking"></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const CODE="GV",LEAD=0,SLOTS=["12:00", "15:00", "18:00", "21:00"],ITEMS={};
+'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+let lang='el';
+const tr=p=>Array.isArray(p)?p[lang==='el'?0:1]:p;
+const eur=n=>new Intl.NumberFormat(lang==='el'?'el-GR':'en-GB',{style:'currency',currency:'EUR',minimumFractionDigits:n%1?2:0}).format(n);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const S={
+ cart:['Η παραγγελία σας','Your order'],empty:['Το καλάθι είναι άδειο. Διαλέξτε κάτι από τη σελίδα.','Your basket is empty. Pick something from the page.'],total:['Σύνολο','Total'],
+ slot:['Ώρα παραλαβής','Pickup time'],name:['Ονοματεπώνυμο','Full name'],phone:['Τηλέφωνο','Phone'],send:['Ολοκλήρωση παραγγελίας','Place order'],
+ added:['Προστέθηκε','Added'],close:['Κλείσιμο','Close'],less:['Λιγότερα','Fewer'],more:['Περισσότερα','More'],
+ date:['Ημερομηνία','Date'],time:['Ώρα','Time'],guests:['Άτομα','Guests'],note:['Σημείωση (προαιρετικά)','Note (optional)'],book:['Κλείστε ραντεβού','Book an appointment'],
+ eName:['Γράψτε το όνομά σας','Enter your name'],ePhone:['Γράψτε ένα τηλέφωνο με 10 ψηφία','Enter a phone number with at least 10 digits'],eDate:['Επιλέξτε ημερομηνία από αύριο και μετά','Choose a date from tomorrow onwards'],
+ what:['το ραντεβού σας','your appointment'],
+ ok:['Όλα έτοιμα','All set'],demo:['Αυτή είναι επίδειξη: δεν στάλθηκαν στοιχεία.','This is a demo: no details were sent.']
+};
+const t=k=>tr(S[k]);
+const ahead=n=>{const d=new Date();d.setDate(d.getDate()+n);return d};
+const nice=d=>new Intl.DateTimeFormat(lang==='el'?'el-GR':'en-GB',{weekday:'long',day:'numeric',month:'long'}).format(d);
+/* Αν η ώρα παραλαβής πέρασε για σήμερα, η παραγγελία πάει στην επόμενη μέρα */
+const pickup=slot=>{const now=new Date(),[h,m]=slot.split(':');return nice(ahead(LEAD||(h*60+ +m<now.getHours()*60+now.getMinutes()+30?1:0)))};
+/* ---------- Γλώσσα: τα ελληνικά είναι στο HTML, τα αγγλικά στο data-en ---------- */
+const spots=$$('[data-en]').map(n=>({n,el:n.innerHTML,en:n.dataset.en}));
+const hooks=[];                      /* κάθε site δηλώνει εδώ ό,τι ξανασχεδιάζεται */
+function setLang(next){
+ lang=next;document.documentElement.lang=next;
+ spots.forEach(s=>s.n.innerHTML=s[next]);
+ $$('[data-aria]').forEach(n=>n.setAttribute('aria-label',n.dataset.aria.split('|')[next==='el'?0:1]));
+ $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===next)));
+ $$('[data-price]').forEach(n=>n.textContent=eur(+n.dataset.price)+(n.dataset.unit||''));
+ hooks.forEach(f=>f());
+ try{localStorage.setItem('lang',next)}catch{}
+}
+$$('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+$$('img').forEach(i=>i.addEventListener('error',()=>i.style.visibility='hidden'));
+/* ---------- Βοηθητικά ---------- */
+let timer;
+function toast(text){const b=$('#toast');b.textContent=text;b.classList.add('on');clearTimeout(timer);timer=setTimeout(()=>b.classList.remove('on'),2600)}
+function field(id,label,attrs='',tag='input'){return `<label for="${id}">${label}</label><${tag} id="${id}" ${attrs}>${tag==='textarea'?'</textarea>':''}<p class="err" id="${id}-e"></p>`}
+function person(p){return field(p+'n',t('name'),'autocomplete="name" maxlength="80"')+field(p+'p',t('phone'),'type="tel" autocomplete="tel" maxlength="20"')}
+function valid(id,ok,msg){const i=$('#'+id);i.setAttribute('aria-invalid',String(!ok));i.setAttribute('aria-describedby',id+'-e');$('#'+id+'-e').textContent=ok?'':msg;return ok}
+function people(p){const a=valid(p+'n',$('#'+p+'n').value.trim().length>1,t('eName')),b=valid(p+'p',$('#'+p+'p').value.replace(/\D/g,'').length>=10,t('ePhone'));return a&&b}
+function chips(name,list){return `<div class="chips">${list.map((v,i)=>`<label><input type="radio" name="${name}" value="${esc(v)}" ${i?'':'checked'}><span>${v}</span></label>`).join('')}</div>`}
+function shell(title,body){return `<div class="dl"><div class="t"><h2>${title}</h2><button type="button" class="x" data-x aria-label="${t('close')}">×</button></div>${body}</div>`}
+function finish(box,text){box.innerHTML=shell(t('ok'),`<div class="done"><p>${text}</p><span class="code">${CODE}-${Math.random().toString(36).slice(2,6).toUpperCase()}</span><p>${t('demo')}</p></div>`)}
+function focusBad(box){const b=$('[aria-invalid=true]',box);if(b)b.focus()}
+/* Χωρίς native submit: δουλεύει και μέσα σε sandboxed iframe */
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('dialog input:not([type=radio])')){e.preventDefault();$('[data-go]',e.target.closest('dialog'))?.click()}});
+$$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-x]'))d.close()}));
+/* ---------- Παραγγελία ---------- */
+const basket=[];
+function add(id,opt=null,price=null,qty=1){
+ const item=ITEMS[id],key=id+'|'+JSON.stringify(opt),line=basket.find(l=>l.key===key);
+ line?line.qty+=qty:basket.push({key,id,opt,price:price??item.price,qty});
+ drawCount();toast(t('added')+': '+tr(item.name));
+}
+function drawCount(){const n=basket.reduce((s,l)=>s+l.qty,0);$$('[data-count]').forEach(b=>b.textContent=n?` (${n})`:'')}
+function drawCart(){
+ const box=$('#cart'),keep={n:$('#cn')?.value,p:$('#cp')?.value,s:$('input[name=slot]:checked')?.value};
+ if(!basket.length){box.innerHTML=shell(t('cart'),`<p>${t('empty')}</p>`);return}
+ const sum=basket.reduce((s,l)=>s+l.price*l.qty,0);
+ box.innerHTML=shell(t('cart'),basket.map((l,i)=>`<div class="line-i"><div><strong>${tr(ITEMS[l.id].name)}</strong>${l.opt?`<small>${tr(l.opt)}</small>`:''}</div><span class="price">${eur(l.price*l.qty)}</span><div class="qty"><button type="button" data-q="${i}" data-d="-1" aria-label="${t('less')}">−</button><b>${l.qty}</b><button type="button" data-q="${i}" data-d="1" aria-label="${t('more')}">+</button></div></div>`).join('')+`<div class="sum"><span>${t('total')}</span><span>${eur(sum)}</span></div><fieldset><legend>${t('slot')}</legend>${chips('slot',SLOTS)}</fieldset>${person('c')}<button type="button" class="btn" data-go>${t('send')}</button>`);
+ if(keep.n)$('#cn').value=keep.n;if(keep.p)$('#cp').value=keep.p;if(keep.s)$$('input[name=slot]').forEach(r=>r.checked=r.value===keep.s);
+}
+if($('#cart'))$('#cart').addEventListener('click',e=>{
+ const q=e.target.closest('[data-q]');
+ if(q){const i=+q.dataset.q,l=basket[i];l.qty+=+q.dataset.d;const gone=l.qty<1;if(gone)basket.splice(i,1);drawCart();drawCount();(gone?$('[data-x]',$('#cart')):$(`[data-q="${i}"][data-d="${q.dataset.d}"]`)).focus()}
+ else if(e.target.closest('[data-go]')){
+  if(!people('c'))return focusBad($('#cart'));
+  const slot=$('input[name=slot]:checked').value,name=esc($('#cn').value.trim());
+  basket.length=0;drawCount();
+  finish($('#cart'),tr([`${name}, η παραγγελία σας θα σας περιμένει στο κατάστημα ${pickup(slot)} στις ${slot}.`,`${name}, your order will be ready on ${pickup(slot)} at ${slot}.`]));
+ }
+});
+/* ---------- Κράτηση ---------- */
+let party=2;
+const localDay=(d=new Date())=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+function drawBook(){
+ $('#book').innerHTML=shell(t('book'),`<div class="row2"><div>${field('bd',t('date'),`type="date" min="${localDay(ahead(1))}" value="${localDay(ahead(1))}"`)}</div><div hidden><label id="gl">${t('guests')}</label><div class="qty" role="group" aria-labelledby="gl"><button type="button" data-g="-1" aria-label="${t('less')}">−</button><b aria-live="polite">${party}</b><button type="button" data-g="1" aria-label="${t('more')}">+</button></div></div></div><fieldset><legend>${t('time')}</legend>${chips('slot',SLOTS)}</fieldset>${person('b')}${field('bm',t('note'),`maxlength="300" value="${esc(tr(bookNote)||'')}"`)}<button type="button" class="btn" data-go>${t('book')}</button>`);
+}
+let bookNote='';
+if($('#book'))$('#book').addEventListener('click',e=>{
+ const g=e.target.closest('[data-g]');
+ if(g){party=Math.min(12,Math.max(1,party+ +g.dataset.g));$('.qty b',$('#book')).textContent=party}
+ else if(e.target.closest('[data-go]')){
+  const day=$('#bd').value,okD=valid('bd',day>=localDay(ahead(1)),t('eDate')),okP=people('b');
+  if(!okD||!okP)return focusBad($('#book'));
+  const when=nice(new Date(day+'T12:00')),slot=$('input[name=slot]:checked').value,name=esc($('#bn').value.trim());
+  finish($('#book'),tr([`${name}, ${S.what[0]} είναι ${when} στις ${slot}. Θα σας καλέσουμε για επιβεβαίωση.`,`${name}, ${S.what[1]} is on ${when} at ${slot}. We will call to confirm.`]));
+ }
+});
+document.addEventListener('click',e=>{
+ if(e.target.closest('[data-cart]')){drawCart();$('#cart').showModal()}
+ const b=e.target.closest('[data-book]');if(b){bookNote=b.dataset.note?b.dataset.note.split('|'):'';drawBook();if(b.dataset.date)$('#bd').value=b.dataset.date;$('#book').showModal()}
+ const a=e.target.closest('[data-add]');if(a)add(a.dataset.add);
+});
+
+/* ---------- Μόνο για αυτό το site ---------- */
+const chipset=(n,list,v)=>list.map((o,i)=>`<label><input type="radio" name="${n}" value="${i}" ${i===v?'checked':''}><span>${tr(o)}</span></label>`).join('');
+const checks=(list,on)=>list.map((o,i)=>`<label><input type="checkbox" value="${i}" ${on.has(i)?'checked':''}><span>${tr(o)}</span></label>`).join('');
+const num=(x,d=0)=>new Intl.NumberFormat(lang==='el'?'el-GR':'en-GB',{maximumFractionDigits:d}).format(x);
+const mixc=(a,b,k)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-k)+parseInt(b.slice(i,i+2),16)*k).toString(16).padStart(2,'0')).join('');
+const rnd=i=>{const v=Math.sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v)};
+S.book=['Κλείστε διαμονή','Book a stay'];S.what=['η άφιξή σας','your arrival'];S.date=['Άφιξη','Arrival'];
+const C0=[['Δική μου σκηνή','My own tent'],['Έτοιμη σκηνή','A bell tent']],C1=[['Καλοκαίρι','Summer'],['Άνοιξη ή φθινόπωρο','Spring or autumn'],['Χειμώνας','Winter']],C2=[['Παιδιά','Children'],['Σκύλος','A dog']],CI=[[['Σκηνή και πασσάλους','Tent and pegs'],c=>c[0]===0],[['Υπόστρωμα','Sleeping mat'],c=>c[0]===0],[['Υπνόσακο','Sleeping bag'],c=>c[0]===0],[['Σφυρί για τα πασσαλάκια','Mallet for the pegs'],c=>c[0]===0],[['Φακό κεφαλής','Head torch'],()=>1],[['Παγούρι','Water bottle'],()=>1],[['Κουτί πρώτων βοηθειών','First aid kit'],()=>1],[['Αντικουνουπικό','Insect repellent'],c=>c[1]<2],[['Αντηλιακό και καπέλο','Sunscreen and a hat'],c=>c[1]===0],[['Μαγιό','Swimwear'],c=>c[1]===0],[['Αδιάβροχο','Rain jacket'],c=>c[1]>0],[['Ζεστό μπουφάν','Warm jacket'],c=>c[1]>0],[['Σκούφο και γάντια','Hat and gloves'],c=>c[1]===2],[['Θερμός','Thermos'],c=>c[1]===2],[['Επιτραπέζιο','A board game'],(c,x)=>x.has(0)],[['Αλλαξιά παραπάνω','Spare clothes'],(c,x)=>x.has(0)],[['Λουρί και μπολ','Lead and bowl'],(c,x)=>x.has(1)]],cv=[0,0],cx=new Set(),done=new Set([5]);
+function camp(){const L=CI.map((q,i)=>i).filter(i=>CI[i][1](cv,cx)),n=L.filter(i=>done.has(i)).length,all=n===L.length,keep=document.activeElement?.closest?.('#cl')?document.activeElement.value:null;$('#cl').innerHTML=L.map(i=>`<label><input type="checkbox" value="${i}" ${done.has(i)?'checked':''}><span>${tr(CI[i][0])}</span></label>`).join('');if(keep)$(`#cl [value="${keep}"]`)?.focus();$('#cp').innerHTML=`<span>${tr(all?['Έτοιμοι για αναχώρηση','Ready to go']:['Μαζεμένα','Packed'])}</span><span>${n} / ${L.length}</span>`;$('#cb').style.width=n/L.length*100+'%';
+ const s=cv[1],gr=['#5E8A3E','#A08A3C','#E8EEF2'][s],sk=all?['#1B2446','#6B4A6E']:[['#5BA7DC','#CFEAF5'],['#7C9DB8','#F2D9B4'],['#8FA7BD','#E6EDF2']][s],tr2=all?['#1C3322','#3A2E1C','#3A4A58'][s]:['#2F5E33','#B8702A','#6C8794'][s];
+ let o=`<defs><linearGradient id="csk" x2="0" y2="1"><stop stop-color="${sk[0]}"/><stop offset="1" stop-color="${sk[1]}"/></linearGradient><radialGradient id="cfg"><stop stop-color="#FFC15A" stop-opacity=".8"/><stop offset="1" stop-color="#FFC15A" stop-opacity="0"/></radialGradient></defs><rect width="760" height="520" fill="url(#csk)"/>`;if(all)for(let i=0;i<60;i++)o+=`<circle cx="${rnd(i)*760}" cy="${rnd(i+80)*210}" r="${.8+rnd(i+160)*1.5}" fill="#fff" opacity=".85"/>`;else o+=`<circle cx="620" cy="92" r="38" fill="${s===2?'#F5F1E0':'#FFE08A'}"/>`;
+ o+=`<path d="M0 300 150 180l110 90 130-130 140 130 90-60 140 110v80H0Z" fill="${all?'#2A3458':'#8FAAB0'}"/><path d="M0 330q200-26 400-6t360-12v90H0Z" fill="${all?'#3A4C78':'#6FB1CE'}"/><path d="M0 372q180-24 380-8t380-14v170H0Z" fill="${all?mixc(gr,'#101a18',.5):gr}"/>`;
+ [[40,372,1.3],[104,366,1],[700,366,1.35],[636,360,.95],[728,384,1]].forEach(([x,y,k])=>o+=`<path d="M${x-5*k} ${y}h${10*k}v${22*k}h${-10*k}Z" fill="#5B4129"/><path d="M${x} ${y-150*k}l${36*k} ${62*k}h${-14*k}l${26*k} ${48*k}h${-14*k}l${22*k} ${44*k}h${-112*k}l${22*k} ${-44*k}h${-14*k}l${26*k} ${-48*k}h${-14*k}Z" fill="${tr2}"/>${s===2?`<path d="M${x} ${y-150*k}l${20*k} ${34*k}q${-20*k} ${12*k} ${-40*k} 0Z" fill="#fff"/>`:''}`);
+ const li=all?'#FFD58A':null;o+=cv[0]?`<path d="M250 440L370 232l120 208Z" fill="${li?'#F1C98B':'#F0E6D2'}"/><path d="M370 232l-14 208H250Z" fill="#0001"/><path d="M370 268l-44 172h88Z" fill="${li||'#8B6B48'}"/><path d="M370 268l-44 172h22ZM370 268l44 172h-22Z" fill="${li?'#F7E3BE':'#FBF5E8'}"/><path d="M370 232v-22" stroke="#5B4129" stroke-width="5"/><path d="M370 214l30 9-30 9Z" fill="#E9A23B"/><path d="M262 420L214 446M478 420l48 26" stroke="#fff" stroke-width="2.500"/>`:`<path d="M240 440q20-150 130-150t130 150Z" fill="${li?'#E9A23B':'#E07B39'}"/><path d="M370 290q-60 20-74 150h-56q20-150 130-150Z" fill="#0002"/><path d="M370 300q-34 40-40 140h80q-6-100-40-140Z" fill="${li||'#5B3A22'}"/><path d="M250 430l-32 18M490 430l32 18" stroke="#fff" stroke-width="2.500"/>`;
+ if(cx.has(0))o+=`<path d="M530 446l52-86 52 86Z" fill="${li?'#7FC4B4':'#4FA594'}"/><path d="M582 378l-18 68h36Z" fill="${li||'#24564C'}"/>`;if(cx.has(1))o+='<g transform="translate(168 452)" fill="#8A5A34"><ellipse cx="0" cy="-20" rx="26" ry="15"/><circle cx="27" cy="-38" r="13"/><path d="M18-48l-4 16 9-5ZM34-49l6 14-10-4Z" fill="#5B3A1E"/><path d="M-20-12v16h7v-14M8-10V4h7v-16M-25-24q-14-4-13-18" stroke="#8A5A34" stroke-width="6" fill="none"/><circle cx="31" cy="-40" r="2" fill="#111"/></g>';
+ if(all)o+='<circle cx="450" cy="470" r="130" fill="url(#cfg)"/><path d="M450 412c22 22 30 34 30 50a30 30 0 0 1-60 0c0-12 6-20 12-26 4 10 8 12 10 12 6-14 0-22 8-36Z" fill="#FF8A2B"/><path d="M451 444c10 10 14 16 14 24a14 14 0 0 1-28 0c0-9 10-12 14-24Z" fill="#FFE08A"/>';o+='<path d="M418 492l64-14M418 478l64 14" stroke="#5B4129" stroke-width="10" stroke-linecap="round"/>'+[404,424,476,496].map(x=>`<ellipse cx="${x}" cy="498" rx="13" ry="8" fill="#8D8F8A"/>`).join('');$('#cs').innerHTML=o;$('#cgo').dataset.note=[0,1].map(l=>[C0[cv[0]][l],C1[s][l],...[...cx].map(i=>C2[i][l])].join(', ')).join('|')}
+hooks.push(()=>{$('#c0').innerHTML=chipset('c0',C0,cv[0]);$('#c1').innerHTML=chipset('c1',C1,cv[1]);$('#c2').innerHTML=checks(C2,cx);camp()});[0,1].forEach(i=>$('#c'+i).onchange=e=>{cv[i]=+e.target.value;camp()});$('#c2').onchange=e=>{const i=+e.target.value;e.target.checked?cx.add(i):cx.delete(i);camp()};$('#cl').onchange=e=>{const i=+e.target.value;e.target.checked?done.add(i):done.delete(i);camp()};
+let saved='el';try{saved=localStorage.getItem('lang')||'el'}catch{}
+setLang(saved==='en'?'en':'el');
+</script>
+</body>
+</html>
+
