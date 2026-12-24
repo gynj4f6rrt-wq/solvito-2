@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
-  ArrowLeft, ArrowRight, Baby, Briefcase, CalendarDays, Check, CircleCheck, Clock, ExternalLink,
-  FileText, GraduationCap, House, Info, Lock, Pencil, Phone, RotateCcw, Search, ShieldCheck,
+  Accessibility, ArrowLeft, ArrowRight, Baby, Briefcase, CalendarDays, Check, CircleCheck, Clock, Copy, ExternalLink,
+  FileText, GraduationCap, House, Info, Lock, MessageCircle, Pencil, Phone, RotateCcw, Search, ShieldCheck,
   Wallet, X, Zap,
 } from "lucide-react";
 
@@ -33,6 +33,7 @@ const QUESTIONS = [
       { id: "freelancer", label: "Ελεύθερος επαγγελματίας" },
       { id: "unemployed", label: "Άνεργος / Άνεργη" },
       { id: "pensioner", label: "Συνταξιούχος" },
+      { id: "none", label: "Δεν εργάζομαι", hint: "Για παράδειγμα οικιακά, χωρίς κάρτα ανεργίας" },
     ],
   },
   {
@@ -41,6 +42,16 @@ const QUESTIONS = [
       { id: "single", label: "Άγαμος / Άγαμη", hint: "Επίσης διαζευγμένοι ή σε χηρεία, χωρίς παιδιά" },
       { id: "married", label: "Έγγαμος / Έγγαμη", hint: "Ή με σύμφωνο συμβίωσης, χωρίς παιδιά" },
       { id: "kids", label: "Με παιδιά", hint: "Και για μονογονεϊκές οικογένειες" },
+    ],
+  },
+  {
+    id: "kids", short: "Παιδιά", title: "Πόσα παιδιά έχεις;", when: (a) => a.family === "kids",
+    help: "Μέτρα όσα είναι έως 18 χρονών, ή έως 24 αν σπουδάζουν.",
+    options: [
+      { id: 1, label: "1 παιδί" },
+      { id: 2, label: "2 παιδιά" },
+      { id: 3, label: "3 παιδιά" },
+      { id: 4, label: "4 ή περισσότερα παιδιά" },
     ],
   },
   {
@@ -62,6 +73,16 @@ const QUESTIONS = [
       { id: "guest", label: "Με φιλοξενούν", hint: "Για παράδειγμα γονείς ή συγγενείς" },
     ],
   },
+  {
+    id: "extra", short: "Άλλα", title: "Ισχύει κάτι από αυτά;", multi: true,
+    help: "Διάλεξε όσα ταιριάζουν. Η απάντηση μένει μόνο στη συσκευή σου.",
+    options: [
+      { id: "baby", label: "Περιμένουμε μωρό ή έχουμε νεογέννητο" },
+      { id: "toddler", label: "Έχω παιδί έως 4 χρονών", when: (a) => a.family === "kids" },
+      { id: "disability", label: "Υπάρχει αναπηρία στην οικογένεια" },
+      { id: "nothing", label: "Τίποτα από αυτά" },
+    ],
+  },
 ];
 
 const CATEGORIES = [
@@ -71,6 +92,7 @@ const CATEGORIES = [
   { id: "work", label: "Εργασία", icon: Briefcase },
   { id: "energy", label: "Ενέργεια", icon: Zap },
   { id: "income", label: "Εισόδημα", icon: Wallet },
+  { id: "disability", label: "Αναπηρία", icon: Accessibility },
   { id: "paperwork", label: "Διευκολύνσεις", icon: FileText },
 ];
 
@@ -88,8 +110,11 @@ const STATUS = {
  * src: πού ελέγχθηκαν τα στοιχεία.
  * rules: ποιες απαντήσεις ταιριάζουν. Ό,τι λείπει, δεν ελέγχεται.
  * rules.cap: όριο εισοδήματος ανά οικογενειακή κατάσταση, ως [σίγουρα έως, ίσως έως].
- *   Το «ίσως» υπάρχει επειδή δεν ρωτάμε πόσα παιδιά έχει κάποιος.
+ *   Με παιδιά, το όριο υπολογίζεται από τον αριθμό τους. Το «ίσως» υπάρχει γιατί δεν ρωτάμε
+ *   αν η οικογένεια είναι μονογονεϊκή. Το 4 σημαίνει «4 ή περισσότερα».
  */
+const byKids = (lone, couple = lone) => (n) => [lone(n), couple(n === 4 ? 7 : n)];
+
 const BENEFIT_DATA = [
   {
     id: "stegasi", cat: "housing", title: "Επίδομα Ενοικίου", amount: "70–210 € τον μήνα",
@@ -101,7 +126,7 @@ const BENEFIT_DATA = [
     tip: "Αν δυσκολεύεσαι με τον υπολογιστή, κάνουν την αίτηση μαζί σου στο Κέντρο Κοινότητας του δήμου σου.",
     url: "https://www.gov.gr/el/services/1002207/epidoma-stegases",
     src: ["Μίτος, Εθνικό Μητρώο Διαδικασιών", "https://mitos.gov.gr/index.php/ΔΔ:Επίδομα_Στέγασης"],
-    rules: { home: ["rent"], cap: { single: [7000, 7000], married: [10500, 10500], kids: [10500, 21000] } },
+    rules: { home: ["rent"], cap: { single: [7000, 7000], married: [10500, 10500], kids: byKids((n) => Math.min(21000, 10500 + 3500 * n)) } },
   },
   {
     id: "epistrofi", cat: "housing", title: "Επιστροφή Ενοικίου", amount: "Έως 800 €",
@@ -113,7 +138,7 @@ const BENEFIT_DATA = [
     tip: "Αν ξέχασες να δηλώσεις το ενοίκιο, μπορείς να διορθώσεις τη δήλωση. Ρώτα τον λογιστή σου ή την εφορία.",
     url: "https://myaade.gov.gr",
     src: ["Οδηγός του Πολίτη", "https://www.odigostoupoliti.eu/epistrofi-enoikiou-2026-choris-aitisi-poia-einai-ta-posa-oi-neoi-dikaiouchoi-kai-pote-plironetai/"],
-    rules: { home: ["rent"], cap: { single: [25000, 25000], married: [35000, 35000], kids: [39000, 60000] } },
+    rules: { home: ["rent"], cap: { single: [25000, 25000], married: [35000, 35000], kids: byKids((n) => 34000 + 5000 * n, (n) => 35000 + 5000 * n) } },
   },
   {
     id: "foititiko", cat: "youth", title: "Φοιτητικό Στεγαστικό Επίδομα", amount: "1.500–2.500 €",
@@ -127,7 +152,7 @@ const BENEFIT_DATA = [
     url: "https://stegastiko.minedu.gov.gr",
     phases: [["2027-05-31", "soon"]],
     src: ["Μίτος, Εθνικό Μητρώο Διαδικασιών", "https://mitos.gov.gr/index.php/ΔΔ:Στεγαστικό_επίδομα_σε_φοιτητές"],
-    rules: { work: ["student"], home: ["rent"], cap: { single: [30000, 36000], married: [30000, 36000], kids: [30000, 40000] } },
+    rules: { work: ["student"], home: ["rent"], cap: { single: [30000, 36000], married: [30000, 36000], kids: () => [30000, 40000] } },
   },
   {
     id: "youthpass", cat: "youth", title: "Youth Pass", amount: "150 € τον χρόνο",
@@ -154,19 +179,19 @@ const BENEFIT_DATA = [
     url: "https://www.gov.gr/el/services/1002214/epidoma-paidiou",
     phases: [["2027-01-15", "open"], ["2027-02-25", "soon", "Νέες αιτήσεις από τέλη Φεβρουαρίου"], ["9999-12-31", "check", "Νέα αίτηση κάθε χρόνο"]],
     src: ["Μίτος, Εθνικό Μητρώο Διαδικασιών", "https://mitos.gov.gr/index.php/ΔΔ:Επίδομα_παιδιού"],
-    rules: { family: ["kids"], cap: { kids: [22500, 60000] } },
+    rules: { family: ["kids"], cap: { kids: byKids((n) => 15000 * (1.25 + 0.25 * n), (n) => 15000 * (1.5 + 0.25 * n)) } },
   },
   {
-    id: "gennisi", cat: "family", title: "Επίδομα Γέννησης", amount: "2.400–3.500 €",
-    amountNote: "για κάθε νέο μωρό", status: "open", deadline: "Έως 3 μήνες μετά τη γέννα",
-    what: "Χρήματα που δίνονται για κάθε παιδί που γεννιέται, σε δύο δόσεις: 2.400 € για το πρώτο, 2.700 € για το δεύτερο, 3.000 € για το τρίτο και 3.500 € από το τέταρτο και μετά. Τα παίρνει η μητέρα.",
+    id: "gennisi", cat: "family", title: "Επίδομα Γέννησης", amount: "2.400 € και πάνω",
+    amountNote: "ανάλογα με το πόσα παιδιά έχεις", status: "open", deadline: "Έως 3 μήνες μετά τη γέννα",
+    what: "Χρήματα που παίρνει η μητέρα για κάθε παιδί που γεννιέται, σε δύο δόσεις. Είναι 2.400 € για το πρώτο, 2.700 € για το δεύτερο, 3.000 € για το τρίτο, 4.500 € για το τέταρτο και 1.000 € παραπάνω για κάθε επόμενο.",
     who: "Για σχεδόν όλες τις οικογένειες, γιατί το όριο εισοδήματος είναι ψηλό.",
-    note: "Μόνο αν περιμένεις ή μόλις απέκτησες μωρό",
     docs: ["Κωδικοί Taxisnet της μητέρας", "ΑΜΚΑ του μωρού", "IBAN στο όνομα της μητέρας", "Τελευταία φορολογική δήλωση"],
     steps: ["Δήλωσε τη γέννηση στο ληξιαρχείο. Γίνεται και από το μαιευτήριο.", "Πες ότι θέλεις και το επίδομα την ώρα που κάνεις τη δήλωση.", "Αν δεν το ζήτησες τότε, κάνε την αίτηση από το gov.gr μέσα σε τρεις μήνες.", "Έλεγξε ότι το IBAN είναι σωστό."],
     url: "https://www.gov.gr/el/services/1001453/epidoma-genneses",
-    src: ["Μίτος, Εθνικό Μητρώο Διαδικασιών", "https://mitos.gov.gr/index.php/ΔΔ:Επίδομα_Γέννησης"],
-    rules: { age: ["18-29", "30-64"], family: ["kids"], cap: { kids: [60000, 200000] } },
+    tip: "Αν απέκτησες τέταρτο ή επόμενο παιδί μέσα στο 2026 με το παλιό ποσό, η διαφορά πληρώνεται χωρίς νέα αίτηση.",
+    src: ["Workenter, νόμος 5355/2026", "https://workenter.gr/epidoma-gennisis-2026-pote-plironontai-ta-anadromika-tou-opeka-1015629"],
+    rules: { extra: ["baby"], cap: { single: [60000, 60000], married: [70000, 70000], kids: byKids((n) => 40000 * (1.25 + 0.25 * n), (n) => 40000 * (1.5 + 0.25 * n)) } },
   },
   {
     id: "voucher", cat: "work", title: "Voucher Κατάρτισης ΔΥΠΑ", amount: "5 € για κάθε ώρα μαθήματος",
@@ -218,7 +243,7 @@ const BENEFIT_DATA = [
     url: "https://myaade.gov.gr",
     phases: [["2027-10-31", "closed"]],
     src: ["TaxRevenue, με βάση την απόφαση Α.1230/2026", "https://taxrevenue.gr/epidoma-thermansis-2026-2027-dikaiouxoi-kritiria/"],
-    rules: { home: ["rent", "own"], cap: { single: [16000, 16000], married: [24000, 24000], kids: [29000, 49000] } },
+    rules: { home: ["rent", "own"], cap: { single: [16000, 16000], married: [24000, 24000], kids: byKids((n) => 24000 + 5000 * n) } },
   },
   {
     id: "kot", cat: "energy", title: "Φθηνότερο Ρεύμα (Κοινωνικό Τιμολόγιο)", amount: "Έκπτωση σε κάθε λογαριασμό",
@@ -229,7 +254,7 @@ const BENEFIT_DATA = [
     steps: ["Πάρε έναν πρόσφατο λογαριασμό ρεύματος και βρες τον αριθμό παροχής.", "Μπες στη σελίδα της ΗΔΙΚΑ με κωδικούς Taxisnet.", "Δώσε την άδεια να ελεγχθούν τα στοιχεία σου.", "Γράψε τον αριθμό παροχής και υπόβαλε την αίτηση."],
     url: "https://www.idika.gr/kot",
     src: ["Selectra, κριτήρια 2026", "https://selectra.gr/energeia/energeia-epidomata/kot"],
-    rules: { home: ["rent", "own"], cap: { single: [9000, 9000], married: [13500, 13500], kids: [13500, 31500] } },
+    rules: { home: ["rent", "own"], cap: { single: [9000, 9000], married: [13500, 13500], kids: byKids((n) => [13500, 15750, 18000, 24750][n - 1], (n) => [15750, 18000, 24750, 27000][n - 1] || 31500) } },
   },
   {
     id: "eee", cat: "income", title: "Ελάχιστο Εγγυημένο Εισόδημα", amount: "Έως 216 € τον μήνα",
@@ -241,7 +266,7 @@ const BENEFIT_DATA = [
     tip: "Στο Κέντρο Κοινότητας του δήμου σου συμπληρώνουν την αίτηση μαζί σου, δωρεάν.",
     url: "https://www.gov.gr/org/opeka/epidomata/elakhisto-egguemeno-eisodema",
     src: ["TaxRevenue, ποσά Δεκεμβρίου 2026", "https://taxrevenue.gr/elaxisto-engyimeno-eisodima-dekemvrios-2026/"],
-    rules: { cap: { single: [0, 3000], married: [0, 5000], kids: [0, 9000] } },
+    rules: { cap: { single: [0, 2600], married: [0, 3900], kids: byKids(() => 0, (n) => 12 * (324 + 54 * n)) } },
   },
   {
     id: "syntaxi400", cat: "income", title: "Ετήσια Ενίσχυση Συνταξιούχων", amount: "400 €",
@@ -254,6 +279,80 @@ const BENEFIT_DATA = [
     url: "https://www.efka.gov.gr",
     src: ["Οδηγός του Πολίτη", "https://www.odigostoupoliti.eu/pote-plironetai-epidoma-400-evro-se-syntaksiouchous-amea-anasfalistous-yperilikes-kai-poioi-eksairountai/amp/"],
     rules: { age: ["65+"], work: ["pensioner"] },
+  },
+  {
+    id: "mitrotita", cat: "family", title: "Επίδομα Μητρότητας για Εργαζόμενες", amount: "920 € τον μήνα",
+    amountNote: "για έως 9 μήνες", status: "open", deadline: "Έως 60 ημέρες μετά τη λήξη της άδειας λοχείας",
+    what: "Όταν τελειώσει η άδεια της γέννας, μπορείς να μείνεις με το μωρό έως 9 μήνες ακόμη και να πληρώνεσαι από τη ΔΥΠΑ. Το ποσό είναι ίσο με τον κατώτατο μισθό.",
+    who: "Για μητέρες που δουλεύουν ως μισθωτές στον ιδιωτικό τομέα και είναι ασφαλισμένες στον ΕΦΚΑ.",
+    docs: ["Κωδικοί Taxisnet", "Απόφαση του ΕΦΚΑ για το επίδομα κυοφορίας και λοχείας", "Στοιχεία του εργοδότη σου", "IBAN στο όνομά σου"],
+    steps: ["Πάρε πρώτα το επίδομα κυοφορίας και λοχείας από τον ΕΦΚΑ.", "Πες στον εργοδότη σου ότι θα πάρεις την ειδική άδεια μητρότητας.", "Πάτησε το κουμπί στο τέλος και κάνε την αίτηση στο gov.gr.", "Κάν' το μέσα στην προθεσμία, γιατί μετά χάνεις το δικαίωμα."],
+    tip: "Μπορείς να δώσεις έως 7 από τους μήνες στον πατέρα, αν δουλεύει κι εκείνος ως μισθωτός.",
+    url: "https://www.gov.gr/org/dypa/apozemioseis-kai-parokhes/eidike-adeia-prostasias-metrotetas",
+    src: ["Μίτος, Εθνικό Μητρώο Διαδικασιών", "https://mitos.gov.gr/index.php/ΔΔ:Ειδική_Παροχή_Προστασίας_Μητρότητας"],
+    rules: { extra: ["baby"], work: ["employee"] },
+  },
+  {
+    id: "mitrotita-e", cat: "family", title: "Επίδομα Μητρότητας για Ελεύθερες Επαγγελματίες", amount: "920 € τον μήνα",
+    amountNote: "για 9 μήνες", status: "open", deadline: "Έως 2 μήνες αφού πληρωθείς το επίδομα λοχείας",
+    what: "Χρήματα κάθε μήνα μετά τη γέννα, ακόμη κι αν έχεις δική σου δουλειά. Το ποσό είναι ίσο με τον κατώτατο μισθό και το πληρώνει η ΔΥΠΑ.",
+    who: "Για ελεύθερες επαγγελματίες, αυτοαπασχολούμενες και αγρότισσες που δεν χρωστούν εισφορές στον ΕΦΚΑ, ή τις έχουν ρυθμίσει.",
+    docs: ["Κωδικοί Taxisnet", "Ασφαλιστική ενημερότητα από τον ΕΦΚΑ", "Απόφαση του ΕΦΚΑ για το επίδομα κυοφορίας και λοχείας", "IBAN στο όνομά σου"],
+    steps: ["Πάρε πρώτα το επίδομα κυοφορίας και λοχείας από τον ΕΦΚΑ.", "Έλεγξε ότι δεν έχεις απλήρωτες εισφορές.", "Πάτησε το κουμπί στο τέλος και κάνε την αίτηση στο gov.gr.", "Μείνε ασφαλιστικά ενήμερη και τους 9 μήνες."],
+    url: "https://www.gov.gr/org/dypa/apozemioseis-kai-parokhes/eidike-parokhe-prostasias-tes-metrotetas-gia-eleutheres-epaggelmaties-autoapaskholoumenes-kai-agrotisses",
+    src: ["CNN Greece, ανακοίνωση ΔΥΠΑ", "https://www.cnn.gr/oikonomia/chrima/story/415399/epidoma-mitrotitas-anoikse-i-platforma-poies-miteres-dikaioyntai-anadromika"],
+    rules: { extra: ["baby"], work: ["freelancer"] },
+  },
+  {
+    id: "paidikoi", cat: "family", title: "Voucher Παιδικού Σταθμού", amount: "2.396–3.563 € τον χρόνο",
+    amountNote: "πληρώνονται στον σταθμό", status: "closed", deadline: "Νέες αιτήσεις συνήθως τον Ιούλιο",
+    what: "Το κράτος πληρώνει τον παιδικό σταθμό για το μωρό ή το νήπιό σου. Εσύ διαλέγεις σταθμό από τη λίστα του προγράμματος.",
+    who: "Για παιδιά από 2 μηνών έως 4 ετών. Με έως δύο παιδιά, το εισόδημα πρέπει να είναι έως 37.000 €. Με τρία ή περισσότερα δεν υπάρχει όριο για το μειωμένο ποσό.",
+    docs: ["Κωδικοί Taxisnet", "Φορολογική δήλωση και των δύο γονέων", "ΑΜΚΑ του παιδιού", "Βεβαίωση αναπηρίας, αν υπάρχει"],
+    steps: ["Από τον Ιούνιο, βλέπε στο eetaa.gr αν άνοιξαν οι αιτήσεις.", "Κάνε την αίτηση στις ημέρες που αντιστοιχούν στο ΑΦΜ σου.", "Περίμενε τα αποτελέσματα και κράτα τον κωδικό σου.", "Κάνε εγγραφή σε σταθμό που συμμετέχει."],
+    tip: "Για μεγαλύτερα παιδιά υπάρχει παρόμοιο voucher για κέντρα δημιουργικής απασχόλησης (ΚΔΑΠ).",
+    url: "https://www.eetaa.gr",
+    phases: [["2027-06-30", "closed"]],
+    src: ["ESPA Epidotoumena, Β΄ πρόσκληση 2026-2027", "https://espa-epidotoumena.gr/paidikoi-stathmoi-vouchers-2026-2027-nea-eisodimatika-oria/"],
+    rules: { extra: ["toddler"], cap: { kids: (n) => (n <= 2 ? [37000, 37000] : [Infinity, Infinity]) } },
+  },
+  {
+    id: "makroxronia", cat: "work", title: "Επίδομα Μακροχρόνια Ανέργων", amount: "200 € τον μήνα",
+    amountNote: "για έως 12 μήνες", status: "open", deadline: "Έως 2 μήνες αφού τελειώσει το επίδομα ανεργίας",
+    what: "Συνέχεια της βοήθειας για όσους πήραν επίδομα ανεργίας 12 μήνες και δεν βρήκαν ακόμη δουλειά. Σταματά αν πιάσεις δουλειά.",
+    who: "Για ανέργους από 20 έως 66 ετών με οικογενειακό εισόδημα έως 10.000 €, και 586 € παραπάνω για κάθε ανήλικο παιδί.",
+    note: "Μόνο αν πήρες ήδη 12 μήνες επίδομα ανεργίας",
+    docs: ["Κωδικοί Taxisnet", "Κάρτα ανεργίας σε ισχύ", "Τελευταίο εκκαθαριστικό της εφορίας", "Πιστοποιητικό οικογενειακής κατάστασης, αν έχεις παιδιά", "IBAN"],
+    steps: ["Κράτα την κάρτα ανεργίας ενεργή χωρίς διακοπή.", "Μόλις τελειώσουν οι 12 μήνες, πάτησε το κουμπί στο τέλος.", "Συνδέσου με Taxisnet και υπόβαλε την αίτηση.", "Μην αργήσεις, γιατί μετά τους 2 μήνες χάνεται το δικαίωμα."],
+    url: "https://www.gov.gr/el/services/1001273/epidoma-makrokhronion-anergon",
+    src: ["gov.gr και ΚΕΠΕΑ/ΓΣΕΕ", "https://www.kepea.gr/article.php?id=2244"],
+    rules: { work: ["unemployed"], cap: { single: [10000, 10000], married: [10000, 10000], kids: byKids((n) => 10000 + 586 * n) } },
+  },
+  {
+    id: "anapiria", cat: "disability", title: "Αναπηρικά Επιδόματα", amount: "Από 338 € τον μήνα",
+    amountNote: "ανάλογα με την πάθηση", status: "open", deadline: "Όλο τον χρόνο",
+    what: "Μηνιαία βοήθεια για άτομα με σοβαρή αναπηρία, μικρά ή μεγάλα. Στις περισσότερες περιπτώσεις δεν παίζει ρόλο το εισόδημα.",
+    who: "Συνήθως για αναπηρία 67% και πάνω, ή από 50% για ορισμένες παθήσεις. Δεν δίνεται αν παίρνεις ήδη παρόμοια παροχή από τον ΕΦΚΑ.",
+    docs: ["Απόφαση ΚΕΠΑ για το ποσοστό αναπηρίας", "Ταυτότητα ή διαβατήριο", "ΑΜΚΑ και ΑΦΜ", "IBAN"],
+    steps: ["Αν δεν έχεις ποσοστό αναπηρίας, κάνε πρώτα αίτηση στο ΚΕΠΑ, από το epan.gov.gr ή στο ΚΕΠ.", "Κλείσε ραντεβού στο Κέντρο Κοινότητας του δήμου σου.", "Πήγαινε με την απόφαση του ΚΕΠΑ. Η αίτηση γίνεται εκεί μαζί με τον υπάλληλο.", "Κράτα τον αριθμό της αίτησης. Η απάντηση μπορεί να πάρει μήνες."],
+    tip: "Ζήτησε από το Κέντρο Κοινότητας να σου πει και ποιες άλλες διευκολύνσεις έχεις. Όσοι παίρνουν αναπηρικό επίδομα, παίρνουν και 400 € κάθε Νοέμβριο χωρίς αίτηση.",
+    infoOnly: true,
+    url: "https://mitos.gov.gr/index.php/ΔΔ:Χορήγηση_οικονομικής_ενίσχυσης_ατόμων_με_βαριά_αναπηρία",
+    src: ["Εργασιόδρομιο, οδηγός ΟΠΕΚΑ", "https://ergasiodromio.gr/opeka-oles-oi-proypotheseis-ta-eisodimatika-kritiria-kai-ta-dikaiologitika-gia-ta-epidomata-stegasis-gennisis-kai-anapirias/"],
+    rules: { extra: ["disability"] },
+  },
+  {
+    id: "anasfalistoi", cat: "income", title: "Σύνταξη Ανασφάλιστων Υπερηλίκων", amount: "Έως 418,95 € τον μήνα",
+    status: "open", deadline: "Όλο τον χρόνο",
+    what: "Μηνιαία βοήθεια για ηλικιωμένους που δεν έχουν ένσημα για σύνταξη. Όποιος παίρνει πολύ μικρή σύνταξη μπορεί να πάρει τη διαφορά.",
+    who: "Από 67 ετών, με εισόδημα έως 4.320 € τον χρόνο (ένα άτομο) ή 8.640 € (ζευγάρι) και ακίνητα έως 90.000 €. Πρέπει να ζεις μόνιμα στην Ελλάδα τουλάχιστον 15 χρόνια.",
+    note: "Μόνο αν είσαι 67 και πάνω",
+    docs: ["Ταυτότητα ή διαβατήριο", "ΑΜΚΑ και ΑΦΜ", "Πιστοποιητικό οικογενειακής κατάστασης", "Στοιχεία εισοδήματος και ακινήτων", "IBAN στο όνομά σου"],
+    steps: ["Τηλεφώνησε στον δήμο σου και ζήτησε το Κέντρο Κοινότητας.", "Ρώτα ποια χαρτιά χρειάζονται για τη δική σου περίπτωση.", "Πήγαινε στο ραντεβού. Η αίτηση γίνεται εκεί.", "Κράτα αντίγραφο και τον αριθμό της αίτησης."],
+    tip: "Η αίτηση δεν γίνεται από το σπίτι. Αν δεν μπορείς να μετακινηθείς, ρώτα αν μπορεί να πάει κάποιος με εξουσιοδότηση.",
+    infoOnly: true, url: "https://opeka.gr",
+    src: ["Business Voice, προϋποθέσεις ΟΠΕΚΑ", "https://businessvoice.gr/slider-posts/990476/pos-tha-vgalete-syntaxi-choris-ensima-kai-i-pagida-tis-akinitis-periousias/"],
+    rules: { age: ["65+"], work: ["none", "unemployed", "freelancer"], cap: { single: [4320, 4320], married: [8640, 8640], kids: [4320, 8640] } },
   },
   {
     id: "karta", cat: "paperwork", title: "Ψηφιακή Κάρτα Ανεργίας", amount: "Δωρεάν λεωφορεία και εκπτώσεις",
@@ -308,24 +407,34 @@ const BENEFITS = BENEFIT_DATA.map((b) => {
 // Επιστρέφει false (δεν ταιριάζει), "yes" ή "near" (κοντά στο όριο εισοδήματος).
 function matchBenefit(benefit, answers) {
   const { cap, ...lists } = benefit.rules;
-  for (const key in lists) if (!lists[key].includes(answers[key])) return false;
+  for (const key in lists) if (![].concat(answers[key]).some((v) => lists[key].includes(v))) return false;
   if (!cap) return "yes";
-  const limit = cap[answers.family];
-  if (!limit) return false;
-  const band = QUESTIONS[3].options.find((o) => o.id === answers.income);
+  const raw = cap[answers.family];
+  if (!raw) return false;
+  const limit = typeof raw === "function" ? raw(answers.kids) : raw;
+  const band = QUESTIONS.find((q) => q.id === "income").options.find((o) => o.id === answers.income);
   if (band.lo >= limit[1]) return false;
   return band.hi <= limit[0] ? "yes" : "near";
 }
 
 const byStatus = (a, b) => STATUS[a.status].order - STATUS[b.status].order;
-const isComplete = (answers) => QUESTIONS.every((q) => answers[q.id]);
+
+// Κάποιες ερωτήσεις και επιλογές εμφανίζονται μόνο όταν έχουν νόημα (π.χ. «Πόσα παιδιά έχεις;»).
+const visible = (list, answers) => list.filter((x) => !x.when || x.when(answers));
+const questionsFor = (answers) => visible(QUESTIONS, answers);
+const answered = (q, answers) => (q.multi ? (answers[q.id] || []).length > 0 : Boolean(answers[q.id]));
+const isComplete = (answers) => questionsFor(answers).every((q) => answered(q, answers));
+const answerLabel = (q, answers) => {
+  const picked = [].concat(answers[q.id]);
+  return q.options.filter((o) => picked.includes(o.id)).map((o) => o.label).join(", ");
+};
 
 // Αναζήτηση χωρίς τόνους και κεφαλαία: «επιδομα» βρίσκει «Επίδομα».
 const plain = (text) =>
   text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/ς/g, "σ");
 
 // Οι απαντήσεις μένουν μόνο σε αυτή την καρτέλα και σβήνουν όταν κλείσει.
-const STORE = "ti-dikaioumai";
+const STORE = "ti-dikaioumai-2";
 function loadSaved() {
   try { return JSON.parse(sessionStorage.getItem(STORE)) || {}; } catch { return {}; }
 }
@@ -376,8 +485,10 @@ function Header({ size, setSize, goHome }) {
   );
 }
 
-function Quiz({ answers, step, setStep, onAnswer, editing }) {
-  const q = QUESTIONS[step];
+function Quiz({ answers, step, setStep, onAnswer, onToggle, onDone, editing }) {
+  const questions = questionsFor(answers);
+  const q = questions[step];
+  const total = questions.length;
   const heading = useRef(null);
   const first = useRef(true);
   useEffect(() => {
@@ -396,7 +507,7 @@ function Quiz({ answers, step, setStep, onAnswer, editing }) {
       <section aria-labelledby="question" className="relative mx-5 -mt-6 bg-white pb-6 shadow-xl sm:mx-8">
         <div className="flex items-end justify-between px-5 pb-3 pt-6 sm:px-7">
           <p className="text-lg font-semibold text-stone-700">
-            Βήμα <span className="mx-1 text-5xl font-extrabold leading-none text-stone-950">{step + 1}</span> από {QUESTIONS.length}
+            Βήμα <span className="mx-1 text-5xl font-extrabold leading-none text-stone-950">{step + 1}</span> από {total}
           </p>
           {step > 0 && (
             <button type="button" onClick={() => setStep(step - 1)} className={`-mr-2 inline-flex min-h-11 items-center gap-2 rounded-lg px-2 text-lg font-bold text-blue-800 hover:underline ${FOCUS}`}>
@@ -406,10 +517,10 @@ function Quiz({ answers, step, setStep, onAnswer, editing }) {
         </div>
         <div className="px-5 sm:px-7">
           <div
-            role="progressbar" aria-label="Πρόοδος ερωτηματολογίου" aria-valuemin={1} aria-valuemax={QUESTIONS.length} aria-valuenow={step + 1}
+            role="progressbar" aria-label="Πρόοδος ερωτηματολογίου" aria-valuemin={1} aria-valuemax={total} aria-valuenow={step + 1}
             className="h-3 overflow-hidden rounded-full bg-stone-200"
           >
-            <div className="h-full rounded-full bg-blue-700 transition-all duration-300" style={{ width: `${((step + 1) / QUESTIONS.length) * 100}%` }} />
+            <div className="h-full rounded-full bg-blue-700 transition-all duration-300" style={{ width: `${((step + 1) / total) * 100}%` }} />
           </div>
         </div>
 
@@ -426,23 +537,30 @@ function Quiz({ answers, step, setStep, onAnswer, editing }) {
           </h2>
           {q.help && <p className="mt-2 text-lg text-stone-700">{q.help}</p>}
           <div className="mt-4 grid gap-3">
-            {q.options.map((o) => {
-              const selected = answers[q.id] === o.id;
+            {visible(q.options, answers).map((o) => {
+              const selected = [].concat(answers[q.id]).includes(o.id);
               return (
                 <button
-                  key={o.id} type="button" aria-pressed={selected} onClick={() => onAnswer(q.id, o.id)}
+                  key={o.id} type="button" aria-pressed={selected} onClick={() => (q.multi ? onToggle(q.id, o.id) : onAnswer(q.id, o.id))}
                   className={`flex min-h-14 items-center justify-between gap-3 rounded-xl border-2 px-4 py-3 text-left transition-colors ${FOCUS} ${selected ? "border-blue-700 bg-blue-700 text-white" : "border-stone-400 bg-white text-stone-950 hover:border-blue-700 hover:bg-blue-50"}`}
                 >
                   <span className="min-w-0">
                     <span className="block text-lg font-bold">{o.label}</span>
                     {o.hint && <span className={`block text-base ${selected ? "text-white" : "text-stone-700"}`}>{o.hint}</span>}
                   </span>
-                  {selected ? <Check className="h-6 w-6 shrink-0" aria-hidden="true" /> : <ArrowRight className="h-5 w-5 shrink-0 text-stone-500" aria-hidden="true" />}
+                  {selected ? <Check className="h-6 w-6 shrink-0" aria-hidden="true" /> : q.multi
+                    ? <span className="h-6 w-6 shrink-0 rounded-md border-2 border-stone-500" aria-hidden="true" />
+                    : <ArrowRight className="h-5 w-5 shrink-0 text-stone-500" aria-hidden="true" />}
                 </button>
               );
             })}
           </div>
-          {answers[q.id] && !editing && step < QUESTIONS.length - 1 && (
+          {q.multi && (
+            <button type="button" disabled={!answered(q, answers)} onClick={onDone} className={`${PRIMARY} mt-4 w-full disabled:cursor-not-allowed disabled:bg-stone-300 disabled:text-stone-700`}>
+              Δες τι δικαιούσαι <ArrowRight className="h-5 w-5" aria-hidden="true" />
+            </button>
+          )}
+          {!q.multi && answers[q.id] && !editing && step < total - 1 && (
             <button type="button" onClick={() => setStep(step + 1)} className={`${PRIMARY} mt-4 w-full`}>
               Επόμενο <ArrowRight className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -509,13 +627,13 @@ function Results({ answers, onOpen, onEdit, onReset, onBrowse }) {
           </p>
           <h2 className="mt-6 text-lg font-bold text-stone-950">Οι απαντήσεις σου. Πάτησε για αλλαγή:</h2>
           <div className="mt-2 flex flex-wrap gap-2">
-            {QUESTIONS.map((q, i) => (
+            {questionsFor(answers).map((q, i) => (
               <button
                 key={q.id} type="button" onClick={() => onEdit(i)}
-                aria-label={`Αλλαγή: ${q.short}, ${q.options.find((o) => o.id === answers[q.id]).label}`}
+                aria-label={`Αλλαγή: ${q.short}, ${answerLabel(q, answers)}`}
                 className={`inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-4 py-2 text-left text-base font-semibold text-stone-950 hover:bg-stone-100 ${FOCUS}`}
               >
-                {q.options.find((o) => o.id === answers[q.id]).label}
+                {answerLabel(q, answers)}
                 <Pencil className="h-4 w-4 shrink-0 text-blue-800" aria-hidden="true" />
               </button>
             ))}
@@ -710,6 +828,42 @@ function Guide({ benefit, checked, toggle, onClose }) {
   );
 }
 
+function Share() {
+  const [msg, setMsg] = useState("");
+  const url = window.location.origin + window.location.pathname;
+  const text = encodeURIComponent(`Δες ποια επιδόματα μπορεί να δικαιούσαι, με λίγες απλές ερωτήσεις: ${url}`);
+  // Μέσα σε προεπισκόπηση η διεύθυνση δεν είναι η πραγματική, οπότε δεν τη μοιράζουμε.
+  const preview = window.self !== window.top;
+  const guard = (e) => {
+    if (!preview) return;
+    e.preventDefault();
+    setMsg("Η κοινοποίηση θα δουλέψει μόλις η σελίδα ανέβει στη δική της διεύθυνση.");
+  };
+  const copy = async (e) => {
+    if (preview) return guard(e);
+    try { await navigator.clipboard.writeText(url); setMsg("Αντιγράφηκε. Κάνε επικόλληση όπου θέλεις."); }
+    catch { setMsg(`Αντέγραψε τη διεύθυνση: ${url}`); }
+  };
+  return (
+    <section aria-labelledby="share-title" className="bg-yellow-300">
+      <div className={`${WRAP} grid items-center gap-6 py-10 lg:grid-cols-2`}>
+        <div>
+          <h2 id="share-title" className="text-3xl font-extrabold leading-tight">Ξέρεις κάποιον που του χρειάζεται;</h2>
+          <p className="mt-2 text-lg">Στείλε του τη σελίδα. Οι δικές σου απαντήσεις δεν στέλνονται.</p>
+        </div>
+        <div>
+          <div className="flex flex-wrap gap-3">
+            <a href={`viber://forward?text=${text}`} onClick={guard} className={SECONDARY}><MessageCircle className="h-5 w-5" aria-hidden="true" /> Viber</a>
+            <a href={`https://wa.me/?text=${text}`} target="_blank" rel="noopener noreferrer" onClick={guard} className={SECONDARY}><MessageCircle className="h-5 w-5" aria-hidden="true" /> WhatsApp</a>
+            <button type="button" onClick={copy} className={SECONDARY}><Copy className="h-5 w-5" aria-hidden="true" /> Αντιγραφή</button>
+          </div>
+          <p role="status" className="mt-3 min-h-7 text-lg font-semibold" style={{ overflowWrap: "anywhere" }}>{msg}</p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Help() {
   return (
     <section aria-labelledby="help-title" className="bg-blue-700 text-white">
@@ -752,7 +906,7 @@ function Legal({ onBack }) {
 
         <h2 className={H}>Ποια στοιχεία σου κρατάμε</h2>
         <p className={P}>
-          Κανένα. Δεν ζητάμε όνομα, ΑΦΜ, ΑΜΚΑ, email ή τηλέφωνο. Οι απαντήσεις σου και όσα τσεκάρεις μένουν μόνο στη δική σου συσκευή,
+          Κανένα. Δεν ζητάμε όνομα, ΑΦΜ, ΑΜΚΑ, email ή τηλέφωνο. Οι απαντήσεις σου, μαζί με όσα λες για εγκυμοσύνη ή αναπηρία, και όσα τσεκάρεις μένουν μόνο στη δική σου συσκευή,
           για να μη χαθούν αν ανανεώσεις τη σελίδα. Σβήνουν όταν κλείσεις την καρτέλα και δεν στέλνονται σε εμάς.
         </p>
         <p className={P}>
@@ -766,7 +920,7 @@ function Legal({ onBack }) {
 
         <h2 className={H}>Τι σημαίνει το αποτέλεσμα</h2>
         <p className={P}>
-          Το αποτέλεσμα είναι μια πρώτη εκτίμηση από 5 απαντήσεις. Δεν είναι απόφαση, εγγύηση ή νομική και φορολογική συμβουλή.
+          Το αποτέλεσμα είναι μια πρώτη εκτίμηση από λίγες απαντήσεις. Δεν είναι απόφαση, εγγύηση ή νομική και φορολογική συμβουλή.
           Κάθε παροχή έχει και άλλους όρους, όπως η περιουσία ή τα χρόνια που ζεις στην Ελλάδα. Την απάντηση τη δίνει μόνο η αρμόδια υπηρεσία.
         </p>
 
@@ -795,7 +949,7 @@ function Legal({ onBack }) {
 export default function App() {
   const saved = useRef(loadSaved()).current;
   const [answers, setAnswers] = useState(saved.answers || {});
-  const [step, setStep] = useState(saved.step || 0);
+  const [step, setStep] = useState(Math.min(saved.step || 0, questionsFor(saved.answers || {}).length - 1));
   const [view, setView] = useState(saved.view === "results" && isComplete(saved.answers || {}) ? "results" : "home");
   const [editing, setEditing] = useState(false);
   const [checked, setChecked] = useState(saved.checked || {});
@@ -806,14 +960,30 @@ export default function App() {
   // Όλα τα μεγέθη είναι σε rem, άρα μεγαλώνει ολόκληρη η σελίδα.
   useEffect(() => { document.documentElement.style.fontSize = ["100%", "115%", "130%"][size]; }, [size]);
 
+  // Μετά από κάθε απάντηση: πήγαινε στην επόμενη ερώτηση που λείπει, ή στα αποτελέσματα.
+  const advance = (next, last) => {
+    if (!editing && !last) return setStep(step + 1);
+    const missing = questionsFor(next).findIndex((q) => !answered(q, next));
+    if (missing >= 0) return setStep(missing);
+    setEditing(false);
+    setView("results");
+  };
   const onAnswer = (id, value) => {
     const next = { ...answers, [id]: value };
+    if (next.family !== "kids") {
+      delete next.kids;
+      if (next.extra) next.extra = next.extra.filter((x) => x !== "toddler");
+    }
     setAnswers(next);
-    if (editing || step === QUESTIONS.length - 1) {
-      const missing = QUESTIONS.findIndex((q) => !next[q.id]);
-      setEditing(false);
-      if (missing >= 0) setStep(missing); else setView("results");
-    } else setStep(step + 1);
+    advance(next, step === questionsFor(next).length - 1);
+  };
+  // Στην ερώτηση με πολλές επιλογές, το «Τίποτα από αυτά» καθαρίζει τις υπόλοιπες.
+  const onToggle = (id, value) => {
+    const now = answers[id] || [];
+    const list = value === "nothing" ? ["nothing"]
+      : now.includes(value) ? now.filter((x) => x !== value)
+      : [...now.filter((x) => x !== "nothing"), value];
+    setAnswers({ ...answers, [id]: list });
   };
   const goHome = () => { setEditing(false); setView("home"); window.scrollTo(0, 0); };
   const reset = () => { setAnswers({}); setStep(0); goHome(); };
@@ -852,7 +1022,7 @@ export default function App() {
                   Βρες ποια επιδόματα δικαιούσαι
                 </h1>
                 <p className="mt-3 max-w-lg text-xl leading-relaxed text-stone-900">
-                  Απάντησε σε 5 απλές ερωτήσεις και δες τι σου ταιριάζει και πώς να το ζητήσεις.
+                  Απάντησε σε λίγες απλές ερωτήσεις και δες τι σου ταιριάζει και πώς να το ζητήσεις.
                 </p>
                 <p className="mt-4 flex max-w-lg gap-3 text-lg font-semibold text-stone-950">
                   <ShieldCheck className="mt-0.5 h-6 w-6 shrink-0" aria-hidden="true" />
@@ -864,13 +1034,14 @@ export default function App() {
                   </button>
                 </div>
               </div>
-              <Quiz answers={answers} step={step} setStep={setStep} onAnswer={onAnswer} editing={editing} />
+              <Quiz answers={answers} step={step} setStep={setStep} onAnswer={onAnswer} onToggle={onToggle} onDone={() => advance(answers, true)} editing={editing} />
             </div>
           </div>
           <Catalogue onOpen={setOpenId} />
         </main>
       )}
 
+      {view !== "legal" && <Share />}
       <Help />
 
       <footer className="bg-stone-950 text-white">
