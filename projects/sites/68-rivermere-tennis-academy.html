@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rivermere Tennis Academy</title>
+<meta name="description" content="Ανεβάστετο παιχνίδι σας. Μαθήματα τένις για κάθε ηλικία και επίπεδο.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,500;1,8..60,500&amp;family=Source+Sans+3:wght@400;600&amp;display=swap">
+<style>
+:root{--bg:#15241F;--fg:#FFFFFF;--mut:#FFFFFF;--acc:#FFFFFF;--acc2:#DCEBD9;--acc-ink:#15241F;--soft:#F4F4EF;--soft-fg:#15241F;--soft-mut:#58665F;--bar:transparent;--barfg:#FFFFFF;--r:9px;--disp:"Source Serif 4",Georgia,serif;--sans:"Source Sans 3",Arial,sans-serif;--ls:22px;--logo:600 var(--ls)/1.05 var(--sans);--h1w:500;--h2w:500;--pw:88%;--pos:60% 60%;--it:italic;--tt:none;--brush:transparent;--hi:#D6F04A;}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body:has(dialog[open]){overflow:hidden}
+h1,h2,h3,p,ul,ol,dl,dd,fieldset{margin:0;padding:0;border:0}
+ul,ol{list-style:none}
+main{overflow-x:clip}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{padding:0;border:0;background:none;cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{width:min(1320px,100% - 2*clamp(20px,5vw,80px));margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:1px solid var(--acc);border-radius:var(--r);background:var(--acc);color:var(--acc-ink);font-weight:600;font-size:15px;line-height:1.2;text-align:center;transition:background-color .25s,color .25s,border-color .25s,transform .25s}
+.btn:hover{background:var(--acc2);border-color:var(--acc2)}
+.btn:active{transform:translateY(1px)}
+.btn.line{background:transparent;color:inherit;border-color:currentColor}
+.btn.line:hover{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+/* Hero */
+.hero{position:relative;background:var(--bg);display:flex;flex-direction:column;min-height:min(780px,82svh);overflow:hidden;isolation:isolate}
+.pic{position:absolute;inset:0 0 0 auto;z-index:-1;width:var(--pw,68%);background-size:cover;background-position:var(--pos,50% 50%)}
+.pic img{object-position:var(--pos,50% 50%)}
+.pic::after{content:"";position:absolute;inset:-1px;background:linear-gradient(90deg,var(--bg) 0,color-mix(in srgb,var(--bg) 70%,transparent) 14%,color-mix(in srgb,var(--bg) 18%,transparent) 36%,transparent 54%),linear-gradient(180deg,color-mix(in srgb,var(--bg) 78%,transparent),transparent 26%)}
+.top{display:flex;align-items:center;gap:clamp(14px,2.2vw,34px);padding-block:24px}
+.logo{display:block;margin-right:auto;line-height:1.05;text-align:center}
+.logo b{display:block;font:var(--logo);white-space:nowrap}
+.logo small{display:block;margin-top:5px;font-size:10.5px;letter-spacing:.2em;white-space:nowrap}
+.logo svg{display:block;margin:0 auto 3px}
+.top nav{display:flex;gap:clamp(14px,2vw,32px);font-size:15px;font-weight:500}
+.top nav a{padding:10px 0;white-space:nowrap;background:linear-gradient(currentColor,currentColor) 0 80%/0 1px no-repeat;transition:background-size .35s}
+.top nav a:hover{background-size:100% 1px}
+.lang{display:flex;font-size:13px;font-weight:600}
+.lang button{min-width:34px;height:44px;opacity:.6}
+.lang button[aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px;text-decoration-color:var(--acc)}
+.top .btn{min-height:44px;padding-inline:20px;font-size:14px;white-space:nowrap}
+.say{margin-block:auto;padding-block:26px 70px}
+.say>*{max-width:46%}
+h1{font:var(--h1w,400) clamp(42px,5.3vw,82px)/1.05 var(--disp);letter-spacing:-.022em;text-wrap:balance}
+.sub{margin:20px 0 30px;font-size:16px;color:var(--mut)}
+/* Τίτλος ενότητας με γραμμές, όπως στο σχέδιο */
+.soft{background:var(--soft);color:var(--soft-fg)}
+.sec{padding-block:clamp(40px,5vw,72px) clamp(64px,8vw,120px)}
+.rule{display:flex;align-items:center;justify-content:center;gap:24px;margin-bottom:clamp(28px,3.4vw,48px)}
+.rule::before,.rule::after{content:"";width:clamp(28px,6vw,84px);height:1px;background:var(--rule,currentColor);opacity:.6}
+h2{font:var(--h2w,400) clamp(30px,3.3vw,50px)/1.14 var(--disp);letter-spacing:-.015em;text-wrap:balance}
+.rule h2{font-size:clamp(23px,2.1vw,32px);letter-spacing:0;text-align:center}
+h3{font:var(--h2w,400) 24px/1.22 var(--disp)}
+.price{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.2vw,34px)}
+.card{display:flex;flex-direction:column}
+.ph{overflow:hidden;aspect-ratio:4/3;border-radius:var(--r);background:color-mix(in srgb,currentColor 10%,transparent)}
+.ph img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.card:hover .ph img{transform:scale(1.05)}
+.card .hd{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin:18px 0 6px}
+.card p{color:var(--soft-mut);font-size:15px;margin-bottom:18px}
+.card .btn{margin-top:auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,100px);align-items:center}
+.two .ph{aspect-ratio:5/4}
+.two p{margin-top:18px;max-width:34em}
+.info{margin-top:28px;border-top:1px solid color-mix(in srgb,currentColor 22%,transparent);font-size:15px}
+.info div{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid color-mix(in srgb,currentColor 22%,transparent)}
+.info dt{opacity:.75}
+footer{padding-block:30px;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 30px}
+footer a{text-decoration:underline;text-underline-offset:3px}
+/* Dialogs */
+dialog{width:min(560px,100vw - 28px);max-width:none;max-height:calc(100dvh - 28px);padding:0;border:0;border-radius:calc(var(--r) + 4px);background:var(--dlg,#fff);color:var(--dlg-fg,#1d1a18);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(0,0,0,.62);backdrop-filter:blur(4px)}
+dialog[open]{animation:in .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(22px)}}
+#cart{width:min(460px,100vw);height:100dvh;max-height:none;margin:0 0 0 auto;border-radius:0}
+#cart[open]{animation-name:side}
+@keyframes side{from{transform:translateX(100%)}}
+.dl{padding:28px clamp(20px,4vw,34px) 34px}
+.dl .t{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}
+.dl h2{font-size:32px}
+.x{flex:none;width:44px;height:44px;font-size:26px;line-height:1;border-radius:50%}
+.x:hover{background:color-mix(in srgb,currentColor 9%,transparent)}
+.dl label,.dl legend{display:block;margin:16px 0 6px;font-size:14px;font-weight:600}
+.dl :is(input:not([type=radio]),select,textarea){width:100%;min-height:48px;padding:10px 14px;border:1px solid color-mix(in srgb,currentColor 45%,transparent);border-radius:var(--r);background:transparent}
+.dl select option{color:#111}
+.dl [aria-invalid=true]{border-color:#b3261e;border-width:2px}
+.err{color:var(--bad,#b3261e);font-size:14px}
+.err:not(:empty){margin-top:6px}
+.dl .btn{width:100%;margin-top:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;margin:0;font-weight:500}
+.chips input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chips span{display:block;padding:10px 15px;border:1px solid color-mix(in srgb,currentColor 35%,transparent);border-radius:var(--r);transition:background-color .2s,color .2s}
+.chips input:checked+span{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.chips input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
+fieldset{margin-top:16px}
+.dl legend{margin-top:0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:40px;height:40px;border:1px solid color-mix(in srgb,currentColor 35%,transparent);border-radius:50%;font-size:19px;line-height:1}
+.qty b{min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums}
+.line-i{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:15px 0;border-bottom:1px solid color-mix(in srgb,currentColor 16%,transparent)}
+.line-i small{display:block;opacity:.78;font-size:14px}
+.sum{display:flex;justify-content:space-between;padding:18px 0 4px;font-size:19px;font-weight:600}
+.done{text-align:center;padding:26px 0 6px}
+.done p{margin:14px auto 0;max-width:30em}
+.done .code{display:inline-block;margin-top:20px;padding:10px 20px;border:1px dashed currentColor;border-radius:var(--r);font-weight:600;letter-spacing:.06em}
+.toast{position:fixed;z-index:9;left:50%;bottom:24px;width:max-content;max-width:calc(100vw - 32px);padding:14px 22px;border-radius:var(--r);background:var(--acc);color:var(--acc-ink);font-weight:600;font-size:15px;translate:-50% 0;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .3s,transform .3s,visibility 0s .3s}
+.toast.on{opacity:1;visibility:visible;transform:none;transition:opacity .3s,transform .3s}
+@media(max-width:1000px){
+  .top nav{position:absolute;inset:auto 0 0;justify-content:center;gap:24px;padding:4px 16px;overflow-x:auto;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(8px)}
+  .say{padding-bottom:84px}
+  .say>*{max-width:62%}
+}
+@media(max-width:720px){
+  .top{gap:8px;padding-block:16px}
+  .logo{min-width:0}
+  .logo b{font-size:calc(var(--ls,26px)*.76);white-space:normal;text-wrap:balance}
+  .lang button{min-width:30px}
+  .logo small{font-size:9.5px;letter-spacing:.14em}
+  .top .btn{padding-inline:14px}
+  .top nav{gap:18px;font-size:14px;justify-content:safe center}
+  .hero{min-height:86svh}
+  .pic{width:100%;inset:auto 0 0;height:66%}
+  .pic::after{background:linear-gradient(180deg,var(--bg) 0,color-mix(in srgb,var(--bg) 66%,transparent) 30%,transparent 62%)}
+  .say{margin-block:0;padding-block:22px 0}
+  .say>*{max-width:none}
+  .sub{margin:12px 0 20px}
+  .cards,.two{grid-template-columns:1fr}
+  .cards{gap:40px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Λωρίδα κάτω από το hero, όπως στο σχέδιο */
+.strip .wrap{display:grid;grid-template-columns:minmax(150px,.8fr) 3fr;align-items:center;min-height:128px}
+.strip h2{font-size:clamp(20px,1.6vw,25px);letter-spacing:0}
+.strip ul{display:grid;grid-template-columns:repeat(var(--n,3),1fr)}
+.strip li{border-left:1px solid color-mix(in srgb,currentColor 20%,transparent)}
+.strip li>a{display:flex;align-items:center;justify-content:center;gap:14px;min-height:92px;padding:12px;font-weight:600;font-size:16px;transition:color .25s,background-color .25s}
+.strip li>a:hover{background:color-mix(in srgb,currentColor 6%,transparent)}
+.strip svg{width:34px;height:34px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.strip img{width:92px;height:66px;flex:none}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 60px;margin-bottom:clamp(26px,3.4vw,50px)}
+.head p{max-width:34em;opacity:.85}
+.tool{display:grid;grid-template-columns:minmax(280px,1fr) 1.7fr;gap:clamp(28px,5vw,84px);align-items:center}
+.tool .ctl{display:grid;gap:22px}.tool legend,.tool .lb{display:flex;justify-content:space-between;width:100%;margin-bottom:9px;font-size:15px;font-weight:600}
+.tool fieldset{margin:0}.tool .chips label{font-size:15px}
+input[type=range]{display:block;width:100%;height:32px;margin:0;accent-color:var(--rng,var(--acc))}
+.big{font:var(--h2w,400) clamp(40px,4.6vw,70px)/1.05 var(--disp);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.art{display:block;width:100%;height:auto}
+@media(max-width:900px){.tool{grid-template-columns:1fr}.tool>:last-child{order:-1}}
+@media(max-width:720px){.strip .wrap{grid-template-columns:1fr;padding-block:20px 12px}.strip li>a{flex-direction:column;gap:8px;font-size:14px;text-align:center;padding:12px 4px;justify-content:flex-start}.strip li:first-child{border:0}.strip img{width:100%;height:70px}}
+
+.logo.side,.logo:has(svg+b){display:grid;grid-template-columns:auto auto;column-gap:11px;align-items:center;text-align:left}.logo:has(svg+b) svg{grid-row:1/3;margin:0}
+h1 em{font-style:italic}
+.pair{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(18px,2.4vw,36px)}
+@media(max-width:720px){.pair{grid-template-columns:1fr}.strip li>a{font-size:12.5px}}
+
+/* Μπάρα κεφαλίδας σε όλο το πλάτος */
+.top.wrap{border:0 solid;border-image:conic-gradient(var(--bar) 0 0) fill 0/0/0 100vw;color:var(--barfg)}
+.pic{top:92px}
+.cards.four{grid-template-columns:repeat(4,1fr)}
+.chips.sw span{display:flex;align-items:center;gap:9px}.chips.sw b{width:22px;height:22px;border-radius:50%;border:1px solid #0004}
+.tool input[type=text]{width:100%;min-height:48px;padding:0 14px;border:1px solid color-mix(in srgb,currentColor 50%,transparent);border-radius:var(--r);background:transparent;font:400 22px var(--disp)}
+.note{margin-top:20px;max-width:54em;font-size:14.5px;opacity:.85}
+.ph>svg{display:block;width:100%;height:100%}
+@media(max-width:1000px){.cards.four{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){.pic{top:auto}.cards.four{gap:28px 14px}.cards.four h3{font-size:19px}.cards.four .btn{padding-inline:10px;font-size:14px}}
+@media(max-width:1000px){.top nav{color:var(--fg)}}
+
+/* Υπηρεσίες: βαριά γραμματοσειρά, έμφαση με χρώμα, λίστα με τικ */
+h1{letter-spacing:-.03em;font-size:clamp(40px,4.9vw,76px)}
+h1 em,.logo em{font-style:normal;color:var(--hi,var(--acc))}
+.ticks{display:flex;flex-wrap:wrap;gap:10px 28px;margin:24px 0 32px;font-weight:600;font-size:16px}
+.ticks li{display:flex;align-items:center;gap:9px}
+.ticks svg{width:21px;height:21px;fill:none;stroke:var(--hi,var(--acc));stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.logo:has(svg+b) svg{color:var(--hi,var(--acc))}
+.btn{border-radius:var(--r)}
+.logo:has(svg+b) svg{grid-row:auto}
+.plist{border-top:1px solid color-mix(in srgb,currentColor 22%,transparent)}
+.plist li{display:grid;grid-template-columns:1.1fr 1.6fr 170px 104px;gap:8px 28px;align-items:center;padding:18px 0;border-bottom:1px solid color-mix(in srgb,currentColor 22%,transparent)}
+.plist p{color:var(--soft-mut);font-size:15.5px}
+.plist .price{font-size:19px;font-weight:700}
+.plist .btn{min-height:44px;padding-inline:20px;font-size:14.5px}
+.tool .art{border-radius:calc(var(--r) + 4px)}
+@media(max-width:720px){.plist li{grid-template-columns:1fr auto;gap:6px 16px}.plist p{grid-column:1/-1;order:3}.plist .btn{grid-column:1/-1;order:4;margin-top:6px}.ticks{gap:8px 18px;margin:14px 0 20px;font-size:15px}}
+
+/* Τουρισμός: φωτογραφία σε όλο το hero, γραμμή κάτω από τον τίτλο */
+.pic{top:0}
+h1::after{content:"";display:block;width:74px;height:2px;margin:26px 0 34px;background:var(--hi,currentColor)}
+.trioS .wrap{display:grid;grid-template-columns:3fr 1fr;align-items:stretch;min-height:140px}
+.trioS ul{align-items:center}.trioS li:first-child{border:0}
+.trioS li>a{flex-direction:column;gap:9px;font-size:15.5px;text-align:center}
+.trioS img{width:100%;height:100%;min-height:140px;max-height:150px}
+.card .btn{align-self:start}
+@media(max-width:1000px){.top nav{color:var(--barfg)}}
+@media(max-width:720px){.pic{top:auto}h1::after{margin:16px 0 20px}.trioS .wrap{grid-template-columns:1fr;padding-block:12px 0}.trioS img{height:130px;min-height:0;margin-inline:calc(-1*clamp(20px,5vw,80px));width:calc(100% + 2*clamp(20px,5vw,80px));max-width:none}}
+.logo:has(svg+b) small{grid-column:1/-1;justify-self:start}
+.logo:has(svg+b):has(small){grid-template-columns:auto 1fr;justify-items:start}
+@media(max-width:720px){.logo:has(svg+b){column-gap:8px}.logo:has(svg+b) svg{width:30px}.top .logo small{display:none}.top .logo b{font-size:calc(var(--ls,26px)*.7)}}
+
+/* Αθλητισμός: πλάγιος τίτλος, πινελιά, φύλλο που ανεβαίνει πάνω στο hero */
+h1,h2,h3,.logo b{font-style:var(--it,normal);text-transform:var(--tt,none)}
+.logo b,h3{text-transform:none}.rule h2{font-style:var(--it,normal)}
+h1::after{width:min(170px,40%);height:13px;margin:12px 0 0;background:var(--brush,transparent);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 14' preserveAspectRatio='none'%3E%3Cpath d='M1 10Q60 1 159 2 90 5 40 11 20 14 1 10Z'/%3E%3C/svg%3E") 0 0/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 14' preserveAspectRatio='none'%3E%3Cpath d='M1 10Q60 1 159 2 90 5 40 11 20 14 1 10Z'/%3E%3C/svg%3E") 0 0/100% 100%}
+.sub{margin:18px 0 28px;max-width:30em!important;font-size:14px;line-height:1.55;letter-spacing:.13em;text-transform:uppercase;color:var(--fg)}
+.say>.btn::after{content:"";width:17px;height:12px;margin-left:11px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 12' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 6h14M10.500 1.500 15 6l-4.500 4.500'/%3E%3C/svg%3E") 0 0/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 12' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 6h14M10.500 1.500 15 6l-4.500 4.500'/%3E%3C/svg%3E") 0 0/100% 100%}
+.say{padding-bottom:88px}
+.sheet{position:relative;z-index:2;margin-top:-24px;border-radius:24px 24px 0 0}
+.icons .wrap{display:grid;grid-template-columns:3.4fr 1fr;gap:20px;align-items:stretch;min-height:134px}
+.icons li{border:0!important}.icons li>a{flex-direction:column;gap:8px;font-size:15px;text-align:center}
+.icons img{width:100%;height:112px;margin-top:22px;border-radius:12px 12px 0 0}
+.roster .wrap{display:grid;grid-template-columns:1fr 3.3fr;gap:clamp(24px,3vw,50px)}
+.roster h2{font-size:clamp(26px,2.300vw,36px)}.roster .ph{border-radius:12px}
+.tiles .wrap{display:grid;grid-template-columns:repeat(var(--n,4),1fr);gap:16px;padding-block:20px 0}
+.tile{position:relative;display:block;height:150px;border-radius:12px 12px 0 0;overflow:hidden;text-align:left;color:#fff}
+.tile img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}.tile:hover img{transform:scale(1.05)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0009,#0002 60%)}
+.tile span{position:absolute;z-index:1;left:18px;bottom:16px;font:var(--h2w) 23px/1.1 var(--disp);font-style:var(--it,normal)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.facts b{display:block;font:var(--h2w) 29px/1.1 var(--disp);font-variant-numeric:tabular-nums}.facts span{font-size:14.500px;opacity:.85}
+.hit{cursor:pointer}.hit:focus-visible{outline:none}.hit:focus-visible .fr{stroke:#fff;stroke-width:4}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:1000px){.top nav{padding-bottom:28px}.say{padding-bottom:110px}.roster .wrap{grid-template-columns:1fr}}
+@media(max-width:720px){h1::after{margin:8px 0 0}.sub{margin:14px 0 20px;font-size:12.500px}.icons .wrap{grid-template-columns:1fr;gap:0;padding-block:12px 0}.icons ul{grid-template-columns:repeat(4,1fr)}.icons li>a{padding:12px 2px;font-size:12.500px}.icons img{margin-top:4px}.tiles .wrap{grid-template-columns:repeat(2,1fr)}.tile{height:120px;border-radius:12px}.tile span{font-size:19px;left:13px;bottom:12px}.tiles.t3 .wrap{grid-template-columns:1fr}}
+
+.logo b{font-style:normal}.icons ul{align-items:center}
+
+/* ---------- Rivermere Tennis Academy ---------- */
+body{font-size:17px}h1{font-size:clamp(46px,5.800vw,90px)}.soft{--acc:#1D5A3C;--acc-ink:#fff;--acc2:#2a744f}.serve{background:#1D5A3C;--acc:#D6F04A;--acc2:#E6FF62;--acc-ink:#15241F}.serve .art{border-radius:14px}.logo b{font-size:20px;line-height:1.1}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+<div class="pic"><img src="https://images.unsplash.com/photo-1545809074-59472b3f5ecc?auto=format&amp;fit=crop&amp;w=1800&amp;q=75" alt="Παίκτρια ετοιμάζεται για σερβίς πίσω από τη γραμμή" fetchpriority="high"></div>
+<div class="wrap top"><a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="17" cy="17" r="14" fill="#D6F04A" stroke="none"/><path d="M7 7q8 10 0 20M27 7q-8 10 0 20" stroke="#15241F"/></svg><b>Rivermere<br>Tennis Academy</b></a><nav data-aria="Πλοήγηση|Navigation" aria-label="Πλοήγηση"><a href="#programs"><span data-en="Programs">Προγράμματα</span></a><a href="#serve"><span data-en="The serve">Το σερβίς</span></a><a href="#prices"><span data-en="Coaching">Τιμές</span></a><a href="#visit"><span data-en="About">Πού είμαστε</span></a></nav><div class="lang"><button type="button" data-lang="el" aria-label="Ελληνικά">GR</button><button type="button" data-lang="en" aria-label="English">EN</button></div><button type="button" class="btn" data-book><span data-en="Enroll Now">Εγγραφή</span></button></div>
+<div class="wrap say"><h1 data-en="Elevate&lt;br&gt;Your Game">Ανεβάστε<br>το παιχνίδι σας</h1><p class=sub data-en="Tennis coaching for all ages and levels">Μαθήματα τένις για κάθε ηλικία και επίπεδο</p><button type="button" class="btn" data-book><span data-en="Book a Lesson">Κλείστε μάθημα</span></button></div>
+</header>
+<main>
+<section class="strip icons soft sheet" id="items" style="--n:4"><div class="wrap"><ul><li><a href="#programs"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M2 13 17 6l15 7-15 7ZM8 16v8q9 6 18 0v-8M32 13v9"/></svg><span data-en="Junior Programs">Για παιδιά</span></a></li><li><a href="#programs"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="12" cy="11" r="4.500"/><circle cx="24" cy="13" r="3.500"/><path d="M4 28q0-9 8-9t8 9ZM22 20q8-1 8 8h-6"/></svg><span data-en="Adult Classes">Για ενήλικες</span></a></li><li><a href="#programs"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M10 5h14v9q0 7-7 7t-7-7ZM10 8H5q0 8 6 8M24 8h5q0 8-6 8M17 21v5M11 29h12"/></svg><span data-en="Performance">Αγωνιστικό</span></a></li><li><a href="#prices"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="5" y="7" width="24" height="22" rx="3"/><path d="M5 14h24M11 4v6M23 4v6M11 19h2M16 19h2M21 19h2M11 24h2M16 24h2"/></svg><span data-en="Camps">Καμπ</span></a></li></ul><img src="https://images.unsplash.com/photo-1554068865-24cecd4e34b8?auto=format&amp;fit=crop&amp;w=700&amp;q=75" alt="Σερβίς σε χωμάτινο γήπεδο" loading="lazy"></div></section><section class="sec soft" id="programs"><div class="wrap"><div class="head"><h2 data-en="Three programs">Τρία προγράμματα</h2></div><div class="cards"><article class="card"><div class="ph" ><img src="https://images.unsplash.com/photo-1595435742656-5272d0b3fa82?auto=format&amp;fit=crop&amp;w=900&amp;q=75" loading="lazy" alt="Παιδιά"></div><div class="hd"><h3 data-en="Juniors">Παιδιά</h3><span class=price data-en="€60 a month">60 € τον μήνα</span></div><p data-en="From age 5, small rackets, soft balls.">Από 5 ετών, μικρές ρακέτες, μαλακά μπαλάκια.</p><button type="button" class="btn line" data-book data-note="Παιδιά|Juniors"><span data-en="Book it">Κλείστε το</span></button></article><article class="card"><div class="ph" ><img src="https://images.unsplash.com/photo-1622279457486-62dcc4a431d6?auto=format&amp;fit=crop&amp;w=900&amp;q=75" loading="lazy" alt="Ενήλικες"></div><div class="hd"><h3 data-en="Adults">Ενήλικες</h3><span class=price data-en="€70 a month">70 € τον μήνα</span></div><p data-en="Four on a court. Even if you have never played.">Τέσσερις στο γήπεδο. Και αν δεν έχετε παίξει ποτέ.</p><button type="button" class="btn line" data-book data-note="Ενήλικες|Adults"><span data-en="Book it">Κλείστε το</span></button></article><article class="card"><div class="ph" ><img src="https://images.unsplash.com/photo-1554068865-24cecd4e34b8?auto=format&amp;fit=crop&amp;w=900&amp;q=75" loading="lazy" alt="Αγωνιστικό"></div><div class="hd"><h3 data-en="Performance">Αγωνιστικό</h3><span class=price data-en="€180 a month">180 € τον μήνα</span></div><p data-en="Four times a week, and matches at weekends.">Τέσσερις φορές την εβδομάδα και αγώνες τα Σαββατοκύριακα.</p><button type="button" class="btn line" data-book data-note="Αγωνιστικό|Performance"><span data-en="Book it">Κλείστε το</span></button></article></div></div></section><section class="sec serve" id="serve"><div class="wrap"><div class="head"><h2 data-en="Will the serve go in?">Θα μπει το σερβίς;</h2><p data-en="Set it up and hit. It has to clear the net and land before the line.">Ρυθμίστε και χτυπήστε. Πρέπει να περάσει το φιλέ και να πέσει πριν τη γραμμή.</p></div><div class="tool"><div class="ctl"><div><label class="lb" for="s0"><span data-en="Speed">Ταχύτητα</span><span id="s0v"></span></label><input type="range" id="s0" min="80" max="200" step="5" value="150"></div><div><label class="lb" for="s1"><span data-en="Angle">Γωνία</span><span id="s1v"></span></label><input type="range" id="s1" min="-9" max="6" step="0.25" value="-5.5"></div><div><label class="lb" for="s2"><span data-en="Topspin">Φάλτσο προς τα κάτω</span><span id="s2v"></span></label><input type="range" id="s2" min="0" max="3" step="1" value="0"></div><div><label class="lb" for="s3"><span data-en="Contact height">Ύψος χτυπήματος</span><span id="s3v"></span></label><input type="range" id="s3" min="220" max="300" step="5" value="260"></div><button type="button" class="btn" id="sh1"></button><div aria-live="polite"><h3 id="sn" style="font-size:32px"></h3><p id="sd" style="min-height:3.2em"></p></div><button type="button" class="btn" data-book id="sgo"><span data-en="Work on it with a coach">Δουλέψτε το με προπονητή</span></button></div><svg class="art" viewBox="0 0 860 420" role="img" aria-label="Γήπεδο από το πλάι με την τροχιά της μπάλας"><g id="ss"></g></svg></div><p class=note data-en="A simple model without air resistance. Height is drawn at twice the scale of length so you can see it.">Απλό μοντέλο χωρίς αντίσταση αέρα. Το ύψος είναι σχεδιασμένο διπλάσιο από το μήκος, για να φαίνεται.</p></div></section><section class="sec soft" id="prices"><div class="wrap"><div class="head"><h2 data-en="Private lessons and camps">Ατομικά και καμπ</h2></div><ul class="plist"><li><h3 data-en="Private lesson">Ατομικό μάθημα</h3><p data-en="One hour, with video of your serve">Μία ώρα, με βίντεο από το σερβίς σας</p><span class=price data-en="€40">40 €</span><button type="button" class="btn line" data-book data-note="Ατομικό μάθημα|Private lesson"><span data-en="Book">Κλείστε</span></button></li><li><h3 data-en="Semi-private">Για δύο</h3><p data-en="One hour, price for two">Μία ώρα, τιμή για δύο</p><span class=price data-en="€55">55 €</span><button type="button" class="btn line" data-book data-note="Για δύο|Semi-private"><span data-en="Book">Κλείστε</span></button></li><li><h3 data-en="Summer camp">Καλοκαιρινό καμπ</h3><p data-en="Five days, 9 to 2, snack included">Πέντε μέρες, 9 με 2, με κολατσιό</p><span class=price data-en="€190">190 €</span><button type="button" class="btn line" data-book data-note="Καλοκαιρινό καμπ|Summer camp"><span data-en="Book">Κλείστε</span></button></li></ul></div></section><section class="sec " id="visit"><div class="wrap"><div class="two"><div><h2 data-en="Eight courts under the pines">Οκτώ γήπεδα κάτω από τα πεύκα</h2><p data-en="Four hard, four clay, two covered in winter. If you have no racket, we lend you one.">Τέσσερα σκληρά, τέσσερα χωμάτινα, δύο σκεπαστά τον χειμώνα. Αν δεν έχετε ρακέτα, σας δίνουμε.</p></div><dl class="info"><div><dt data-en="Address">Διεύθυνση</dt><dd data-en="310 Kifisias Ave, Kifisia">Λεωφόρος Κηφισίας 310, Κηφισιά</dd></div><div><dt data-en="Hours">Ώρες</dt><dd data-en="Every day, 08:00 to 22:00">Κάθε μέρα, 08:00 με 22:00</dd></div></dl></div></div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 Rivermere Tennis Academy</span><span data-en="Demonstration website. Photos from &lt;a href=&#x27;https://unsplash.com&#x27;&gt;Unsplash&lt;/a&gt;.">Ιστοσελίδα επίδειξης. Φωτογραφίες από το <a href='https://unsplash.com'>Unsplash</a>.</span><span><span data-en="Design">Σχεδιασμός</span> SOLVITO</span></div></footer>
+<dialog id="book" data-aria="Κράτηση|Booking"></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const CODE="RT",LEAD=0,SLOTS=["09:00", "11:00", "17:00", "19:00"],ITEMS={};
+'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+let lang='el';
+const tr=p=>Array.isArray(p)?p[lang==='el'?0:1]:p;
+const eur=n=>new Intl.NumberFormat(lang==='el'?'el-GR':'en-GB',{style:'currency',currency:'EUR',minimumFractionDigits:n%1?2:0}).format(n);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const S={
+ cart:['Η παραγγελία σας','Your order'],empty:['Το καλάθι είναι άδειο. Διαλέξτε κάτι από τη σελίδα.','Your basket is empty. Pick something from the page.'],total:['Σύνολο','Total'],
+ slot:['Ώρα παραλαβής','Pickup time'],name:['Ονοματεπώνυμο','Full name'],phone:['Τηλέφωνο','Phone'],send:['Ολοκλήρωση παραγγελίας','Place order'],
+ added:['Προστέθηκε','Added'],close:['Κλείσιμο','Close'],less:['Λιγότερα','Fewer'],more:['Περισσότερα','More'],
+ date:['Ημερομηνία','Date'],time:['Ώρα','Time'],guests:['Άτομα','Guests'],note:['Σημείωση (προαιρετικά)','Note (optional)'],book:['Κλείστε ραντεβού','Book an appointment'],
+ eName:['Γράψτε το όνομά σας','Enter your name'],ePhone:['Γράψτε ένα τηλέφωνο με 10 ψηφία','Enter a phone number with at least 10 digits'],eDate:['Επιλέξτε ημερομηνία από αύριο και μετά','Choose a date from tomorrow onwards'],
+ what:['το ραντεβού σας','your appointment'],
+ ok:['Όλα έτοιμα','All set'],demo:['Αυτή είναι επίδειξη: δεν στάλθηκαν στοιχεία.','This is a demo: no details were sent.']
+};
+const t=k=>tr(S[k]);
+const ahead=n=>{const d=new Date();d.setDate(d.getDate()+n);return d};
+const nice=d=>new Intl.DateTimeFormat(lang==='el'?'el-GR':'en-GB',{weekday:'long',day:'numeric',month:'long'}).format(d);
+/* Αν η ώρα παραλαβής πέρασε για σήμερα, η παραγγελία πάει στην επόμενη μέρα */
+const pickup=slot=>{const now=new Date(),[h,m]=slot.split(':');return nice(ahead(LEAD||(h*60+ +m<now.getHours()*60+now.getMinutes()+30?1:0)))};
+/* ---------- Γλώσσα: τα ελληνικά είναι στο HTML, τα αγγλικά στο data-en ---------- */
+const spots=$$('[data-en]').map(n=>({n,el:n.innerHTML,en:n.dataset.en}));
+const hooks=[];                      /* κάθε site δηλώνει εδώ ό,τι ξανασχεδιάζεται */
+function setLang(next){
+ lang=next;document.documentElement.lang=next;
+ spots.forEach(s=>s.n.innerHTML=s[next]);
+ $$('[data-aria]').forEach(n=>n.setAttribute('aria-label',n.dataset.aria.split('|')[next==='el'?0:1]));
+ $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===next)));
+ $$('[data-price]').forEach(n=>n.textContent=eur(+n.dataset.price)+(n.dataset.unit||''));
+ hooks.forEach(f=>f());
+ try{localStorage.setItem('lang',next)}catch{}
+}
+$$('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+$$('img').forEach(i=>i.addEventListener('error',()=>i.style.visibility='hidden'));
+/* ---------- Βοηθητικά ---------- */
+let timer;
+function toast(text){const b=$('#toast');b.textContent=text;b.classList.add('on');clearTimeout(timer);timer=setTimeout(()=>b.classList.remove('on'),2600)}
+function field(id,label,attrs='',tag='input'){return `<label for="${id}">${label}</label><${tag} id="${id}" ${attrs}>${tag==='textarea'?'</textarea>':''}<p class="err" id="${id}-e"></p>`}
+function person(p){return field(p+'n',t('name'),'autocomplete="name" maxlength="80"')+field(p+'p',t('phone'),'type="tel" autocomplete="tel" maxlength="20"')}
+function valid(id,ok,msg){const i=$('#'+id);i.setAttribute('aria-invalid',String(!ok));i.setAttribute('aria-describedby',id+'-e');$('#'+id+'-e').textContent=ok?'':msg;return ok}
+function people(p){const a=valid(p+'n',$('#'+p+'n').value.trim().length>1,t('eName')),b=valid(p+'p',$('#'+p+'p').value.replace(/\D/g,'').length>=10,t('ePhone'));return a&&b}
+function chips(name,list){return `<div class="chips">${list.map((v,i)=>`<label><input type="radio" name="${name}" value="${esc(v)}" ${i?'':'checked'}><span>${v}</span></label>`).join('')}</div>`}
+function shell(title,body){return `<div class="dl"><div class="t"><h2>${title}</h2><button type="button" class="x" data-x aria-label="${t('close')}">×</button></div>${body}</div>`}
+function finish(box,text){box.innerHTML=shell(t('ok'),`<div class="done"><p>${text}</p><span class="code">${CODE}-${Math.random().toString(36).slice(2,6).toUpperCase()}</span><p>${t('demo')}</p></div>`)}
+function focusBad(box){const b=$('[aria-invalid=true]',box);if(b)b.focus()}
+/* Χωρίς native submit: δουλεύει και μέσα σε sandboxed iframe */
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('dialog input:not([type=radio])')){e.preventDefault();$('[data-go]',e.target.closest('dialog'))?.click()}});
+$$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-x]'))d.close()}));
+/* ---------- Παραγγελία ---------- */
+const basket=[];
+function add(id,opt=null,price=null,qty=1){
+ const item=ITEMS[id],key=id+'|'+JSON.stringify(opt),line=basket.find(l=>l.key===key);
+ line?line.qty+=qty:basket.push({key,id,opt,price:price??item.price,qty});
+ drawCount();toast(t('added')+': '+tr(item.name));
+}
+function drawCount(){const n=basket.reduce((s,l)=>s+l.qty,0);$$('[data-count]').forEach(b=>b.textContent=n?` (${n})`:'')}
+function drawCart(){
+ const box=$('#cart'),keep={n:$('#cn')?.value,p:$('#cp')?.value,s:$('input[name=slot]:checked')?.value};
+ if(!basket.length){box.innerHTML=shell(t('cart'),`<p>${t('empty')}</p>`);return}
+ const sum=basket.reduce((s,l)=>s+l.price*l.qty,0);
+ box.innerHTML=shell(t('cart'),basket.map((l,i)=>`<div class="line-i"><div><strong>${tr(ITEMS[l.id].name)}</strong>${l.opt?`<small>${tr(l.opt)}</small>`:''}</div><span class="price">${eur(l.price*l.qty)}</span><div class="qty"><button type="button" data-q="${i}" data-d="-1" aria-label="${t('less')}">−</button><b>${l.qty}</b><button type="button" data-q="${i}" data-d="1" aria-label="${t('more')}">+</button></div></div>`).join('')+`<div class="sum"><span>${t('total')}</span><span>${eur(sum)}</span></div><fieldset><legend>${t('slot')}</legend>${chips('slot',SLOTS)}</fieldset>${person('c')}<button type="button" class="btn" data-go>${t('send')}</button>`);
+ if(keep.n)$('#cn').value=keep.n;if(keep.p)$('#cp').value=keep.p;if(keep.s)$$('input[name=slot]').forEach(r=>r.checked=r.value===keep.s);
+}
+if($('#cart'))$('#cart').addEventListener('click',e=>{
+ const q=e.target.closest('[data-q]');
+ if(q){const i=+q.dataset.q,l=basket[i];l.qty+=+q.dataset.d;const gone=l.qty<1;if(gone)basket.splice(i,1);drawCart();drawCount();(gone?$('[data-x]',$('#cart')):$(`[data-q="${i}"][data-d="${q.dataset.d}"]`)).focus()}
+ else if(e.target.closest('[data-go]')){
+  if(!people('c'))return focusBad($('#cart'));
+  const slot=$('input[name=slot]:checked').value,name=esc($('#cn').value.trim());
+  basket.length=0;drawCount();
+  finish($('#cart'),tr([`${name}, η παραγγελία σας θα σας περιμένει στο κατάστημα ${pickup(slot)} στις ${slot}.`,`${name}, your order will be ready on ${pickup(slot)} at ${slot}.`]));
+ }
+});
+/* ---------- Κράτηση ---------- */
+let party=2;
+const localDay=(d=new Date())=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+function drawBook(){
+ $('#book').innerHTML=shell(t('book'),`<div class="row2"><div>${field('bd',t('date'),`type="date" min="${localDay(ahead(1))}" value="${localDay(ahead(1))}"`)}</div><div hidden><label id="gl">${t('guests')}</label><div class="qty" role="group" aria-labelledby="gl"><button type="button" data-g="-1" aria-label="${t('less')}">−</button><b aria-live="polite">${party}</b><button type="button" data-g="1" aria-label="${t('more')}">+</button></div></div></div><fieldset><legend>${t('time')}</legend>${chips('slot',SLOTS)}</fieldset>${person('b')}${field('bm',t('note'),`maxlength="300" value="${esc(tr(bookNote)||'')}"`)}<button type="button" class="btn" data-go>${t('book')}</button>`);
+}
+let bookNote='';
+if($('#book'))$('#book').addEventListener('click',e=>{
+ const g=e.target.closest('[data-g]');
+ if(g){party=Math.min(12,Math.max(1,party+ +g.dataset.g));$('.qty b',$('#book')).textContent=party}
+ else if(e.target.closest('[data-go]')){
+  const day=$('#bd').value,okD=valid('bd',day>=localDay(ahead(1)),t('eDate')),okP=people('b');
+  if(!okD||!okP)return focusBad($('#book'));
+  const when=nice(new Date(day+'T12:00')),slot=$('input[name=slot]:checked').value,name=esc($('#bn').value.trim());
+  finish($('#book'),tr([`${name}, ${S.what[0]} είναι ${when} στις ${slot}. Θα σας καλέσουμε για επιβεβαίωση.`,`${name}, ${S.what[1]} is on ${when} at ${slot}. We will call to confirm.`]));
+ }
+});
+document.addEventListener('click',e=>{
+ if(e.target.closest('[data-cart]')){drawCart();$('#cart').showModal()}
+ const b=e.target.closest('[data-book]');if(b){bookNote=b.dataset.note?b.dataset.note.split('|'):'';drawBook();if(b.dataset.date)$('#bd').value=b.dataset.date;$('#book').showModal()}
+ const a=e.target.closest('[data-add]');if(a)add(a.dataset.add);
+});
+
+/* ---------- Μόνο για αυτό το site ---------- */
+const chipset=(n,list,v)=>list.map((o,i)=>`<label><input type="radio" name="${n}" value="${i}" ${i===v?'checked':''}><span>${tr(o)}</span></label>`).join('');
+const checks=(list,on)=>list.map((o,i)=>`<label><input type="checkbox" value="${i}" ${on.has(i)?'checked':''}><span>${tr(o)}</span></label>`).join('');
+const num=(x,d=0)=>new Intl.NumberFormat(lang==='el'?'el-GR':'en-GB',{maximumFractionDigits:d}).format(x);
+const mixc=(a,b,k)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-k)+parseInt(b.slice(i,i+2),16)*k).toString(16).padStart(2,'0')).join('');
+const rnd=i=>{const v=Math.sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v)};
+const pl=(p,w,c)=>`<path d="M${p.map(q=>q.map(v=>v.toFixed(1)).join(' ')).join('L')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const ik=(a,b,l,m,s)=>{const x=b[0]-a[0],y=b[1]-a[1],d=Math.max(1,Math.min(l+m-.01,Math.hypot(x,y))),t=Math.atan2(y,x)+s*Math.acos(Math.max(-1,Math.min(1,(l*l+d*d-m*m)/(2*l*d))));return [a[0]+l*Math.cos(t),a[1]+l*Math.sin(t)]};const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+S.book=['Κλείστε μάθημα','Book a class'];S.what=['το μάθημά σας','your class'];
+const NT=11.89,SL=18.29,fly=(v,a,s,h)=>{const u=v/3.6,g=9.81*(1+s*.45),t=Math.tan(a*Math.PI/180),k=g/(2*u*u*Math.cos(a*Math.PI/180)**2),y=x=>h+x*t-k*x*x;return {y,net:y(NT),land:(t+Math.sqrt(t*t+4*k*h))/(2*k)}},okS=(v,a,s,h)=>{const f=fly(v,a,s,h);return f.net>.94&&f.land<=SL&&f.land>NT};let bu=1,af=0;
+function serve(){const v=+$('#s0').value,a=+$('#s1').value,s=+$('#s2').value,h=+$('#s3').value/100,F=fly(v,a,s,h);$('#s0v').textContent=v+' km/h';$('#s1v').textContent=num(a,2)+'°';$('#s2v').textContent=tr([['Καθόλου','None'],['Λίγο','Some'],['Αρκετό','Plenty'],['Πολύ','Heavy']][s]);$('#s3v').textContent=num(h,2)+' m';$('#sh1').textContent=tr(['Χτύπα','Hit']);let w=0;for(let q=-12;q<=9;q+=.05)if(okS(v,q,s,h))w+=.05;
+ const hitN=F.net<=.94&&F.land>NT-0.01||F.net<=.94,ok=okS(v,a,s,h);$('#sn').textContent=ok?tr(['Μέσα!','In!']):hitN?tr(['Στο φιλέ','Into the net']):tr(['Έξω','Out']);$('#sd').textContent=(ok?tr([`Πέρασε ${num((F.net-.914)*100)} εκατοστά πάνω από το φιλέ. `,`It cleared the net by ${num((F.net-.914)*100)} cm. `]):hitN?tr(['Σημαδέψτε πιο ψηλά. ','Aim higher. ']):tr([`Έπεσε ${num(F.land-SL,1)} μέτρα μετά τη γραμμή. `,`It landed ${num(F.land-SL,1)} m past the line. `]))+(w>.04?tr([`Με αυτές τις ρυθμίσεις έχετε περιθώριο ${num(w,1)}°.`,`These settings give you a ${num(w,1)}° window.`]):tr(['Με αυτές τις ρυθμίσεις δεν μπαίνει με καμία γωνία.','With these settings no angle will work.']));
+ const X=m=>58+m*31,Y=m=>352-m*62;let o='<rect width="860" height="420" fill="#123A28"/>';for(let i=0;i<16;i++)o+=`<path d="M${i*58-10} 300l26-${90+rnd(i)*90} 26 ${90+rnd(i)*90}Z" fill="#1A4B34"/>`.replace(/(\d+\.\d+) (\d+\.\d+)Z/,'$1 $1Z');
+ o+=`<path d="M0 300h860v52H0Z" fill="#1A4B34"/><path d="M0 352h860v68H0Z" fill="#3D6FA3"/><path d="M${X(NT)} 352H${X(SL)}v14H${X(NT)}Z" fill="${ok?'#D6F04A':'#7FA9D3'}"/><path d="M${X(0)} 352v14M${X(SL)} 352v14M${X(23.77)} 352v14" stroke="#fff" stroke-width="5"/><path d="M0 354h860" stroke="#fff" stroke-width="3"/><g font-size="16" font-weight="600" fill="#fff"><text x="${X(NT)}" y="392" text-anchor="middle">${tr(['Φιλέ','Net'])}</text><text x="${X(SL)}" y="392" text-anchor="middle">${tr(['Γραμμή του σερβίς','Service line'])}</text></g><path d="M${X(NT)} 352V${Y(.914)}" stroke="#fff" stroke-width="7"/><path d="M${X(NT)-5} ${Y(.914)}h10" stroke="#fff" stroke-width="6"/>`;
+ let end=hitN?NT:Math.min(F.land,25.5);if(hitN&&F.land<NT)end=F.land;let d='';for(let i=0;i<=60;i++){const x=end*i/60;d+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(Math.max(0,F.y(x))).toFixed(1)}o+=`<path d="${d}" fill="none" stroke="#D6F04A" stroke-width="3.500" stroke-dasharray="3 9" stroke-linecap="round"/>`;
+ const hx=X(0),hy=Y(h),SK='#E3AE8B',sh=[hx-30,Y(1.42)],hp=[hx-36,Y(.86)];o+=pl([hp,[hx-14,Y(.44)],[hx-24,350]],15,SK)+pl([hp,[hx-46,Y(.42)],[hx-52,Y(.1)]],15,SK)+`<path d="M${hp[0]-20} ${hp[1]+14}l7-32h26l9 32Z" fill="#fff"/>`+pl([hp,sh],25,'#fff')+pl([sh,[hx-2,Y(1.18)],[hx-10,Y(.98)]],9,SK)+pl([sh,[hx-12,Y(1.42)-14],[hx-7,Y(h)+46]],10,SK)+pl([[hx-7,hy+46],[hx-3,hy+22]],5,'#F2F6DD')+`<ellipse cx="${hx}" cy="${hy}" rx="13" ry="25" fill="#fff" fill-opacity=".25" stroke="#D6F04A" stroke-width="4" transform="rotate(8 ${hx} ${hy})"/><circle cx="${sh[0]-3}" cy="${sh[1]-24}" r="14" fill="${SK}"/><path d="M${sh[0]-18} ${sh[1]-25}q4-17 20-14 8 2 9 9l14 3-14 2Z" fill="#fff"/>`;
+ const bx=end*bu,by=Math.max(0,F.y(bx));o+=`<circle cx="${X(bx)}" cy="${Y(by)-6}" r="9" fill="#D6F04A" stroke="#15241F" stroke-width="1.500"/>`;$('#ss').innerHTML=o;$('#sgo').dataset.note='Σερβίς|Serve'}
+const shot=()=>{cancelAnimationFrame(af);if(calm){bu=1;return serve()}const t0=performance.now();(function f(n){bu=Math.min(1,(n-t0)/650);serve();if(bu<1)af=requestAnimationFrame(f)})(t0)};hooks.push(serve);['s0','s1','s2','s3'].forEach(i=>$('#'+i).oninput=()=>{cancelAnimationFrame(af);bu=1;serve()});$('#sh1').onclick=shot;
+let saved='el';try{saved=localStorage.getItem('lang')||'el'}catch{}
+setLang(saved==='en'?'en':'el');
+</script>
+</body>
+</html>
