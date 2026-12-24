@@ -2,5 +2,7 @@
 // Εμφανίζονται στη σελίδα «Απόρρητο και όροι χρήσης».
 window.SITE_INFO = {
   owner: "SOLVITO",
-  email: "info.solvito@gmail.com"
+  email: "info.solvito@gmail.com",
+  // Μέτρηση επισκέψεων: ο κωδικός σου από το goatcounter.com. Κενό σημαίνει ότι δεν μετράμε τίποτα.
+  metrisi: ""
 };

@@ -3,6 +3,7 @@ import {
   Accessibility, ArrowLeft, ArrowRight, Baby, Briefcase, CalendarDays, Check, CircleCheck, Clock, Copy, ExternalLink, Flag,
   FileText, GraduationCap, House, Info, Lock, MessageCircle, Pencil, Phone, Printer, RotateCcw, Search, ShieldCheck,
   Wallet, X, Zap,
+  Car, HeartPulse, Send, Square, Volume2,
 } from "lucide-react";
 
 /* ------------------------------------------------------------------ */
@@ -24,6 +25,9 @@ const DATA_DATE = LANG !== "el"
   : LIVE ? LIVE.dateText : "24 Δεκεμβρίου 2026";
 
 // Στοιχεία υπευθύνου: διαβάζονται από το stoixeia.js, για να αλλάζουν χωρίς κώδικα.
+// Προθεσμίες, φωνή και μέτρηση, από το voithos.js. Αν λείπει, η εφαρμογή δουλεύει χωρίς αυτά.
+const HELPER = (typeof window !== "undefined" && window.VOITHOS) || null;
+const count = (name) => HELPER && HELPER.count(`${name}-${LANG}`);
 const SITE = (typeof window !== "undefined" && window.SITE_INFO) || {};
 
 const DICT = {
@@ -191,7 +195,32 @@ const DICT = {
   "Όλες οι παροχές": "All benefits",
   "Πώς ελέγχουμε τα στοιχεία": "How we check the information",
   "Δημιουργία:": "Made by",
-  "{0} παροχές ταιριάζουν σε σένα": "{0} benefits match your answers"
+  "{0} παροχές ταιριάζουν σε σένα": "{0} benefits match your answers",
+  "Αυτοκίνητο": "Car",
+  "Υγεία": "Health",
+  "Θέλει πληρωμή": "Payment due",
+  "Έχω αυτοκίνητο ή μηχανή": "I have a car or motorbike",
+  "Έχω παλιό σπίτι, με άδεια έως το 1990": "I own an old home, with a permit up to 1990",
+  "Τι λήγει τώρα": "What ends soon",
+  "Δες όλες τις προθεσμίες": "See all the deadlines",
+  "Σήμερα": "Today",
+  "Αύριο": "Tomorrow",
+  "Σε {0} ημέρες": "In {0} days",
+  "Στείλε τη λίστα": "Send the list",
+  "Στείλε τη σε κάποιον δικό σου ή κράτησέ τη για σένα. Στέλνονται μόνο τα θέματα και οι προθεσμίες, όχι οι απαντήσεις σου.": "Send it to someone close to you or keep it for yourself. Only the topics and deadlines are sent, not your answers.",
+  "Η λίστα μπορεί να δείχνει κάτι προσωπικό, όπως αναπηρία ή εγκυμοσύνη. Δες τη πρώτα.": "The list may show something personal, such as a disability or pregnancy. Check it first.",
+  "Δες τι θα σταλεί": "See what will be sent",
+  "Ίσως δικαιούσαι ή σε αφορούν αυτά:": "You may be entitled to these, or they may concern you:",
+  "Τώρα κλειστά:": "Closed for now:",
+  "Οδηγίες για το καθένα: {0}": "Instructions for each one: {0}",
+  "Αποστολή": "Send",
+  "Αντιγραφή λίστας": "Copy the list",
+  "Δεν έγινε αντιγραφή. Άνοιξε το «Δες τι θα σταλεί» και αντέγραψέ το από εκεί.": "It was not copied. Open “See what will be sent” and copy it from there.",
+  "Διάβασέ το μου": "Read it to me",
+  "Σταμάτα": "Stop",
+  "Η συσκευή σου δεν έχει φωνή για αυτή τη γλώσσα.": "Your device has no voice for this language.",
+  "Αυτή η σελίδα δεν βάζει cookies ή διαφημίσεις. Μετράμε πόσοι την ανοίγουν, ποια θέματα διαβάζουν και ποια κουμπιά πατούν, με την υπηρεσία GoatCounter. Η υπηρεσία βλέπει τεχνικά στοιχεία, όπως τον τύπο της συσκευής, τη χώρα και από ποια σελίδα ήρθες, και δηλώνει ότι δεν αποθηκεύει μόνιμα προσωπικά στοιχεία. Οι απαντήσεις σου δεν στέλνονται ποτέ εκεί. Το υπόλοιπο solvito.gr έχει δική του πολιτική. Η εταιρεία που φιλοξενεί τη σελίδα μπορεί να καταγράφει για λίγο τεχνικά στοιχεία, όπως τη διεύθυνση IP, για λόγους ασφάλειας.": "This page sets no cookies and shows no ads. We count how many people open it, which topics they read and which buttons they press, using the GoatCounter service. The service sees technical details, such as the type of device, the country and the page you came from, and states that it does not permanently store personal data. Your answers are never sent there. The rest of solvito.gr has its own policy. The company that hosts the page may keep technical details for a short time, such as the IP address, for security reasons.",
+  "Αν πατήσεις «Διάβασέ το μου», το κείμενο των οδηγιών το διαβάζει η φωνή της συσκευής ή του browser σου. Αν στείλεις τη λίστα σου, τη βλέπει όποιος τη λάβει και η εφαρμογή που διάλεξες.": "If you press “Read it to me”, the voice of your device or browser reads the instructions. If you send your list, the person who receives it and the app you chose can see it."
  },
  "sq": {
   "Ηλικία": "Mosha",
@@ -358,7 +387,32 @@ const DICT = {
   "Όλες οι παροχές": "Të gjitha ndihmat",
   "Πώς ελέγχουμε τα στοιχεία": "Si i kontrollojmë të dhënat",
   "Δημιουργία:": "Krijuar nga",
-  "NOTE": "Ky përkthim nuk është kontrolluar ende nga një folës i shqipes. Nëse ka ndryshime, vlen teksti greqisht dhe faqja zyrtare."
+  "NOTE": "Ky përkthim nuk është kontrolluar ende nga një folës i shqipes. Nëse ka ndryshime, vlen teksti greqisht dhe faqja zyrtare.",
+  "Αυτοκίνητο": "Makina",
+  "Υγεία": "Shëndeti",
+  "Θέλει πληρωμή": "Duhet pagesë",
+  "Έχω αυτοκίνητο ή μηχανή": "Kam makinë ose motor",
+  "Έχω παλιό σπίτι, με άδεια έως το 1990": "Kam shtëpi të vjetër, me leje deri në 1990",
+  "Τι λήγει τώρα": "Çfarë mbaron së shpejti",
+  "Δες όλες τις προθεσμίες": "Shihni të gjitha afatet",
+  "Σήμερα": "Sot",
+  "Αύριο": "Nesër",
+  "Σε {0} ημέρες": "Edhe {0} ditë",
+  "Στείλε τη λίστα": "Dërgoni listën",
+  "Στείλε τη σε κάποιον δικό σου ή κράτησέ τη για σένα. Στέλνονται μόνο τα θέματα και οι προθεσμίες, όχι οι απαντήσεις σου.": "Dërgojani dikujt të afërt ose mbajeni për vete. Dërgohen vetëm temat dhe afatet, jo përgjigjet tuaja.",
+  "Η λίστα μπορεί να δείχνει κάτι προσωπικό, όπως αναπηρία ή εγκυμοσύνη. Δες τη πρώτα.": "Lista mund të tregojë diçka personale, si aftësi të kufizuar ose shtatzëni. Shiheni më parë.",
+  "Δες τι θα σταλεί": "Shihni çfarë do të dërgohet",
+  "Ίσως δικαιούσαι ή σε αφορούν αυτά:": "Këto mund t'ju takojnë ose t'ju interesojnë:",
+  "Τώρα κλειστά:": "Tani të mbyllura:",
+  "Οδηγίες για το καθένα: {0}": "Udhëzime për secilën: {0}",
+  "Αποστολή": "Dërgo",
+  "Αντιγραφή λίστας": "Kopjoni listën",
+  "Δεν έγινε αντιγραφή. Άνοιξε το «Δες τι θα σταλεί» και αντέγραψέ το από εκεί.": "Nuk u kopjua. Hapni «Shihni çfarë do të dërgohet» dhe kopjojeni nga atje.",
+  "Διάβασέ το μου": "Ma lexo",
+  "Σταμάτα": "Ndalo",
+  "Η συσκευή σου δεν έχει φωνή για αυτή τη γλώσσα.": "Pajisja juaj nuk ka zë për këtë gjuhë.",
+  "Αυτή η σελίδα δεν βάζει cookies ή διαφημίσεις. Μετράμε πόσοι την ανοίγουν, ποια θέματα διαβάζουν και ποια κουμπιά πατούν, με την υπηρεσία GoatCounter. Η υπηρεσία βλέπει τεχνικά στοιχεία, όπως τον τύπο της συσκευής, τη χώρα και από ποια σελίδα ήρθες, και δηλώνει ότι δεν αποθηκεύει μόνιμα προσωπικά στοιχεία. Οι απαντήσεις σου δεν στέλνονται ποτέ εκεί. Το υπόλοιπο solvito.gr έχει δική του πολιτική. Η εταιρεία που φιλοξενεί τη σελίδα μπορεί να καταγράφει για λίγο τεχνικά στοιχεία, όπως τη διεύθυνση IP, για λόγους ασφάλειας.": "Kjo faqe nuk vendos cookies dhe nuk ka reklama. Numërojmë sa persona e hapin, cilat tema lexojnë dhe cilat butona shtypin, me shërbimin GoatCounter. Shërbimi sheh të dhëna teknike, si lloji i pajisjes, shteti dhe faqja nga erdhët, dhe deklaron se nuk ruan përgjithmonë të dhëna personale. Përgjigjet tuaja nuk dërgohen kurrë atje. Pjesa tjetër e solvito.gr ka politikën e vet. Kompania që e strehon faqen mund të regjistrojë për pak kohë të dhëna teknike, si adresa IP, për arsye sigurie.",
+  "Αν πατήσεις «Διάβασέ το μου», το κείμενο των οδηγιών το διαβάζει η φωνή της συσκευής ή του browser σου. Αν στείλεις τη λίστα σου, τη βλέπει όποιος τη λάβει και η εφαρμογή που διάλεξες.": "Nëse shtypni «Ma lexo», udhëzimet i lexon zëri i pajisjes ose i browser-it tuaj. Nëse dërgoni listën, e sheh ai që e merr dhe aplikacioni që zgjodhët."
  },
  "ru": {
   "Ηλικία": "Возраст",
@@ -525,7 +579,32 @@ const DICT = {
   "Όλες οι παροχές": "Все пособия и льготы",
   "Πώς ελέγχουμε τα στοιχεία": "Как мы проверяем данные",
   "Δημιουργία:": "Создано:",
-  "NOTE": "Этот перевод ещё не проверен носителем русского языка. Если есть расхождения, правильными считаются греческий текст и официальная страница."
+  "NOTE": "Этот перевод ещё не проверен носителем русского языка. Если есть расхождения, правильными считаются греческий текст и официальная страница.",
+  "Αυτοκίνητο": "Автомобиль",
+  "Υγεία": "Здоровье",
+  "Θέλει πληρωμή": "Нужно оплатить",
+  "Έχω αυτοκίνητο ή μηχανή": "У меня есть машина или мотоцикл",
+  "Έχω παλιό σπίτι, με άδεια έως το 1990": "У меня есть старое жильё с разрешением до 1990 года",
+  "Τι λήγει τώρα": "Что скоро заканчивается",
+  "Δες όλες τις προθεσμίες": "Посмотреть все сроки",
+  "Σήμερα": "Сегодня",
+  "Αύριο": "Завтра",
+  "Σε {0} ημέρες": "Осталось дней: {0}",
+  "Στείλε τη λίστα": "Отправить список",
+  "Στείλε τη σε κάποιον δικό σου ή κράτησέ τη για σένα. Στέλνονται μόνο τα θέματα και οι προθεσμίες, όχι οι απαντήσεις σου.": "Отправьте его близкому человеку или сохраните для себя. Отправляются только темы и сроки, но не ваши ответы.",
+  "Η λίστα μπορεί να δείχνει κάτι προσωπικό, όπως αναπηρία ή εγκυμοσύνη. Δες τη πρώτα.": "Список может показать что-то личное, например инвалидность или беременность. Сначала посмотрите его.",
+  "Δες τι θα σταλεί": "Посмотреть, что будет отправлено",
+  "Ίσως δικαιούσαι ή σε αφορούν αυτά:": "Вам может быть положено или полезно следующее:",
+  "Τώρα κλειστά:": "Сейчас закрыто:",
+  "Οδηγίες για το καθένα: {0}": "Инструкции по каждому пункту: {0}",
+  "Αποστολή": "Отправить",
+  "Αντιγραφή λίστας": "Скопировать список",
+  "Δεν έγινε αντιγραφή. Άνοιξε το «Δες τι θα σταλεί» και αντέγραψέ το από εκεί.": "Не удалось скопировать. Откройте «Посмотреть, что будет отправлено» и скопируйте оттуда.",
+  "Διάβασέ το μου": "Прочитать вслух",
+  "Σταμάτα": "Остановить",
+  "Η συσκευή σου δεν έχει φωνή για αυτή τη γλώσσα.": "На вашем устройстве нет голоса для этого языка.",
+  "Αυτή η σελίδα δεν βάζει cookies ή διαφημίσεις. Μετράμε πόσοι την ανοίγουν, ποια θέματα διαβάζουν και ποια κουμπιά πατούν, με την υπηρεσία GoatCounter. Η υπηρεσία βλέπει τεχνικά στοιχεία, όπως τον τύπο της συσκευής, τη χώρα και από ποια σελίδα ήρθες, και δηλώνει ότι δεν αποθηκεύει μόνιμα προσωπικά στοιχεία. Οι απαντήσεις σου δεν στέλνονται ποτέ εκεί. Το υπόλοιπο solvito.gr έχει δική του πολιτική. Η εταιρεία που φιλοξενεί τη σελίδα μπορεί να καταγράφει για λίγο τεχνικά στοιχεία, όπως τη διεύθυνση IP, για λόγους ασφάλειας.": "Эта страница не использует cookies и не показывает рекламу. Мы считаем, сколько людей её открывают, какие темы читают и какие кнопки нажимают, с помощью сервиса GoatCounter. Сервис видит технические данные, например тип устройства, страну и страницу, с которой вы пришли, и заявляет, что не хранит личные данные постоянно. Ваши ответы туда никогда не отправляются. У остальной части solvito.gr своя политика. Компания, на чьих серверах размещена страница, может недолго хранить технические данные, например IP-адрес, в целях безопасности.",
+  "Αν πατήσεις «Διάβασέ το μου», το κείμενο των οδηγιών το διαβάζει η φωνή της συσκευής ή του browser σου. Αν στείλεις τη λίστα σου, τη βλέπει όποιος τη λάβει και η εφαρμογή που διάλεξες.": "Если нажать «Прочитать вслух», инструкции прочитает голос вашего устройства или браузера. Если вы отправите список, его увидят получатель и выбранное вами приложение."
  }
 };
 const t = (key, ...args) => {
@@ -597,6 +676,8 @@ const QUESTIONS = [
       { id: "baby", label: t("Περιμένουμε μωρό ή έχουμε νεογέννητο") },
       { id: "toddler", label: t("Έχω παιδί έως 4 χρονών"), when: (a) => a.family === "kids" },
       { id: "disability", label: t("Υπάρχει αναπηρία στην οικογένεια") },
+      { id: "car", label: t("Έχω αυτοκίνητο ή μηχανή") },
+      { id: "oldhouse", label: t("Έχω παλιό σπίτι, με άδεια έως το 1990") },
       { id: "nothing", label: t("Τίποτα από αυτά") },
     ],
   },
@@ -610,10 +691,13 @@ const CATEGORIES = [
   { id: "energy", label: t("Ενέργεια"), icon: Zap },
   { id: "income", label: t("Εισόδημα"), icon: Wallet },
   { id: "disability", label: t("Αναπηρία"), icon: Accessibility },
+  { id: "car", label: t("Αυτοκίνητο"), icon: Car },
+  { id: "health", label: t("Υγεία"), icon: HeartPulse },
   { id: "paperwork", label: t("Διευκολύνσεις"), icon: FileText },
 ];
 
 const STATUS = {
+  pay: { label: t("Θέλει πληρωμή"), icon: CalendarDays, cls: "bg-stone-950 text-white", order: -1 },
   open: { label: t("Ανοιχτό για αιτήσεις"), icon: CircleCheck, cls: "bg-emerald-800 text-white", order: 0 },
   auto: { label: t("Δίνεται χωρίς αίτηση"), icon: Check, cls: "bg-blue-100 text-blue-950", order: 1 },
   soon: { label: t("Αναμένεται σύντομα"), icon: Clock, cls: "bg-yellow-200 text-stone-950", order: 2 },
@@ -627,6 +711,7 @@ const STATUS = {
  * src: πού ελέγχθηκαν τα στοιχεία. slug: ο φάκελος της ξεχωριστής σελίδας κάθε παροχής.
  * remind: ημερομηνία και κείμενο για την υπενθύμιση στο ημερολόγιο.
  * rules: ποιες απαντήσεις ταιριάζουν. Ό,τι λείπει, δεν ελέγχεται.
+ * rules.all: όσα πρέπει να ισχύουν όλα μαζί από την τελευταία ερώτηση.
  * rules.cap: όριο εισοδήματος ανά οικογενειακή κατάσταση, ως [σίγουρα έως, ίσως έως].
  *   Με παιδιά, το όριο υπολογίζεται από τον αριθμό τους. Το «ίσως» υπάρχει γιατί δεν ρωτάμε
  *   αν η οικογένεια είναι μονογονεϊκή. Το 4 σημαίνει «4 ή περισσότερα».
@@ -634,6 +719,141 @@ const STATUS = {
 const byKids = (lone, couple = lone) => (n) => [lone(n), couple(n === 4 ? 7 : n)];
 
 const BENEFIT_DATA = [
+  {
+    id: "teli", slug: "teli-kykloforias", remind: ["2026-12-31", "Τελευταία ημέρα χωρίς πρόστιμο"], cat: "car", title: "Τέλη Κυκλοφορίας 2027", amount: "Το ποσό εξαρτάται από το όχημα",
+    status: "pay", deadline: "Έως 31 Δεκεμβρίου 2026, χωρίς πρόστιμο",
+    what: "Δεν είναι επίδομα. Είναι ο φόρος που πληρώνεις κάθε χρόνο για το αυτοκίνητο ή τη μηχανή σου. Τον βάλαμε εδώ για να μην πληρώσεις πρόστιμο.",
+    who: "Για όποιον έχει αυτοκίνητο ή μηχανή που κυκλοφορεί. Αν αργήσεις, πληρώνεις 25% παραπάνω τον Ιανουάριο, 50% τον Φεβρουάριο και τα διπλά από την 1η Μαρτίου. Το μικρότερο πρόστιμο είναι 30 €.",
+    docs: ["Αριθμός κυκλοφορίας", "Κωδικοί Taxisnet, ή το ΑΦΜ που γράφει η άδεια κυκλοφορίας", "Κάρτα ή κωδικοί της τράπεζάς σου"],
+    steps: ["Μπες στο myAADE και άνοιξε το myCAR.", "Διάλεξε «Τέλη Κυκλοφορίας» και κατέβασε το ειδοποιητήριο για το 2027.", "Πλήρωσε με τον κωδικό πληρωμής ή το QR, από την τράπεζα, το κινητό ή τα ΕΛΤΑ.", "Κράτα την απόδειξη. Δεν χρειάζεται σήμα στο τζάμι."],
+    tip: "Πρόσεχε τις απάτες. Μην πληρώνεις από σύνδεσμο που ήρθε με SMS ή email. Μπες μόνος σου στο myAADE.",
+    phases: [["2026-12-31","pay","Έως 31 Δεκεμβρίου 2026, χωρίς πρόστιμο"],["2027-01-31","pay","Έως 31 Ιανουαρίου 2027, με πρόστιμο 25%"],["2027-02-28","pay","Έως 28 Φεβρουαρίου 2027, με πρόστιμο 50%"],["2027-10-31","pay","Εκπρόθεσμα, με πρόστιμο 100%"]],
+    infoOnly: true,
+    url: "https://myaade.gov.gr",
+    src: ["SocialTax, τέλη κυκλοφορίας 2027", "https://www.socialtax.gr/teli-kykloforias-2027/"],
+    rules: { extra: ["car"] },
+  },
+  {
+    id: "akinisia", slug: "akinisia-ochimatos", remind: ["2026-12-31", "Τελευταία ημέρα για δήλωση ακινησίας"], cat: "car", title: "Ακινησία Οχήματος", amount: "Δεν πληρώνεις τέλη κυκλοφορίας",
+    status: "open", deadline: "Έως 31 Δεκεμβρίου 2026 για το 2027",
+    note: "Μόνο αν δεν θα οδηγείς το όχημα",
+    what: "Δηλώνεις από το κινητό ότι το αυτοκίνητο ή η μηχανή σου δεν θα κυκλοφορεί. Έτσι δεν πληρώνεις τέλη. Τις πινακίδες τις κρατάς εσύ.",
+    who: "Για αυτοκίνητα και μηχανές που μένουν σε κλειστό ή περιφραγμένο χώρο. Αν το όχημα έχει και άλλον ιδιοκτήτη, πρέπει να συμφωνήσει και εκείνος μέσα στην εφαρμογή.",
+    docs: ["Κωδικοί Taxisnet", "Αριθμός κυκλοφορίας", "Άδεια κυκλοφορίας και πινακίδες στα χέρια σου", "Διεύθυνση του χώρου όπου θα μείνει το όχημα"],
+    steps: ["Μπες στο myAADE και άνοιξε το myCAR.", "Διάλεξε «Ψηφιακή Ακινησία» και γράψε τον αριθμό κυκλοφορίας.", "Γράψε τη διεύθυνση του χώρου και πάτησε υποβολή.", "Αν υπάρχει συνιδιοκτήτης, πες του να το εγκρίνει στο δικό του myAADE."],
+    tip: "Αν το οδηγήσεις ενώ είναι σε ακινησία, το πρόστιμο είναι 10.000 €. Μία φορά τον χρόνο, από την 1η Απριλίου, μπορείς να το κυκλοφορήσεις πληρώνοντας μόνο τους μήνες που θες.",
+    phases: [["2026-12-31","open"],["2027-10-31","closed","Έληξε στις 31 Δεκεμβρίου 2026 για το 2027"]],
+    url: "https://myaade.gov.gr",
+    src: ["ΑΑΔΕ, συχνές ερωτήσεις για το myCAR", "https://www.aade.gr/sites/default/files/2026-02/FAQs_el_myCAR_1.pdf"],
+    rules: { extra: ["car"] },
+  },
+  {
+    id: "teli-amea", slug: "apallagi-teli-kykloforias-anapiria", cat: "disability", title: "Απαλλαγή από Τέλη Κυκλοφορίας λόγω Αναπηρίας", amount: "Μηδέν τέλη για ένα αυτοκίνητο",
+    status: "open", deadline: "Όλο τον χρόνο",
+    note: "Δεν ισχύει για όλες τις αναπηρίες",
+    what: "Άτομα με ορισμένες αναπηρίες δεν πληρώνουν τέλη κυκλοφορίας για το αυτοκίνητό τους. Η αίτηση γίνεται πια από το myCAR.",
+    who: "Για όσους η απόφαση ΚΕΠΑ γράφει ότι δικαιούνται την απαλλαγή. Συνήθως το αυτοκίνητο πρέπει να είναι έως 1.650 κυβικά και να ανήκει ολόκληρο στο άτομο με αναπηρία, ή στον γονέα αν πρόκειται για ανήλικο.",
+    docs: ["Κωδικοί Taxisnet", "Απόφαση ΚΕΠΑ σε ισχύ", "Άδεια κυκλοφορίας", "ΑΜΚΑ του παιδιού, αν η αίτηση είναι για ανήλικο"],
+    steps: ["Διάβασε την απόφαση ΚΕΠΑ και δες αν αναφέρει την απαλλαγή.", "Μπες στο myAADE και άνοιξε το myCAR.", "Κάνε το αίτημα απαλλαγής και διάλεξε το αυτοκίνητο.", "Αν η απόφαση είναι πριν από τις 16 Σεπτεμβρίου 2022, στείλε την αίτηση από «Τα Αιτήματά μου» στο myAADE."],
+    tip: "Η απαλλαγή ισχύει από τη χρονιά που αρχίζει η απόφαση ΚΕΠΑ. Για βοήθεια πάρε το 1521, χωρίς χρέωση.",
+    url: "https://myaade.gov.gr",
+    src: ["ΑΑΔΕ, δελτίο τύπου 4/2/2026", "https://aade.gr/sites/default/files/2026-02/d.t._04.02.2026..pdf"],
+    rules: { extra: ["disability"], all: ["car", "disability"] },
+  },
+  {
+    id: "enfia", slug: "meiosi-enfia", cat: "housing", title: "Μείωση ΕΝΦΙΑ", amount: "Από 10% έως 100% λιγότερος φόρος",
+    status: "auto", deadline: "Κάθε χρόνο, με το εκκαθαριστικό του ΕΝΦΙΑ",
+    note: "Μόνο αν ισχύει ένα από όσα γράφει ο οδηγός",
+    what: "Πληρώνεις λιγότερο φόρο για το σπίτι σου, ή και καθόλου. Οι περισσότερες μειώσεις μπαίνουν μόνες τους, αν τα στοιχεία σου στην εφορία είναι σωστά.",
+    who: "Μισός φόρος: εισόδημα έως 9.000 €, και 1.000 € παραπάνω για σύζυγο και κάθε παιδί, σπίτια έως 150 τ.μ. και περιουσία έως 85.000 € (άγαμοι) ή έως 200.000 € (με δύο παιδιά). Μηδέν φόρος: με τρία παιδιά ή αναπηρία 80%, και εισόδημα έως 12.000 €, με την ίδια αύξηση. Το 2027 μηδέν φόρος και για την κύρια κατοικία σε μικρά χωριά έξω από την Αττική.",
+    docs: ["Κωδικοί Taxisnet", "Έντυπο Ε9 με σωστά στοιχεία", "Φορολογική δήλωση", "Ασφαλιστήριο του σπιτιού, αν έχεις"],
+    steps: ["Μπες στο myAADE και έλεγξε ότι το Ε9 σου είναι σωστό.", "Κάνε τη φορολογική σου δήλωση στην ώρα της.", "Αν έχεις ασφάλεια σπιτιού, δες ότι γράφει σεισμό, φωτιά και πλημμύρα.", "Όταν βγει το εκκαθαριστικό, συνήθως τον Μάρτιο, δες αν μπήκε η μείωση."],
+    tip: "Σπίτι ασφαλισμένο για σεισμό, φωτιά και πλημμύρα έχει 20% μείωση, ή 10% αν αξίζει πάνω από 500.000 €. Αυτή δεν εξαρτάται από το εισόδημα.",
+    infoOnly: true,
+    url: "https://myaade.gov.gr",
+    src: ["TaxRevenue, εκπτώσεις ΕΝΦΙΑ 2027", "https://taxrevenue.gr/enfia-2027-ekptoseis-apallages/"],
+    rules: { home: ["own"] },
+  },
+  {
+    id: "ntantades", slug: "ntantades-tis-geitonias", cat: "family", title: "Νταντάδες της Γειτονιάς", amount: "300–500 € τον μήνα",
+    amountNote: "για κάθε παιδί", status: "open", deadline: "Όσο υπάρχουν χρήματα, έως 31 Δεκεμβρίου 2028",
+    note: "Μόνο για παιδί από 2 μηνών έως 2,5 ετών",
+    what: "Χρήματα για να πληρώνεις μια νταντά που προσέχει το μωρό σου στο σπίτι, όσο δουλεύεις ή σπουδάζεις.",
+    who: "Για μητέρες, και για πατέρες που έχουν μόνοι τους την επιμέλεια. Το δικό σου εισόδημα, όχι όλης της οικογένειας, πρέπει να είναι έως 24.000 € με ένα παιδί ή 27.000 € με δύο. Με τρία ή περισσότερα δεν υπάρχει όριο. Δεν δίνεται όσο είσαι σε άδεια μητρότητας για το ίδιο παιδί.",
+    docs: ["Κωδικοί Taxisnet", "Τελευταίο εκκαθαριστικό της εφορίας", "ΑΜΚΑ δικό σου και του παιδιού", "Στοιχεία εργασίας, σπουδών ή κάρτα ανεργίας", "IBAN στο όνομά σου"],
+    steps: ["Πάτησε το μπλε κουμπί και συνδέσου με Taxisnet.", "Κάνε μία αίτηση για κάθε παιδί.", "Όταν εγκριθεί, διάλεξε νταντά από τη λίστα της περιοχής σου και κάντε τη συμφωνία μέσα στην πλατφόρμα.", "Κάθε μήνα πλήρωσέ τη με εργόσημο και ζήτησε τα χρήματα πίσω."],
+    tip: "Με πλήρη εργασία παίρνεις 500 €. Με μερική εργασία ή σπουδές παίρνεις 300 €. Οι άνεργοι παίρνουν 300 € για έως 3 μήνες.",
+    url: "https://ntantades.gov.gr",
+    src: ["TaxRevenue, με βάση την πρόσκληση Ιουνίου 2026", "https://taxrevenue.gr/ntantades-geitonias-2026-ti-einai-dikaiouchoi/"],
+    rules: { extra: ["baby", "toddler"], work: ["employee", "freelancer", "unemployed", "student"], cap: { single: [24000, Infinity], married: [24000, Infinity], kids: byKids((n) => (n > 2 ? Infinity : 21000 + 3000 * n), () => Infinity) } },
+  },
+  {
+    id: "prolamvano", slug: "dorean-proliptikes-exetaseis", cat: "health", title: "Δωρεάν Προληπτικές Εξετάσεις", amount: "Δωρεάν, και για ανασφάλιστους",
+    status: "open", deadline: "Οι εξετάσεις ανοίγουν σταδιακά",
+    what: "Εξετάσεις για να βρεθεί νωρίς κάποιο πρόβλημα υγείας, χωρίς να πληρώσεις. Είναι το πρόγραμμα «Προλαμβάνω» του υπουργείου Υγείας.",
+    who: "Με ΑΜΚΑ και ανάλογα με την ηλικία. Μαστογραφία: γυναίκες 45 έως 74. Τεστ Παπ ή HPV: γυναίκες 21 έως 65. Τεστ για το παχύ έντερο: άνδρες και γυναίκες 50 έως 69. Έλεγχος για την καρδιά: 30 έως 70.",
+    docs: ["ΑΜΚΑ", "Κινητό με άυλη συνταγογράφηση, για να έρθει το μήνυμα"],
+    steps: ["Ενεργοποίησε την άυλη συνταγογράφηση, αν δεν την έχεις.", "Περίμενε το SMS με το παραπεμπτικό ή μπες στην επίσημη σελίδα με τον ΑΜΚΑ σου.", "Κλείσε ραντεβού σε κέντρο που συμμετέχει.", "Πήγαινε με τον ΑΜΚΑ σου. Δεν πληρώνεις τίποτα."],
+    tip: "Οι μαστογραφίες ξεκίνησαν ξανά στις 13 Οκτωβρίου 2026. Αν έχεις ήδη κάποιο σύμπτωμα, μην περιμένεις το μήνυμα. Μίλα με γιατρό.",
+    infoOnly: true,
+    url: "https://proliptikes.gov.gr",
+    src: ["Ενημερωτική σελίδα enimeroi.gr, 1/10/2026", "https://www.enimeroi.gr/l/nea-sms-gia-dorean-mastografia-test-pap-kolonoskopisi-kai-kardiologiko-elegcho/"],
+    rules: {},
+  },
+  {
+    id: "anakainisi", slug: "anakainisi-katoikias", remind: ["2027-01-11", "Τελευταία ημέρα για κλειστά σπίτια"], cat: "housing", title: "Επιδότηση για Ανακαίνιση Σπιτιού", amount: "Έως 36.000 €",
+    amountNote: "70% έως 95% των εξόδων", status: "open", deadline: "Έως 11 Ιανουαρίου 2027 για κλειστά σπίτια",
+    note: "Τώρα μόνο αν έχεις ήδη Βεβαίωση Επιλεξιμότητας",
+    what: "Το κράτος πληρώνει μεγάλο μέρος για να φτιάξεις ένα παλιό σπίτι. Τώρα δέχεται αιτήσεις για κλειστά σπίτια. Για σπίτια που κατοικούνται θα βγει νέα πρόσκληση.",
+    who: "Για ιδιοκτήτες σπιτιού με άδεια έως το 1990 και έως 120 τ.μ., με εισόδημα έως 25.000 € (ένα άτομο) ή 35.000 € (οικογένεια). Για κάθε παιδί μετά το πρώτο το όριο ανεβαίνει κατά 5.000 €. Μετρά και η περιουσία που έχεις.",
+    docs: ["Κωδικοί Taxisnet", "Βεβαίωση Επιλεξιμότητας", "Οικοδομική άδεια του σπιτιού", "Σχέδιο με τις εργασίες και το κόστος", "IBAN"],
+    steps: ["Βρες τη Βεβαίωση Επιλεξιμότητας. Για κλειστά σπίτια δινόταν έως τις 30 Σεπτεμβρίου 2026.", "Ζήτησε από μηχανικό να γράψει τις εργασίες και το κόστος.", "Κάνε την αίτηση στην επίσημη σελίδα με Taxisnet.", "Περίμενε την έγκριση πριν αρχίσεις τις εργασίες."],
+    tip: "Δεν έχεις βεβαίωση; Δεν προλαβαίνεις αυτόν τον γύρο. Δες ξανά τη σελίδα για τη νέα πρόσκληση.",
+    phases: [["2027-01-11","open"]],
+    url: "https://anakainisi.tee.gov.gr",
+    src: ["Veltiono, συχνές ερωτήσεις του προγράμματος", "https://veltiono.gr/anakainisi-katoikias/syxnes-erotiseis"],
+    rules: { extra: ["oldhouse"], cap: { single: [25000, 25000], married: [35000, 35000], kids: byKids((n) => 34000 + 5000 * n) } },
+  },
+  {
+    id: "sitisi", slug: "dorean-sitisi-foititon", cat: "youth", title: "Δωρεάν Φαγητό για Φοιτητές", amount: "Δωρεάν γεύματα στη λέσχη",
+    status: "check", deadline: "Κάθε πανεπιστήμιο έχει δική του ημερομηνία",
+    what: "Τρως δωρεάν στη φοιτητική λέσχη, με μια κάρτα που βγάζει το πανεπιστήμιό σου.",
+    who: "Από την 1η Ιανουαρίου 2027 το οικογενειακό εισόδημα πρέπει να είναι έως 45.000 € αν είσαι το μόνο παιδί, και 5.000 € παραπάνω για κάθε άλλο παιδί. Αν είσαι άγαμος πάνω από 25 ετών, μετρά μόνο το δικό σου, έως 25.000 €. Αν σπουδάζεις στον δήμο όπου μένεις μόνιμα, τα όρια είναι 10% χαμηλότερα.",
+    docs: ["Φοιτητική ταυτότητα", "Εκκαθαριστικό της οικογένειας", "Πιστοποιητικό οικογενειακής κατάστασης", "Κάρτα ανεργίας, αν υπάρχει άνεργος στην οικογένεια"],
+    steps: ["Άνοιξε τη σελίδα του πανεπιστημίου σου και ψάξε «σίτιση» ή «φοιτητική μέριμνα».", "Δες την ημερομηνία και τα χαρτιά που ζητά.", "Κάνε την αίτηση ηλεκτρονικά.", "Πάρε την κάρτα και δείξε τη στη λέσχη."],
+    tip: "Αν εσύ ή ένας γονιός σου παίρνει επίδομα ανεργίας, το εισόδημα μπορεί να μη μετράει. Ρώτα τη γραμματεία.",
+    infoOnly: true,
+    url: "https://www.minedu.gov.gr",
+    src: ["Alfavita, νέοι όροι από το 2027", "https://www.alfavita.gr/ekpaideysi/566247_dorean-sitisi-foititon-oi-neoi-oroi-apo-2027-eisodimatika-oria-dikaioyhoi-kai"],
+    rules: { work: ["student"], cap: { single: [40500, 60000], married: [40500, 45000], kids: byKids((n) => 40500 + 4500 * n, (n) => 45000 + 5000 * n) } },
+  },
+  {
+    id: "oreina", slug: "epidoma-oreinon-periochon", remind: ["2027-09-01", "Δες αν άνοιξαν οι αιτήσεις"], cat: "income", title: "Επίδομα Ορεινών Περιοχών", amount: "300 ή 600 €",
+    amountNote: "μία φορά τον χρόνο", status: "closed", deadline: "Έληξε στις 30 Οκτωβρίου 2026. Ανοίγει συνήθως τον Σεπτέμβριο",
+    note: "Μόνο αν μένεις σε ορεινή ή μειονεκτική περιοχή",
+    what: "Χρήματα μία φορά τον χρόνο για οικογένειες με πολύ χαμηλό εισόδημα που ζουν μόνιμα σε ορεινά ή απομακρυσμένα μέρη.",
+    who: "Για οικογενειακό εισόδημα έως 3.000 € παίρνεις 600 €, και έως 4.700 € παίρνεις 300 €. Πρέπει να μένεις εκεί τουλάχιστον δύο χρόνια.",
+    docs: ["Κωδικοί Taxisnet", "Τελευταία φορολογική δήλωση", "Βεβαίωση μόνιμης κατοικίας από τον δήμο", "IBAN"],
+    steps: ["Ρώτα τον δήμο σου αν η περιοχή σου είναι στη λίστα.", "Τον Σεπτέμβριο μπες στην επίσημη σελίδα με Taxisnet, ή πήγαινε στο ΚΕΠ.", "Συμπλήρωσε τα στοιχεία της οικογένειας.", "Κάνε υποβολή μέσα στην προθεσμία."],
+    phases: [["2027-08-31","closed"]],
+    url: "https://oreina.epidomata.gov.gr",
+    src: ["TaxRevenue, με στοιχεία του ΟΠΕΚΑ", "https://taxrevenue.gr/epidoma-oreinon-meionektikon-periochon/"],
+    rules: { family: ["married", "kids"], cap: { married: [0, 4700], kids: [0, 4700] } },
+  },
+  {
+    id: "metakinisi", slug: "deltio-metakinisis-amea", remind: ["2027-07-01", "Ρώτα το ΚΕΠ αν άνοιξαν οι αιτήσεις"], cat: "disability", title: "Δελτίο Μετακίνησης για Άτομα με Αναπηρία", amount: "Δωρεάν αστικά και μισό εισιτήριο ΚΤΕΛ",
+    status: "closed", deadline: "Έληξε στις 30 Νοεμβρίου 2026. Άνοιξε τον Ιούλιο το 2026",
+    what: "Μια κάρτα για να ταξιδεύεις φθηνότερα. Έχεις 50% έκπτωση στα υπεραστικά ΚΤΕΛ και, με χαμηλό εισόδημα, δωρεάν λεωφορεία της πόλης σου.",
+    who: "Για αναπηρία 67% και πάνω, ή για όσους παίρνουν αναπηρικό επίδομα από τον ΟΠΕΚΑ. Για τα δωρεάν λεωφορεία, το ατομικό εισόδημα πρέπει να είναι έως 23.000 €.",
+    docs: ["Απόφαση ΚΕΠΑ ή Κάρτα Αναπηρίας", "Ταυτότητα", "Εκκαθαριστικό, για τα δωρεάν λεωφορεία", "Μία φωτογραφία, αν τη ζητήσουν"],
+    steps: ["Ρώτα το ΚΕΠ της περιοχής σου πότε ανοίγουν οι αιτήσεις για το 2027.", "Μάζεψε τα χαρτιά.", "Πήγαινε στο ΚΕΠ, ή στείλε κάποιον με εξουσιοδότηση.", "Δείξε το δελτίο κάθε φορά που βγάζεις εισιτήριο."],
+    tip: "Τα δελτία του 2026 ισχύουν έως τις 31 Δεκεμβρίου 2026. Ρώτα το ΚΕΠ αν θα δοθεί παράταση.",
+    phases: [["2027-06-30","closed"]],
+    infoOnly: true,
+    url: "https://mitos.gov.gr/index.php/ΔΔ:Δελτίο_Μετακίνησης_Ατόμων_με_Αναπηρία_2025",
+    src: ["Workenter, όροι για το 2026", "https://workenter.gr/deltio-metakinisis-amea-2026-pote-xekinoun-oi-aitiseis-kai-poioi-to-dikaiountai-947375"],
+    rules: { extra: ["disability"] },
+  },
   {
     id: "stegasi", slug: "epidoma-enoikiou", cat: "housing", title: "Επίδομα Ενοικίου", amount: "70–210 € τον μήνα",
     status: "open", deadline: "Όλο τον χρόνο",
@@ -896,7 +1116,7 @@ const BENEFIT_DATA = [
     rules: {},
   },
   {
-    id: "syntagi", slug: "ayli-syntagografisi", cat: "paperwork", title: "Συνταγές Γιατρού στο Κινητό", amount: "Χωρίς χαρτί και μετακίνηση",
+    id: "syntagi", slug: "ayli-syntagografisi", cat: "health", title: "Συνταγές Γιατρού στο Κινητό", amount: "Χωρίς χαρτί και μετακίνηση",
     status: "open", deadline: "Όλο τον χρόνο",
     what: "Ο γιατρός σού στέλνει τη συνταγή με μήνυμα ή email. Πηγαίνεις στο φαρμακείο με το κινητό και τον ΑΜΚΑ σου.",
     who: "Για όλους όσοι έχουν ΑΜΚΑ.",
@@ -1173,6 +1393,247 @@ const BENEFIT_EN = {
   "steps": [ "Press the blue button to open the service on gov.gr.", "Log in and enter your mobile number or email.", "Ask your doctor to send your prescriptions electronically.", "Show the message at the pharmacy." ],
   "tip": "If you lose the message, the pharmacist can find the prescription with your AMKA and a code sent to your phone.",
   "src": "gov.gr"
+ },
+ "teli": {
+  "title": "Road Tax 2027",
+  "amount": "The amount depends on the vehicle",
+  "deadline": "Until 31 December 2026, with no fine",
+  "phases": [
+   "Until 31 December 2026, with no fine",
+   "Until 31 January 2027, with a 25% fine",
+   "Until 28 February 2027, with a 50% fine",
+   "Late, with a 100% fine"
+  ],
+  "what": "This is not a benefit. It is the tax you pay every year for your car or motorbike. We put it here so that you don't have to pay a fine.",
+  "who": "For anyone with a car or motorbike on the road. If you are late, you pay 25% more in January, 50% more in February and double from 1 March. The smallest fine is €30.",
+  "docs": [
+   "Number plate",
+   "Taxisnet codes, or the AFM (tax number) shown on the vehicle registration",
+   "Bank card or online banking codes"
+  ],
+  "steps": [
+   "Log in to myAADE and open myCAR.",
+   "Choose road tax and download the notice for 2027.",
+   "Pay with the payment code or the QR code, through your bank, your phone or the post office (ELTA).",
+   "Keep the receipt. You don't need a sticker on the windscreen."
+  ],
+  "tip": "Watch out for scams. Do not pay through a link sent by SMS or email. Go to myAADE yourself.",
+  "remind": "Last day with no fine",
+  "src": "SocialTax, road tax 2027"
+ },
+ "akinisia": {
+  "title": "Taking a Vehicle off the Road",
+  "amount": "You don't pay road tax",
+  "deadline": "Until 31 December 2026 for 2027",
+  "phases": [
+   null,
+   "Ended on 31 December 2026 for 2027"
+  ],
+  "note": "Only if you won't drive the vehicle",
+  "what": "You declare online that your car or motorbike will stay off the road. That way you don't pay road tax. You keep the number plates.",
+  "who": "For cars and motorbikes kept in a closed or fenced space. If the vehicle has another owner too, they must also agree in the app.",
+  "docs": [
+   "Taxisnet codes",
+   "Number plate",
+   "Vehicle registration and plates in your possession",
+   "Address of the place where the vehicle will stay"
+  ],
+  "steps": [
+   "Log in to myAADE and open myCAR.",
+   "Choose digital immobilisation and enter the number plate.",
+   "Enter the address of the place and submit.",
+   "If there is a co-owner, ask them to approve it in their own myAADE."
+  ],
+  "tip": "If you drive it while it is declared off the road, the fine is €10,000. Once a year, from 1 April, you can put it back on the road and pay only for the months you want.",
+  "remind": "Last day to declare the vehicle off the road",
+  "src": "AADE, frequently asked questions about myCAR"
+ },
+ "teli-amea": {
+  "title": "Road Tax Exemption for Disability",
+  "amount": "No road tax for one car",
+  "deadline": "All year round",
+  "note": "It does not cover every disability",
+  "what": "People with certain disabilities pay no road tax for their car. You now apply through myCAR.",
+  "who": "For people whose KEPA decision says they are entitled to the exemption. The car usually has to be up to 1,650 cc and belong fully to the person with the disability, or to the parent in the case of a minor.",
+  "docs": [
+   "Taxisnet codes",
+   "Valid KEPA decision",
+   "Vehicle registration",
+   "The child's AMKA, if you apply for a minor"
+  ],
+  "steps": [
+   "Read the KEPA decision and see whether it mentions the exemption.",
+   "Log in to myAADE and open myCAR.",
+   "Make the exemption request and choose the car.",
+   "If the decision is from before 16 September 2022, send the application through “My Requests” on myAADE."
+  ],
+  "tip": "The exemption counts from the year the KEPA decision starts. For help call 1521, free of charge.",
+  "src": "AADE, press release 4/2/2026"
+ },
+ "enfia": {
+  "title": "Property Tax (ENFIA) Reduction",
+  "amount": "10% to 100% less tax",
+  "deadline": "Every year, with the ENFIA tax notice",
+  "note": "Only if one of the cases in the guide applies to you",
+  "what": "You pay less tax on your home, or none at all. Most reductions are applied automatically, if your details at the tax office are correct.",
+  "who": "Half tax: income up to €9,000, plus €1,000 for a spouse and each child, buildings up to 150 sq m and property worth up to €85,000 (single) or up to €200,000 (with two children). No tax: with three children or an 80% disability, and income up to €12,000, with the same increase. In 2027 there is also no tax on a main home in small villages outside Attica.",
+  "docs": [
+   "Taxisnet codes",
+   "E9 property form with correct details",
+   "Tax return",
+   "Home insurance policy, if you have one"
+  ],
+  "steps": [
+   "Log in to myAADE and check that your E9 form is correct.",
+   "File your tax return on time.",
+   "If you have home insurance, check that it covers earthquake, fire and flood.",
+   "When the tax notice comes out, usually in March, check that the reduction is there."
+  ],
+  "tip": "A home insured against earthquake, fire and flood gets a 20% reduction, or 10% if it is worth more than €500,000. This one does not depend on income.",
+  "src": "TaxRevenue, ENFIA 2027 reductions"
+ },
+ "ntantades": {
+  "title": "Neighbourhood Nannies",
+  "amount": "€300–500 a month",
+  "amountNote": "for each child",
+  "deadline": "While funds last, until 31 December 2028",
+  "note": "Only for a child aged 2 months to 2.5 years",
+  "what": "Money to pay a nanny who looks after your baby at home while you work or study.",
+  "who": "For mothers, and for fathers who have sole custody. Your own income, not the whole family's, must be up to €24,000 with one child or €27,000 with two. With three or more there is no limit. You can't get it while you are on maternity leave for the same child.",
+  "docs": [
+   "Taxisnet codes",
+   "Latest tax assessment",
+   "Your AMKA and the child's AMKA",
+   "Job or study details, or unemployment card",
+   "IBAN in your name"
+  ],
+  "steps": [
+   "Press the blue button and log in with Taxisnet.",
+   "Make one application for each child.",
+   "Once approved, choose a nanny from the list for your area and make the agreement on the platform.",
+   "Every month pay the nanny with an ergosimo (work voucher) and claim the money back."
+  ],
+  "tip": "With a full-time job you get €500. With a part-time job or studies you get €300. Unemployed parents get €300 for up to 3 months.",
+  "src": "TaxRevenue, based on the June 2026 call"
+ },
+ "prolamvano": {
+  "title": "Free Preventive Health Checks",
+  "amount": "Free, even without insurance",
+  "deadline": "The tests are opening step by step",
+  "what": "Tests that help find a health problem early, at no cost. This is the “Prolamvano” programme of the Ministry of Health.",
+  "who": "With an AMKA number and depending on age. Mammogram: women 45 to 74. Pap or HPV test: women 21 to 65. Bowel test: men and women 50 to 69. Heart check: 30 to 70.",
+  "docs": [
+   "AMKA (social security number)",
+   "Mobile phone with e-prescriptions activated, to receive the message"
+  ],
+  "steps": [
+   "Activate e-prescriptions, if you haven't already.",
+   "Wait for the SMS with the referral or go to the official page with your AMKA.",
+   "Book an appointment at a participating centre.",
+   "Go with your AMKA. You pay nothing."
+  ],
+  "tip": "Mammograms started again on 13 October 2026. If you already have a symptom, don't wait for the message. Talk to a doctor.",
+  "src": "Information site enimeroi.gr, 1/10/2026"
+ },
+ "anakainisi": {
+  "title": "Home Renovation Grant",
+  "amount": "Up to €36,000",
+  "amountNote": "70% to 95% of the cost",
+  "deadline": "Until 11 January 2027 for empty homes",
+  "phases": [
+   null
+  ],
+  "note": "For now, only if you already have an Eligibility Certificate",
+  "what": "The State pays a large part of the cost of fixing up an old home. It is now accepting applications for empty homes. A new call will come out for homes that people live in.",
+  "who": "For owners of a home with a building permit up to 1990 and up to 120 sq m, with income up to €25,000 (one person) or €35,000 (family). The limit goes up by €5,000 for each child after the first. The property you own also counts.",
+  "docs": [
+   "Taxisnet codes",
+   "Eligibility Certificate",
+   "Building permit of the home",
+   "Plan of the works and their cost",
+   "IBAN"
+  ],
+  "steps": [
+   "Find your Eligibility Certificate. For empty homes it was issued until 30 September 2026.",
+   "Ask an engineer to write down the works and the cost.",
+   "Apply on the official page with Taxisnet.",
+   "Wait for approval before you start the works."
+  ],
+  "tip": "No certificate? You can't make this round. Check the page again for the new call.",
+  "remind": "Last day for empty homes",
+  "src": "Veltiono, frequently asked questions about the programme"
+ },
+ "sitisi": {
+  "title": "Free Meals for Students",
+  "amount": "Free meals at the student canteen",
+  "deadline": "Each university has its own date",
+  "what": "You eat for free at the student canteen, with a card issued by your university.",
+  "who": "From 1 January 2027 family income must be up to €45,000 if you are the only child, plus €5,000 for each other child. If you are single and over 25, only your own income counts, up to €25,000. If you study in the municipality where you live permanently, the limits are 10% lower.",
+  "docs": [
+   "Student ID card",
+   "The family's tax assessment",
+   "Family status certificate",
+   "Unemployment card, if someone in the family is unemployed"
+  ],
+  "steps": [
+   "Open your university's website and look for student meals (sitisi) or student welfare.",
+   "Check the date and the documents it asks for.",
+   "Apply online.",
+   "Get the card and show it at the canteen."
+  ],
+  "tip": "If you or one of your parents gets unemployment benefit, income may not count. Ask the secretary's office.",
+  "src": "Alfavita, new terms from 2027"
+ },
+ "oreina": {
+  "title": "Mountain Areas Benefit",
+  "amount": "€300 or €600",
+  "amountNote": "once a year",
+  "deadline": "Ended on 30 October 2026. It usually opens in September",
+  "phases": [
+   null
+  ],
+  "note": "Only if you live in a mountain or disadvantaged area",
+  "what": "Money once a year for families with very low income who live permanently in mountain or remote places.",
+  "who": "With a family income up to €3,000 you get €600, and up to €4,700 you get €300. You must have lived there for at least two years.",
+  "docs": [
+   "Taxisnet codes",
+   "Latest tax return",
+   "Certificate of permanent residence from the municipality",
+   "IBAN"
+  ],
+  "steps": [
+   "Ask your municipality whether your area is on the list.",
+   "In September go to the official page with Taxisnet, or visit a KEP.",
+   "Fill in your family's details.",
+   "Submit before the deadline."
+  ],
+  "remind": "Check if applications are open",
+  "src": "TaxRevenue, with OPEKA data"
+ },
+ "metakinisi": {
+  "title": "Travel Card for People with Disabilities",
+  "amount": "Free city buses and half-price KTEL tickets",
+  "deadline": "Ended on 30 November 2026. In 2026 it opened in July",
+  "phases": [
+   null
+  ],
+  "what": "A card that lets you travel for less. You get 50% off KTEL intercity buses and, with a low income, free buses in your city.",
+  "who": "For a disability of 67% or more, or for people who get a disability benefit from OPEKA. For the free buses, individual income must be up to €23,000.",
+  "docs": [
+   "KEPA decision or Disability Card",
+   "ID card",
+   "Tax assessment, for the free buses",
+   "One photo, if they ask for it"
+  ],
+  "steps": [
+   "Ask your local KEP when applications for 2027 open.",
+   "Collect the documents.",
+   "Go to the KEP, or send someone with an authorisation.",
+   "Show the card every time you buy a ticket."
+  ],
+  "tip": "The 2026 cards are valid until 31 December 2026. Ask the KEP whether they will be extended.",
+  "remind": "Ask the KEP if applications are open",
+  "src": "Workenter, 2026 terms"
  }
 };
 
@@ -1206,7 +1667,8 @@ const BENEFITS = (LIVE ? LIVE.benefits : BENEFIT_DATA).map((raw) => {
 
 // Επιστρέφει false (δεν ταιριάζει), "yes" ή "near" (κοντά στο όριο εισοδήματος).
 function matchBenefit(benefit, answers) {
-  const { cap, ...lists } = benefit.rules;
+  const { cap, all = [], ...lists } = benefit.rules;
+  if (!all.every((x) => (answers.extra || []).includes(x))) return false;
   for (const key in lists) if (![].concat(answers[key]).some((v) => lists[key].includes(v))) return false;
   if (!cap) return "yes";
   const raw = cap[answers.family];
@@ -1398,7 +1860,7 @@ function BenefitCard({ benefit, near, onOpen }) {
       <div className="flex flex-1 flex-col items-start p-5">
         <StatusPill status={benefit.status} />
         <h3 className="mt-4 text-xl font-bold leading-snug text-stone-950">{benefit.title}</h3>
-        <p className="mt-2 text-3xl font-extrabold leading-tight text-blue-800">{benefit.amount}</p>
+        <p className="mt-2 max-w-full text-3xl font-extrabold leading-tight text-blue-800">{benefit.amount}</p>
         {benefit.amountNote && <p className="mt-1 text-base text-stone-700">{benefit.amountNote}</p>}
         {note.map((text) => (
           <p key={text} className="mt-3 flex gap-2 text-base font-semibold text-stone-900">
@@ -1422,7 +1884,105 @@ function BenefitCard({ benefit, near, onOpen }) {
   );
 }
 
-const GRID = "grid gap-5 sm:grid-cols-2 lg:grid-cols-3";
+// Οι επόμενες προθεσμίες, στην αρχική.
+const dayLabel = (n) => (n === 0 ? t("Σήμερα") : n === 1 ? t("Αύριο") : t("Σε {0} ημέρες", n));
+const longDate = (d) => new Date(`${d}T12:00:00`).toLocaleDateString(LOCALE[LANG] || "el-GR", { day: "numeric", month: "long" });
+
+function Deadlines({ onOpen }) {
+  const next = HELPER ? HELPER.deadlines(BENEFITS, today).slice(0, 3) : [];
+  if (!next.length) return null;
+  return (
+    <section aria-labelledby="deadline-title" className={`${WRAP} pt-10`}>
+      <h2 id="deadline-title" className="text-3xl font-extrabold leading-tight">{t("Τι λήγει τώρα")}</h2>
+      <ul className="mt-4 divide-y-2 divide-stone-200 border-y-2 border-stone-200">
+        {next.map(({ b, date, text }) => (
+          <li key={b.id + date}>
+            <button type="button" onClick={() => onOpen(b.id)} className={`grid w-full gap-x-6 gap-y-1 py-4 text-left hover:bg-stone-100 sm:grid-cols-3 ${FOCUS}`}>
+              <span className="text-xl font-extrabold text-blue-800">{longDate(date)} <span className="block text-base font-semibold text-stone-800">{dayLabel(HELPER.days(today, date))}</span></span>
+              <span className="sm:col-span-2"><span className="block text-xl font-bold underline">{b.title}</span><span className="block text-lg text-stone-800">{text}</span></span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <a href="prothesmies/" className={`${SECONDARY} mt-5`}><CalendarDays className="h-5 w-5" aria-hidden="true" /> {t("Δες όλες τις προθεσμίες")}</a>
+    </section>
+  );
+}
+
+// Στέλνει τα θέματα που ταίριαξαν ως απλό κείμενο. Ο σύνδεσμος δεν περιέχει απαντήσεις.
+function SendList({ matches }) {
+  const [msg, setMsg] = useState("");
+  const url = window.location.origin + window.location.pathname;
+  const now = matches.filter(({ b }) => b.status !== "closed");
+  const closed = matches.filter(({ b }) => b.status === "closed");
+  const text = [
+    t("Ίσως δικαιούσαι ή σε αφορούν αυτά:"), "",
+    ...now.map(({ b }) => `• ${b.title} (${b.deadline})`),
+    ...(closed.length ? ["", t("Τώρα κλειστά:"), ...closed.map(({ b }) => `• ${b.title}`)] : []),
+    "", t("Οδηγίες για το καθένα: {0}", url),
+  ].join("\n");
+  const preview = window.self !== window.top;
+  const guard = (e) => {
+    if (preview) { e.preventDefault(); setMsg(t("Η κοινοποίηση θα δουλέψει μόλις η σελίδα ανέβει στη δική της διεύθυνση.")); }
+    else count("stelnei-lista");
+    return preview;
+  };
+  const share = async (e) => {
+    if (guard(e)) return;
+    try { await navigator.share({ text }); } catch { /* το έκλεισε ο χρήστης */ }
+  };
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(text); setMsg(t("Αντιγράφηκε. Κάνε επικόλληση όπου θέλεις.")); }
+    catch { setMsg(t("Δεν έγινε αντιγραφή. Άνοιξε το «Δες τι θα σταλεί» και αντέγραψέ το από εκεί.")); }
+  };
+  const personal = matches.some(({ b }) => (b.rules.extra || []).some((x) => x === "disability" || x === "baby"));
+  return (
+    <section aria-labelledby="send-title" className="mt-10 rounded-2xl bg-blue-100 p-5 sm:p-8">
+      <h2 id="send-title" className="text-2xl font-extrabold leading-tight">{t("Στείλε τη λίστα")}</h2>
+      <p className="mt-2 max-w-3xl text-lg">{t("Στείλε τη σε κάποιον δικό σου ή κράτησέ τη για σένα. Στέλνονται μόνο τα θέματα και οι προθεσμίες, όχι οι απαντήσεις σου.")}</p>
+      {personal && <p className="mt-2 max-w-3xl text-lg font-bold">{t("Η λίστα μπορεί να δείχνει κάτι προσωπικό, όπως αναπηρία ή εγκυμοσύνη. Δες τη πρώτα.")}</p>}
+      <details className="mt-3">
+        <summary className={`inline-block min-h-11 cursor-pointer py-2 text-lg font-bold text-blue-900 underline ${FOCUS}`}>{t("Δες τι θα σταλεί")}</summary>
+        <p className="mt-2 max-w-3xl select-text whitespace-pre-line rounded-xl bg-white p-4 text-lg" style={{ overflowWrap: "anywhere" }}>{text}</p>
+      </details>
+      <div className="mt-4 flex flex-wrap gap-3">
+        <a href={`viber://forward?text=${encodeURIComponent(text)}`} onClick={guard} className={PRIMARY}><MessageCircle className="h-5 w-5" aria-hidden="true" /> Viber</a>
+        <a href={`https://wa.me/?text=${encodeURIComponent(text)}`} target="_blank" rel="noopener noreferrer" onClick={guard} className={PRIMARY}><MessageCircle className="h-5 w-5" aria-hidden="true" /> WhatsApp</a>
+        {typeof navigator.share === "function" && <button type="button" onClick={share} className={SECONDARY}><Send className="h-5 w-5" aria-hidden="true" /> {t("Αποστολή")}</button>}
+        <button type="button" onClick={copy} className={SECONDARY}><Copy className="h-5 w-5" aria-hidden="true" /> {t("Αντιγραφή λίστας")}</button>
+      </div>
+      <p role="status" className="mt-3 text-lg font-semibold" style={{ overflowWrap: "anywhere" }}>{msg}</p>
+    </section>
+  );
+}
+
+// Διαβάζει τις οδηγίες φωναχτά με τη φωνή της συσκευής.
+function ReadAloud({ benefit: b }) {
+  const [state, setState] = useState("idle");
+  useEffect(() => () => { if (HELPER) HELPER.stop(); }, []);
+  if (!HELPER || !HELPER.canRead) return null;
+  const on = state === "on";
+  const press = () => {
+    if (on) { HELPER.stop(); return setState("idle"); }
+    setState("on");
+    count("akouei");
+    const line = (title, items) => [title + ".", ...items.map((x) => `${x}.`)];
+    HELPER.read([
+      `${b.title}.`, `${b.amount}.`, `${t("Προθεσμία:")} ${b.deadline}.`, b.what, b.who,
+      ...line(t("Τι θα χρειαστείς"), b.docs), ...line(t("Βήμα βήμα"), b.steps), b.tip && `${t("Καλό να ξέρεις:")} ${b.tip}`,
+    ], LANG, (end) => setState(end === "novoice" ? "novoice" : "idle"));
+  };
+  return (
+    <div className="mt-4">
+      <button type="button" onClick={press} className={SECONDARY}>
+        {on ? <Square className="h-5 w-5" aria-hidden="true" /> : <Volume2 className="h-5 w-5" aria-hidden="true" />} {on ? t("Σταμάτα") : t("Διάβασέ το μου")}
+      </button>
+      <p role="status" className="mt-2 text-lg font-semibold empty:hidden">{state === "novoice" ? t("Η συσκευή σου δεν έχει φωνή για αυτή τη γλώσσα.") : ""}</p>
+    </div>
+  );
+}
+
+const GRID = "grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3";
 
 function Results({ answers, onOpen, onEdit, onReset, onBrowse }) {
   const matches = useMemo(
@@ -1469,6 +2029,7 @@ function Results({ answers, onOpen, onEdit, onReset, onBrowse }) {
           <button type="button" onClick={onReset} className={SECONDARY}><RotateCcw className="h-5 w-5" aria-hidden="true" /> {t("Ξεκίνα από την αρχή")}</button>
           <button type="button" onClick={onBrowse} className={SECONDARY}><Search className="h-5 w-5" aria-hidden="true" /> {t("Δες όλες τις παροχές")}</button>
         </div>
+        {matches.length > 0 && <SendList matches={matches} />}
       </div>
     </main>
   );
@@ -1483,7 +2044,7 @@ function Catalogue({ onOpen }) {
     const words = plain(query).split(/\s+/).filter(Boolean);
     return BENEFITS.filter((b) => {
       if (cat !== "all" && b.cat !== cat) return false;
-      if (onlyOpen && b.status !== "open") return false;
+      if (onlyOpen && !["open", "pay"].includes(b.status)) return false;
       const text = plain([b.search, CATEGORIES.find((c) => c.id === b.cat).label].join(" "));
       return words.every((w) => text.includes(w));
     }).sort(byStatus);
@@ -1578,6 +2139,7 @@ function Guide({ benefit, checked, toggle, onClose }) {
           <p className="mt-3 text-4xl font-extrabold leading-tight text-blue-800">{benefit.amount}</p>
           {benefit.amountNote && <p className="mt-1 text-lg text-stone-800">{benefit.amountNote}</p>}
           <p className="mt-2 text-lg"><span className="font-bold">{t("Προθεσμία:")}</span> {benefit.deadline}</p>
+          <ReadAloud benefit={benefit} />
         </div>
 
         <section>
@@ -1644,7 +2206,7 @@ function Guide({ benefit, checked, toggle, onClose }) {
       </div>
 
       <div className="sticky bottom-0 border-t-2 border-stone-300 bg-white px-5 py-4 sm:px-8">
-        <a href={benefit.url} target="_blank" rel="noopener noreferrer" className={`${PRIMARY} w-full text-center`}>
+        <a href={benefit.url} target="_blank" rel="noopener noreferrer" onClick={() => count(`episimi-${benefit.id}`)} className={`${PRIMARY} w-full text-center`}>
           <span>{benefit.status === "open" && !benefit.infoOnly ? t("Μετάβαση στην επίσημη αίτηση") : t("Μετάβαση στην επίσημη σελίδα")} ({host.endsWith("gov.gr") ? "gov.gr" : host})</span>
           <ExternalLink className="h-5 w-5 shrink-0" aria-hidden="true" />
         </a>
@@ -1736,7 +2298,10 @@ function Legal({ onBack }) {
           {t("Αν μας στείλεις email, βλέπουμε τη διεύθυνσή σου και όσα γράφεις. Τα χρησιμοποιούμε μόνο για να σου απαντήσουμε ή να διορθώσουμε το λάθος, και τα σβήνουμε μόλις τελειώσουμε. Μη μας στέλνεις ΑΦΜ, ΑΜΚΑ, κωδικούς ή ιατρικά έγγραφα.")}
         </p>
         <p className={P}>
-          {t("Αυτή η σελίδα δεν βάζει cookies, διαφημίσεις ή εργαλεία που σε παρακολουθούν. Το υπόλοιπο solvito.gr έχει δική του πολιτική. Η εταιρεία που φιλοξενεί τη σελίδα μπορεί να καταγράφει για λίγο τεχνικά στοιχεία, όπως τη διεύθυνση IP, για λόγους ασφάλειας.")}
+          {SITE.metrisi ? t("Αυτή η σελίδα δεν βάζει cookies ή διαφημίσεις. Μετράμε πόσοι την ανοίγουν, ποια θέματα διαβάζουν και ποια κουμπιά πατούν, με την υπηρεσία GoatCounter. Η υπηρεσία βλέπει τεχνικά στοιχεία, όπως τον τύπο της συσκευής, τη χώρα και από ποια σελίδα ήρθες, και δηλώνει ότι δεν αποθηκεύει μόνιμα προσωπικά στοιχεία. Οι απαντήσεις σου δεν στέλνονται ποτέ εκεί. Το υπόλοιπο solvito.gr έχει δική του πολιτική. Η εταιρεία που φιλοξενεί τη σελίδα μπορεί να καταγράφει για λίγο τεχνικά στοιχεία, όπως τη διεύθυνση IP, για λόγους ασφάλειας.") : t("Αυτή η σελίδα δεν βάζει cookies, διαφημίσεις ή εργαλεία που σε παρακολουθούν. Το υπόλοιπο solvito.gr έχει δική του πολιτική. Η εταιρεία που φιλοξενεί τη σελίδα μπορεί να καταγράφει για λίγο τεχνικά στοιχεία, όπως τη διεύθυνση IP, για λόγους ασφάλειας.")}
+        </p>
+        <p className={P}>
+          {t("Αν πατήσεις «Διάβασέ το μου», το κείμενο των οδηγιών το διαβάζει η φωνή της συσκευής ή του browser σου. Αν στείλεις τη λίστα σου, τη βλέπει όποιος τη λάβει και η εφαρμογή που διάλεξες.")}
         </p>
         <p className={P}>
           {t("Αν πιστεύεις ότι παραβιάζονται τα προσωπικά σου δεδομένα, μπορείς να απευθυνθείς στην Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα, στο")} <a className="font-bold text-blue-800 underline" href="https://www.dpa.gr" target="_blank" rel="noopener noreferrer">dpa.gr</a>.
@@ -1819,6 +2384,7 @@ export default function App() {
   };
 
   const current = BENEFITS.find((b) => b.id === openId);
+  const open = (id) => { setOpenId(id); count(`thema-${id}`); };
 
   return (
     <div className="min-h-screen bg-white text-stone-950" style={{ overflowWrap: "break-word", fontFamily: "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" }}>
@@ -1833,7 +2399,7 @@ export default function App() {
       {view === "legal" ? (
         <Legal onBack={() => { setView(isComplete(answers) && !editing ? "results" : "home"); window.scrollTo(0, 0); }} />
       ) : view === "results" ? (
-        <Results answers={answers} onOpen={setOpenId} onEdit={edit} onReset={reset} onBrowse={browse} />
+        <Results answers={answers} onOpen={open} onEdit={edit} onReset={reset} onBrowse={browse} />
       ) : (
         <main>
           <div className="bg-yellow-300">
@@ -1858,7 +2424,8 @@ export default function App() {
               <Quiz answers={answers} step={step} setStep={setStep} onAnswer={onAnswer} onToggle={onToggle} onDone={() => advance(answers, true)} editing={editing} />
             </div>
           </div>
-          <Catalogue onOpen={setOpenId} />
+          <Deadlines onOpen={open} />
+          <Catalogue onOpen={open} />
         </main>
       )}
 
@@ -1882,6 +2449,7 @@ export default function App() {
               {BENEFITS.filter((b) => b.slug).map((b) => (
                 <li key={b.id}><a href={`${b.slug}/`} className="inline-flex min-h-11 items-center text-base text-stone-100 underline focus-visible:outline focus-visible:outline-4 focus-visible:outline-yellow-300">{b.title}</a></li>
               ))}
+              <li><a href="prothesmies/" className="inline-flex min-h-11 items-center text-base font-bold text-yellow-300 underline focus-visible:outline focus-visible:outline-4 focus-visible:outline-yellow-300">{t("Τι λήγει τώρα")}</a></li>
               <li><a href="pos-elegchoume/" className="inline-flex min-h-11 items-center text-base font-bold text-yellow-300 underline focus-visible:outline focus-visible:outline-4 focus-visible:outline-yellow-300">{t("Πώς ελέγχουμε τα στοιχεία")}</a></li>
             </ul>
           </nav>

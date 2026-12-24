@@ -4,6 +4,13 @@ window.PAROXES = {
  "checkedOn": "2026-12-24",
  "changes": [
   [
+   "2026-12-25",
+   "Προσθέσαμε δέκα θέματα: τέλη κυκλοφορίας 2027, ακινησία οχήματος, απαλλαγή λόγω αναπηρίας, ΕΝΦΙΑ, νταντάδες, προληπτικές εξετάσεις, ανακαίνιση, φοιτητική σίτιση, ορεινές περιοχές και δελτίο μετακίνησης.",
+   "We added ten topics: road tax 2027, taking a vehicle off the road, the disability exemption, ENFIA, nannies, preventive health checks, home renovation, student meals, mountain areas and the travel card.",
+   "Shtuam dhjetë tema: taksa e qarkullimit 2027, nxjerrja e mjetit nga qarkullimi, përjashtimi për aftësi të kufizuar, ENFIA, dadot, kontrollet parandaluese, rinovimi, ushqimi për studentët, zonat malore dhe karta e udhëtimit.",
+   "Добавлено десять тем: дорожный налог 2027, снятие машины с движения, освобождение по инвалидности, ENFIA, няни, профилактические обследования, ремонт жилья, питание студентов, горные районы и проездной."
+  ],
+  [
    "2026-12-24",
    "Επίδομα Γέννησης: 4.500 € για το τέταρτο παιδί και 1.000 € παραπάνω για κάθε επόμενο, με τον νόμο 5355/2026.",
    "Birth Benefit: €4,500 for the fourth child and €1,000 more for each one after that, under Law 5355/2026.",
@@ -26,6 +33,1254 @@ window.PAROXES = {
   ]
  ],
  "benefits": [
+  {
+   "id": "teli",
+   "slug": "teli-kykloforias",
+   "remind": [
+    "2026-12-31",
+    "Τελευταία ημέρα χωρίς πρόστιμο"
+   ],
+   "cat": "car",
+   "title": "Τέλη Κυκλοφορίας 2027",
+   "amount": "Το ποσό εξαρτάται από το όχημα",
+   "status": "pay",
+   "deadline": "Έως 31 Δεκεμβρίου 2026, χωρίς πρόστιμο",
+   "what": "Δεν είναι επίδομα. Είναι ο φόρος που πληρώνεις κάθε χρόνο για το αυτοκίνητο ή τη μηχανή σου. Τον βάλαμε εδώ για να μην πληρώσεις πρόστιμο.",
+   "who": "Για όποιον έχει αυτοκίνητο ή μηχανή που κυκλοφορεί. Αν αργήσεις, πληρώνεις 25% παραπάνω τον Ιανουάριο, 50% τον Φεβρουάριο και τα διπλά από την 1η Μαρτίου. Το μικρότερο πρόστιμο είναι 30 €.",
+   "docs": [
+    "Αριθμός κυκλοφορίας",
+    "Κωδικοί Taxisnet, ή το ΑΦΜ που γράφει η άδεια κυκλοφορίας",
+    "Κάρτα ή κωδικοί της τράπεζάς σου"
+   ],
+   "steps": [
+    "Μπες στο myAADE και άνοιξε το myCAR.",
+    "Διάλεξε «Τέλη Κυκλοφορίας» και κατέβασε το ειδοποιητήριο για το 2027.",
+    "Πλήρωσε με τον κωδικό πληρωμής ή το QR, από την τράπεζα, το κινητό ή τα ΕΛΤΑ.",
+    "Κράτα την απόδειξη. Δεν χρειάζεται σήμα στο τζάμι."
+   ],
+   "tip": "Πρόσεχε τις απάτες. Μην πληρώνεις από σύνδεσμο που ήρθε με SMS ή email. Μπες μόνος σου στο myAADE.",
+   "phases": [
+    [
+     "2026-12-31",
+     "pay",
+     "Έως 31 Δεκεμβρίου 2026, χωρίς πρόστιμο"
+    ],
+    [
+     "2027-01-31",
+     "pay",
+     "Έως 31 Ιανουαρίου 2027, με πρόστιμο 25%"
+    ],
+    [
+     "2027-02-28",
+     "pay",
+     "Έως 28 Φεβρουαρίου 2027, με πρόστιμο 50%"
+    ],
+    [
+     "2027-10-31",
+     "pay",
+     "Εκπρόθεσμα, με πρόστιμο 100%"
+    ]
+   ],
+   "infoOnly": true,
+   "url": "https://myaade.gov.gr",
+   "src": [
+    "SocialTax, τέλη κυκλοφορίας 2027",
+    "https://www.socialtax.gr/teli-kykloforias-2027/"
+   ],
+   "rules": {
+    "extra": [
+     "car"
+    ]
+   },
+   "en": {
+    "title": "Road Tax 2027",
+    "amount": "The amount depends on the vehicle",
+    "deadline": "Until 31 December 2026, with no fine",
+    "phases": [
+     "Until 31 December 2026, with no fine",
+     "Until 31 January 2027, with a 25% fine",
+     "Until 28 February 2027, with a 50% fine",
+     "Late, with a 100% fine"
+    ],
+    "what": "This is not a benefit. It is the tax you pay every year for your car or motorbike. We put it here so that you don't have to pay a fine.",
+    "who": "For anyone with a car or motorbike on the road. If you are late, you pay 25% more in January, 50% more in February and double from 1 March. The smallest fine is €30.",
+    "docs": [
+     "Number plate",
+     "Taxisnet codes, or the AFM (tax number) shown on the vehicle registration",
+     "Bank card or online banking codes"
+    ],
+    "steps": [
+     "Log in to myAADE and open myCAR.",
+     "Choose road tax and download the notice for 2027.",
+     "Pay with the payment code or the QR code, through your bank, your phone or the post office (ELTA).",
+     "Keep the receipt. You don't need a sticker on the windscreen."
+    ],
+    "tip": "Watch out for scams. Do not pay through a link sent by SMS or email. Go to myAADE yourself.",
+    "remind": "Last day with no fine",
+    "src": "SocialTax, road tax 2027"
+   },
+   "sq": {
+    "title": "Taksa e Qarkullimit 2027",
+    "amount": "Shuma varet nga mjeti",
+    "deadline": "Deri më 31 dhjetor 2026, pa gjobë",
+    "phases": [
+     "Deri më 31 dhjetor 2026, pa gjobë",
+     "Deri më 31 janar 2027, me gjobë 25%",
+     "Deri më 28 shkurt 2027, me gjobë 50%",
+     "Me vonesë, me gjobë 100%"
+    ],
+    "what": "Nuk është ndihmë. Është taksa që paguani çdo vit për makinën ose motorin. E vendosëm këtu që të mos paguani gjobë.",
+    "who": "Për këdo që ka makinë ose motor në qarkullim. Nëse vonoheni, paguani 25% më shumë në janar, 50% më shumë në shkurt dhe dyfishin nga 1 marsi. Gjoba më e vogël është 30 €.",
+    "docs": [
+     "Targa e mjetit",
+     "Kodet Taxisnet, ose AFM-ja (numri tatimor) që shkruhet në lejen e qarkullimit",
+     "Karta ose kodet e bankës suaj"
+    ],
+    "steps": [
+     "Hyni në myAADE dhe hapni myCAR.",
+     "Zgjidhni taksën e qarkullimit dhe shkarkoni njoftimin për 2027.",
+     "Paguani me kodin e pagesës ose me QR, nga banka, telefoni ose posta (ELTA).",
+     "Mbajeni dëftesën. Nuk duhet pullë në xham."
+    ],
+    "tip": "Kujdes nga mashtrimet. Mos paguani nga një lidhje që ju erdhi me SMS ose email. Hyni vetë në myAADE.",
+    "remind": "Dita e fundit pa gjobë",
+    "src": "SocialTax, taksa e qarkullimit 2027"
+   },
+   "ru": {
+    "title": "Дорожный налог 2027",
+    "amount": "Сумма зависит от транспорта",
+    "deadline": "До 31 декабря 2026 года, без штрафа",
+    "phases": [
+     "До 31 декабря 2026 года, без штрафа",
+     "До 31 января 2027 года, со штрафом 25%",
+     "До 28 февраля 2027 года, со штрафом 50%",
+     "С опозданием, со штрафом 100%"
+    ],
+    "what": "Это не пособие. Это налог, который вы платите каждый год за машину или мотоцикл. Мы добавили его сюда, чтобы вам не пришлось платить штраф.",
+    "who": "Для всех, у кого есть машина или мотоцикл на ходу. При опоздании вы платите на 25% больше в январе, на 50% больше в феврале и вдвое больше с 1 марта. Самый маленький штраф — 30 €.",
+    "docs": [
+     "Номерной знак",
+     "Коды Taxisnet или AFM (налоговый номер), указанный в свидетельстве о регистрации",
+     "Карта или коды вашего банка"
+    ],
+    "steps": [
+     "Войдите в myAADE и откройте myCAR.",
+     "Выберите дорожный налог и скачайте извещение за 2027 год.",
+     "Оплатите по коду платежа или QR-коду через банк, телефон или почту (ELTA).",
+     "Сохраните чек. Наклейка на стекло не нужна."
+    ],
+    "tip": "Берегитесь мошенников. Не платите по ссылке из SMS или письма. Заходите в myAADE сами.",
+    "remind": "Последний день без штрафа",
+    "src": "SocialTax, дорожный налог 2027"
+   }
+  },
+  {
+   "id": "akinisia",
+   "slug": "akinisia-ochimatos",
+   "remind": [
+    "2026-12-31",
+    "Τελευταία ημέρα για δήλωση ακινησίας"
+   ],
+   "cat": "car",
+   "title": "Ακινησία Οχήματος",
+   "amount": "Δεν πληρώνεις τέλη κυκλοφορίας",
+   "status": "open",
+   "deadline": "Έως 31 Δεκεμβρίου 2026 για το 2027",
+   "note": "Μόνο αν δεν θα οδηγείς το όχημα",
+   "what": "Δηλώνεις από το κινητό ότι το αυτοκίνητο ή η μηχανή σου δεν θα κυκλοφορεί. Έτσι δεν πληρώνεις τέλη. Τις πινακίδες τις κρατάς εσύ.",
+   "who": "Για αυτοκίνητα και μηχανές που μένουν σε κλειστό ή περιφραγμένο χώρο. Αν το όχημα έχει και άλλον ιδιοκτήτη, πρέπει να συμφωνήσει και εκείνος μέσα στην εφαρμογή.",
+   "docs": [
+    "Κωδικοί Taxisnet",
+    "Αριθμός κυκλοφορίας",
+    "Άδεια κυκλοφορίας και πινακίδες στα χέρια σου",
+    "Διεύθυνση του χώρου όπου θα μείνει το όχημα"
+   ],
+   "steps": [
+    "Μπες στο myAADE και άνοιξε το myCAR.",
+    "Διάλεξε «Ψηφιακή Ακινησία» και γράψε τον αριθμό κυκλοφορίας.",
+    "Γράψε τη διεύθυνση του χώρου και πάτησε υποβολή.",
+    "Αν υπάρχει συνιδιοκτήτης, πες του να το εγκρίνει στο δικό του myAADE."
+   ],
+   "tip": "Αν το οδηγήσεις ενώ είναι σε ακινησία, το πρόστιμο είναι 10.000 €. Μία φορά τον χρόνο, από την 1η Απριλίου, μπορείς να το κυκλοφορήσεις πληρώνοντας μόνο τους μήνες που θες.",
+   "phases": [
+    [
+     "2026-12-31",
+     "open"
+    ],
+    [
+     "2027-10-31",
+     "closed",
+     "Έληξε στις 31 Δεκεμβρίου 2026 για το 2027"
+    ]
+   ],
+   "url": "https://myaade.gov.gr",
+   "src": [
+    "ΑΑΔΕ, συχνές ερωτήσεις για το myCAR",
+    "https://www.aade.gr/sites/default/files/2026-02/FAQs_el_myCAR_1.pdf"
+   ],
+   "rules": {
+    "extra": [
+     "car"
+    ]
+   },
+   "en": {
+    "title": "Taking a Vehicle off the Road",
+    "amount": "You don't pay road tax",
+    "deadline": "Until 31 December 2026 for 2027",
+    "phases": [
+     null,
+     "Ended on 31 December 2026 for 2027"
+    ],
+    "note": "Only if you won't drive the vehicle",
+    "what": "You declare online that your car or motorbike will stay off the road. That way you don't pay road tax. You keep the number plates.",
+    "who": "For cars and motorbikes kept in a closed or fenced space. If the vehicle has another owner too, they must also agree in the app.",
+    "docs": [
+     "Taxisnet codes",
+     "Number plate",
+     "Vehicle registration and plates in your possession",
+     "Address of the place where the vehicle will stay"
+    ],
+    "steps": [
+     "Log in to myAADE and open myCAR.",
+     "Choose digital immobilisation and enter the number plate.",
+     "Enter the address of the place and submit.",
+     "If there is a co-owner, ask them to approve it in their own myAADE."
+    ],
+    "tip": "If you drive it while it is declared off the road, the fine is €10,000. Once a year, from 1 April, you can put it back on the road and pay only for the months you want.",
+    "remind": "Last day to declare the vehicle off the road",
+    "src": "AADE, frequently asked questions about myCAR"
+   },
+   "sq": {
+    "title": "Nxjerrja e Mjetit nga Qarkullimi",
+    "amount": "Nuk paguani taksën e qarkullimit",
+    "deadline": "Deri më 31 dhjetor 2026 për 2027",
+    "phases": [
+     null,
+     "Mbaroi më 31 dhjetor 2026 për 2027"
+    ],
+    "note": "Vetëm nëse nuk do ta përdorni mjetin",
+    "what": "Deklaroni nga telefoni që makina ose motori juaj nuk do të qarkullojë. Kështu nuk paguani taksë. Targat i mbani ju.",
+    "who": "Për makina dhe motorë që qëndrojnë në vend të mbyllur ose të rrethuar. Nëse mjeti ka edhe një pronar tjetër, duhet të bjerë dakord edhe ai në aplikacion.",
+    "docs": [
+     "Kodet Taxisnet",
+     "Targa e mjetit",
+     "Leja e qarkullimit dhe targat në duart tuaja",
+     "Adresa e vendit ku do të qëndrojë mjeti"
+    ],
+    "steps": [
+     "Hyni në myAADE dhe hapni myCAR.",
+     "Zgjidhni nxjerrjen dixhitale nga qarkullimi dhe shkruani targën.",
+     "Shkruani adresën e vendit dhe dërgojeni.",
+     "Nëse ka bashkëpronar, kërkojini ta miratojë në myAADE-n e tij."
+    ],
+    "tip": "Nëse e përdorni ndërsa është jashtë qarkullimit, gjoba është 10.000 €. Një herë në vit, nga 1 prilli, mund ta ktheni në qarkullim duke paguar vetëm muajt që doni.",
+    "remind": "Dita e fundit për deklarimin",
+    "src": "AADE, pyetje të shpeshta për myCAR"
+   },
+   "ru": {
+    "title": "Снятие машины с движения",
+    "amount": "Вы не платите дорожный налог",
+    "deadline": "До 31 декабря 2026 года на 2027 год",
+    "phases": [
+     null,
+     "Срок на 2027 год закончился 31 декабря 2026 года"
+    ],
+    "note": "Только если вы не будете ездить",
+    "what": "Вы заявляете через интернет, что машина или мотоцикл не будет ездить. Тогда налог платить не нужно. Номерные знаки остаются у вас.",
+    "who": "Для машин и мотоциклов, которые стоят в закрытом или огороженном месте. Если у транспорта есть ещё один владелец, он тоже должен согласиться в приложении.",
+    "docs": [
+     "Коды Taxisnet",
+     "Номерной знак",
+     "Свидетельство о регистрации и номерные знаки у вас на руках",
+     "Адрес места, где будет стоять транспорт"
+    ],
+    "steps": [
+     "Войдите в myAADE и откройте myCAR.",
+     "Выберите цифровое снятие с движения и введите номер.",
+     "Укажите адрес места и отправьте заявление.",
+     "Если есть совладелец, попросите его подтвердить это в своём myAADE."
+    ],
+    "tip": "Если ездить на снятой с движения машине, штраф 10 000 €. Один раз в год, с 1 апреля, её можно вернуть на дорогу и заплатить только за нужные месяцы.",
+    "remind": "Последний день, чтобы снять машину с движения",
+    "src": "AADE, частые вопросы о myCAR"
+   }
+  },
+  {
+   "id": "teli-amea",
+   "slug": "apallagi-teli-kykloforias-anapiria",
+   "cat": "disability",
+   "title": "Απαλλαγή από Τέλη Κυκλοφορίας λόγω Αναπηρίας",
+   "amount": "Μηδέν τέλη για ένα αυτοκίνητο",
+   "status": "open",
+   "deadline": "Όλο τον χρόνο",
+   "note": "Δεν ισχύει για όλες τις αναπηρίες",
+   "what": "Άτομα με ορισμένες αναπηρίες δεν πληρώνουν τέλη κυκλοφορίας για το αυτοκίνητό τους. Η αίτηση γίνεται πια από το myCAR.",
+   "who": "Για όσους η απόφαση ΚΕΠΑ γράφει ότι δικαιούνται την απαλλαγή. Συνήθως το αυτοκίνητο πρέπει να είναι έως 1.650 κυβικά και να ανήκει ολόκληρο στο άτομο με αναπηρία, ή στον γονέα αν πρόκειται για ανήλικο.",
+   "docs": [
+    "Κωδικοί Taxisnet",
+    "Απόφαση ΚΕΠΑ σε ισχύ",
+    "Άδεια κυκλοφορίας",
+    "ΑΜΚΑ του παιδιού, αν η αίτηση είναι για ανήλικο"
+   ],
+   "steps": [
+    "Διάβασε την απόφαση ΚΕΠΑ και δες αν αναφέρει την απαλλαγή.",
+    "Μπες στο myAADE και άνοιξε το myCAR.",
+    "Κάνε το αίτημα απαλλαγής και διάλεξε το αυτοκίνητο.",
+    "Αν η απόφαση είναι πριν από τις 16 Σεπτεμβρίου 2022, στείλε την αίτηση από «Τα Αιτήματά μου» στο myAADE."
+   ],
+   "tip": "Η απαλλαγή ισχύει από τη χρονιά που αρχίζει η απόφαση ΚΕΠΑ. Για βοήθεια πάρε το 1521, χωρίς χρέωση.",
+   "url": "https://myaade.gov.gr",
+   "src": [
+    "ΑΑΔΕ, δελτίο τύπου 4/2/2026",
+    "https://aade.gr/sites/default/files/2026-02/d.t._04.02.2026..pdf"
+   ],
+   "rules": {
+    "extra": [
+     "disability"
+    ],
+    "all": [
+     "car",
+     "disability"
+    ]
+   },
+   "en": {
+    "title": "Road Tax Exemption for Disability",
+    "amount": "No road tax for one car",
+    "deadline": "All year round",
+    "note": "It does not cover every disability",
+    "what": "People with certain disabilities pay no road tax for their car. You now apply through myCAR.",
+    "who": "For people whose KEPA decision says they are entitled to the exemption. The car usually has to be up to 1,650 cc and belong fully to the person with the disability, or to the parent in the case of a minor.",
+    "docs": [
+     "Taxisnet codes",
+     "Valid KEPA decision",
+     "Vehicle registration",
+     "The child's AMKA, if you apply for a minor"
+    ],
+    "steps": [
+     "Read the KEPA decision and see whether it mentions the exemption.",
+     "Log in to myAADE and open myCAR.",
+     "Make the exemption request and choose the car.",
+     "If the decision is from before 16 September 2022, send the application through “My Requests” on myAADE."
+    ],
+    "tip": "The exemption counts from the year the KEPA decision starts. For help call 1521, free of charge.",
+    "src": "AADE, press release 4/2/2026"
+   },
+   "sq": {
+    "title": "Përjashtim nga Taksa e Qarkullimit për Aftësi të Kufizuar",
+    "amount": "Zero taksë për një makinë",
+    "deadline": "Gjatë gjithë vitit",
+    "note": "Nuk vlen për çdo aftësi të kufizuar",
+    "what": "Personat me disa lloje aftësie të kufizuar nuk paguajnë taksën e qarkullimit për makinën e tyre. Aplikimi tani bëhet nga myCAR.",
+    "who": "Për ata që vendimi i KEPA-s shkruan se u takon përjashtimi. Zakonisht makina duhet të jetë deri 1.650 cc dhe t'i përkasë plotësisht personit me aftësi të kufizuar, ose prindit nëse bëhet fjalë për të mitur.",
+    "docs": [
+     "Kodet Taxisnet",
+     "Vendim i KEPA-s në fuqi",
+     "Leja e qarkullimit",
+     "AMKA e fëmijës, nëse aplikoni për të mitur"
+    ],
+    "steps": [
+     "Lexoni vendimin e KEPA-s dhe shihni nëse e përmend përjashtimin.",
+     "Hyni në myAADE dhe hapni myCAR.",
+     "Bëni kërkesën për përjashtim dhe zgjidhni makinën.",
+     "Nëse vendimi është para 16 shtatorit 2022, dërgojeni aplikimin nga «Kërkesat e mia» në myAADE."
+    ],
+    "tip": "Përjashtimi vlen nga viti kur fillon vendimi i KEPA-s. Për ndihmë telefononi 1521, pa pagesë.",
+    "src": "AADE, njoftim për shtyp 4/2/2026"
+   },
+   "ru": {
+    "title": "Освобождение от дорожного налога по инвалидности",
+    "amount": "Без налога за одну машину",
+    "deadline": "Круглый год",
+    "note": "Действует не при всех видах инвалидности",
+    "what": "Люди с некоторыми видами инвалидности не платят дорожный налог за свою машину. Заявление теперь подают через myCAR.",
+    "who": "Для тех, у кого в решении KEPA указано право на освобождение. Обычно объём двигателя должен быть до 1 650 куб. см, а машина — полностью принадлежать человеку с инвалидностью или родителю, если речь о несовершеннолетнем.",
+    "docs": [
+     "Коды Taxisnet",
+     "Действующее решение KEPA",
+     "Свидетельство о регистрации машины",
+     "AMKA ребёнка, если заявление на несовершеннолетнего"
+    ],
+    "steps": [
+     "Прочитайте решение KEPA и проверьте, упомянуто ли там освобождение.",
+     "Войдите в myAADE и откройте myCAR.",
+     "Подайте запрос на освобождение и выберите машину.",
+     "Если решение выдано до 16 сентября 2022 года, отправьте заявление через раздел «Мои запросы» в myAADE."
+    ],
+    "tip": "Освобождение действует с года, когда начинается решение KEPA. Помощь по телефону 1521, бесплатно.",
+    "src": "AADE, пресс-релиз 4/2/2026"
+   }
+  },
+  {
+   "id": "enfia",
+   "slug": "meiosi-enfia",
+   "cat": "housing",
+   "title": "Μείωση ΕΝΦΙΑ",
+   "amount": "Από 10% έως 100% λιγότερος φόρος",
+   "status": "auto",
+   "deadline": "Κάθε χρόνο, με το εκκαθαριστικό του ΕΝΦΙΑ",
+   "note": "Μόνο αν ισχύει ένα από όσα γράφει ο οδηγός",
+   "what": "Πληρώνεις λιγότερο φόρο για το σπίτι σου, ή και καθόλου. Οι περισσότερες μειώσεις μπαίνουν μόνες τους, αν τα στοιχεία σου στην εφορία είναι σωστά.",
+   "who": "Μισός φόρος: εισόδημα έως 9.000 €, και 1.000 € παραπάνω για σύζυγο και κάθε παιδί, σπίτια έως 150 τ.μ. και περιουσία έως 85.000 € (άγαμοι) ή έως 200.000 € (με δύο παιδιά). Μηδέν φόρος: με τρία παιδιά ή αναπηρία 80%, και εισόδημα έως 12.000 €, με την ίδια αύξηση. Το 2027 μηδέν φόρος και για την κύρια κατοικία σε μικρά χωριά έξω από την Αττική.",
+   "docs": [
+    "Κωδικοί Taxisnet",
+    "Έντυπο Ε9 με σωστά στοιχεία",
+    "Φορολογική δήλωση",
+    "Ασφαλιστήριο του σπιτιού, αν έχεις"
+   ],
+   "steps": [
+    "Μπες στο myAADE και έλεγξε ότι το Ε9 σου είναι σωστό.",
+    "Κάνε τη φορολογική σου δήλωση στην ώρα της.",
+    "Αν έχεις ασφάλεια σπιτιού, δες ότι γράφει σεισμό, φωτιά και πλημμύρα.",
+    "Όταν βγει το εκκαθαριστικό, συνήθως τον Μάρτιο, δες αν μπήκε η μείωση."
+   ],
+   "tip": "Σπίτι ασφαλισμένο για σεισμό, φωτιά και πλημμύρα έχει 20% μείωση, ή 10% αν αξίζει πάνω από 500.000 €. Αυτή δεν εξαρτάται από το εισόδημα.",
+   "infoOnly": true,
+   "url": "https://myaade.gov.gr",
+   "src": [
+    "TaxRevenue, εκπτώσεις ΕΝΦΙΑ 2027",
+    "https://taxrevenue.gr/enfia-2027-ekptoseis-apallages/"
+   ],
+   "rules": {
+    "home": [
+     "own"
+    ]
+   },
+   "en": {
+    "title": "Property Tax (ENFIA) Reduction",
+    "amount": "10% to 100% less tax",
+    "deadline": "Every year, with the ENFIA tax notice",
+    "note": "Only if one of the cases in the guide applies to you",
+    "what": "You pay less tax on your home, or none at all. Most reductions are applied automatically, if your details at the tax office are correct.",
+    "who": "Half tax: income up to €9,000, plus €1,000 for a spouse and each child, buildings up to 150 sq m and property worth up to €85,000 (single) or up to €200,000 (with two children). No tax: with three children or an 80% disability, and income up to €12,000, with the same increase. In 2027 there is also no tax on a main home in small villages outside Attica.",
+    "docs": [
+     "Taxisnet codes",
+     "E9 property form with correct details",
+     "Tax return",
+     "Home insurance policy, if you have one"
+    ],
+    "steps": [
+     "Log in to myAADE and check that your E9 form is correct.",
+     "File your tax return on time.",
+     "If you have home insurance, check that it covers earthquake, fire and flood.",
+     "When the tax notice comes out, usually in March, check that the reduction is there."
+    ],
+    "tip": "A home insured against earthquake, fire and flood gets a 20% reduction, or 10% if it is worth more than €500,000. This one does not depend on income.",
+    "src": "TaxRevenue, ENFIA 2027 reductions"
+   },
+   "sq": {
+    "title": "Ulja e Taksës së Pronës (ENFIA)",
+    "amount": "Nga 10% deri 100% më pak taksë",
+    "deadline": "Çdo vit, me njoftimin e taksës ENFIA",
+    "note": "Vetëm nëse vlen një nga rastet në udhëzues",
+    "what": "Paguani më pak taksë për shtëpinë tuaj, ose fare. Shumica e uljeve bëhen vetë, nëse të dhënat tuaja në zyrën tatimore janë të sakta.",
+    "who": "Gjysma e taksës: të ardhura deri 9.000 €, plus 1.000 € për bashkëshortin dhe çdo fëmijë, ndërtesa deri 150 m² dhe pronë me vlerë deri 85.000 € (beqarë) ose deri 200.000 € (me dy fëmijë). Zero taksë: me tre fëmijë ose aftësi të kufizuar 80%, dhe të ardhura deri 12.000 €, me të njëjtën rritje. Në 2027 zero taksë edhe për shtëpinë kryesore në fshatra të vogla jashtë Atikës.",
+    "docs": [
+     "Kodet Taxisnet",
+     "Formulari E9 me të dhëna të sakta",
+     "Deklarata tatimore",
+     "Sigurimi i shtëpisë, nëse keni"
+    ],
+    "steps": [
+     "Hyni në myAADE dhe kontrolloni që formulari E9 të jetë i saktë.",
+     "Bëni deklaratën tatimore në kohë.",
+     "Nëse keni sigurim shtëpie, shihni që të mbulojë tërmet, zjarr dhe përmbytje.",
+     "Kur të dalë njoftimi, zakonisht në mars, shihni nëse është bërë ulja."
+    ],
+    "tip": "Shtëpia e siguruar për tërmet, zjarr dhe përmbytje ka 20% ulje, ose 10% nëse vlen mbi 500.000 €. Kjo nuk varet nga të ardhurat.",
+    "src": "TaxRevenue, uljet e ENFIA 2027"
+   },
+   "ru": {
+    "title": "Снижение налога на недвижимость (ENFIA)",
+    "amount": "Налог меньше на 10–100%",
+    "deadline": "Каждый год, вместе с извещением ENFIA",
+    "note": "Только если подходит один из случаев в описании",
+    "what": "Вы платите меньше налога за своё жильё или не платите совсем. Большинство скидок начисляется автоматически, если ваши данные в налоговой верны.",
+    "who": "Половина налога: доход до 9 000 € плюс 1 000 € на супруга и каждого ребёнка, площадь зданий до 150 м² и имущество стоимостью до 85 000 € (не в браке) или до 200 000 € (с двумя детьми). Без налога: с тремя детьми или при инвалидности 80%, если доход до 12 000 € с той же прибавкой. В 2027 году налога нет и на основное жильё в небольших сёлах за пределами Аттики.",
+    "docs": [
+     "Коды Taxisnet",
+     "Форма E9 с верными данными",
+     "Налоговая декларация",
+     "Страховка жилья, если есть"
+    ],
+    "steps": [
+     "Войдите в myAADE и проверьте, верна ли ваша форма E9.",
+     "Подайте налоговую декларацию вовремя.",
+     "Если жильё застраховано, проверьте, что полис покрывает землетрясение, пожар и наводнение.",
+     "Когда выйдет извещение, обычно в марте, проверьте, учтена ли скидка."
+    ],
+    "tip": "Жильё, застрахованное от землетрясения, пожара и наводнения, получает скидку 20% или 10%, если стоит больше 500 000 €. Она не зависит от дохода.",
+    "src": "TaxRevenue, скидки ENFIA 2027"
+   }
+  },
+  {
+   "id": "ntantades",
+   "slug": "ntantades-tis-geitonias",
+   "cat": "family",
+   "title": "Νταντάδες της Γειτονιάς",
+   "amount": "300–500 € τον μήνα",
+   "amountNote": "για κάθε παιδί",
+   "status": "open",
+   "deadline": "Όσο υπάρχουν χρήματα, έως 31 Δεκεμβρίου 2028",
+   "note": "Μόνο για παιδί από 2 μηνών έως 2,5 ετών",
+   "what": "Χρήματα για να πληρώνεις μια νταντά που προσέχει το μωρό σου στο σπίτι, όσο δουλεύεις ή σπουδάζεις.",
+   "who": "Για μητέρες, και για πατέρες που έχουν μόνοι τους την επιμέλεια. Το δικό σου εισόδημα, όχι όλης της οικογένειας, πρέπει να είναι έως 24.000 € με ένα παιδί ή 27.000 € με δύο. Με τρία ή περισσότερα δεν υπάρχει όριο. Δεν δίνεται όσο είσαι σε άδεια μητρότητας για το ίδιο παιδί.",
+   "docs": [
+    "Κωδικοί Taxisnet",
+    "Τελευταίο εκκαθαριστικό της εφορίας",
+    "ΑΜΚΑ δικό σου και του παιδιού",
+    "Στοιχεία εργασίας, σπουδών ή κάρτα ανεργίας",
+    "IBAN στο όνομά σου"
+   ],
+   "steps": [
+    "Πάτησε το μπλε κουμπί και συνδέσου με Taxisnet.",
+    "Κάνε μία αίτηση για κάθε παιδί.",
+    "Όταν εγκριθεί, διάλεξε νταντά από τη λίστα της περιοχής σου και κάντε τη συμφωνία μέσα στην πλατφόρμα.",
+    "Κάθε μήνα πλήρωσέ τη με εργόσημο και ζήτησε τα χρήματα πίσω."
+   ],
+   "tip": "Με πλήρη εργασία παίρνεις 500 €. Με μερική εργασία ή σπουδές παίρνεις 300 €. Οι άνεργοι παίρνουν 300 € για έως 3 μήνες.",
+   "url": "https://ntantades.gov.gr",
+   "src": [
+    "TaxRevenue, με βάση την πρόσκληση Ιουνίου 2026",
+    "https://taxrevenue.gr/ntantades-geitonias-2026-ti-einai-dikaiouchoi/"
+   ],
+   "rules": {
+    "extra": [
+     "baby",
+     "toddler"
+    ],
+    "work": [
+     "employee",
+     "freelancer",
+     "unemployed",
+     "student"
+    ],
+    "cap": {
+     "single": [
+      24000,
+      1000000000
+     ],
+     "married": [
+      24000,
+      1000000000
+     ],
+     "kids": [
+      [
+       24000,
+       1000000000
+      ],
+      [
+       27000,
+       1000000000
+      ],
+      [
+       1000000000,
+       1000000000
+      ],
+      [
+       1000000000,
+       1000000000
+      ]
+     ]
+    }
+   },
+   "en": {
+    "title": "Neighbourhood Nannies",
+    "amount": "€300–500 a month",
+    "amountNote": "for each child",
+    "deadline": "While funds last, until 31 December 2028",
+    "note": "Only for a child aged 2 months to 2.5 years",
+    "what": "Money to pay a nanny who looks after your baby at home while you work or study.",
+    "who": "For mothers, and for fathers who have sole custody. Your own income, not the whole family's, must be up to €24,000 with one child or €27,000 with two. With three or more there is no limit. You can't get it while you are on maternity leave for the same child.",
+    "docs": [
+     "Taxisnet codes",
+     "Latest tax assessment",
+     "Your AMKA and the child's AMKA",
+     "Job or study details, or unemployment card",
+     "IBAN in your name"
+    ],
+    "steps": [
+     "Press the blue button and log in with Taxisnet.",
+     "Make one application for each child.",
+     "Once approved, choose a nanny from the list for your area and make the agreement on the platform.",
+     "Every month pay the nanny with an ergosimo (work voucher) and claim the money back."
+    ],
+    "tip": "With a full-time job you get €500. With a part-time job or studies you get €300. Unemployed parents get €300 for up to 3 months.",
+    "src": "TaxRevenue, based on the June 2026 call"
+   },
+   "sq": {
+    "title": "Dadot e Lagjes",
+    "amount": "300–500 € në muaj",
+    "amountNote": "për çdo fëmijë",
+    "deadline": "Për sa kohë ka fonde, deri më 31 dhjetor 2028",
+    "note": "Vetëm për fëmijë nga 2 muajsh deri 2,5 vjeç",
+    "what": "Para për të paguar një dado që kujdeset për foshnjën tuaj në shtëpi, ndërsa punoni ose studioni.",
+    "who": "Për nënat, dhe për baballarët që kanë vetëm ata kujdestarinë. Të ardhurat tuaja, jo të gjithë familjes, duhet të jenë deri 24.000 € me një fëmijë ose 27.000 € me dy. Me tre ose më shumë nuk ka kufi. Nuk jepet ndërsa jeni me leje lindjeje për të njëjtin fëmijë.",
+    "docs": [
+     "Kodet Taxisnet",
+     "Vlerësimi i fundit tatimor",
+     "AMKA juaj dhe e fëmijës",
+     "Të dhënat e punës ose studimeve, ose karta e papunësisë",
+     "IBAN në emrin tuaj"
+    ],
+    "steps": [
+     "Shtypni butonin blu dhe hyni me Taxisnet.",
+     "Bëni një aplikim për çdo fëmijë.",
+     "Pasi të miratohet, zgjidhni një dado nga lista e zonës suaj dhe bëni marrëveshjen në platformë.",
+     "Çdo muaj paguajeni dadon me ergosimo (kupon pune) dhe kërkoni paratë mbrapsht."
+    ],
+    "tip": "Me punë me kohë të plotë merrni 500 €. Me punë me kohë të pjesshme ose studime merrni 300 €. Të papunët marrin 300 € deri në 3 muaj.",
+    "src": "TaxRevenue, sipas thirrjes së qershorit 2026"
+   },
+   "ru": {
+    "title": "Няни по соседству",
+    "amount": "300–500 € в месяц",
+    "amountNote": "на каждого ребёнка",
+    "deadline": "Пока есть средства, до 31 декабря 2028 года",
+    "note": "Только для ребёнка от 2 месяцев до 2,5 лет",
+    "what": "Деньги на оплату няни, которая присматривает за малышом дома, пока вы работаете или учитесь.",
+    "who": "Для матерей и для отцов, которые одни воспитывают ребёнка. Ваш личный доход, а не доход всей семьи, должен быть до 24 000 € с одним ребёнком или 27 000 € с двумя. С тремя и более детьми ограничений нет. Не платят, пока вы в декретном отпуске с этим же ребёнком.",
+    "docs": [
+     "Коды Taxisnet",
+     "Последнее налоговое уведомление",
+     "Ваш AMKA и AMKA ребёнка",
+     "Данные о работе или учёбе либо карта безработного",
+     "IBAN на ваше имя"
+    ],
+    "steps": [
+     "Нажмите синюю кнопку и войдите через Taxisnet.",
+     "Подайте отдельное заявление на каждого ребёнка.",
+     "После одобрения выберите няню из списка вашего района и заключите договор на платформе.",
+     "Каждый месяц платите няне через ergosimo (трудовой ваучер) и запрашивайте возврат денег."
+    ],
+    "tip": "При полной занятости вы получаете 500 €. При неполной занятости или учёбе — 300 €. Безработные получают 300 € до 3 месяцев.",
+    "src": "TaxRevenue, по приглашению от июня 2026 года"
+   }
+  },
+  {
+   "id": "prolamvano",
+   "slug": "dorean-proliptikes-exetaseis",
+   "cat": "health",
+   "title": "Δωρεάν Προληπτικές Εξετάσεις",
+   "amount": "Δωρεάν, και για ανασφάλιστους",
+   "status": "open",
+   "deadline": "Οι εξετάσεις ανοίγουν σταδιακά",
+   "what": "Εξετάσεις για να βρεθεί νωρίς κάποιο πρόβλημα υγείας, χωρίς να πληρώσεις. Είναι το πρόγραμμα «Προλαμβάνω» του υπουργείου Υγείας.",
+   "who": "Με ΑΜΚΑ και ανάλογα με την ηλικία. Μαστογραφία: γυναίκες 45 έως 74. Τεστ Παπ ή HPV: γυναίκες 21 έως 65. Τεστ για το παχύ έντερο: άνδρες και γυναίκες 50 έως 69. Έλεγχος για την καρδιά: 30 έως 70.",
+   "docs": [
+    "ΑΜΚΑ",
+    "Κινητό με άυλη συνταγογράφηση, για να έρθει το μήνυμα"
+   ],
+   "steps": [
+    "Ενεργοποίησε την άυλη συνταγογράφηση, αν δεν την έχεις.",
+    "Περίμενε το SMS με το παραπεμπτικό ή μπες στην επίσημη σελίδα με τον ΑΜΚΑ σου.",
+    "Κλείσε ραντεβού σε κέντρο που συμμετέχει.",
+    "Πήγαινε με τον ΑΜΚΑ σου. Δεν πληρώνεις τίποτα."
+   ],
+   "tip": "Οι μαστογραφίες ξεκίνησαν ξανά στις 13 Οκτωβρίου 2026. Αν έχεις ήδη κάποιο σύμπτωμα, μην περιμένεις το μήνυμα. Μίλα με γιατρό.",
+   "infoOnly": true,
+   "url": "https://proliptikes.gov.gr",
+   "src": [
+    "Ενημερωτική σελίδα enimeroi.gr, 1/10/2026",
+    "https://www.enimeroi.gr/l/nea-sms-gia-dorean-mastografia-test-pap-kolonoskopisi-kai-kardiologiko-elegcho/"
+   ],
+   "rules": {},
+   "en": {
+    "title": "Free Preventive Health Checks",
+    "amount": "Free, even without insurance",
+    "deadline": "The tests are opening step by step",
+    "what": "Tests that help find a health problem early, at no cost. This is the “Prolamvano” programme of the Ministry of Health.",
+    "who": "With an AMKA number and depending on age. Mammogram: women 45 to 74. Pap or HPV test: women 21 to 65. Bowel test: men and women 50 to 69. Heart check: 30 to 70.",
+    "docs": [
+     "AMKA (social security number)",
+     "Mobile phone with e-prescriptions activated, to receive the message"
+    ],
+    "steps": [
+     "Activate e-prescriptions, if you haven't already.",
+     "Wait for the SMS with the referral or go to the official page with your AMKA.",
+     "Book an appointment at a participating centre.",
+     "Go with your AMKA. You pay nothing."
+    ],
+    "tip": "Mammograms started again on 13 October 2026. If you already have a symptom, don't wait for the message. Talk to a doctor.",
+    "src": "Information site enimeroi.gr, 1/10/2026"
+   },
+   "sq": {
+    "title": "Kontrolle Shëndetësore Parandaluese Falas",
+    "amount": "Falas, edhe për të pasiguruarit",
+    "deadline": "Kontrollet hapen gradualisht",
+    "what": "Kontrolle për të gjetur herët një problem shëndetësor, pa paguar. Është programi «Prolamvano» i Ministrisë së Shëndetësisë.",
+    "who": "Me AMKA dhe sipas moshës. Mamografi: gra 45 deri 74 vjeç. Test Pap ose HPV: gra 21 deri 65 vjeç. Test për zorrën e trashë: burra dhe gra 50 deri 69 vjeç. Kontroll për zemrën: 30 deri 70 vjeç.",
+    "docs": [
+     "AMKA (numri i sigurimeve)",
+     "Celular me recetë elektronike të aktivizuar, që t'ju vijë mesazhi"
+    ],
+    "steps": [
+     "Aktivizoni recetën elektronike, nëse nuk e keni.",
+     "Prisni SMS-në me rekomandimin ose hyni në faqen zyrtare me AMKA-n tuaj.",
+     "Lini takim në një qendër pjesëmarrëse.",
+     "Shkoni me AMKA-n tuaj. Nuk paguani asgjë."
+    ],
+    "tip": "Mamografitë filluan përsëri më 13 tetor 2026. Nëse keni tashmë një simptomë, mos e prisni mesazhin. Flisni me një mjek.",
+    "src": "Faqja informative enimeroi.gr, 1/10/2026"
+   },
+   "ru": {
+    "title": "Бесплатные профилактические обследования",
+    "amount": "Бесплатно, даже без страховки",
+    "deadline": "Обследования открываются постепенно",
+    "what": "Обследования, которые помогают рано обнаружить проблему со здоровьем, без оплаты. Это программа «Prolamvano» Министерства здравоохранения.",
+    "who": "При наличии AMKA и в зависимости от возраста. Маммография: женщины от 45 до 74 лет. Тест Папаниколау или HPV: женщины от 21 до 65. Тест на рак кишечника: мужчины и женщины от 50 до 69. Проверка сердца: от 30 до 70.",
+    "docs": [
+     "AMKA (номер социального страхования)",
+     "Мобильный телефон с подключёнными электронными рецептами, чтобы получить сообщение"
+    ],
+    "steps": [
+     "Подключите электронные рецепты, если ещё не сделали этого.",
+     "Дождитесь SMS с направлением или зайдите на официальную страницу со своим AMKA.",
+     "Запишитесь на приём в участвующий центр.",
+     "Приходите со своим AMKA. Платить не нужно."
+    ],
+    "tip": "Маммография снова началась 13 октября 2026 года. Если у вас уже есть симптомы, не ждите сообщения. Обратитесь к врачу.",
+    "src": "Информационный сайт enimeroi.gr, 1/10/2026"
+   }
+  },
+  {
+   "id": "anakainisi",
+   "slug": "anakainisi-katoikias",
+   "remind": [
+    "2027-01-11",
+    "Τελευταία ημέρα για κλειστά σπίτια"
+   ],
+   "cat": "housing",
+   "title": "Επιδότηση για Ανακαίνιση Σπιτιού",
+   "amount": "Έως 36.000 €",
+   "amountNote": "70% έως 95% των εξόδων",
+   "status": "open",
+   "deadline": "Έως 11 Ιανουαρίου 2027 για κλειστά σπίτια",
+   "note": "Τώρα μόνο αν έχεις ήδη Βεβαίωση Επιλεξιμότητας",
+   "what": "Το κράτος πληρώνει μεγάλο μέρος για να φτιάξεις ένα παλιό σπίτι. Τώρα δέχεται αιτήσεις για κλειστά σπίτια. Για σπίτια που κατοικούνται θα βγει νέα πρόσκληση.",
+   "who": "Για ιδιοκτήτες σπιτιού με άδεια έως το 1990 και έως 120 τ.μ., με εισόδημα έως 25.000 € (ένα άτομο) ή 35.000 € (οικογένεια). Για κάθε παιδί μετά το πρώτο το όριο ανεβαίνει κατά 5.000 €. Μετρά και η περιουσία που έχεις.",
+   "docs": [
+    "Κωδικοί Taxisnet",
+    "Βεβαίωση Επιλεξιμότητας",
+    "Οικοδομική άδεια του σπιτιού",
+    "Σχέδιο με τις εργασίες και το κόστος",
+    "IBAN"
+   ],
+   "steps": [
+    "Βρες τη Βεβαίωση Επιλεξιμότητας. Για κλειστά σπίτια δινόταν έως τις 30 Σεπτεμβρίου 2026.",
+    "Ζήτησε από μηχανικό να γράψει τις εργασίες και το κόστος.",
+    "Κάνε την αίτηση στην επίσημη σελίδα με Taxisnet.",
+    "Περίμενε την έγκριση πριν αρχίσεις τις εργασίες."
+   ],
+   "tip": "Δεν έχεις βεβαίωση; Δεν προλαβαίνεις αυτόν τον γύρο. Δες ξανά τη σελίδα για τη νέα πρόσκληση.",
+   "phases": [
+    [
+     "2027-01-11",
+     "open"
+    ]
+   ],
+   "url": "https://anakainisi.tee.gov.gr",
+   "src": [
+    "Veltiono, συχνές ερωτήσεις του προγράμματος",
+    "https://veltiono.gr/anakainisi-katoikias/syxnes-erotiseis"
+   ],
+   "rules": {
+    "extra": [
+     "oldhouse"
+    ],
+    "cap": {
+     "single": [
+      25000,
+      25000
+     ],
+     "married": [
+      35000,
+      35000
+     ],
+     "kids": [
+      [
+       39000,
+       39000
+      ],
+      [
+       44000,
+       44000
+      ],
+      [
+       49000,
+       49000
+      ],
+      [
+       54000,
+       69000
+      ]
+     ]
+    }
+   },
+   "en": {
+    "title": "Home Renovation Grant",
+    "amount": "Up to €36,000",
+    "amountNote": "70% to 95% of the cost",
+    "deadline": "Until 11 January 2027 for empty homes",
+    "phases": [
+     null
+    ],
+    "note": "For now, only if you already have an Eligibility Certificate",
+    "what": "The State pays a large part of the cost of fixing up an old home. It is now accepting applications for empty homes. A new call will come out for homes that people live in.",
+    "who": "For owners of a home with a building permit up to 1990 and up to 120 sq m, with income up to €25,000 (one person) or €35,000 (family). The limit goes up by €5,000 for each child after the first. The property you own also counts.",
+    "docs": [
+     "Taxisnet codes",
+     "Eligibility Certificate",
+     "Building permit of the home",
+     "Plan of the works and their cost",
+     "IBAN"
+    ],
+    "steps": [
+     "Find your Eligibility Certificate. For empty homes it was issued until 30 September 2026.",
+     "Ask an engineer to write down the works and the cost.",
+     "Apply on the official page with Taxisnet.",
+     "Wait for approval before you start the works."
+    ],
+    "tip": "No certificate? You can't make this round. Check the page again for the new call.",
+    "remind": "Last day for empty homes",
+    "src": "Veltiono, frequently asked questions about the programme"
+   },
+   "sq": {
+    "title": "Subvencion për Rinovimin e Shtëpisë",
+    "amount": "Deri 36.000 €",
+    "amountNote": "70% deri 95% e shpenzimeve",
+    "deadline": "Deri më 11 janar 2027 për shtëpi të mbyllura",
+    "phases": [
+     null
+    ],
+    "note": "Tani vetëm nëse keni tashmë Vërtetimin e Pranueshmërisë",
+    "what": "Shteti paguan një pjesë të madhe për të rregulluar një shtëpi të vjetër. Tani pranon aplikime për shtëpi të mbyllura. Për shtëpitë ku banohet do të dalë thirrje e re.",
+    "who": "Për pronarët e një shtëpie me leje ndërtimi deri në 1990 dhe deri 120 m², me të ardhura deri 25.000 € (një person) ose 35.000 € (familje). Për çdo fëmijë pas të parit kufiri rritet me 5.000 €. Llogaritet edhe prona që keni.",
+    "docs": [
+     "Kodet Taxisnet",
+     "Vërtetimi i Pranueshmërisë",
+     "Leja e ndërtimit të shtëpisë",
+     "Plani i punimeve dhe kostoja",
+     "IBAN"
+    ],
+    "steps": [
+     "Gjeni Vërtetimin e Pranueshmërisë. Për shtëpitë e mbyllura jepej deri më 30 shtator 2026.",
+     "Kërkoni nga një inxhinier të shkruajë punimet dhe koston.",
+     "Aplikoni në faqen zyrtare me Taxisnet.",
+     "Prisni miratimin para se të filloni punimet."
+    ],
+    "tip": "Nuk keni vërtetim? Këtë raund nuk e arrini. Shiheni përsëri faqen për thirrjen e re.",
+    "remind": "Dita e fundit për shtëpitë e mbyllura",
+    "src": "Veltiono, pyetje të shpeshta për programin"
+   },
+   "ru": {
+    "title": "Субсидия на ремонт жилья",
+    "amount": "До 36 000 €",
+    "amountNote": "от 70% до 95% расходов",
+    "deadline": "До 11 января 2027 года для пустующего жилья",
+    "phases": [
+     null
+    ],
+    "note": "Сейчас только если у вас уже есть справка о соответствии",
+    "what": "Государство оплачивает большую часть ремонта старого жилья. Сейчас принимают заявления на пустующее жильё. Для жилья, где живут, объявят новый набор.",
+    "who": "Для владельцев жилья с разрешением на строительство до 1990 года и площадью до 120 м², с доходом до 25 000 € (один человек) или 35 000 € (семья). На каждого ребёнка после первого предел растёт на 5 000 €. Учитывается и ваше имущество.",
+    "docs": [
+     "Коды Taxisnet",
+     "Справка о соответствии",
+     "Разрешение на строительство",
+     "План работ и их стоимость",
+     "IBAN"
+    ],
+    "steps": [
+     "Найдите справку о соответствии. Для пустующего жилья её выдавали до 30 сентября 2026 года.",
+     "Попросите инженера описать работы и их стоимость.",
+     "Подайте заявление на официальной странице через Taxisnet.",
+     "Дождитесь одобрения, прежде чем начинать работы."
+    ],
+    "tip": "Нет справки? В этот набор вы не успеете. Загляните на страницу позже, когда объявят новый.",
+    "remind": "Последний день для пустующего жилья",
+    "src": "Veltiono, частые вопросы о программе"
+   }
+  },
+  {
+   "id": "sitisi",
+   "slug": "dorean-sitisi-foititon",
+   "cat": "youth",
+   "title": "Δωρεάν Φαγητό για Φοιτητές",
+   "amount": "Δωρεάν γεύματα στη λέσχη",
+   "status": "check",
+   "deadline": "Κάθε πανεπιστήμιο έχει δική του ημερομηνία",
+   "what": "Τρως δωρεάν στη φοιτητική λέσχη, με μια κάρτα που βγάζει το πανεπιστήμιό σου.",
+   "who": "Από την 1η Ιανουαρίου 2027 το οικογενειακό εισόδημα πρέπει να είναι έως 45.000 € αν είσαι το μόνο παιδί, και 5.000 € παραπάνω για κάθε άλλο παιδί. Αν είσαι άγαμος πάνω από 25 ετών, μετρά μόνο το δικό σου, έως 25.000 €. Αν σπουδάζεις στον δήμο όπου μένεις μόνιμα, τα όρια είναι 10% χαμηλότερα.",
+   "docs": [
+    "Φοιτητική ταυτότητα",
+    "Εκκαθαριστικό της οικογένειας",
+    "Πιστοποιητικό οικογενειακής κατάστασης",
+    "Κάρτα ανεργίας, αν υπάρχει άνεργος στην οικογένεια"
+   ],
+   "steps": [
+    "Άνοιξε τη σελίδα του πανεπιστημίου σου και ψάξε «σίτιση» ή «φοιτητική μέριμνα».",
+    "Δες την ημερομηνία και τα χαρτιά που ζητά.",
+    "Κάνε την αίτηση ηλεκτρονικά.",
+    "Πάρε την κάρτα και δείξε τη στη λέσχη."
+   ],
+   "tip": "Αν εσύ ή ένας γονιός σου παίρνει επίδομα ανεργίας, το εισόδημα μπορεί να μη μετράει. Ρώτα τη γραμματεία.",
+   "infoOnly": true,
+   "url": "https://www.minedu.gov.gr",
+   "src": [
+    "Alfavita, νέοι όροι από το 2027",
+    "https://www.alfavita.gr/ekpaideysi/566247_dorean-sitisi-foititon-oi-neoi-oroi-apo-2027-eisodimatika-oria-dikaioyhoi-kai"
+   ],
+   "rules": {
+    "work": [
+     "student"
+    ],
+    "cap": {
+     "single": [
+      40500,
+      60000
+     ],
+     "married": [
+      40500,
+      45000
+     ],
+     "kids": [
+      [
+       45000,
+       50000
+      ],
+      [
+       49500,
+       55000
+      ],
+      [
+       54000,
+       60000
+      ],
+      [
+       58500,
+       80000
+      ]
+     ]
+    }
+   },
+   "en": {
+    "title": "Free Meals for Students",
+    "amount": "Free meals at the student canteen",
+    "deadline": "Each university has its own date",
+    "what": "You eat for free at the student canteen, with a card issued by your university.",
+    "who": "From 1 January 2027 family income must be up to €45,000 if you are the only child, plus €5,000 for each other child. If you are single and over 25, only your own income counts, up to €25,000. If you study in the municipality where you live permanently, the limits are 10% lower.",
+    "docs": [
+     "Student ID card",
+     "The family's tax assessment",
+     "Family status certificate",
+     "Unemployment card, if someone in the family is unemployed"
+    ],
+    "steps": [
+     "Open your university's website and look for student meals (sitisi) or student welfare.",
+     "Check the date and the documents it asks for.",
+     "Apply online.",
+     "Get the card and show it at the canteen."
+    ],
+    "tip": "If you or one of your parents gets unemployment benefit, income may not count. Ask the secretary's office.",
+    "src": "Alfavita, new terms from 2027"
+   },
+   "sq": {
+    "title": "Ushqim Falas për Studentët",
+    "amount": "Vakte falas në mensë",
+    "deadline": "Çdo universitet ka datën e vet",
+    "what": "Hani falas në mensën e studentëve, me një kartë që lëshon universiteti juaj.",
+    "who": "Nga 1 janari 2027 të ardhurat e familjes duhet të jenë deri 45.000 € nëse jeni fëmija i vetëm, plus 5.000 € për çdo fëmijë tjetër. Nëse jeni beqar mbi 25 vjeç, llogariten vetëm të ardhurat tuaja, deri 25.000 €. Nëse studioni në bashkinë ku banoni përgjithnjë, kufijtë janë 10% më të ulët.",
+    "docs": [
+     "Karta e studentit",
+     "Vlerësimi tatimor i familjes",
+     "Certifikata familjare",
+     "Karta e papunësisë, nëse ka të papunë në familje"
+    ],
+    "steps": [
+     "Hapni faqen e universitetit tuaj dhe kërkoni ushqimin e studentëve (sitisi).",
+     "Shihni datën dhe dokumentet që kërkon.",
+     "Aplikoni në internet.",
+     "Merrni kartën dhe tregojeni në mensë."
+    ],
+    "tip": "Nëse ju ose një prind merr ndihmën e papunësisë, të ardhurat mund të mos llogariten. Pyesni sekretarinë.",
+    "src": "Alfavita, kushtet e reja nga 2027"
+   },
+   "ru": {
+    "title": "Бесплатное питание для студентов",
+    "amount": "Бесплатная еда в студенческой столовой",
+    "deadline": "У каждого университета свой срок",
+    "what": "Вы бесплатно едите в студенческой столовой по карте, которую выдаёт ваш университет.",
+    "who": "С 1 января 2027 года доход семьи должен быть до 45 000 €, если вы единственный ребёнок, плюс 5 000 € на каждого другого ребёнка. Если вы не в браке и старше 25 лет, учитывается только ваш доход, до 25 000 €. Если вы учитесь в муниципалитете, где постоянно живёте, пределы на 10% ниже.",
+    "docs": [
+     "Студенческий билет",
+     "Налоговое уведомление семьи",
+     "Справка о составе семьи",
+     "Карта безработного, если в семье есть безработный"
+    ],
+    "steps": [
+     "Откройте сайт своего университета и найдите раздел о питании (sitisi).",
+     "Посмотрите срок и нужные документы.",
+     "Подайте заявление через интернет.",
+     "Получите карту и показывайте её в столовой."
+    ],
+    "tip": "Если вы или один из родителей получает пособие по безработице, доход могут не учитывать. Спросите в секретариате.",
+    "src": "Alfavita, новые условия с 2027 года"
+   }
+  },
+  {
+   "id": "oreina",
+   "slug": "epidoma-oreinon-periochon",
+   "remind": [
+    "2027-09-01",
+    "Δες αν άνοιξαν οι αιτήσεις"
+   ],
+   "cat": "income",
+   "title": "Επίδομα Ορεινών Περιοχών",
+   "amount": "300 ή 600 €",
+   "amountNote": "μία φορά τον χρόνο",
+   "status": "closed",
+   "deadline": "Έληξε στις 30 Οκτωβρίου 2026. Ανοίγει συνήθως τον Σεπτέμβριο",
+   "note": "Μόνο αν μένεις σε ορεινή ή μειονεκτική περιοχή",
+   "what": "Χρήματα μία φορά τον χρόνο για οικογένειες με πολύ χαμηλό εισόδημα που ζουν μόνιμα σε ορεινά ή απομακρυσμένα μέρη.",
+   "who": "Για οικογενειακό εισόδημα έως 3.000 € παίρνεις 600 €, και έως 4.700 € παίρνεις 300 €. Πρέπει να μένεις εκεί τουλάχιστον δύο χρόνια.",
+   "docs": [
+    "Κωδικοί Taxisnet",
+    "Τελευταία φορολογική δήλωση",
+    "Βεβαίωση μόνιμης κατοικίας από τον δήμο",
+    "IBAN"
+   ],
+   "steps": [
+    "Ρώτα τον δήμο σου αν η περιοχή σου είναι στη λίστα.",
+    "Τον Σεπτέμβριο μπες στην επίσημη σελίδα με Taxisnet, ή πήγαινε στο ΚΕΠ.",
+    "Συμπλήρωσε τα στοιχεία της οικογένειας.",
+    "Κάνε υποβολή μέσα στην προθεσμία."
+   ],
+   "phases": [
+    [
+     "2027-08-31",
+     "closed"
+    ]
+   ],
+   "url": "https://oreina.epidomata.gov.gr",
+   "src": [
+    "TaxRevenue, με στοιχεία του ΟΠΕΚΑ",
+    "https://taxrevenue.gr/epidoma-oreinon-meionektikon-periochon/"
+   ],
+   "rules": {
+    "family": [
+     "married",
+     "kids"
+    ],
+    "cap": {
+     "married": [
+      0,
+      4700
+     ],
+     "kids": [
+      0,
+      4700
+     ]
+    }
+   },
+   "en": {
+    "title": "Mountain Areas Benefit",
+    "amount": "€300 or €600",
+    "amountNote": "once a year",
+    "deadline": "Ended on 30 October 2026. It usually opens in September",
+    "phases": [
+     null
+    ],
+    "note": "Only if you live in a mountain or disadvantaged area",
+    "what": "Money once a year for families with very low income who live permanently in mountain or remote places.",
+    "who": "With a family income up to €3,000 you get €600, and up to €4,700 you get €300. You must have lived there for at least two years.",
+    "docs": [
+     "Taxisnet codes",
+     "Latest tax return",
+     "Certificate of permanent residence from the municipality",
+     "IBAN"
+    ],
+    "steps": [
+     "Ask your municipality whether your area is on the list.",
+     "In September go to the official page with Taxisnet, or visit a KEP.",
+     "Fill in your family's details.",
+     "Submit before the deadline."
+    ],
+    "remind": "Check if applications are open",
+    "src": "TaxRevenue, with OPEKA data"
+   },
+   "sq": {
+    "title": "Ndihma për Zonat Malore",
+    "amount": "300 ose 600 €",
+    "amountNote": "një herë në vit",
+    "deadline": "Mbaroi më 30 tetor 2026. Zakonisht hapet në shtator",
+    "phases": [
+     null
+    ],
+    "note": "Vetëm nëse banoni në zonë malore ose të pafavorshme",
+    "what": "Para një herë në vit për familjet me të ardhura shumë të ulëta që jetojnë përhershëm në vende malore ose të largëta.",
+    "who": "Me të ardhura familjare deri 3.000 € merrni 600 €, dhe deri 4.700 € merrni 300 €. Duhet të banoni atje prej të paktën dy vitesh.",
+    "docs": [
+     "Kodet Taxisnet",
+     "Deklarata e fundit tatimore",
+     "Vërtetim i banimit të përhershëm nga bashkia",
+     "IBAN"
+    ],
+    "steps": [
+     "Pyesni bashkinë tuaj nëse zona juaj është në listë.",
+     "Në shtator hyni në faqen zyrtare me Taxisnet, ose shkoni në KEP.",
+     "Plotësoni të dhënat e familjes.",
+     "Dërgojeni brenda afatit."
+    ],
+    "remind": "Shihni nëse janë hapur aplikimet",
+    "src": "TaxRevenue, me të dhëna të OPEKA-s"
+   },
+   "ru": {
+    "title": "Пособие для жителей горных районов",
+    "amount": "300 или 600 €",
+    "amountNote": "один раз в год",
+    "deadline": "Приём закончился 30 октября 2026 года. Обычно открывается в сентябре",
+    "phases": [
+     null
+    ],
+    "note": "Только если вы живёте в горном или отдалённом районе",
+    "what": "Деньги один раз в год для семей с очень низким доходом, которые постоянно живут в горных или отдалённых местах.",
+    "who": "При доходе семьи до 3 000 € вы получаете 600 €, до 4 700 € — 300 €. Нужно прожить там не менее двух лет.",
+    "docs": [
+     "Коды Taxisnet",
+     "Последняя налоговая декларация",
+     "Справка о постоянном проживании из муниципалитета",
+     "IBAN"
+    ],
+    "steps": [
+     "Узнайте в муниципалитете, есть ли ваш район в списке.",
+     "В сентябре зайдите на официальную страницу через Taxisnet или обратитесь в KEP.",
+     "Заполните данные о семье.",
+     "Отправьте заявление в срок."
+    ],
+    "remind": "Проверьте, открыт ли приём заявлений",
+    "src": "TaxRevenue, по данным OPEKA"
+   }
+  },
+  {
+   "id": "metakinisi",
+   "slug": "deltio-metakinisis-amea",
+   "remind": [
+    "2027-07-01",
+    "Ρώτα το ΚΕΠ αν άνοιξαν οι αιτήσεις"
+   ],
+   "cat": "disability",
+   "title": "Δελτίο Μετακίνησης για Άτομα με Αναπηρία",
+   "amount": "Δωρεάν αστικά και μισό εισιτήριο ΚΤΕΛ",
+   "status": "closed",
+   "deadline": "Έληξε στις 30 Νοεμβρίου 2026. Άνοιξε τον Ιούλιο το 2026",
+   "what": "Μια κάρτα για να ταξιδεύεις φθηνότερα. Έχεις 50% έκπτωση στα υπεραστικά ΚΤΕΛ και, με χαμηλό εισόδημα, δωρεάν λεωφορεία της πόλης σου.",
+   "who": "Για αναπηρία 67% και πάνω, ή για όσους παίρνουν αναπηρικό επίδομα από τον ΟΠΕΚΑ. Για τα δωρεάν λεωφορεία, το ατομικό εισόδημα πρέπει να είναι έως 23.000 €.",
+   "docs": [
+    "Απόφαση ΚΕΠΑ ή Κάρτα Αναπηρίας",
+    "Ταυτότητα",
+    "Εκκαθαριστικό, για τα δωρεάν λεωφορεία",
+    "Μία φωτογραφία, αν τη ζητήσουν"
+   ],
+   "steps": [
+    "Ρώτα το ΚΕΠ της περιοχής σου πότε ανοίγουν οι αιτήσεις για το 2027.",
+    "Μάζεψε τα χαρτιά.",
+    "Πήγαινε στο ΚΕΠ, ή στείλε κάποιον με εξουσιοδότηση.",
+    "Δείξε το δελτίο κάθε φορά που βγάζεις εισιτήριο."
+   ],
+   "tip": "Τα δελτία του 2026 ισχύουν έως τις 31 Δεκεμβρίου 2026. Ρώτα το ΚΕΠ αν θα δοθεί παράταση.",
+   "phases": [
+    [
+     "2027-06-30",
+     "closed"
+    ]
+   ],
+   "infoOnly": true,
+   "url": "https://mitos.gov.gr/index.php/ΔΔ:Δελτίο_Μετακίνησης_Ατόμων_με_Αναπηρία_2025",
+   "src": [
+    "Workenter, όροι για το 2026",
+    "https://workenter.gr/deltio-metakinisis-amea-2026-pote-xekinoun-oi-aitiseis-kai-poioi-to-dikaiountai-947375"
+   ],
+   "rules": {
+    "extra": [
+     "disability"
+    ]
+   },
+   "en": {
+    "title": "Travel Card for People with Disabilities",
+    "amount": "Free city buses and half-price KTEL tickets",
+    "deadline": "Ended on 30 November 2026. In 2026 it opened in July",
+    "phases": [
+     null
+    ],
+    "what": "A card that lets you travel for less. You get 50% off KTEL intercity buses and, with a low income, free buses in your city.",
+    "who": "For a disability of 67% or more, or for people who get a disability benefit from OPEKA. For the free buses, individual income must be up to €23,000.",
+    "docs": [
+     "KEPA decision or Disability Card",
+     "ID card",
+     "Tax assessment, for the free buses",
+     "One photo, if they ask for it"
+    ],
+    "steps": [
+     "Ask your local KEP when applications for 2027 open.",
+     "Collect the documents.",
+     "Go to the KEP, or send someone with an authorisation.",
+     "Show the card every time you buy a ticket."
+    ],
+    "tip": "The 2026 cards are valid until 31 December 2026. Ask the KEP whether they will be extended.",
+    "remind": "Ask the KEP if applications are open",
+    "src": "Workenter, 2026 terms"
+   },
+   "sq": {
+    "title": "Karta e Udhëtimit për Personat me Aftësi të Kufizuar",
+    "amount": "Autobusë qyteti falas dhe gjysmë bilete KTEL",
+    "deadline": "Mbaroi më 30 nëntor 2026. Në 2026 u hap në korrik",
+    "phases": [
+     null
+    ],
+    "what": "Një kartë për të udhëtuar më lirë. Keni 50% ulje në autobusët ndërqytetës KTEL dhe, me të ardhura të ulëta, autobusë falas në qytetin tuaj.",
+    "who": "Për aftësi të kufizuar 67% e lart, ose për ata që marrin ndihmë për aftësi të kufizuar nga OPEKA. Për autobusët falas, të ardhurat individuale duhet të jenë deri 23.000 €.",
+    "docs": [
+     "Vendimi i KEPA-s ose Karta e Aftësisë së Kufizuar",
+     "Letërnjoftimi",
+     "Vlerësimi tatimor, për autobusët falas",
+     "Një fotografi, nëse ju kërkohet"
+    ],
+    "steps": [
+     "Pyesni KEP-in e zonës suaj kur hapen aplikimet për 2027.",
+     "Mblidhni dokumentet.",
+     "Shkoni në KEP, ose dërgoni dikë me autorizim.",
+     "Tregojeni kartën sa herë blini biletë."
+    ],
+    "tip": "Kartat e vitit 2026 vlejnë deri më 31 dhjetor 2026. Pyesni KEP-in nëse do të zgjaten.",
+    "remind": "Pyesni KEP-in nëse janë hapur aplikimet",
+    "src": "Workenter, kushtet për 2026"
+   },
+   "ru": {
+    "title": "Проездной для людей с инвалидностью",
+    "amount": "Бесплатные городские автобусы и KTEL за полцены",
+    "deadline": "Приём закончился 30 ноября 2026 года. В 2026 году он открылся в июле",
+    "phases": [
+     null
+    ],
+    "what": "Карта, с которой поездки дешевле. Вы получаете скидку 50% на междугородние автобусы KTEL, а при низком доходе — бесплатные автобусы в своём городе.",
+    "who": "При инвалидности 67% и выше или для тех, кто получает пособие по инвалидности от OPEKA. Для бесплатных автобусов личный доход должен быть до 23 000 €.",
+    "docs": [
+     "Решение KEPA или карта инвалида",
+     "Удостоверение личности",
+     "Налоговое уведомление для бесплатных автобусов",
+     "Одна фотография, если попросят"
+    ],
+    "steps": [
+     "Узнайте в своём KEP, когда откроется приём на 2027 год.",
+     "Соберите документы.",
+     "Придите в KEP или отправьте человека с доверенностью.",
+     "Показывайте карту при каждой покупке билета."
+    ],
+    "tip": "Карты 2026 года действуют до 31 декабря 2026 года. Спросите в KEP, продлят ли их.",
+    "remind": "Спросите в KEP, открыт ли приём",
+    "src": "Workenter, условия на 2026 год"
+   }
+  },
   {
    "id": "stegasi",
    "slug": "epidoma-enoikiou",
@@ -2536,7 +3791,7 @@ window.PAROXES = {
   {
    "id": "syntagi",
    "slug": "ayli-syntagografisi",
-   "cat": "paperwork",
+   "cat": "health",
    "title": "Συνταγές Γιατρού στο Κινητό",
    "amount": "Χωρίς χαρτί και μετακίνηση",
    "status": "open",

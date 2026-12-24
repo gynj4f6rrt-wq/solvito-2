@@ -319,6 +319,9 @@
   .mt-8 {
     margin-top: calc(var(--spacing) * 8);
   }
+  .mt-10 {
+    margin-top: calc(var(--spacing) * 10);
+  }
   .-mr-2 {
     margin-right: calc(var(--spacing) * -2);
   }
@@ -336,6 +339,9 @@
   }
   .hidden {
     display: none;
+  }
+  .inline-block {
+    display: inline-block;
   }
   .inline-flex {
     display: inline-flex;
@@ -412,6 +418,9 @@
   .max-w-6xl {
     max-width: var(--container-6xl);
   }
+  .max-w-full {
+    max-width: 100%;
+  }
   .max-w-lg {
     max-width: var(--container-lg);
   }
@@ -433,6 +442,9 @@
   }
   .cursor-pointer {
     cursor: pointer;
+  }
+  .grid-cols-1 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
   }
   .flex-col {
     flex-direction: column;
@@ -664,6 +676,9 @@
   .pt-6 {
     padding-top: calc(var(--spacing) * 6);
   }
+  .pt-10 {
+    padding-top: calc(var(--spacing) * 10);
+  }
   .pr-14 {
     padding-right: calc(var(--spacing) * 14);
   }
@@ -747,8 +762,14 @@
     --tw-font-weight: var(--font-weight-semibold);
     font-weight: var(--font-weight-semibold);
   }
+  .whitespace-pre-line {
+    white-space: pre-line;
+  }
   .text-blue-800 {
     color: var(--color-blue-800);
+  }
+  .text-blue-900 {
+    color: var(--color-blue-900);
   }
   .text-blue-950 {
     color: var(--color-blue-950);
@@ -814,8 +835,15 @@
     --tw-outline-style: none;
     outline-style: none;
   }
+  .select-text {
+    -webkit-user-select: text;
+    user-select: text;
+  }
   .placeholder\:text-stone-600::placeholder {
     color: var(--color-stone-600);
+  }
+  .empty\:hidden:empty {
+    display: none;
   }
   @media (hover: hover) {
     .hover\:border-blue-700:hover {
@@ -870,14 +898,23 @@
     color: var(--color-stone-700);
   }
   @media (width >= 40rem) {
+    .sm\:col-span-2 {
+      grid-column: span 2 / span 2;
+    }
     .sm\:mx-8 {
       margin-inline: calc(var(--spacing) * 8);
     }
     .sm\:grid-cols-2 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+    .sm\:grid-cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
     .sm\:flex-row {
       flex-direction: row;
+    }
+    .sm\:p-8 {
+      padding: calc(var(--spacing) * 8);
     }
     .sm\:px-6 {
       padding-inline: calc(var(--spacing) * 6);
@@ -1053,156 +1090,5 @@
       --tw-duration: initial;
       --tw-outline-style: solid;
     }
-  }
-}
-
-/* Refined support, sharing and footer sections */
-section[aria-labelledby="share-title"] {
-  background: linear-gradient(118deg, #fff8df 0%, #fff1bd 100%);
-  color: #17191b;
-  border-block: 1px solid #e8d58a;
-}
-section[aria-labelledby="share-title"] > div {
-  padding-block: clamp(2.5rem, 5vw, 4rem);
-}
-#share-title {
-  max-width: 24ch;
-  font-size: clamp(1.7rem, 3vw, 2.25rem);
-  line-height: 1.12;
-  letter-spacing: -.025em;
-}
-section[aria-labelledby="share-title"] p {
-  color: #55554f;
-}
-section[aria-labelledby="share-title"] a,
-section[aria-labelledby="share-title"] button {
-  min-height: 48px;
-  border: 1px solid #d5c27b;
-  border-radius: 999px;
-  box-shadow: 0 3px 12px #40340c0d;
-  transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease;
-}
-section[aria-labelledby="share-title"] a:hover,
-section[aria-labelledby="share-title"] button:hover {
-  transform: translateY(-2px);
-  background: #fff9e8;
-  box-shadow: 0 7px 18px #40340c16;
-}
-section[aria-labelledby="share-title"] p[role="status"] {
-  color: #57574f;
-  font-size: .9rem;
-}
-
-section[aria-labelledby="help-title"] {
-  background: #f3f2ed;
-  color: #17191b;
-  border-block: 1px solid #deddd6;
-}
-section[aria-labelledby="help-title"] > div {
-  padding-block: clamp(2.75rem, 5vw, 4.25rem);
-}
-#help-title {
-  max-width: 19ch;
-  font-size: clamp(1.8rem, 3vw, 2.35rem);
-  line-height: 1.12;
-  letter-spacing: -.025em;
-}
-section[aria-labelledby="help-title"] > div > div > p {
-  color: #62635f;
-}
-section[aria-labelledby="help-title"] ul {
-  padding: clamp(1.15rem, 2.5vw, 1.75rem);
-  border: 1px solid #deddd6;
-  border-radius: 1rem;
-  background: #fff;
-  box-shadow: 0 8px 26px #1417190a;
-  color: #363834;
-}
-section[aria-labelledby="help-title"] li {
-  align-items: flex-start;
-}
-section[aria-labelledby="help-title"] li + li {
-  border-top: 1px solid #ecebe6;
-  padding-top: 1rem;
-}
-section[aria-labelledby="help-title"] li svg {
-  color: #92720d;
-}
-section[aria-labelledby="help-title"] a {
-  color: #795e00;
-  text-underline-offset: .18em;
-}
-
-footer.bg-stone-950.text-white {
-  border-top: 1px solid #292b2d;
-  color: #c5c6c2;
-}
-footer.bg-stone-950.text-white > div {
-  padding-block: clamp(2rem, 4vw, 3.25rem);
-  column-gap: clamp(1.25rem, 4vw, 3.5rem);
-  row-gap: 1.5rem;
-  font-size: .925rem;
-  line-height: 1.7;
-}
-footer.bg-stone-950.text-white > div > p:first-child,
-footer.bg-stone-950.text-white > div > div {
-  border: 1px solid #ffffff1a;
-  border-radius: .9rem;
-  background: #141719;
-  padding: clamp(1rem, 2vw, 1.4rem);
-}
-footer.bg-stone-950.text-white > div > p:first-child {
-  border-left: 3px solid #eac54f;
-  color: #deded9;
-}
-footer.bg-stone-950.text-white > div > div p {
-  color: #c5c6c2;
-}
-footer.bg-stone-950.text-white > div > div button {
-  color: #f0d26c;
-  text-underline-offset: .18em;
-}
-footer.bg-stone-950.text-white nav[aria-labelledby="all-title"] {
-  border-color: #ffffff20;
-  padding-top: 1.35rem;
-}
-footer.bg-stone-950.text-white nav h2 {
-  margin-bottom: .35rem;
-  color: #f4f3ef;
-  font-size: 1rem;
-}
-footer.bg-stone-950.text-white nav ul {
-  column-gap: 2rem;
-  row-gap: .15rem;
-}
-footer.bg-stone-950.text-white nav a {
-  color: #c5c6c2;
-  text-decoration-color: #777a77;
-  text-underline-offset: .2em;
-}
-footer.bg-stone-950.text-white nav a:hover {
-  color: #f3d87c;
-  text-decoration-color: currentColor;
-}
-footer.bg-stone-950.text-white > div > p:last-child {
-  border-color: #ffffff20;
-  color: #a6a6a2;
-  font-size: .82rem;
-}
-footer.bg-stone-950.text-white > div > p:last-child a {
-  color: #f4f3ef;
-  text-decoration-color: #eac54f;
-  text-underline-offset: .2em;
-}
-@media (max-width: 640px) {
-  section[aria-labelledby="share-title"] > div,
-  section[aria-labelledby="help-title"] > div {
-    gap: 1.15rem;
-  }
-  section[aria-labelledby="share-title"] > div > div:last-child {
-    padding-top: .25rem;
-  }
-  footer.bg-stone-950.text-white > div {
-    font-size: .9rem;
   }
 }
