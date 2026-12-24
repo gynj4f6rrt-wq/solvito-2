@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aetheria Resorts | Concept φιλοξενίας</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--obs:#0B0B0C;--char:#141416;--bronze:#C5A059;--gold:#D4AF37;--ala:#F5F2EB;--wh:#fff;--hair:rgba(197,160,89,.3);--serif:'Cormorant Garamond',Georgia,serif;--sans:'Plus Jakarta Sans',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);font-weight:300;background:var(--obs);color:var(--wh);line-height:1.7;overflow-x:hidden}
+img{display:block;width:100%;height:100%;object-fit:cover;background:var(--char)}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
+.serif{font-family:var(--serif);font-weight:300}
+.btn{display:inline-block;border:1px solid var(--bronze);background:transparent;padding:.8rem 1.6rem;font-size:.72rem;letter-spacing:.2em;font-weight:500;cursor:pointer;transition:.4s;color:var(--wh)}
+.btn:hover{background:var(--bronze);color:var(--obs)}
+.btn.gold{background:var(--bronze);color:var(--obs);border-color:var(--bronze)}
+.btn.gold:hover{background:var(--gold)}
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:50;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:1.4rem 3rem;transition:.5s}
+header.sc{background:var(--obs);padding:.8rem 3rem;border-bottom:1px solid var(--hair)}
+.hl,.hr{display:flex;align-items:center;gap:1.6rem;font-size:.72rem;letter-spacing:.2em}
+.hr{justify-content:flex-end}
+.burger{background:none;border:0;cursor:pointer;display:grid;gap:6px;width:26px}
+.burger i{height:1px;background:var(--wh);display:block}
+.logo{text-align:center;font-family:var(--serif);font-size:1.7rem;letter-spacing:.35em;line-height:1.1}
+.logo small{display:block;font-family:var(--sans);font-size:.55rem;letter-spacing:.5em;color:var(--bronze);margin-top:.3rem}
+.lang button{background:none;border:0;cursor:pointer;letter-spacing:.2em;opacity:.5;font-size:.72rem}
+.lang button.on{opacity:1;color:var(--bronze)}
+.menu{position:fixed;inset:0 auto 0 0;width:min(380px,90vw);background:var(--obs);z-index:70;padding:6rem 3rem;transform:translateX(-100%);transition:.6s cubic-bezier(.7,0,.2,1);border-right:1px solid var(--hair)}
+.menu.open{transform:none}
+.menu a{display:block;font-family:var(--serif);font-size:2rem;padding:.4rem 0}
+.menu a:hover{color:var(--bronze)}
+.x{position:absolute;top:1.5rem;right:1.8rem;background:none;border:0;font-size:2rem;cursor:pointer;line-height:1}
+/* hero */
+.hero{position:relative;height:100vh;min-height:640px;display:grid;place-items:center;text-align:center;overflow:hidden}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(11,11,12,.15),rgba(11,11,12,.85))}
+.hero .c{position:relative;z-index:2;padding:0 1.5rem}
+.hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(2.8rem,7.5vw,7rem);line-height:1.02;letter-spacing:.04em}
+.hero h1 em{color:var(--bronze)}
+.hero p{margin-top:1.4rem;letter-spacing:.3em;font-size:.72rem;opacity:.85}
+.scroll{position:absolute;bottom:9.5rem;left:50%;width:1px;height:50px;background:linear-gradient(var(--bronze),transparent);z-index:2;animation:sc 2.2s infinite}
+@keyframes sc{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.bar{position:absolute;z-index:3;bottom:2rem;left:50%;transform:translateX(-50%);width:min(1100px,92vw);display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr auto;background:rgba(11,11,12,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--hair)}
+.fld{padding:.9rem 1.3rem;border-right:1px solid var(--hair);display:grid}
+.fld label{font-size:.6rem;letter-spacing:.2em;color:var(--bronze)}
+.fld input,.fld select{background:none;border:0;outline:0;font-size:.9rem;color-scheme:dark;min-width:0}
+.fld select option{background:var(--obs)}
+.bar .btn{border:0}
+/* sections */
+section{position:relative}
+.ala{background:var(--ala);color:var(--obs)}
+.pad{padding:8rem 4rem}
+.phil{display:grid;grid-template-columns:1.1fr .9fr;gap:6rem;align-items:center;max-width:1400px;margin:auto}
+.phil h2{font-family:var(--serif);font-weight:300;font-size:clamp(2.6rem,5vw,5rem);line-height:1.05;margin-bottom:2rem}
+.phil p{max-width:48ch;margin-bottom:1.2rem;color:#4a4740}
+.stag{position:relative;height:620px}
+.stag div{position:absolute;overflow:hidden}
+.stag div:first-child{inset:0 22% 18% 0}
+.stag div:last-child{inset:44% 0 0 38%;border:10px solid var(--ala)}
+.stag img,.card img{transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.stag div:hover img,.card:hover img{transform:scale(1.07)}
+.head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:2rem;margin-bottom:3rem}
+.head h2{font-family:var(--serif);font-weight:300;font-size:clamp(2.4rem,4.5vw,4.2rem);line-height:1.05}
+.tabs{display:flex;gap:2rem;flex-wrap:wrap}
+.tabs button{background:none;border:0;border-bottom:1px solid transparent;padding:.3rem 0;cursor:pointer;font-size:.72rem;letter-spacing:.15em;color:#9a968c}
+.tabs button.on{color:var(--obs);border-color:var(--bronze)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:2.5rem}
+.card{cursor:pointer}
+.card .im{aspect-ratio:4/5;overflow:hidden}
+.card h3{font-family:var(--serif);font-weight:400;font-size:1.7rem;margin-top:1rem}
+.card .m{display:flex;justify-content:space-between;font-size:.78rem;color:#6d695f;border-top:1px solid var(--hair);margin-top:.6rem;padding-top:.6rem}
+/* experiences */
+.exp{height:90vh;min-height:560px;display:flex;overflow:hidden;background:var(--obs)}
+.exp .bg{position:absolute;inset:0;opacity:0;transition:opacity 1s}
+.exp .bg.on{opacity:1}
+.exp::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,11,12,.7),rgba(11,11,12,.15))}
+.exp .pil{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:3rem;border-right:1px solid var(--hair);transition:flex .8s cubic-bezier(.7,0,.2,1);cursor:pointer}
+.exp .pil:hover,.exp .pil.on{flex:2.4}
+.pil h3{font-family:var(--serif);font-weight:300;font-size:2.6rem}
+.pil p{max-height:0;opacity:0;overflow:hidden;transition:.8s;max-width:34ch}
+.pil.on p{max-height:200px;opacity:.9;margin-top:.8rem}
+footer{background:var(--char);padding:5rem 4rem 2.5rem;border-top:1px solid var(--hair)}
+.fg{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2rem;align-items:end}
+.badge{font-size:.72rem;letter-spacing:.12em;color:var(--bronze);border:1px solid var(--hair);padding:.6rem 1rem}
+.adm{background:none;border:0;font-size:.68rem;color:#6d695f;cursor:pointer;margin-top:2rem;letter-spacing:.1em}
+.adm:hover{color:var(--bronze)}
+/* overlays */
+.ov{position:fixed;inset:0;z-index:100;background:rgba(11,11,12,.96);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);overflow-y:auto;padding:5rem 4rem;opacity:0;visibility:hidden;transition:.5s}
+.ov.open{opacity:1;visibility:visible}
+.ov h2{font-family:var(--serif);font-weight:300;font-size:clamp(2.2rem,4vw,3.6rem);margin-bottom:1.5rem}
+.sum{display:flex;gap:1.5rem;flex-wrap:wrap;border:1px solid var(--hair);padding:1rem 1.5rem;margin-bottom:3rem;align-items:end}
+.sum .fld{border:0;padding:0}
+.sum .fld input,.sum .fld select{border-bottom:1px solid var(--hair);padding:.2rem 0}
+.vg{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2.5rem;max-width:1400px}
+.vc .im{aspect-ratio:3/2;overflow:hidden;margin-bottom:1rem}
+.vc h3{font-family:var(--serif);font-weight:400;font-size:1.8rem}
+.tags{display:flex;gap:.6rem;flex-wrap:wrap;margin:.5rem 0 1rem}
+.tags span{font-size:.65rem;letter-spacing:.12em;border:1px solid var(--hair);padding:.15rem .6rem;color:var(--bronze)}
+.rate{font-family:var(--serif);font-size:2rem;margin-bottom:1rem}
+.rate small{font-family:var(--sans);font-size:.7rem;color:#999}
+.dr{position:fixed;top:0;right:0;bottom:0;width:min(460px,100vw);background:var(--char);z-index:120;border-left:1px solid var(--hair);padding:4rem 2.5rem;transform:translateX(100%);transition:.6s cubic-bezier(.7,0,.2,1);overflow-y:auto}
+.dr.open{transform:none}
+.dr h3{font-family:var(--serif);font-weight:300;font-size:2.2rem;margin-bottom:.5rem}
+.dr .f{margin:1.2rem 0}
+.dr label{display:block;font-size:.62rem;letter-spacing:.2em;color:var(--bronze)}
+.dr input,.dr textarea{width:100%;background:none;border:0;border-bottom:1px solid var(--hair);padding:.5rem 0;outline:0;color-scheme:dark}
+.dr input[type=color]{height:40px;padding:0;border:1px solid var(--hair)}
+.code{font-family:var(--serif);font-size:2.6rem;color:var(--gold);letter-spacing:.1em;margin:1rem 0}
+.err{color:#e08a7a;font-size:.8rem;min-height:1.2em}
+.pm{position:fixed;inset:0;z-index:110;background:rgba(0,0,0,.85);display:grid;place-items:center;padding:1.5rem;opacity:0;visibility:hidden;transition:.4s}
+.pm.open{opacity:1;visibility:visible}
+.pm>div{display:grid;grid-template-columns:1.1fr 1fr;background:var(--char);border:1px solid var(--hair);max-width:980px;width:100%;max-height:90vh;overflow:auto;position:relative}
+.pm .t{padding:3rem}
+.pm h3{font-family:var(--serif);font-weight:300;font-size:2.4rem}
+.pm .im{min-height:340px}
+@media(max-width:900px){
+header,header.sc{padding:.9rem 1.2rem}.hl span{display:none}.logo{font-size:1.1rem;letter-spacing:.2em}.hr .btn{padding:.5rem .8rem}
+.bar{grid-template-columns:1fr 1fr;bottom:1rem}.bar .fld:first-child,.bar .btn{grid-column:1/-1}.fld{border-bottom:1px solid var(--hair);padding:.6rem 1rem}.scroll{display:none}
+.pad{padding:4.5rem 1.5rem}.phil{grid-template-columns:1fr;gap:3rem}.stag{height:440px}
+.exp{flex-direction:column;height:auto}.exp .pil{min-height:150px;padding:1.5rem}.exp .pil.on{flex:none;min-height:260px}
+.ov{padding:4rem 1.2rem}.pm>div{grid-template-columns:1fr}.pm .t{padding:1.8rem}footer{padding:3rem 1.5rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.rv{opacity:0;transform:translateY(24px);transition:1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+</style>
+<meta name="description" content="Ενδεικτικός σχεδιασμός ιστοσελίδας για resort με την ψηφιακή υπογραφή της SOLVITO."><link rel="canonical" href="https://solvito.gr/ready/aetheria-resorts/"><meta property="og:type" content="website"><meta property="og:url" content="https://solvito.gr/ready/aetheria-resorts/"><meta property="og:title" content="Aetheria Resorts | Concept φιλοξενίας"><meta property="og:description" content="Ενδεικτικός σχεδιασμός ιστοσελίδας για resort με την ψηφιακή υπογραφή της SOLVITO."><meta property="og:site_name" content="SOLVITO"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Aetheria Resorts | Concept φιλοξενίας"><meta name="twitter:description" content="Ενδεικτικός σχεδιασμός ιστοσελίδας για resort με την ψηφιακή υπογραφή της SOLVITO.">
+</head>
+<body>
+<header id="hd">
+  <div class="hl"><button class="burger" id="bg" aria-label="Menu"><i></i><i></i></button><span data-i="dest"></span></div>
+  <div class="logo"><span id="brand">AETHERIA RESORTS</span><small data-i="by"></small></div>
+  <div class="hr"><div class="lang"><button data-l="el" class="on">EL</button> | <button data-l="en">EN</button></div><button class="btn" data-open data-i="book"></button></div>
+</header>
+<nav class="menu" id="menu"><button class="x" id="mx" aria-label="Close">&times;</button>
+  <a href="#philosophy" data-i="n1"></a><a href="#stays" data-i="n2"></a><a href="#experiences" data-i="n3"></a><a href="#" data-open data-i="book"></a></nav>
+
+<section class="hero">
+  <img class="poster" alt="" src="https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=2000&q=80">
+  <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=2000&q=80"><source src="https://videos.pexels.com/video-files/3571264/3571264-hd_1920_1080_30fps.mp4" type="video/mp4"></video>
+  <div class="c"><h1 data-i="h1" data-html></h1><p data-i="sub"></p></div>
+  <div class="scroll"></div>
+  <div class="bar">
+    <div class="fld"><label data-i="l1"></label><select id="dest"></select></div>
+    <div class="fld"><label data-i="l2"></label><input type="date" id="ci"></div>
+    <div class="fld"><label data-i="l3"></label><input type="date" id="co"></div>
+    <div class="fld"><label data-i="l4"></label><select id="gs"></select></div>
+    <button class="btn gold" data-open data-i="avail"></button>
+  </div>
+</section>
+
+<section class="ala pad" id="philosophy"><div class="phil">
+  <div class="rv"><h2 data-i="ph" data-html></h2><p data-i="p1"></p><p data-i="p2"></p></div>
+  <div class="stag rv"><div><img alt="" src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=1200&q=80"></div><div><img alt="" src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1000&q=80"></div></div>
+</div></section>
+
+<section class="ala pad" style="padding-top:0" id="stays">
+  <div style="max-width:1400px;margin:auto"><div class="head rv"><h2 data-i="acc"></h2>
+  <div class="tabs" id="tabs"><button data-f="all" class="on" data-i="t1"></button><button data-f="pool" data-i="t2"></button><button data-f="sea" data-i="t3"></button></div></div>
+  <div class="grid" id="grid"></div></div>
+</section>
+
+<section class="exp" id="experiences">
+  <div class="bg on"></div><div class="bg"></div><div class="bg"></div>
+  <div class="pil on" data-k="0"><h3 data-i="e1"></h3><p data-i="e1d"></p></div>
+  <div class="pil" data-k="1"><h3 data-i="e2"></h3><p data-i="e2d"></p></div>
+  <div class="pil" data-k="2"><h3 data-i="e3"></h3><p data-i="e3d"></p></div>
+</section>
+
+<footer><div class="fg"><div><div class="logo" style="text-align:left"><span class="brand2">AETHERIA RESORTS</span><small data-i="by"></small></div>
+  <button class="adm" id="adm">Διαχείριση Καταλύματος (Solvito Admin)</button></div>
+  </div></footer>
+
+<!-- booking overlay -->
+<div class="ov" id="ov"><button class="x" data-close="ov" aria-label="Close">&times;</button>
+  <h2 data-i="ovt"></h2>
+  <div class="sum"><div class="fld"><label data-i="l1"></label><select id="o-dest"></select></div><div class="fld"><label data-i="l2"></label><input type="date" id="o-ci"></div><div class="fld"><label data-i="l3"></label><input type="date" id="o-co"></div><div class="fld"><label data-i="l4"></label><select id="o-gs"></select></div><span id="nights" style="color:var(--bronze);font-size:.8rem"></span></div>
+  <div class="vg" id="vg"></div></div>
+
+<!-- reservation drawer -->
+<aside class="dr" id="rd"><button class="x" data-close="rd" aria-label="Close">&times;</button>
+  <div id="rform"><h3 data-i="sumt"></h3><p id="rs" style="color:var(--bronze);font-size:.85rem"></p>
+    <div class="f"><label data-i="nm"></label><input id="r-n"></div><div class="f"><label>Email</label><input id="r-e" type="email"></div>
+    <div class="f"><label data-i="ph2"></label><input id="r-p" type="tel"></div><div class="f"><label data-i="sr"></label><textarea id="r-s" rows="3"></textarea></div>
+    <p class="err" id="err"></p><p style="font-size:.78rem;color:#aaa;margin-bottom:1rem" data-i="nocom"></p>
+    <button class="btn gold" id="cf" style="width:100%" data-i="confirm"></button></div>
+  <div id="rdone" hidden><h3 data-i="done"></h3><p data-i="donep"></p><div class="code" id="code"></div><p id="rs2" style="font-size:.85rem"></p></div></aside>
+
+<!-- preview modal -->
+<div class="pm" id="pm"><div><button class="x" data-close="pm" aria-label="Close">&times;</button><div class="im"><img id="pm-i" alt=""></div><div class="t"><h3 id="pm-t"></h3><div class="tags" id="pm-g"></div><p id="pm-d" style="color:#bbb;margin-bottom:1.5rem"></p><div class="rate" id="pm-r"></div><button class="btn gold" id="pm-b" data-i="select"></button></div></div></div>
+
+<!-- admin drawer -->
+<aside class="dr" id="ad"><button class="x" data-close="ad" aria-label="Close">&times;</button>
+  <h3>Solvito Admin</h3><p style="font-size:.8rem;color:#aaa">Live demo — αλλαγές σε πραγματικό χρόνο.</p>
+  <div class="f"><label>Resort title</label><input id="a-t" value="AETHERIA RESORTS"></div>
+  <div class="f"><label>Cliffside Infinity Villa (€)</label><input id="a-r0" type="number" min="0"></div>
+  <div class="f"><label>Aegean Royal Suite (€)</label><input id="a-r1" type="number" min="0"></div>
+  <div class="f"><label>Private Beachfront Residence (€)</label><input id="a-r2" type="number" min="0"></div>
+  <div class="f"><label>Bronze</label><input id="a-c1" type="color" value="#C5A059"></div>
+  <div class="f"><label>Gold</label><input id="a-c2" type="color" value="#D4AF37"></div></aside>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const I={el:{dest:"ΠΡΟΟΡΙΣΜΟΙ",by:"BY SOLVITO",book:"ΚΡΑΤΗΣΗ",avail:"ΕΛΕΓΧΟΣ ΔΙΑΘΕΣΙΜΟΤΗΤΑΣ",n1:"Φιλοσοφία",n2:"Καταλύματα",n3:"Εμπειρίες",
+h1:"Η Τέχνη της <em>Απόλυτης</em> Απομόνωσης",sub:"ΕΛΛΗΝΙΚΟ ΑΙΓΑΙΟ · ΙΔΙΩΤΙΚΕΣ ΒΙΛΕΣ",l1:"ΠΡΟΟΡΙΣΜΟΣ",l2:"ΑΦΙΞΗ",l3:"ΑΝΑΧΩΡΗΣΗ",l4:"ΕΠΙΣΚΕΠΤΕΣ",
+ph:"Ο χρόνος <em>επιβραδύνει</em> εδώ.",p1:"Κάθε βίλα χτίστηκε πάνω στον βράχο, με θέα που δεν μοιράζεται με κανέναν. Λευκοί όγκοι, φυσική πέτρα και το φως του Αιγαίου ως μοναδική διακόσμηση.",p2:"Δεν υπάρχουν ουρές ούτε πρόγραμμα. Μόνο ο προσωπικός σας οικονόμος, ο ορίζοντας και η σιωπή που επιλέγετε.",
+acc:"Επιλεγμένα Καταλύματα",t1:"Όλα",t2:"Βίλες με Ιδιωτική Πισίνα",t3:"Παραθαλάσσιες Σουίτες",
+e1:"Γαστρονομία",e1d:"Μενού γευσιγνωσίας με υλικά από τα δικά μας κτήματα, σερβιρισμένα πάνω από τη θάλασσα.",
+e2:"Spa",e2d:"Θεραπείες με ελληνικό ελαιόλαδο και βότανα, σε ιδιωτικούς χώρους με θέα στο Αιγαίο.",
+e3:"Θαλάσσιες Εξορμήσεις",e3d:"Ιδιωτικό γιωτ με κυβερνήτη για κολύμπι σε κρυμμένους όρμους.",
+badge:"Απευθείας Κρατήσεις Χωρίς Προμήθειες",ovt:"Επιλέξτε τη διαμονή σας",sumt:"Η κράτησή σας",nm:"ΟΝΟΜΑΤΕΠΩΝΥΜΟ",ph2:"ΤΗΛΕΦΩΝΟ",sr:"ΕΙΔΙΚΑ ΑΙΤΗΜΑΤΑ",
+nocom:"Απευθείας κράτηση χωρίς προμήθεια, με άμεση επιβεβαίωση.",confirm:"ΕΠΙΒΕΒΑΙΩΣΗ ΚΡΑΤΗΣΗΣ",done:"Η κράτησή σας επιβεβαιώθηκε",donep:"Ο κωδικός επιβεβαίωσης σας:",
+select:"ΕΠΙΛΟΓΗ ΒΙΛΑΣ",night:"/ βράδυ",nights:"βράδια",adults:"ενήλικες",child:"παιδιά",preview:"Προεπισκόπηση",err:"Συμπληρώστε όνομα, έγκυρο email και τηλέφωνο.",errd:"Επιλέξτε έγκυρες ημερομηνίες.",total:"Σύνολο"},
+en:{dest:"DESTINATIONS",by:"BY SOLVITO",book:"BOOK",avail:"CHECK AVAILABILITY",n1:"Philosophy",n2:"Accommodations",n3:"Experiences",
+h1:"The Art of <em>Absolute</em> Seclusion",sub:"GREEK AEGEAN · PRIVATE VILLAS",l1:"DESTINATION",l2:"CHECK-IN",l3:"CHECK-OUT",l4:"GUESTS",
+ph:"Time <em>slows</em> down here.",p1:"Every villa is carved into the rock, with a view shared with no one. White volumes, natural stone and Aegean light as the only decoration.",p2:"No queues, no schedule. Only your personal butler, the horizon and the silence you choose.",
+acc:"Curated Accommodations",t1:"All",t2:"Private Pool Villas",t3:"Beachfront Suites",
+e1:"Gastronomy",e1d:"Tasting menus from our own estates, served above the sea.",
+e2:"Spa",e2d:"Greek olive oil and herbal treatments in private rooms facing the Aegean.",
+e3:"Yachting",e3d:"A private crewed yacht to swim in hidden coves.",
+badge:"Direct Bookings, Zero Commission",ovt:"Choose your stay",sumt:"Your reservation",nm:"FULL NAME",ph2:"PHONE",sr:"SPECIAL REQUESTS",
+nocom:"Commission-free direct booking with instant confirmation.",confirm:"CONFIRM BOOKING",done:"Your booking is confirmed",donep:"Your confirmation code:",
+select:"SELECT VILLA",night:"/ night",nights:"nights",adults:"adults",child:"children",preview:"Preview",err:"Enter your name, a valid email and a phone number.",errd:"Choose valid dates.",total:"Total"}};
+const V=[
+{id:0,c:"pool",rate:2400,m2:320,img:"photo-1571896349842-33c89424de2d",n:{el:"Βίλα Άπειρου Ορίζοντα",en:"Cliffside Infinity Villa"},d:{el:"Τρία υπνοδωμάτια πάνω από τον γκρεμό, με πισίνα που χάνεται στη θάλασσα.",en:"Three bedrooms above the cliff, with a pool that disappears into the sea."},pool:1},
+{id:1,c:"sea",rate:1850,m2:180,img:"photo-1578683010236-d716f9a3f461",n:{el:"Βασιλική Σουίτα Αιγαίου",en:"Aegean Royal Suite"},d:{el:"Ευρύχωρη σουίτα με ιδιωτικό ηλιοθερμαινόμενο βεράντα και κάβα κρασιών.",en:"Spacious suite with a private sun terrace and wine cellar."},pool:0},
+{id:2,c:"sea",rate:3200,m2:420,img:"photo-1520250497591-112f2f40a3f4",n:{el:"Ιδιωτική Κατοικία στην Ακτή",en:"Private Beachfront Residence"},d:{el:"Τέσσερα υπνοδωμάτια με απευθείας πρόσβαση στην αμμουδιά και ιδιωτική πισίνα.",en:"Four bedrooms opening onto the sand, with a private pool."},pool:1}];
+const D={el:["Κρήτη - Ελούντα","Μύκονος","Πάρος","Πελοπόννησος"],en:["Crete - Elounda","Mykonos","Paros","Peloponnese"]};
+const EXP=["photo-1414235077428-338989a2e8c0","photo-1544161515-4ab6ce6db874","photo-1567899378494-47b22a2ae96a"];
+const u=(p,w)=>`https://images.unsplash.com/${p}?auto=format&fit=crop&w=${w}&q=80`;
+let L="el",F="all",sel=null,st={d:0,ci:"",co:"",g:2,ch:0};
+const t=k=>I[L][k];
+const iso=d=>d.toISOString().slice(0,10),add=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+const nts=()=>Math.round((new Date(st.co)-new Date(st.ci))/864e5);
+function fill(){
+  const ds=D[L].map((x,i)=>`<option value="${i}">${x}</option>`).join("");
+  const gs=[1,2,3,4,5,6].map(n=>[0,1,2].map(c=>`<option value="${n}-${c}">${n} ${t("adults")}${c?`, ${c} ${t("child")}`:""}</option>`).join("")).join("");
+  ["#dest","#o-dest"].forEach(s=>{$(s).innerHTML=ds;$(s).value=st.d});
+  ["#gs","#o-gs"].forEach(s=>{$(s).innerHTML=gs;$(s).value=st.g+"-"+st.ch});
+  ["#ci","#o-ci"].forEach(s=>$(s).value=st.ci);["#co","#o-co"].forEach(s=>$(s).value=st.co);
+}
+function render(){
+  $$("[data-i]").forEach(e=>{const v=t(e.dataset.i);e.hasAttribute("data-html")?e.innerHTML=v:e.textContent=v});
+  document.documentElement.lang=L;
+  $$(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===L));
+  fill();
+  $("#grid").innerHTML=V.filter(v=>F==="all"||v.c===F).map(v=>`<article class="card" data-p="${v.id}"><div class="im"><img loading="lazy" alt="${v.n[L]}" src="${u(v.img,900)}"></div><h3>${v.n[L]}</h3><div class="m"><span>${v.m2} m² ${v.pool?"· "+(L=="el"?"Ιδιωτική πισίνα":"Private pool"):""}</span><span>€${v.rate.toLocaleString()} ${t("night")}</span></div></article>`).join("");
+  $("#vg").innerHTML=V.map(v=>`<article class="vc"><div class="im"><img alt="${v.n[L]}" src="${u(v.img,900)}"></div><h3>${v.n[L]}</h3><div class="tags"><span>${v.m2} m²</span>${v.pool?`<span>${L=="el"?"ΙΔΙΩΤΙΚΗ ΠΙΣΙΝΑ":"PRIVATE POOL"}</span>`:""}</span></div><div class="rate">€${v.rate.toLocaleString()} <small>${t("night")}</small></div><button class="btn" data-s="${v.id}">${t("select")}</button></article>`).join("");
+  nightsTxt();
+}
+function nightsTxt(){const n=nts();$("#nights").textContent=n>0?`${n} ${t("nights")}`:""}
+function sync(from){
+  const p=from==="o"?"#o-":"#";
+  st.d=+$(p+"dest").value;st.ci=$(p+"ci").value;st.co=$(p+"co").value;
+  const[g,c]=$(p+"gs").value.split("-");st.g=+g;st.ch=+c;fill();nightsTxt();
+}
+function openEl(s){$(s).classList.add("open")}
+function closeEl(s){$(s).classList.remove("open")}
+function openBook(){sync("");openEl("#ov")}
+function pick(id){
+  const n=nts();
+  if(!(n>0)){alert_(t("errd"));return}
+  sel=V[id];$("#err").textContent="";
+  $("#rs").textContent=`${sel.n[L]} · ${D[L][st.d]} · ${st.ci} → ${st.co} (${n} ${t("nights")}) · ${t("total")}: €${(sel.rate*n).toLocaleString()}`;
+  $("#rform").hidden=false;$("#rdone").hidden=true;openEl("#rd");
+}
+function alert_(m){const d=$("#nights");d.textContent=m;d.style.color="#e08a7a";setTimeout(()=>{d.style.color="var(--bronze)";nightsTxt()},2600)}
+function confirm_(){
+  const ok=$("#r-n").value.trim()&&/^\S+@\S+\.\S+$/.test($("#r-e").value)&&$("#r-p").value.trim().length>5;
+  if(!ok){$("#err").textContent=t("err");return}
+  $("#code").textContent="AE-"+Math.random().toString(36).slice(2,8).toUpperCase();
+  $("#rs2").textContent=$("#rs").textContent;$("#rform").hidden=true;$("#rdone").hidden=false;
+}
+function preview(id){
+  const v=V[id];sel=v;$("#pm-i").src=u(v.img,1000);$("#pm-t").textContent=v.n[L];$("#pm-d").textContent=v.d[L];
+  $("#pm-g").innerHTML=`<span>${v.m2} m²</span>${v.pool?`<span>${L=="el"?"ΙΔΙΩΤΙΚΗ ΠΙΣΙΝΑ":"PRIVATE POOL"}</span>`:""}`;
+  $("#pm-r").innerHTML=`€${v.rate.toLocaleString()} <small>${t("night")}</small>`;openEl("#pm");
+}
+/* events */
+document.addEventListener("click",e=>{
+  const T=e.target;
+  if(T.closest("[data-open]")){e.preventDefault();closeEl("#menu".slice(0)); $("#menu").classList.remove("open");openBook()}
+  const c=T.closest("[data-close]");if(c)closeEl("#"+c.dataset.close);
+  const l=T.closest("[data-l]");if(l){L=l.dataset.l;render()}
+  const f=T.closest("[data-f]");if(f){F=f.dataset.f;$$("#tabs button").forEach(b=>b.classList.toggle("on",b===f));render()}
+  const s=T.closest("[data-s]");if(s)pick(+s.dataset.s);
+  const p=T.closest("[data-p]");if(p)preview(+p.dataset.p);
+});
+$("#pm-b").onclick=()=>{closeEl("#pm");openBook()};
+$("#bg").onclick=()=>$("#menu").classList.add("open");
+$("#mx").onclick=()=>$("#menu").classList.remove("open");
+$$("#menu a[href^='#']").forEach(a=>a.addEventListener("click",()=>$("#menu").classList.remove("open")));
+$$(".bar .fld input,.bar .fld select").forEach(x=>x.addEventListener("change",()=>sync("")));
+$$(".sum .fld input,.sum .fld select").forEach(x=>x.addEventListener("change",()=>sync("o")));
+$("#cf").onclick=confirm_;
+addEventListener("keydown",e=>{if(e.key==="Escape")$$(".open").forEach(x=>x.classList.remove("open"))});
+addEventListener("scroll",()=>$("#hd").classList.toggle("sc",scrollY>60),{passive:true});
+/* experiences */
+EXP.forEach((p,i)=>{const b=$$(".exp .bg")[i];b.style.cssText=`background:url(${u(p,1800)}) center/cover`});
+$$(".pil").forEach(p=>{const go=()=>{$$(".pil").forEach(x=>x.classList.toggle("on",x===p));$$(".exp .bg").forEach((b,i)=>b.classList.toggle("on",i==p.dataset.k))};p.onmouseenter=go;p.onclick=go});
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
+$$(".rv").forEach(x=>io.observe(x));
+/* admin */
+$("#adm").onclick=()=>{if(prompt("Password")==="solvito2026"){V.forEach((v,i)=>$("#a-r"+i).value=v.rate);openEl("#ad")}else alert("Λάθος κωδικός / Wrong password")};
+$("#a-t").oninput=e=>{const v=e.target.value||" ";$("#brand").textContent=v;$$(".brand2").forEach(x=>x.textContent=v)};
+V.forEach((v,i)=>$("#a-r"+i).oninput=e=>{v.rate=Math.max(0,+e.target.value||0);render()});
+$("#a-c1").oninput=e=>document.documentElement.style.setProperty("--bronze",e.target.value);
+$("#a-c2").oninput=e=>document.documentElement.style.setProperty("--gold",e.target.value);
+/* init */
+st.ci=add(7);st.co=add(10);
+$$("input[type=date]").forEach(x=>x.min=add(0));
+$$(".fld select").forEach(()=>{});
+render();
+$$("img").forEach(i=>i.addEventListener("error",()=>{i.style.visibility="hidden"}));
+</script>
+
+<style id="solvito-credit-style">
+#solvito-credit-badge{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:2147483647;display:inline-flex;align-items:center;gap:9px;padding:9px 13px;border:1px solid rgba(235,230,218,.25);border-radius:999px;background:rgba(20,21,21,.94);color:#e9e7e1;text-decoration:none;font:500 10px/1.2 Arial,sans-serif;letter-spacing:.07em;box-shadow:0 6px 22px rgba(0,0,0,.24);transition:background .2s,border-color .2s,transform .2s;backdrop-filter:blur(10px)}
+#solvito-credit-badge i{display:grid;place-items:center;width:25px;height:25px;border:1px solid rgba(235,230,218,.4);border-radius:50%;background:transparent;color:#f2efe9;font:400 15px/1 Georgia,serif;font-style:normal}
+#solvito-credit-badge b{font-weight:600;letter-spacing:.17em;color:#f2efe9}
+#solvito-credit-badge:hover{background:#242525;border-color:rgba(235,230,218,.6);transform:translateY(-2px)}
+#solvito-credit-badge:focus-visible{outline:2px solid #e9e7e1;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){#solvito-credit-badge{transition:none}}
+@media print{#solvito-credit-badge{display:none}}
+</style>
+<a id="solvito-credit-badge" href="https://solvito.gr/" target="_blank" rel="noopener noreferrer" aria-label="Designed by SOLVITO — visit solvito.gr"><i aria-hidden="true">S</i><span>Designed by <b>SOLVITO.</b></span></a>
+</body>
+</html>
+

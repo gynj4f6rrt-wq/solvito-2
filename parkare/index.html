@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#09090B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Πάρκαρε">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/parkare-mark-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/parkare-mark-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,300;0,500;0,600;1,300;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>(function(){try{if(window.top!==window.self||sessionStorage.getItem('hx_intro'))return;sessionStorage.setItem('hx_intro','1');document.documentElement.classList.add('hx-intro-on')}catch(e){}})()</script>
+<title>Πάρκαρε — Βρείτε πάρκινγκ τώρα</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.1/dist/maplibre-gl.css">
+<style>
+:root{--n:#0F172A;--g:#10B981;--a:#F59E0B;--r:#EF4444;--b:#2563EB;--bd:#E2E8F0;--m:#64748B}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font:14px/1.45 Inter,sans-serif;color:var(--n);overflow:hidden}
+h2,h3,.logo,.big{font-family:'Plus Jakarta Sans',sans-serif}
+button,input{font:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+#map{position:fixed;inset:0}
+.glass{background:#ffffffd9;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #ffffffaa;box-shadow:0 8px 30px #0F172A26;border-radius:18px}
+#bar{position:fixed;top:16px;left:432px;right:16px;max-width:560px;z-index:1000;padding:10px}
+.logo{font-weight:800;font-size:17px;margin-bottom:8px;display:flex;align-items:center;gap:7px}
+.logo i{background:var(--g);width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-style:normal;color:#fff;font-size:14px}
+input{width:100%;padding:11px 14px;border:1px solid var(--bd);border-radius:12px;background:#fff}
+label{display:block;font-size:12px;font-weight:600;color:var(--m);margin:10px 0 4px}
+.pills{display:flex;gap:6px;margin-top:8px;overflow-x:auto;padding-bottom:2px}
+.pill{border:1px solid var(--bd);background:#fff;border-radius:99px;padding:6px 11px;font-weight:600;font-size:12px;white-space:nowrap}
+.pill.on{background:var(--n);color:#fff;border-color:var(--n)}
+#drawer{position:fixed;top:16px;left:16px;bottom:16px;width:400px;z-index:1000;display:flex;flex-direction:column;overflow:hidden}
+#dh{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 8px}
+#tg{border:0;background:var(--bd);border-radius:99px;padding:5px 11px;font-weight:600}
+#dc{flex:1;overflow:auto;padding:4px 14px 10px}
+#ft{padding:10px 14px;border-top:1px solid var(--bd);font-size:12px;color:var(--m);display:flex;justify-content:space-between}
+#ft a{color:var(--b);text-decoration:none;font-weight:600}
+.drawer-c #dc,.drawer-c #ft{display:none}.drawer-c{bottom:auto!important}
+.card{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:13px;margin-bottom:9px;cursor:pointer}
+.card.hl{border-color:var(--b);box-shadow:0 0 0 2px #2563EB33}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sp{color:#fff;font-weight:700;font-size:12px;padding:4px 9px;border-radius:99px;white-space:nowrap}
+.sp.g,.pin.g{background:var(--g)}.sp.a,.pin.a{background:var(--a)}.sp.r,.pin.r{background:var(--r)}
+.m{color:var(--m);font-size:12px}
+.am{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.am span{background:#F1F5F9;border-radius:6px;padding:2px 7px;font-size:12px}
+.note{background:#FEF3C7;color:#92400E;border-radius:9px;padding:8px 10px;font-size:13px;margin:8px 0}
+.btn{border:0;border-radius:12px;padding:12px 14px;font-weight:700;background:var(--b);color:#fff;text-decoration:none;text-align:center;display:block;width:100%}
+.btn.g{background:var(--g);color:var(--n)}.btn.o{background:#fff;color:var(--n);border:1px solid var(--bd)}.btn.r{background:#FEE2E2;color:#B91C1C}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.kv{background:#F8FAFC;border-radius:10px;padding:9px 11px}.kv b{display:block;font-size:16px}
+.big{font-size:32px;font-weight:800}
+.pin{position:absolute;transform:translate(-50%,-50%);color:#fff;font:700 12px Inter;padding:5px 9px;border-radius:99px;border:2px solid #fff;box-shadow:0 2px 8px #0005;white-space:nowrap}
+.pin.sel{outline:3px solid var(--b);z-index:999}
+#hold{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:1500;background:var(--n);color:#fff;border-radius:16px;padding:10px 14px;display:none;align-items:center;gap:12px;box-shadow:0 8px 30px #0006;max-width:calc(100vw - 24px);flex-wrap:wrap}
+#hold b{font:800 20px 'Plus Jakarta Sans';color:var(--g);font-variant-numeric:tabular-nums}
+#hold button{border:0;border-radius:9px;padding:7px 11px;font-weight:700;background:#fff;color:var(--n)}
+body.hb #bar{top:84px}body.hb #drawer{top:84px}
+#modal{position:fixed;inset:0;background:#0F172AAA;display:none;place-items:center;z-index:2000;padding:14px}
+#modal.on{display:grid}#mb{background:#fff;border-radius:20px;padding:22px;width:100%;max-width:430px;max-height:92vh;overflow:auto}
+.acts{display:flex;gap:8px;margin-top:14px}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--n);color:#fff;padding:11px 18px;border-radius:12px;display:none;z-index:3000;font-weight:600;max-width:90vw}
+@media(max-width:860px){
+ #bar{left:12px;right:12px;top:12px;max-width:none}
+ #drawer{top:auto;left:0;right:0;bottom:0;width:auto;height:46vh;border-radius:20px 20px 0 0}
+ .drawer-c{height:auto!important}
+ body.hb #bar{top:84px}
+ .leaflet-bottom.leaflet-right{bottom:47vh}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>
+#gps{margin-top:8px}#status:not(:empty){margin-top:8px;font-size:.86rem}#book-error:not(:empty){color:#9e2525;margin-top:8px}
+#hold progress{width:100%;height:6px;accent-color:#10B981}
+@media(max-width:860px){body.hb #drawer{top:auto}}
+</style>
+<style>
+/* ===== iOS 18 polish ===== */
+:root{--ios-bg:#F2F2F7;--ios-sep:#C6C6C8;--ios-label:#1C1C1E;--ios-sec:#6C6C70;--pill:#9FE870;--pill-ink:#163300;--spring:cubic-bezier(.32,.72,0,1)}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",Inter,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;letter-spacing:-.011em}
+h1,h2,h3,.logo,.big{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.022em}
+input,select,textarea,button{font-size:16px;font-family:inherit}
+button,.btn,a.btn{transition:transform .25s var(--spring),opacity .2s,background-color .2s}
+button:active:not(:disabled),.btn:active{transform:scale(.97)}
+:focus-visible{outline:3px solid #0A84FF66;outline-offset:2px;border-radius:12px}
+
+.glass{background:#ffffffb8;-webkit-backdrop-filter:saturate(180%) blur(30px);backdrop-filter:saturate(180%) blur(30px);border:.5px solid #ffffffcc;border-radius:26px;box-shadow:0 1px 1px #0000000a,0 12px 40px #0F172A26}
+#bar{top:max(16px,env(safe-area-inset-top))}
+#drawer{top:max(16px,env(safe-area-inset-top));bottom:max(16px,env(safe-area-inset-bottom))}
+input{height:44px;padding:0 14px;border:0;border-radius:12px;background:#7676801f}
+input:focus{outline:none;box-shadow:0 0 0 3px #0A84FF55}
+.pill{border:0;background:#fff;box-shadow:0 1px 2px #0000001a;border-radius:99px;padding:8px 14px}
+.pill.on{background:#1C1C1E}
+.card{border:0;border-radius:20px;box-shadow:0 1px 2px #0000000d,0 6px 18px #0000000d;padding:16px}
+.card.hl{box-shadow:0 0 0 2.5px #0A84FF,0 6px 18px #0A84FF33}
+.btn{border-radius:99px;padding:14px 16px;font-size:16px}
+.btn.g{background:var(--pill);color:var(--pill-ink)}
+.btn.o{background:#fff;border:0;box-shadow:inset 0 0 0 1px #0000001f}
+.sp{padding:5px 11px}
+.kv{background:#7676801a;border-radius:14px}
+.pin{border-radius:99px;border:2.5px solid #fff;box-shadow:0 3px 10px #0000004d}
+#modal{background:#0009;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#mb{border-radius:32px;padding:26px;box-shadow:0 30px 80px #0006;animation:pop .45s var(--spring)}
+@keyframes pop{from{opacity:0;transform:translateY(30px) scale(.96)}to{opacity:1;transform:none}}
+#hold{border-radius:22px;background:#1C1C1E;-webkit-backdrop-filter:blur(20px)}
+#toast{border-radius:99px;padding:13px 22px;background:#1C1C1Eee}
+@media(max-width:860px){
+ #modal{place-items:end center;padding:0}
+ #mb{border-radius:32px 32px 0 0;max-width:none;padding:12px 22px calc(26px + env(safe-area-inset-bottom));animation:sheet .5s var(--spring)}
+ #mb::before{content:"";display:block;width:38px;height:5px;border-radius:9px;background:#3c3c4340;margin:0 auto 18px}
+ #drawer{border-radius:30px 30px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+}
+@keyframes sheet{from{transform:translateY(100%)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){#mb{animation:none}}
+</style>
+<style>#basemap-status{position:absolute;z-index:500;left:50%;bottom:16%;transform:translateX(-50%);width:max-content;max-width:min(90vw,340px);margin:0;padding:9px 13px;border-radius:12px;background:#fff;color:#1f2937;box-shadow:0 3px 14px #0002;text-align:center;pointer-events:none}</style>
+<style>
+#route-summary{margin-top:8px;padding:8px 10px;border-radius:12px;background:#edf5ff;color:#173451;font-size:.83rem}
+#route-summary[hidden]{display:none}
+.route-links{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap}
+#route-summary a{color:#174a95}
+
+</style>
+<style>
+#map .leaflet-control-zoom,
+#map .map-location {
+  border: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px #102f2740;
+}
+#map .leaflet-control-zoom a,
+#map .map-location {
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  line-height: 43px;
+  color: #12392e;
+  background: #fff;
+}
+#map .map-location {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  cursor: pointer;
+}
+#map .map-location:disabled { opacity: .65; cursor: wait; }
+#map .map-location svg { width: 23px; height: 23px; }
+#map .leaflet-control-zoom a.leaflet-disabled {
+  color: #667872;
+  background: #edf2ef;
+}
+#map .leaflet-control-zoom a:not(.leaflet-disabled):hover,
+#map .map-location:not(:disabled):hover {
+  background: #e6f7ee;
+}
+#map .leaflet-control-zoom a:focus-visible,
+#map .map-location:focus-visible {
+  outline: 3px solid #08795b;
+  outline-offset: -4px;
+}
+</style>
+<style>
+#drive-view{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#e6ece8;color:#112c24}
+#drive-map{position:absolute;inset:0}
+.drive-panel{box-sizing:border-box;position:absolute;z-index:2;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(540px,calc(100% - 24px));padding:14px;border-radius:20px;background:#fff;box-shadow:0 6px 26px #102f2730}
+.drive-head,.drive-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.drive-head{justify-content:space-between}
+.drive-tools button,.drive-tools a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:0;border-radius:12px;background:#e8f4ed;color:#12392e;font:inherit;font-weight:650}
+#drive-instruction{font-weight:750;margin:8px 0 2px}
+#drive-position{font-size:.875rem}
+.drive-panel{left:clamp(12px,3vw,34px);transform:none;width:min(370px,calc(100% - 24px));padding:16px;background:#102e29;color:#f4fff9;box-shadow:0 12px 40px #102f2750}
+.drive-head strong{color:#aeebb8;font-size:.95rem}
+.drive-tools button,.drive-tools a{background:#23463d;color:#fff}
+.drive-tools button[aria-pressed="false"]{color:#c0d0cc}
+.drive-tools :focus-visible{outline:2px solid #bcfa77;outline-offset:2px}
+.drive-turn{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center;margin-top:12px}
+#drive-arrow{display:grid;place-items:center;min-height:52px;border-radius:16px;background:#bcfa77;color:#102e29;font-size:30px;font-weight:800;line-height:1}
+#drive-instruction{margin:0;line-height:1.35}
+#drive-distance{display:block;margin-bottom:3px;color:#bcfa77;font-size:1.35rem;font-weight:800}
+#drive-position{margin-top:9px;color:#ccded6}
+.drive-car svg{display:block;width:46px;height:60px;filter:drop-shadow(0 4px 4px #102f2790)}
+.drive-pin{display:grid;place-items:center;width:34px;height:34px;border:3px solid #fff;border-radius:50%;background:#102e29;color:#bcfa77;font:800 19px system-ui;box-shadow:0 3px 12px #102f2770}
+</style>
+<style>.parkare-language{font:inherit;font-weight:650;min-height:40px;width:auto;max-width:100%;padding:5px 10px;border:1px solid #b9d1c5;border-radius:12px;background:#fff;color:#12392e}.parkare-language:focus-visible{outline:2px solid #08795b;outline-offset:2px}.parkare-map-language{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px}.parkare-map-language .logo{margin-bottom:0}#bar > .parkare-map-language > .parkare-language{box-sizing:border-box;width:66px;min-height:30px;height:30px;padding:2px 6px;border-radius:9px;font-size:13px}body > header .parkare-language{margin-inline:8px}.side .parkare-language{align-self:start;margin:8px}.drive-tools .parkare-language{font-size:.875rem}</style>
+<style id="lux">
+/* ===== Πάρκαρε · Ultra-Luxury · Obsidian & Emerald Gold ===== */
+:root{--ob:#09090B;--gr:#121215;--glass:rgba(24,24,27,.78);--line:rgba(255,255,255,.10);--line2:rgba(255,255,255,.06);
+--em:#10B981;--em2:#059669;--em3:#34d399;--gold:#D4AF37;--gold2:#F1D77A;--tx:#FAFAFA;--tx2:#A1A1AA;--tx3:#71717A;
+--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sheet-h:50dvh;--dtop:130px;--ease:cubic-bezier(.32,.72,0,1);
+--font:'Plus Jakarta Sans','Manrope',-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif;
+--depth:0 1px 0 rgba(255,255,255,.07) inset,0 2px 4px rgba(0,0,0,.4),0 14px 36px rgba(0,0,0,.5),0 36px 72px rgba(0,0,0,.35);
+color-scheme:dark}
+::selection{background:rgba(16,185,129,.35)}
+html,body{height:100%;height:100dvh;background:var(--ob);overscroll-behavior:none;-webkit-text-size-adjust:100%;touch-action:manipulation}
+body{font:500 14.5px/1.45 var(--font);color:var(--tx2);letter-spacing:-.005em;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.logo,.big,button,input,select,.pin,.btn{font-family:var(--font)}
+h2,h3,b{color:var(--tx)}
+button{-webkit-tap-highlight-color:transparent}
+#map{position:fixed;inset:0;height:100dvh;background:#f2efe9}
+.leaflet-container{font:inherit;background:var(--ob);-webkit-tap-highlight-color:transparent}
+.leaflet-control-zoom{display:none!important}
+.search,#drawer,#hold,#status,#route-summary,.pill,.drive-panel,#map .map-location{-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%)}
+
+/* floating frosted-glass search */
+#bar{position:fixed;top:calc(var(--sat) + 10px);left:12px;right:12px;max-width:496px;width:auto;margin:0 auto;padding:0;z-index:1100;background:none;border:0;border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;pointer-events:none}
+#bar>*{pointer-events:auto}
+.search{display:flex;align-items:center;gap:8px;height:54px;padding:0 9px 0 8px;background:var(--glass);border:1px solid var(--line);border-radius:27px;box-shadow:var(--depth)}
+.search .logo{margin:0;flex:none}
+.search .logo i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#34d399,#059669);color:#04130c;font:800 18px/1 var(--font);box-shadow:0 0 0 1.5px rgba(212,175,55,.7),0 4px 14px rgba(16,185,129,.45),0 1px 0 rgba(255,255,255,.5) inset}
+#bar input{flex:1;min-width:0;width:auto;height:46px;padding:0 4px;border:0;border-radius:0;background:transparent;box-shadow:none;color:var(--tx);font-size:16px;-webkit-appearance:none;appearance:none}
+#bar input:focus{outline:none;box-shadow:none}
+#bar input::placeholder{color:var(--tx3);text-overflow:ellipsis}
+.search .parkare-language{flex:none;width:auto;min-width:46px;height:34px;min-height:34px;padding:0 10px;border:1px solid var(--line);border-radius:17px;background:rgba(255,255,255,.06);color:var(--tx);font:700 12.5px var(--font);text-align:center;-webkit-appearance:none;appearance:none}
+.pills{display:flex;gap:8px;margin:10px -12px 0;padding:2px 12px 10px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.pills::-webkit-scrollbar{display:none}
+.pill{flex:none;display:inline-flex;align-items:center;height:38px;padding:0 15px;border:1px solid var(--line);border-radius:19px;background:var(--glass);color:var(--tx);font:600 13.5px/1 var(--font);box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.pill.on{background:linear-gradient(180deg,#10B981,#059669);border-color:transparent;color:#03130b;box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 8px 22px rgba(16,185,129,.4)}
+#status{margin-top:4px;padding:9px 14px;border:1px solid var(--line);border-radius:14px;background:var(--glass);color:var(--tx2);font-size:13px;box-shadow:var(--depth)}
+#status:empty,#status[hidden]{display:none}
+#route-summary{margin-top:8px;padding:14px 16px;border:1px solid rgba(212,175,55,.3);border-radius:20px;background:var(--glass);color:var(--tx);font-size:14px;box-shadow:var(--depth)}
+#route-summary[hidden]{display:none}
+#route-summary a{color:var(--gold2);font-weight:600}
+#route-summary small{display:block;margin-top:8px;color:var(--tx3)}
+#route-summary .pill{height:34px;box-shadow:none}
+
+/* hold banner */
+#hold{top:calc(var(--sat) + 10px);left:12px;right:12px;max-width:496px;margin:0 auto;transform:none;justify-content:space-between;padding:12px 18px;border:1px solid rgba(212,175,55,.4);border-radius:20px;background:var(--glass);color:var(--tx);box-shadow:var(--depth)}
+#hold b{color:var(--em3);font-family:var(--font)}
+#hold-code{color:var(--gold2);font-weight:700;letter-spacing:.04em}
+#hold progress{accent-color:var(--em)}
+body.hb #bar{top:calc(var(--sat) + 92px)}
+
+/* luxury bottom sheet */
+body #drawer,body.hb #drawer{position:fixed;top:auto!important;left:0;right:0;bottom:0;width:auto;max-width:520px;margin:0 auto;height:50dvh;padding:0;display:flex;flex-direction:column;overflow:hidden;z-index:1000;background:var(--glass);border:1px solid var(--line);border-bottom:0;border-radius:28px 28px 0 0;box-shadow:0 -1px 0 rgba(255,255,255,.08) inset,0 -18px 50px rgba(0,0,0,.6);transition:height .36s var(--ease);will-change:height}
+body.dragging #drawer{transition:none}
+#dh{flex:none;padding:0;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.grab{display:block;width:40px;height:5px;margin:9px auto 2px;border-radius:3px;background:rgba(255,255,255,.22)}
+.dhr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 18px 12px}
+.kick{display:block;font:700 10.5px/1 var(--font);letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:5px}
+#dt{font:700 20px/26px var(--font);color:var(--tx);letter-spacing:-.02em}
+#tg{flex:none;min-height:34px;padding:0 12px;border:1px solid var(--line);border-radius:17px;background:rgba(255,255,255,.05);color:var(--tx2);font:600 13px var(--font)}
+#dc{flex:1;min-height:0;padding:0 0 10px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#dc::-webkit-scrollbar{display:none}
+#ft{flex:none;padding:11px 18px calc(11px + var(--sab));border-top:1px solid var(--line2);background:rgba(9,9,11,.45);font-size:12px;color:var(--tx3)}
+#ft a{color:var(--gold2);font-weight:700}
+#drawer[data-s="peek"] #dc,#drawer[data-s="peek"] #ft{display:none}
+#dc .pill{box-shadow:none;margin:2px 18px 0}
+#dc>.row,#dc>.grid2,#dc>.am,#dc>.note,#dc>.acts{margin-left:18px;margin-right:18px}
+.card{position:relative;margin:0 14px 10px;padding:15px 15px 15px 70px;border:1px solid var(--line2);border-radius:22px;background:rgba(255,255,255,.04);box-shadow:0 8px 24px rgba(0,0,0,.28);transition:transform .25s var(--ease),background .2s,border-color .2s}
+.card::before{content:"P";position:absolute;left:15px;top:15px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,rgba(16,185,129,.3),rgba(16,185,129,.06));border:1px solid rgba(16,185,129,.4);color:var(--em3);font:800 19px var(--font)}
+.card:active{transform:scale(.985);background:rgba(255,255,255,.08)}
+.card.hl{border-color:rgba(212,175,55,.65);box-shadow:0 0 0 1px rgba(212,175,55,.25),0 12px 30px rgba(0,0,0,.45)}
+.card b{font-weight:700;font-size:16px;color:var(--tx)}
+.m{color:var(--tx2);font-size:13px}
+.sp{padding:4px 11px;border-radius:13px;font:700 12px/17px var(--font)}
+.sp.g{background:rgba(16,185,129,.14);color:var(--em3);box-shadow:inset 0 0 0 1px rgba(16,185,129,.4)}
+.sp.a{background:rgba(251,191,36,.12);color:#fbbf24;box-shadow:inset 0 0 0 1px rgba(251,191,36,.38)}
+.sp.r{background:rgba(248,113,113,.12);color:#f87171;box-shadow:inset 0 0 0 1px rgba(248,113,113,.38)}
+.am span{background:rgba(255,255,255,.06);color:var(--tx2);border:1px solid var(--line2);border-radius:12px;padding:3px 10px}
+.note{background:rgba(212,175,55,.1);color:var(--gold2);border:1px solid rgba(212,175,55,.25);border-radius:14px}
+.big{font:800 40px/1 var(--font);color:var(--em3);letter-spacing:-.03em}
+.kv{background:rgba(255,255,255,.05);border:1px solid var(--line2);border-radius:18px}
+.kv b{color:var(--tx);font-weight:700}
+
+/* tactile buttons */
+.btn{height:54px;padding:0 18px;border-radius:27px;font:700 16px/54px var(--font);display:block;transition:transform .2s var(--ease),filter .2s,box-shadow .2s}
+.btn:active:not(:disabled){transform:scale(.96) translateY(1px);filter:brightness(.92)}
+.btn.g{background:linear-gradient(180deg,#10B981,#059669);color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.25);box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 -3px 0 rgba(0,0,0,.18) inset,0 10px 28px rgba(16,185,129,.38)}
+.btn.o{background:rgba(255,255,255,.06);color:var(--tx);border:1px solid var(--line);box-shadow:none}
+.btn.r{background:rgba(248,113,113,.12);color:#f87171}
+#route-button{background:rgba(212,175,55,.1);color:var(--gold2);border:1px solid rgba(212,175,55,.55)}
+.btn:disabled{opacity:.35;filter:grayscale(.5)}
+.acts{gap:10px}
+
+/* 3D live pins */
+.pin,.pin.g,.pin.a,.pin.r{display:flex;align-items:center;gap:7px;padding:8px 13px 8px 10px;border:1px solid rgba(255,255,255,.3);border-radius:999px;color:#fff;font:800 12.5px/1 var(--font);white-space:nowrap;text-shadow:0 1px 1px rgba(0,0,0,.4);background:linear-gradient(180deg,#34d399,#10B981 45%,#059669);box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 -3px 0 rgba(0,0,0,.22) inset,0 10px 18px rgba(0,0,0,.6),0 0 0 4px rgba(16,185,129,.16);transform:translate(-50%,calc(-100% - 10px));transition:transform .25s var(--ease)}
+.pin.a{background:linear-gradient(180deg,#fcd34d,#f59e0b 45%,#d97706);box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 -3px 0 rgba(0,0,0,.2) inset,0 10px 18px rgba(0,0,0,.6),0 0 0 4px rgba(245,158,11,.16)}
+.pin.r{background:linear-gradient(180deg,#f87171,#ef4444 45%,#b91c1c);box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 -3px 0 rgba(0,0,0,.25) inset,0 10px 18px rgba(0,0,0,.6),0 0 0 4px rgba(239,68,68,.14)}
+.pin::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 8px #fff;animation:live 2s infinite}
+.pin.r::before{animation:none;opacity:.7}
+.pin::after{content:"";position:absolute;left:50%;bottom:-6px;width:12px;height:12px;margin-left:-6px;background:#059669;transform:rotate(45deg);border-radius:0 0 4px 0;z-index:-1}
+.pin.a::after{background:#d97706}.pin.r::after{background:#b91c1c}
+.pin.sel,.pin.sel.g,.pin.sel.a,.pin.sel.r{outline:0;border-color:var(--gold2);transform:translate(-50%,calc(-100% - 10px)) scale(1.14);z-index:999;box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 10px 18px rgba(0,0,0,.6),0 0 0 3px rgba(212,175,55,.65),0 0 30px rgba(212,175,55,.5)}
+@keyframes live{0%,100%{box-shadow:0 0 6px #fff,0 0 0 0 rgba(255,255,255,.55)}70%{box-shadow:0 0 6px #fff,0 0 0 7px rgba(255,255,255,0)}}
+
+/* map controls */
+.leaflet-bottom.leaflet-right{bottom:calc(var(--sheet-h) + 8px)!important;transition:bottom .36s var(--ease),opacity .2s}
+body.dragging .leaflet-bottom.leaflet-right{transition:none}
+body.sheet-full .leaflet-bottom.leaflet-right{opacity:0;pointer-events:none}
+.leaflet-right .leaflet-control{margin-right:12px}
+.leaflet-bottom .leaflet-control{margin-bottom:10px}
+#map .map-location{width:54px;height:54px;border:1px solid var(--line);border-radius:50%;color:var(--em3);background:var(--glass);box-shadow:var(--depth)}
+#map .map-location:not(:disabled):hover{background:rgba(255,255,255,.12)}
+#map .map-location svg{width:25px;height:25px}
+.leaflet-control-attribution{font-size:10px;background:rgba(9,9,11,.6)!important;color:var(--tx3)!important;border-radius:8px 0 0 0}
+.leaflet-control-attribution a{color:var(--tx2)!important}
+.leaflet-tooltip{border:1px solid var(--line);border-radius:10px;background:var(--glass);color:var(--tx);box-shadow:var(--depth);font:600 12px var(--font)}
+.leaflet-tooltip-top:before{border-top-color:rgba(24,24,27,.9)}
+#basemap-status{bottom:calc(var(--sheet-h) + 70px);border:1px solid var(--line);background:var(--glass);color:var(--tx)}
+
+/* booking modal */
+#modal{place-items:end center;padding:0;background:rgba(0,0,0,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#mb{width:100%;max-width:520px;max-height:92dvh;padding:10px 22px calc(22px + var(--sab));border:1px solid var(--line);border-bottom:0;border-radius:28px 28px 0 0;background:rgba(18,18,21,.94);color:var(--tx2);box-shadow:0 -20px 60px rgba(0,0,0,.6);animation:sheet .45s var(--ease);overscroll-behavior:contain}
+#mb::before{content:"";display:block;width:40px;height:5px;margin:0 auto 16px;border-radius:3px;background:rgba(255,255,255,.22)}
+#mb h2{font:800 22px/28px var(--font);color:var(--tx);letter-spacing:-.02em;margin-bottom:6px}
+#mb label{margin:14px 0 6px;font:600 12.5px var(--font);color:var(--tx2);letter-spacing:.02em}
+#mb input{height:54px;padding:0 16px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.05);color:var(--tx);box-shadow:none}
+#mb input:focus{outline:none;border-color:var(--em);box-shadow:0 0 0 3px rgba(16,185,129,.25)}
+#tot{color:var(--gold2)}
+#book-error:not(:empty){margin-top:10px;padding:11px 14px;border:1px solid rgba(248,113,113,.4);border-radius:14px;background:rgba(248,113,113,.1);color:#fca5a5;font-size:14px}
+#toast{bottom:calc(var(--sheet-h) + 16px);padding:13px 20px;border:1px solid var(--line);border-radius:18px;background:var(--glass);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);color:var(--tx);font:600 14px var(--font);box-shadow:var(--depth)}
+
+/* navigation */
+#drive-view{background:var(--ob);color:var(--tx)}
+.drive-panel{display:flex;flex-direction:column;left:0;right:0;top:0;width:auto;max-width:none;transform:none;padding:calc(var(--sat) + 14px) 18px 16px;border:1px solid var(--line);border-top:0;border-radius:0 0 28px 28px;background:var(--glass);color:var(--tx);box-shadow:var(--depth)}
+.drive-head{order:3;margin-top:12px}
+.drive-head strong{color:var(--gold2);font-weight:700}
+.drive-tools button,.drive-tools a{min-height:42px;border:1px solid var(--line);border-radius:21px;background:rgba(255,255,255,.07);color:var(--tx);font-weight:600}
+.drive-tools button[aria-pressed="false"]{color:var(--tx3)}
+.drive-tools .parkare-language{min-height:42px;border:1px solid var(--line);border-radius:21px;background:rgba(255,255,255,.07);color:var(--tx)}
+.drive-turn{margin-top:0;grid-template-columns:60px 1fr}
+#drive-arrow{background:linear-gradient(145deg,var(--gold2),var(--gold));color:#09090B;border-radius:18px;min-height:60px;box-shadow:0 8px 20px rgba(212,175,55,.3)}
+#drive-distance{color:var(--em3);font-size:1.75rem}
+#drive-position{order:2;margin-top:8px;color:var(--tx2)}
+.drive-pin{background:linear-gradient(145deg,#34d399,#059669);color:#04130c;border-color:var(--gold2)}
+
+/* desktop symmetry */
+@media (min-width:900px){
+ #bar{left:20px;right:auto;width:410px;max-width:none;margin:0;top:calc(var(--sat) + 20px)}
+ body.hb #bar{top:calc(var(--sat) + 96px)}
+ #hold{left:auto;right:20px;width:380px;margin:0;top:calc(var(--sat) + 20px)}
+ body #drawer,body.hb #drawer{top:var(--dtop)!important;left:20px;right:auto;bottom:20px;width:410px;max-width:none;margin:0;height:auto!important;border:1px solid var(--line);border-radius:28px;transition:none}
+ .grab,#tg{display:none}
+ #dh{cursor:default;touch-action:auto}
+ #drawer[data-s="peek"] #dc{display:block}#drawer[data-s="peek"] #ft{display:flex}
+ .leaflet-bottom.leaflet-right{bottom:20px!important}
+ body.sheet-full .leaflet-bottom.leaflet-right{opacity:1;pointer-events:auto}
+ #toast{bottom:32px}#basemap-status{bottom:24px;left:calc(50% + 205px)}
+ #modal{place-items:center;padding:24px}
+ #mb{border-bottom:1px solid var(--line);border-radius:28px;animation:pop .45s var(--ease)}
+ #mb::before{display:none}
+ .drive-panel{left:20px;right:auto;top:calc(var(--sat) + 20px);width:410px;border-top:1px solid var(--line);border-radius:28px}
+}
+@media (max-width:360px){.pill{padding:0 12px}.dhr{padding:8px 14px 12px}.card{margin:0 10px 10px}#dc>.row,#dc>.grid2,#dc>.am,#dc>.note,#dc>.acts{margin-left:14px;margin-right:14px}}
+#mb,.card b,.row>div,.kv b{overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){#drawer,#mb,.leaflet-bottom.leaflet-right,.pin,.pin::before,.card{transition:none!important;animation:none!important}}
+</style>
+<script>
+const words = {"ΠΑΡΚΑΡΕ":"PARKARE","Πάρκαρε":"Parkare","Πάρκαρε Business":"Parkare Business","Χάρτης":"Map","Επιστροφή στον χάρτη οδηγών":"Back to the driver map","Σύνδεση συνεργάτη":"Partner sign in","Σύνδεση":"Sign in","Αποσύνδεση":"Sign out","Γεμίστε το Πάρκινγκ σας με Οδηγούς σε Πραγματικό Χρόνο — Χωρίς Αισθητήρες, Χωρίς Προμήθειες.":"Bring Drivers to Your Car Park in Real Time — No Sensors, No Commissions.","Οι οδηγοί βλέπουν πόσες θέσεις έχετε ελεύθερες και κλείνουν από το κινητό τους. Εσείς ενημερώνετε τον αριθμό με ένα πάτημα.":"Drivers see how many spaces are free and book from their phones. Update availability with one tap.","Πακέτο Πάρκαρε Business":"Parkare Business plan","/ μήνα":"/ month","Ζωντανή εμφάνιση στον χάρτη Πάρκαρε":"Live listing on the Parkare map","Απεριόριστες κρατήσεις θέσεων από οδηγούς":"Unlimited bookings from drivers","Εύκολος πίνακας ελέγχου από κινητό ή υπολογιστή":"Easy-to-use dashboard on mobile and desktop","Άμεση αλλαγή τιμών, ωραρίων & προσφορών":"Update prices, opening hours and offers instantly","Ξεκινήστε 15 δωρεάν ημέρες":"Start your 15-day free trial","Εικονογράφηση αναζήτησης πάρκινγκ":"Illustration of a driver looking for parking","Δείτε πώς βρίσκουν πάρκινγκ οι οδηγοί":"See how drivers find parking","Αναζητήστε μια περιοχή και επιλέξτε έναν δείκτη για να δείτε τις διαθέσιμες θέσεις και την τιμή.":"Search for an area and select a marker to see availability and pricing.","Άνοιγμα πλήρους χάρτη":"Open full map","Ζωντανός χάρτης οδηγών Πάρκαρε":"Parkare live driver map","Κλείσιμο":"Close","Καλώς ήρθατε ξανά":"Welcome back","Νέος στο Πάρκαρε;":"New to Parkare?","Εγγραφή":"Sign up","Το email σας":"Your email","Ο κωδικός σας":"Your password","Εμφάνιση κωδικού":"Show password","Απόκρυψη κωδικού":"Hide password","Ξέχασα τον κωδικό μου":"Forgot your password?","Δημιουργία λογαριασμού":"Create an account","Έχετε ήδη λογαριασμό;":"Already have an account?","15 ημέρες δωρεάν χωρίς κάρτα. Μετά, προαιρετική συνδρομή 29,90 € τον μήνα.":"15 days free with no card required. An optional subscription costs €29.90 per month after the trial.","Κωδικός πρόσβασης":"Password","Επωνυμία πάρκινγκ":"Car park name","Τηλέφωνο επικοινωνίας":"Contact number","Αρκεί ένας αριθμός, κινητό ή σταθερό.":"Enter one mobile or landline number.","Πόλη":"City","Διεύθυνση":"Address","Σύνολο θέσεων":"Total spaces","Τιμή ανά ώρα (€)":"Hourly price (€)","Φορτιστής EV":"EV charging","Πρόσβαση ΑμεΑ":"Wheelchair access","Ναι":"Yes","Όχι":"No","Ακριβής τοποθεσία":"Exact location","Επιλέξτε το σημείο στον χάρτη. Με το πληκτρολόγιο, μετακινήστε τον χάρτη με τα βέλη και χρησιμοποιήστε το κουμπί επιλογής κέντρου.":"Select a point on the map. With a keyboard, use the arrow keys to move the map and the button to select its centre.","Χάρτης επιλογής τοποθεσίας":"Location picker map","Επιλογή κέντρου χάρτη":"Select centre of map","Επιλέξτε ένα σημείο.":"Select a point.","Δημιουργία δοκιμαστικού λογαριασμού":"Create trial account","Επιβεβαίωση πληρωμής":"Payment confirmation","Η ενεργοποίηση ολοκληρώνεται μόλις επιβεβαιωθεί η πληρωμή.":"Your subscription activates once payment is confirmed.","Έλεγχος πληρωμής":"Check payment","Επιστροφή":"Back","Η Εγγραφή Ολοκληρώθηκε — Οι Κωδικοί σας":"Registration complete — Your login details","Φυλάξτε τον κωδικό σας σε ασφαλές σημείο.":"Keep your password somewhere safe.","Αντιγραφή κωδικού":"Copy code","Είσοδος στο Admin Panel":"Open dashboard","Πλοήγηση":"Navigation","Ενότητες":"Sections","Επισκόπηση":"Overview","Κρατήσεις":"Bookings","Ρυθμίσεις":"Settings","Συνδρομή":"Subscription","Ενεργή":"Active","Ενεργή συνδρομή":"Active subscription","Ανενεργή συνδρομή":"Inactive subscription","Δωρεάν δοκιμή":"Free trial","Η δοκιμή έληξε":"Trial ended","Χάρτης οδηγών":"Driver map","Πίνακας διαχείρισης":"Dashboard","Πίνακας διαχείρισης πάρκινγκ ·":"Car park dashboard ·","Σύνδεση…":"Connecting…","Ελεύθερες θέσεις":"Free spaces","Πληρότητα":"Occupancy","Κρατήσεις σήμερα":"Bookings today","Έσοδα σήμερα":"Revenue today","επιβεβαιωμένες αφίξεις":"confirmed arrivals","Ζωντανός έλεγχος θέσεων":"Live availability","Ό,τι αλλάξετε εμφανίζεται άμεσα στους οδηγούς.":"Changes appear immediately on the driver map.","ελεύθερες":"free","Είσοδος οχήματος":"Vehicle entry","Έξοδος οχήματος":"Vehicle exit","Διαθέσιμες θέσεις":"Available spaces","Νέος αριθμός διαθέσιμων θέσεων":"New available space count","Ενημέρωση":"Update","ΠΛΗΡΕΣ (0 θέσεις)":"FULL (0 spaces)","Όλες ελεύθερες":"All spaces free","συντομεύσεις":"shortcuts","Αφίξεις σε αναμονή":"Pending arrivals","Επιβεβαιώστε την άφιξη ή ακυρώστε.":"Confirm arrival or cancel.","Όλες →":"View all →","Ανανέωση συνδρομής":"Renew subscription","Φόρτωση συνδρομής…":"Loading subscription…","Τρόπος ανανέωσης":"Renewal method","Χειροκίνητη":"Manual","Αυτόματη":"Automatic","Αποθήκευση επιλογής":"Save preference","Συνδρομή 29,90 € / μήνα":"Subscribe for €29.90 / month","Πληρωμή ανανέωσης στο Stripe":"Pay for renewal on Stripe","Ζωντανές κρατήσεις οδηγών":"Live driver bookings","Αναζήτηση, φίλτρα και εξαγωγή σε Excel.":"Search, filter and export to Excel.","Ανανέωση":"Refresh","Εξαγωγή CSV":"Export CSV","Κωδικός, όνομα, πινακίδα, τηλέφωνο…":"Code, name, number plate, phone…","Αναζήτηση κρατήσεων":"Search bookings","Φίλτρο κατάστασης":"Status filter","Όλες":"All","Σε αναμονή":"Pending","Επιβεβαιωμένες":"Confirmed","Ακυρωμένες":"Cancelled","Κωδικός":"Code","Οδηγός":"Driver","Πινακίδα":"Number plate","Τηλέφωνο":"Phone","Ώρες":"Hours","Ποσό":"Amount","Κατάσταση":"Status","Ενέργειες":"Actions","Παλαιότερες κρατήσεις":"Older bookings","Ρυθμίσεις πάρκινγκ":"Car park settings","Οι αλλαγές εμφανίζονται στον χάρτη των οδηγών μόλις αποθηκευτούν.":"Saved changes appear on the driver map.","Τιμολόγηση":"Pricing","Μέγιστη ημερήσια χρέωση (€)":"Daily price cap (€)","Χωρίς όριο":"No cap","Ωράριο & παροχές":"Opening hours & amenities","Ωράριο":"Opening hours","Δευτέρα–Σάββατο, 08:00–22:00":"Monday–Saturday, 08:00–22:00","Διαθέσιμος":"Available","Μη διαθέσιμος":"Unavailable","Ζωντανή ανακοίνωση":"Live announcement","Μήνυμα προς τους οδηγούς":"Message to drivers","π.χ. Προσφορά: 2 ώρες 5€ μέχρι τις 18:00":"e.g. Offer: 2 hours for €5 until 18:00","Αποθήκευση ρυθμίσεων":"Save settings","Προεπισκόπηση":"Preview","Έτσι σας βλέπουν οι οδηγοί":"How drivers see your listing","⚡ Φορτιστής EV":"⚡ EV charging","Κράτηση θέσης":"Book a space","Κράτηση Θέσης":"Book a space","Επαναφορά κωδικού":"Reset password","Αποστολή συνδέσμου":"Send reset link","Νέος κωδικός":"New password","Επιβεβαίωση κωδικού":"Confirm password","Αποθήκευση κωδικού":"Save password","Επιστροφή στη σύνδεση":"Back to sign in","Πλοήγηση Πάρκαρε":"Parkare navigation","Χάρτης διαδρομής 3D":"3D route map","Κοντινό":"Close-up","Φωνή":"Voice","Σίγαση":"Mute","Έξοδος":"Exit","Αναζήτηση περιοχής ή οδού: Σύνταγμα, Κολωνάκι, Ηράκλειο…":"Search an area or street: Syntagma, Kolonaki, Heraklion…","Αναζήτηση":"Search","⌖ Κοντά μου":"⌖ Near me","Άνοιγμα στο Google Maps":"Open in Google Maps","Κλείσιμο διαδρομής":"Close route","Δρομολόγηση OSRM · FOSSGIS":"Routing by OSRM · FOSSGIS","Διόρθωση χάρτη":"Report a map issue","Σύμπτυξη":"Collapse","Άνοιγμα":"Expand","Πάρκινγκ κοντά σας":"Parking near you","Είστε ιδιοκτήτης πάρκινγκ; Εγγραφή →":"Own a car park? Sign up →","Μεγέθυνση":"Zoom in","Σμίκρυνση":"Zoom out","Φόρτωση χάρτη…":"Loading map…","Το φόντο του χάρτη δεν φορτώθηκε. Μπορείτε να χρησιμοποιήσετε τη λίστα πάρκινγκ.":"The map could not load. You can still use the parking list.","Όλα":"All","Με Ελεύθερες Θέσεις":"Spaces available","Φορτιστής EV ⚡":"EV charging ⚡","Πρόσβαση ΑμεΑ ♿":"Wheelchair access ♿","Έως 3€/ώρα":"Up to €3/hour","♿ ΑμεΑ":"♿ Accessible","🕒 24ωρο":"🕒 Open 24 hours","Αναμονή δεδομένων από τη βάση.":"Loading parking availability…","Λεπτομέρειες":"Details","← Λίστα":"← List","Πλήρες":"Full","Λίγες θέσεις":"Few spaces left","Διαθέσιμο":"Available","Τιμή ανά ώρα":"Hourly price","Μέγιστο ημερήσιο":"Daily cap","Ωράριο λειτουργίας":"Opening hours","Δεν έχει δηλωθεί":"Not provided","Διαδρομή στον χάρτη":"Directions on map","Δεν βρέθηκαν πάρκινγκ. Δοκιμάστε άλλη περιοχή ή αφαιρέστε φίλτρα.":"No car parks found. Try another area or remove filters.","Έχεις 10 λεπτά για να φτάσεις. Η χρέωση ξεκινά με την επιβεβαίωση άφιξης, υπολογίζεται ανά μισή ώρα και πληρώνεται στο πάρκινγκ.":"You have 10 minutes to arrive. Billing starts once your arrival is confirmed, runs in half-hour increments, and is paid at the car park.","Ονοματεπώνυμο":"Full name","Πινακίδα κυκλοφορίας":"Vehicle registration number","Ώρες στάθμευσης":"Parking hours","Εκτίμηση κόστους":"Estimated cost","Άκυρο":"Cancel","Επιβεβαίωση κράτησης":"Confirm booking","Χρόνος άφιξης":"Time to arrive","Το πάρκινγκ δεν είναι πλέον διαθέσιμο.":"This car park is no longer available.","Ελέγξτε το ονοματεπώνυμο, την πινακίδα και το τηλέφωνο.":"Check your full name, number plate and phone number.","Η τιμή άλλαξε. Ελέγξτε το νέο σύνολο και επιβεβαιώστε ξανά.":"The price changed. Check the new total and confirm again.","Η κράτηση απαιτεί ασφαλή σύνδεση HTTPS.":"Booking requires a secure HTTPS connection.","Δεν υπάρχει πλέον ελεύθερη θέση.":"There are no spaces left.","Η τιμή άλλαξε. Ελέγξτε το σύνολο και επιβεβαιώστε ξανά.":"The price changed. Check the total and confirm again.","Ελέγξτε τα στοιχεία της φόρμας.":"Check the details in the form.","Υπάρχει ήδη ενεργή κράτηση για αυτή την πινακίδα ή το τηλέφωνο.":"An active booking already exists for this number plate or phone number.","Η επιβεβαίωση δεν έφτασε. Δοκιμάστε ξανά με τα ίδια στοιχεία.":"Confirmation did not arrive. Try again with the same details.","Η θέση μου":"My location","Η θέση σας":"Your location","Ανοίξτε τη σελίδα μέσω HTTPS ή Live Server για να χρησιμοποιήσετε την τοποθεσία σας.":"Open this page over HTTPS or Live Server to use your location.","Επιτρέψτε την πρόσβαση στην τοποθεσία από τις ρυθμίσεις του browser.":"Allow location access in your browser settings.","Δεν βρέθηκε η θέση σας. Δοκιμάστε ξανά.":"We could not find your location. Try again.","Δεν βρέθηκε ελληνική φωνή στη συσκευή. Προσθέστε τη από τις ρυθμίσεις γλώσσας/ομιλίας του συστήματος.":"No English voice is available. You can add one in your device’s language or speech settings.","Ακολουθήστε τη διαδρομή στον χάρτη.":"Follow the route on the map.","Ακολουθήστε τη διαδρομή στον χάρτη":"Follow the route on the map","Πλησιάζουμε στον προορισμό μας.":"We are approaching your destination.","Αναμονή για πιο ακριβές σήμα GPS…":"Waiting for a more accurate GPS signal…","Το GPS δεν δίνει θέση. Ελέγξτε την άδεια τοποθεσίας.":"GPS location is unavailable. Check your location permission.","Είστε εκτός διαδρομής. Πατήστε «Έξοδος» και ξεκινήστε ξανά τη διαδρομή.":"You are off route. Select Exit and start the route again.","Ο χάρτης 3D δεν φορτώθηκε. Η διαδρομή εμφανίζεται στον βασικό χάρτη.":"The 3D map could not load. The route is shown on the main map.","Η πλοήγηση δεν είναι διαθέσιμη σε αυτή τη διεύθυνση.":"Use Google Maps for directions.","Δεν ζητήθηκε διαδρομή.":"No route was requested. You can open directions in Google Maps.","Εντοπισμός θέσης και υπολογισμός διαδρομής…":"Finding your location and calculating the route…","Περιμένετε ένα δευτερόλεπτο και δοκιμάστε ξανά.":"Wait one second and try again.","Η υπηρεσία διαδρομών δεν απάντησε.":"The routing service did not respond.","Δεν βρέθηκε διαθέσιμη διαδρομή.":"No route was found.","Η διαδρομή δεν ήταν έγκυρη.":"The route was invalid.","Ο υπολογισμός της διαδρομής άργησε. Δοκιμάστε ξανά.":"The route calculation timed out. Try again.","Υπάρχει αυξημένη κίνηση μπροστά. Βρήκαμε πιο γρήγορη διαδρομή.":"Traffic is heavy ahead. We found a faster route.","Η υπηρεσία διαδρομών με κίνηση δεν είναι διαθέσιμη.":"Traffic-aware routing is unavailable.","Δεν βρέθηκε διαδρομή με στοιχεία κίνησης.":"No route with traffic information was found.","Να υπολογιστεί η διαδρομή με ζωντανή κίνηση; Η θέση σας και ο προορισμός θα σταλούν στο Mapbox για τον υπολογισμό και τις ενημερώσεις της διαδρομής.":"Use live traffic for this route? Your location and destination will be sent to Mapbox to calculate and update it.","Να σταλούν η θέση σας και ο προορισμός στην υπηρεσία δρομολόγησης FOSSGIS για τον υπολογισμό της διαδρομής;":"Send your location and destination to FOSSGIS to calculate your route?","Η ζωντανή σύνδεση διακόπηκε. Η λίστα ελέγχεται περιοδικά.":"The live connection was lost. The list is checked periodically.","Η ενημέρωση απέτυχε. Θα γίνει νέα προσπάθεια αυτόματα.":"The update failed. We will retry automatically.","Αναζήτηση διεύθυνσης…":"Looking up the address…","Για εντοπισμό θέσης ανοίξτε τη σελίδα μέσω HTTPS ή Live Server.":"Open this page over HTTPS or Live Server to use location.","Εντοπισμός της θέσης σας…":"Finding your location…","Η θέση σας δεν βρέθηκε. Δοκιμάστε ξανά ή επιλέξτε σημείο στον χάρτη.":"Your location was not found. Try again or select a point on the map.","Ο χάρτης δεν φορτώθηκε. Ανανεώστε τη σελίδα.":"The map could not load. Refresh the page.","Το φόντο του χάρτη δεν φορτώθηκε. Δοκιμάστε ανανέωση πριν επιλέξετε τοποθεσία.":"The map background could not load. Refresh before choosing a location.","Δεν ήταν δυνατή η επικοινωνία με την υπηρεσία πληρωμής.":"The payment service could not be reached.","Η υπηρεσία πληρωμής δεν είναι διαθέσιμη. Δοκιμάστε ξανά.":"The payment service is unavailable. Try again.","Ανοίξτε τη σελίδα μέσω Live Server ή HTTPS για να εγγραφείτε.":"Open this page over HTTPS or Live Server to register.","Ελέγξτε τον αριθμό τηλεφώνου.":"Check the phone number.","Επιλέξτε το σημείο του πάρκινγκ στον χάρτη.":"Select the car park location on the map.","Η εγγραφή δεν ολοκληρώθηκε. Αν έχετε λογαριασμό, συνδεθείτε.":"Registration could not be completed. Sign in if you already have an account.","Ελέγξτε το email σας και ανοίξτε τον σύνδεσμο επιβεβαίωσης για να ξεκινήσει η δοκιμή.":"Check your email and open the confirmation link to start your trial.","Η σύνδεση απέτυχε. Ελέγξτε το email και τον κωδικό σας και δοκιμάστε ξανά.":"Sign-in failed. Check your email and password and try again.","Συνδεθείτε ξανά.":"Sign in again.","Ζωντανή σύνδεση ενεργή":"Live connection active","Σύνδεση με τις ζωντανές κρατήσεις…":"Connecting to live bookings…","Προσωρινή διακοπή ζωντανής σύνδεσης. Η λίστα ανανεώνεται περιοδικά.":"The live connection is temporarily unavailable. The list refreshes periodically.","Επιβεβαιωμένη":"Confirmed","Ακυρωμένη":"Cancelled","Ολοκληρώθηκε":"Completed","Άγνωστη":"Unknown","Επιβεβαίωση άφιξης":"Confirm arrival","Ακύρωση (+1 θέση)":"Cancel (+1 space)","Καταγραφή αναχώρησης":"Record departure","Ανάλυση χρέωσης":"Charge breakdown","Διαγραφή":"Delete","Δεν βρέθηκαν κρατήσεις με αυτά τα κριτήρια.":"No bookings match these filters.","Δεν υπάρχουν κρατήσεις ακόμη. Θα εμφανιστούν εδώ ζωντανά.":"No bookings yet. New bookings will appear here.","Δεν υπάρχουν εκκρεμείς αφίξεις.":"No arrivals pending.","χωρίς ακυρώσεις":"no cancellations","Χωρίς ημερήσιο όριο":"No daily cap","Δεν έχει οριστεί ωράριο":"Opening hours not set","Καλή νύχτα":"Good night","Καλημέρα":"Good morning","Καλό μεσημέρι":"Good afternoon","Καλησπέρα":"Good evening","Καλό βράδυ":"Good evening","Οι ρυθμίσεις αποθηκεύτηκαν.":"Settings saved.","Πάρκαρε — Βρείτε πάρκινγκ τώρα":"Parkare — Find parking now"};
+
+(() => {
+  const storageKey = 'parkare.language';
+  const query = new URLSearchParams(location.search);
+  let language = query.get('lang');
+  if (language !== 'el' && language !== 'en') {
+    try { language = localStorage.getItem(storageKey); } catch {}
+  }
+  language = language === 'en' ? 'en' : 'el';
+  const saved = new WeakMap();
+  const attributes = ['aria-label','title','placeholder','alt','data-label'];
+  const patterns = [
+    [/^Κοντινότερη καταχώριση: (.+)\. Ελέγξτε τον αριθμό πριν συνεχίσετε\.$/, 'Nearest mapped address: $1. Check the house number before continuing.'],
+    [/^Κοντινότερη καταχώριση: (.+)\. Δεν βρέθηκε κοντινός αριθμός\. Συμπληρώστε τον στο πεδίο διεύθυνσης\.$/, 'Nearest mapped address: $1. Enter the house number manually.'],
+    [/^Σημείο: (.+)\. Συμπληρώστε τη διεύθυνση χειροκίνητα\.$/, 'Point: $1. Enter the address manually.'],
+    [/^Η μπλε κουκκίδα δείχνει τη θέση σας \(ακρίβεια περίπου (\d+) μ\.\)\. Επιλέξτε το σημείο του πάρκινγκ\.$/, 'The blue dot marks your location (approximately $1 m accuracy). Select the car park location.'],
+    [/^πριν (\d+) λεπτά$/, '$1 min ago'],
+    [/^πριν (\d+) ώρ\.$/, '$1 hr ago'],
+    [/^(\d+) νέες κρατήσεις$/, '$1 new bookings'],
+    [/^Νέα κράτηση: (.+)$/, 'New booking: $1'],
+    [/^(\d+) ελεύθερες$/, '$1 free'],
+    [/^Πάρκινγκ κοντά σας \((\d+)\)$/, 'Parking near you ($1)'],
+    [/^Κράτηση στο (.+)$/, 'Book at $1'],
+    [/^(\d+) θέσ(?:εις|η)(?=\s*\||$)/, (_, n) => n + (n === '1' ? ' space' : ' spaces')],
+    [/^ελεύθερες από (\d+)$/, 'of $1 free'],
+    [/^(\d+) ελεύθερες από (\d+)$/, '$1 of $2 free'],
+    [/^από (\d+) θέσεις$/, 'of $1 spaces'],
+    [/^(.+?)\s*\/\s*ώρα$/, '$1/hour'],
+    [/^Ενεργή συνδρομή · 29,90 €\s*\/\s*μήνα$/, 'Active subscription · €29.90/month'],
+    [/^Business · 29,90 €\/μήνα$/, 'Business · €29.90/month'],
+    [/^Δωρεάν δοκιμή έως (.+)$/, 'Free trial until $1'],
+    [/^Η δωρεάν δοκιμή λήγει σύντομα\. Δωρεάν δοκιμή έως (.+)$/, 'Your free trial ends soon. Free trial until $1'],
+    [/^Η δωρεάν δοκιμή έληξε στις (.+)\. Ενεργοποιήστε συνδρομή για να δέχεστε νέες κρατήσεις\.$/, 'Your free trial ended on $1. Subscribe to accept new bookings.'],
+    [/^Κωδικός (.+)$/, 'Code $1'],
+    [/^Η κράτηση ολοκληρώθηκε\. Κωδικός (.+)$/, 'Booking confirmed. Code $1'],
+    [/^Ενημερώθηκε (.+)$/, 'Updated $1'],
+    [/^(\d+) ακυρωμένες$/, '$1 cancelled'],
+    [/^(\d+) λεπτά εκτίμηση$/, 'About $1 min'],
+    [/^(\d+) μ\. από τον προορισμό σε ευθεία$/, '$1 m from your destination in a straight line'],
+    [/^([\d.,]+) χλμ\.$/, '$1 km'],
+    [/^(\d+) μ\.$/, '$1 m'],
+    [/^Οδήγηση · (.+) χλμ\. · περίπου (\d+) λεπτά$/, 'Driving · $1 km · about $2 min'],
+    [/^Να ακυρωθεί η κράτηση (.+);$/, 'Cancel booking $1?'],
+    [/^Να αφαιρεθεί η κράτηση (.+) από τη λίστα;$/, 'Remove booking $1 from the list?'],
+    [/^\((\d+)\) Πάρκαρε Business$/, '($1) Parkare Business']
+  ];
+  function english(value) {
+    const trimmed = value.trim();
+    let translated = Object.hasOwn(words,trimmed) ? words[trimmed] : trimmed;
+    if (translated === trimmed) {
+      for (const [pattern,replacement] of patterns) {
+        if (pattern.test(trimmed)) { translated = trimmed.replace(pattern,replacement); break; }
+      }
+    }
+    return translated === trimmed ? value : value.replace(trimmed,() => translated);
+  }
+  window.parkareText = value => language === 'en' ? english(value) : value;
+
+  function localize(node, key, read, write) {
+    const current = read();
+    if (!current) return;
+    let entries = saved.get(node);
+    const previous = entries?.get(key);
+    const original = previous?.shown === current ? previous.original : current;
+    const shown = window.parkareText(original);
+    if (!previous && shown === current) return;
+    if (!entries) saved.set(node, entries = new Map());
+    entries.set(key,{original,shown});
+    if (shown !== current) write(shown);
+  }
+  function scan(node) {
+    if (node.nodeType === Node.TEXT_NODE) {
+      if (!node.parentElement?.closest('script,style,textarea,[data-original]')) {
+        localize(node,'text',() => node.data,value => { node.data = value; });
+      }
+      return;
+    }
+    if (node.nodeType !== Node.ELEMENT_NODE || node.matches('script,style,[data-original]')) return;
+    for (const attr of attributes) {
+      localize(node,attr,() => node.getAttribute(attr),value => node.setAttribute(attr,value));
+    }
+    for (const child of node.childNodes) scan(child);
+  }
+  const mapLabels = new Set();
+  window.parkareMapLabels = renderer => {
+    const layers = (renderer.getStyle()?.layers || []).filter(layer =>
+      layer.type === 'symbol' && layer.layout?.['text-field'] &&
+      /name/.test(JSON.stringify(layer.layout['text-field'])));
+    const update = () => {
+      for (const layer of layers) {
+        renderer.setLayoutProperty(layer.id,'text-field',language === 'en'
+          ? ['coalesce',['get','name_en'],['get','name:en'],['get','name:latin'],['get','name'],'']
+          : layer.layout['text-field']);
+      }
+    };
+    mapLabels.add(update);
+    renderer.once('remove',() => mapLabels.delete(update));
+    update();
+  };
+  function apply(next) {
+    const changed = language !== next;
+    language = next;
+    if (changed) {
+      mapLabels.forEach(update => update());
+      window.speechSynthesis?.cancel();
+    }
+    document.documentElement.lang = next;
+    scan(document.querySelector('title'));
+    scan(document.body);
+    for (const picker of document.querySelectorAll('.parkare-language')) picker.value = next;
+  }
+  window.parkareSourceText = element => Array.from(element.childNodes).map(node =>
+    saved.get(node)?.get('text')?.original ?? node.textContent).join('');
+  window.parkareConfirm = text => window.confirm(window.parkareText(text));
+  function syncFrame(frame) {
+    const target = location.protocol === 'file:' ? '*' : location.origin;
+    frame.contentWindow?.postMessage({type:'parkare:language',language},target);
+  }
+  document.addEventListener('DOMContentLoaded',() => {
+    apply(language);
+    const frames = Array.from(document.querySelectorAll('.driver-map-preview iframe'));
+    for (const frame of frames) {
+      frame.addEventListener('load',() => syncFrame(frame));
+      syncFrame(frame);
+    }
+    document.addEventListener('change',event => {
+      if (!event.target.matches('.parkare-language')) return;
+      const next = event.target.value;
+      apply(next);
+      try { localStorage.setItem(storageKey,next); } catch {}
+      const url = new URL(location.href);
+      url.searchParams.set('lang',next);
+      try { history.replaceState(history.state,'',url); } catch {}
+      frames.forEach(syncFrame);
+      if (parent !== window) parent.postMessage({type:'parkare:language',language:next},location.protocol === 'file:' ? '*' : location.origin);
+    });
+    addEventListener('message',event => {
+      if (event.source !== parent && !frames.some(frame => frame.contentWindow === event.source)) return;
+      if (location.protocol !== 'file:' && event.origin !== location.origin) return;
+      const next = event.data?.language;
+      if (event.data?.type === 'parkare:language' && (next === 'el' || next === 'en')) apply(next);
+    });
+    const observer = new MutationObserver(records => {
+      for (const record of records) {
+        if (record.type === 'childList') for (const node of record.addedNodes) scan(node);
+        else scan(record.target);
+      }
+    });
+    observer.observe(document.documentElement,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:attributes});
+    document.addEventListener('click',event => {
+      const link = event.target.closest('a[href]');
+      if (!link || !/^(?:index|business)\.html(?:[?#]|$)/.test(link.getAttribute('href'))) return;
+      const url = new URL(link.href);
+      url.searchParams.set('lang',language);
+      link.href = url.href;
+    },true);
+  });
+})();
+
+</script>
+<style id="place-search-style">
+#place-submit{flex:none;display:grid;place-items:center;min-width:36px;min-height:36px;border-radius:50%;background:#ffffff12;color:var(--tx);font-size:24px;line-height:1;border:1px solid var(--line);cursor:pointer}
+#place-results{position:absolute;z-index:5;inset:58px 0 auto;overflow:auto;max-height:min(45vh,350px);padding:10px;border:1px solid var(--line);border-radius:16px;background:#1a222b;color:var(--tx);box-shadow:0 12px 28px #0006}
+#place-results[hidden]{display:none}
+#place-results ul{margin:0;padding:0;list-style:none}
+#place-results p:empty{display:none}
+#place-results p,#place-results small{padding:4px 8px}
+#place-results button{display:block;width:100%;padding:8px;min-height:44px;border:0;border-radius:8px;text-align:start;background:none;color:inherit;cursor:pointer}
+#place-results button:hover,#place-results button:focus-visible{background:#ffffff15}
+.parkare-place-name{color:#10251c}
+</style>
+<style id="solvito-attribution-style">.solvito-attribution{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:2147483640;display:inline-flex;align-items:center;padding:7px 10px;border:1px solid rgba(253,224,71,.38);border-radius:999px;background:rgba(10,10,10,.78);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fde047;font:600 10px/1.1 Arial,sans-serif;letter-spacing:.1em;white-space:nowrap;box-shadow:0 6px 22px rgba(0,0,0,.2);pointer-events:none;user-select:none}@media(max-width:600px){.solvito-attribution{right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));padding:6px 8px;font-size:9px}}</style>
+<style id="hx">/* ===== Πάρκαρε · HYPER-LUX layer (Noir Champagne) · Solvito ===== */
+@property --hx-a{syntax:'<angle>';inherits:false;initial-value:0deg}
+:root{--hx-gold:#E9C987;--hx-gold2:#F7E7BE;--hx-gold3:#B8893A;--hx-em:#2EE6A6;--hx-ink:#060607;
+--hx-ring:conic-gradient(from var(--hx-a),rgba(233,201,135,.08) 0%,rgba(247,231,190,.95) 9%,rgba(233,201,135,.1) 20%,rgba(46,230,166,.55) 47%,rgba(233,201,135,.1) 58%,rgba(247,231,190,.9) 70%,rgba(233,201,135,.08) 84%);
+--hx-serif:'Noto Serif Display','Noto Serif',Georgia,serif}
+@keyframes hxSpin{to{--hx-a:360deg}}
+@keyframes hxShine{0%,15%{background-position:120% 0}55%,100%{background-position:-20% 0}}
+@keyframes hxFloat{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-10px,0)}}
+@keyframes hxPing{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+@keyframes hxBump{0%{transform:none;text-shadow:none}35%{transform:translateY(-3px) scale(1.06);text-shadow:0 0 24px rgba(247,231,190,.7)}100%{transform:none}}
+@keyframes hxDrift1{0%,100%{transform:translate3d(-8%,-6%,0) scale(1)}50%{transform:translate3d(10%,8%,0) scale(1.15)}}
+@keyframes hxDrift2{0%,100%{transform:translate3d(6%,10%,0) scale(1.1)}50%{transform:translate3d(-12%,-4%,0) scale(.9)}}
+
+/* animated gold hairline ring for any positioned element */
+.hx-edge{position:relative}
+.hx-edge::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:3;background:var(--hx-ring);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:hxSpin 9s linear infinite}
+.hx-edge.slow::after{animation-duration:16s}
+
+/* gold shimmer text */
+.hx-shine{background:linear-gradient(100deg,var(--hx-c,#fff) 0 38%,var(--hx-gold2) 46%,#fff 50%,var(--hx-gold) 54%,var(--hx-c,#fff) 62% 100%);background-size:260% 100%;
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:hxShine 7s cubic-bezier(.6,0,.2,1) infinite}
+
+/* glare that follows the pointer (set by script) */
+.hx-glare{--mx:50%;--my:0%}
+.hx-glare>.hx-gl{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;opacity:0;transition:opacity .5s;
+ background:radial-gradient(420px circle at var(--mx) var(--my),rgba(247,231,190,.13),transparent 45%)}
+.hx-glare:hover>.hx-gl{opacity:1}
+
+/* ambient aurora + grain + cursor light */
+#hx-aura{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:radial-gradient(120% 80% at 50% -10%,#101512 0,transparent 60%)}
+#hx-aura i{position:absolute;width:62vmax;height:62vmax;border-radius:50%;opacity:.55;will-change:transform}
+#hx-aura i:nth-child(1){left:-18vmax;top:-22vmax;background:radial-gradient(closest-side,rgba(46,230,166,.16),transparent);animation:hxDrift1 26s ease-in-out infinite}
+#hx-aura i:nth-child(2){right:-22vmax;top:8vmax;background:radial-gradient(closest-side,rgba(233,201,135,.13),transparent);animation:hxDrift2 32s ease-in-out infinite}
+#hx-aura i:nth-child(3){left:20vw;bottom:-36vmax;background:radial-gradient(closest-side,rgba(110,90,255,.07),transparent);animation:hxDrift1 40s ease-in-out infinite reverse}
+#hx-aura b{position:absolute;inset:-50% -50% 0;transform:perspective(600px) rotateX(62deg);transform-origin:50% 100%;opacity:.5;
+ background-image:linear-gradient(rgba(233,201,135,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(233,201,135,.07) 1px,transparent 1px);background-size:64px 64px;
+ -webkit-mask:linear-gradient(transparent 30%,#000 75%,transparent);mask:linear-gradient(transparent 30%,#000 75%,transparent)}
+#hx-grain{position:fixed;inset:-50%;z-index:2147483000;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#hx-cursor{position:fixed;left:0;top:0;width:640px;height:640px;margin:-320px 0 0 -320px;border-radius:50%;pointer-events:none;z-index:1;opacity:0;transition:opacity .6s;
+ background:radial-gradient(closest-side,rgba(233,201,135,.085),rgba(46,230,166,.03) 45%,transparent);will-change:transform}
+@media (hover:hover) and (pointer:fine){body.hx-moved #hx-cursor{opacity:1}}
+
+/* cinematic intro (once per session, never blocks clicks) */
+#hx-intro{display:none}
+.hx-intro-on #hx-intro{position:fixed;inset:0;z-index:2147483600;display:grid;place-items:center;align-content:center;gap:22px;pointer-events:none;
+ background:radial-gradient(60% 60% at 50% 45%,#0f1412 0,#050506 70%);animation:hxOut .7s 1.75s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes hxOut{to{opacity:0;visibility:hidden;transform:scale(1.04)}}
+#hx-intro svg{width:112px;height:112px;overflow:visible}
+#hx-intro .r1,#hx-intro .r2{transform-origin:60px 60px;fill:none;stroke-width:1}
+#hx-intro .r1{stroke:url(#hxg);stroke-dasharray:2 7;animation:hxRot 6s linear infinite}
+#hx-intro .r2{stroke:rgba(46,230,166,.6);stroke-dasharray:60 300;animation:hxRot 1.6s linear infinite reverse}
+@keyframes hxRot{to{transform:rotate(360deg)}}
+#hx-intro .sq,#hx-intro .p{fill:none;stroke:url(#hxg);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:320;stroke-dashoffset:320;animation:hxDraw 1.1s .1s cubic-bezier(.6,0,.2,1) forwards}
+#hx-intro .p{stroke-width:5;animation-delay:.45s}
+@keyframes hxDraw{to{stroke-dashoffset:0}}
+#hx-intro .w{font:600 13px/1 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:.9em;padding-left:.9em;color:var(--hx-gold2);opacity:0;animation:hxWord 1.2s .55s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes hxWord{from{opacity:0;letter-spacing:1.6em;filter:blur(6px)}to{opacity:1;letter-spacing:.9em;filter:none}}
+#hx-intro .ln{width:160px;height:1px;background:linear-gradient(90deg,transparent,var(--hx-gold),transparent);transform:scaleX(0);animation:hxLn 1s .7s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes hxLn{to{transform:scaleX(1)}}
+
+.hx-bump{animation:hxBump .9s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){
+ .hx-edge::after,.hx-shine,#hx-aura i,.hx-bump{animation:none!important}
+ .hx-intro-on #hx-intro{display:none}
+ #hx-cursor{display:none}
+}
+@media print{#hx-aura,#hx-grain,#hx-cursor,#hx-intro{display:none!important}}
+</style>
+<style id="hx-index">/* ===== Driver map · HYPER-LUX ===== */
+#map{background:#060607}
+.hx-vig{position:absolute;inset:0;z-index:450;pointer-events:none;background:radial-gradient(120% 90% at 60% 45%,transparent 45%,rgba(4,4,6,.55) 100%)}
+.search{background:rgba(10,10,12,.82)!important;border-color:transparent!important;box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 18px 50px rgba(0,0,0,.6),0 0 40px -10px rgba(233,201,135,.25)!important}
+.search .logo{position:relative}
+.search .logo i{background:linear-gradient(145deg,#FFF6DC,#E9C987 45%,#B8893A)!important;color:#1a1300!important;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 6px 18px rgba(233,201,135,.4)!important}
+.search .logo::after{content:"";position:absolute;inset:-4px;border-radius:50%;pointer-events:none;background:conic-gradient(from var(--hx-a),transparent 0 55%,rgba(46,230,166,.9) 75%,#F7E7BE 90%,transparent);
+ -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 1.6px),#000 calc(100% - 1.2px));mask:radial-gradient(farthest-side,transparent calc(100% - 1.6px),#000 calc(100% - 1.2px));animation:hxSpin 2.8s linear infinite}
+#place-submit{background:linear-gradient(145deg,rgba(233,201,135,.2),rgba(233,201,135,.05))!important;border-color:rgba(233,201,135,.4)!important;color:var(--hx-gold2)!important}
+.pill.on{background:linear-gradient(180deg,#FFF1C9,#E9C987 55%,#C29A4C)!important;color:#1a1300!important;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 10px 24px -6px rgba(233,201,135,.55)!important}
+.pill{background:rgba(12,12,14,.8)!important}
+#drawer{background:rgba(10,10,12,.84)!important}
+#drawer::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;z-index:4;background:linear-gradient(90deg,transparent,rgba(247,231,190,.8),rgba(46,230,166,.6),transparent)}
+.kick{color:var(--hx-gold)!important;letter-spacing:.42em!important}
+#dt{font-family:var(--hx-serif);font-weight:500;font-size:23px;letter-spacing:-.01em}
+.card{overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.02))!important;transition:transform .35s var(--ease),border-color .3s,box-shadow .35s!important}
+.card::before{background:linear-gradient(145deg,rgba(233,201,135,.28),rgba(233,201,135,.04))!important;border-color:rgba(233,201,135,.45)!important;color:var(--hx-gold2)!important;font-family:var(--hx-serif)!important;font-weight:500!important;font-size:21px!important}
+@media (hover:hover){.card:hover{transform:translateY(-2px);border-color:rgba(233,201,135,.35)!important;box-shadow:0 18px 40px -12px rgba(0,0,0,.7),0 0 0 1px rgba(233,201,135,.12)!important}}
+.card.hl{border-color:rgba(247,231,190,.75)!important;box-shadow:0 0 0 1px rgba(247,231,190,.3),0 0 40px -8px rgba(233,201,135,.45)!important}
+.card b{letter-spacing:-.01em}
+.big{font:300 64px/1 var(--hx-serif)!important;letter-spacing:-.04em!important;background:linear-gradient(180deg,#E9FFF6,#2EE6A6 70%,#12a978);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 22px rgba(46,230,166,.35))}
+#dc h3{font-family:var(--hx-serif);font-weight:500;font-size:28px;letter-spacing:-.015em;line-height:1.1}
+.kv{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02))!important}
+.kv b{font-size:19px}
+.btn.g{background:linear-gradient(180deg,#6FF2C4,#2EE6A6 45%,#14B583)!important;color:#04140d!important;text-shadow:none!important}
+#route-button{background:rgba(233,201,135,.08)!important;border-color:rgba(233,201,135,.5)!important;color:var(--hx-gold2)!important}
+.pin.sel{box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 10px 18px rgba(0,0,0,.6),0 0 0 3px rgba(247,231,190,.75),0 0 0 12px rgba(233,201,135,.12),0 0 46px rgba(233,201,135,.6)!important}
+#hold{background:rgba(10,10,12,.88)!important;border-color:rgba(233,201,135,.55)!important;box-shadow:0 0 40px -8px rgba(233,201,135,.4),0 18px 44px rgba(0,0,0,.6)!important}
+#mb{background:rgba(12,12,14,.95)!important}
+#mb h2{font-family:var(--hx-serif)!important;font-weight:500!important;font-size:27px!important}
+#mb::after{content:"";position:absolute;left:10%;right:10%;top:0;height:1px;background:linear-gradient(90deg,transparent,#F7E7BE,transparent)}
+#mb{position:relative}
+#tot{font:400 22px var(--hx-serif)}
+.drive-panel{border-color:rgba(233,201,135,.3)!important}
+#drive-distance{font-family:var(--hx-serif)}
+@media (prefers-reduced-motion:reduce){.search .logo::after{animation:none}}
+#dc>.row[style]{margin-left:18px!important;margin-right:18px!important}
+#dc .acts .btn{height:auto;min-height:54px;line-height:1.2;padding:10px 16px;display:flex;align-items:center;justify-content:center;text-align:center}
+#dc .big+.m{margin-left:8px}
+</style>
+</head>
+<body>
+<div id="hx-intro" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><linearGradient id="hxg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7E7BE"/><stop offset=".5" stop-color="#E9C987"/><stop offset="1" stop-color="#B8893A"/></linearGradient></defs><circle class="r1" cx="60" cy="60" r="56"/><circle class="r2" cx="60" cy="60" r="47"/><rect class="sq" x="27" y="27" width="66" height="66" rx="20"/><path class="p" d="M50 81V40h12a11 11 0 0 1 0 22H50"/></svg><div class="w">ΠΑΡΚΑΡΕ</div><div class="ln"></div></div>
+<dialog id="drive-view" aria-label="Πλοήγηση Πάρκαρε">
+  <div id="drive-map" aria-label="Χάρτης διαδρομής 3D"></div>
+  <div class="drive-panel">
+    <div class="drive-head">
+      <strong id="drive-name"></strong>
+      <div class="drive-tools"><select class="parkare-language" aria-label="Γλώσσα / Language"><option value="el">Ελληνικά</option><option value="en">English</option></select>
+        <button id="drive-zoom" type="button" aria-pressed="false">Κοντινό</button>
+        <button id="drive-voice" type="button" aria-pressed="true">Φωνή</button>
+        <button id="drive-close" type="button">Έξοδος</button>
+      </div>
+    </div>
+    <div class="drive-turn">
+      <span id="drive-arrow" aria-hidden="true">↑</span>
+      <div>
+        <span id="drive-distance" hidden></span>
+        <p id="drive-instruction" role="status"></p>
+      </div>
+    </div>
+    <div id="drive-position"></div>
+  </div>
+</dialog>
+<div id="map"></div>
+<div id="hold"></div>
+<div id="bar">
+  <form class="search" id="place-search" role="search">
+    <span class="logo" aria-label="Πάρκαρε"><i>P</i></span>
+    <input id="q" type="search" placeholder="Πόλη, περιοχή, διεύθυνση ή μέρος…" aria-label="Αναζήτηση" enterkeyhint="search" autocomplete="off" autocorrect="off">
+    <select class="parkare-language" aria-label="Γλώσσα / Language"><option value="el" aria-label="Ελληνικά">ΕΛ</option><option value="en" aria-label="English">EN</option></select>
+    <button id="place-submit" type="submit" aria-label="Αναζήτηση στον χάρτη">⌕</button>
+  </form>
+  <div id="place-results" hidden>
+    <p id="place-status" role="status"></p>
+    <ul id="place-list" aria-label="Αποτελέσματα αναζήτησης"></ul>
+    <small>OpenStreetMap · Photon</small>
+  </div>
+  <div class="pills" id="pills"></div>
+  <button class="pill" id="gps" type="button" hidden>⌖ Κοντά μου</button>
+  <p id="status" role="status"></p>
+  <div id="route-summary" hidden>
+    <p id="route-message" role="status"></p>
+    <div class="route-links">
+
+      <button id="route-clear" type="button" class="pill">Κλείσιμο διαδρομής</button>
+    </div>
+    <small><a href="https://routing.openstreetmap.de/about.html" target="_blank" rel="noopener noreferrer">Δρομολόγηση OSRM · FOSSGIS</a> · <a id="route-report" target="_blank" rel="noopener noreferrer">Διόρθωση χάρτη</a></small>
+  </div>
+</div>
+<aside id="drawer" data-s="half">
+  <div id="dh"><span class="grab" aria-hidden="true"></span><div class="dhr"><div class="ttl"><small class="kick">Πάρκαρε</small><h3 id="dt">Πάρκινγκ κοντά σας</h3></div><button id="tg" type="button" aria-expanded="true">Σύμπτυξη</button></div></div>
+  <div id="dc"></div>
+  <div id="ft"><span>Powered by Solvito</span><a href="business.html">Είστε ιδιοκτήτης πάρκινγκ; Εγγραφή →</a></div>
+</aside>
+<div id="modal"><div id="mb" role="dialog" aria-modal="true" aria-labelledby="booking-title"></div></div>
+<div id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.1/dist/maplibre-gl.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@maplibre/maplibre-gl-leaflet@0.1.4/dist/leaflet-maplibre-gl.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = 'https://wauqrmhwgntsksztmrgf.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_TKN1ozIcUr3_LW_GJfVMIg_3R_CSYAf';
+const MK = 'parkomai.reservation.' + SUPABASE_URL, ME={lat:37.9755,lng:23.7348};
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const eur=n=>n.toFixed(2).replace('.',',')+'€',mmss=ms=>{const s=Math.floor(Math.max(0,ms)/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const lots = new Map();
+let client, loaded = false, busy = false, openModal = false, pendingRequest, reservation;
+let refreshing = false, refreshAgain = false, timer, live = false, gpsMarker;
+const lot = id => lots.get(id);
+const cost = (l,h) => l.daily === null ? l.rate * h : Math.min(l.rate * h,l.daily);
+const tone = l => l.free === 0 ? 'r' : l.free <= 5 ? 'a' : 'g';
+
+function status(text) {
+  $('#status').textContent = text;
+  $('#status').hidden = !text;
+}
+
+async function refresh() {
+  if (refreshing) { refreshAgain = true; return; }
+  refreshing = true;
+  try {
+    do {
+      refreshAgain = false;
+      const next = new Map();
+      let cursor;
+      for (;;) {
+        let query = client.from('driver_parkings').select(
+          'id,name,city,address,lat,lng,total_spots,free_spots,price_per_hour,daily_max_price,opening_hours,announcement,has_ev_charger,is_accessible'
+        ).order('id').limit(200);
+        if (cursor) query = query.gt('id',cursor);
+        const {data,error} = await query;
+        if (error) throw error;
+        if (!data.length) break;
+        for (const row of data) next.set(row.id,{
+          id:row.id,name:row.name,area:row.city,addr:row.address,lat:Number(row.lat),lng:Number(row.lng),
+          cap:row.total_spots,free:row.free_spots,rate:Number(row.price_per_hour),
+          daily:row.daily_max_price === null ? null : Number(row.daily_max_price),hours:row.opening_hours,
+          ev:row.has_ev_charger,disab:row.is_accessible,h24:false,notice:row.announcement
+        });
+        cursor = data.at(-1).id;
+      }
+      const initial = !loaded;
+      loaded = true;
+      lots.clear();
+      for (const [id,row] of next) lots.set(id,row);
+      render();
+      if (initial && lots.size && !gpsMarker) map.fitBounds([...lots.values()].map(l => [l.lat,l.lng]),{maxZoom:14,padding:[50,50]});
+      status(live ? '' : 'Η ζωντανή σύνδεση διακόπηκε. Η λίστα ελέγχεται περιοδικά.');
+    } while (refreshAgain);
+  } catch {
+    status('Η ενημέρωση απέτυχε. Θα γίνει νέα προσπάθεια αυτόματα.');
+  } finally {
+    refreshing = false;
+    if (refreshAgain) scheduleRefresh();
+  }
+}
+
+function scheduleRefresh() {
+  if (!timer) timer = setTimeout(() => { timer = null; void refresh(); },120);
+}
+
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',3000)}
+
+/* ---- Obsidian map style (liberty, recoloured before first paint) ---- */
+const BASE_STYLE='https://tiles.openfreemap.org/styles/liberty';
+let darkStyleObj=null;
+const darkStyle=()=>darkStyleObj?structuredClone(darkStyleObj):BASE_STYLE;
+function darkenStyle(st){
+  for(const l of st.layers||[]){
+    const id=l.id,p=l.paint=l.paint||{};
+    if(l.type==='background')p['background-color']='#09090B';
+    else if(l.type==='fill'){delete p['fill-pattern'];delete p['fill-outline-color'];
+      p['fill-color']=/water|ocean|sea/.test(id)?'#05070b':/park|wood|forest|grass|green|garden|pitch|cemetery|golf|nature|scrub/.test(id)?'#0e1613':/building/.test(id)?'#17171c':/aeroway|airport/.test(id)?'#14141a':/residential|commercial|industrial|retail|landuse|hospital|school|university|sand|rock|ice/.test(id)?'#101014':'#0d0d10'}
+    else if(l.type==='line'){delete p['line-pattern'];
+      p['line-color']=/water|river|stream|canal/.test(id)?'#0a1119':/boundary/.test(id)?'#3f3f46':/casing/.test(id)?'#050507':/motorway|trunk/.test(id)?'#4b4b57':/primary|secondary|tertiary/.test(id)?'#363640':/rail|transit|subway|tram/.test(id)?'#2a2a31':/path|pedestrian|track|footway|steps/.test(id)?'#26262d':/aeroway|runway/.test(id)?'#202027':'#2c2c34'}
+    else if(l.type==='symbol'){p['text-color']=/country|state|city|capital/.test(id)?'#e4e4e7':'#a1a1aa';p['text-halo-color']='#09090B';p['icon-opacity']=.55}
+    else if(l.type==='fill-extrusion'){delete p['fill-extrusion-pattern'];p['fill-extrusion-color']='#1d1d24';p['fill-extrusion-opacity']=.85}
+    else if(l.type==='hillshade'){p['hillshade-shadow-color']='#000';p['hillshade-highlight-color']='#16161b';p['hillshade-accent-color']='#0a0a0d'}
+  }
+  return st;
+}
+const darkStylePromise=fetch(BASE_STYLE).then(r=>r.ok?r.json():Promise.reject()).then(j=>{darkStyleObj=darkenStyle(j)}).catch(()=>{});
+
+/* ---- Bottom sheet on phones (peek / half / full) · side panel on desktop ---- */
+let sheetState='half';
+const sheetEl=$('#drawer'),isDesk=()=>matchMedia('(min-width:900px)').matches;
+const safeB=()=>{const p=document.createElement('div');p.style.cssText='position:fixed;visibility:hidden;padding-bottom:env(safe-area-inset-bottom,0px)';document.body.append(p);const v=parseFloat(getComputedStyle(p).paddingBottom)||0;p.remove();return v};
+const barBottom=()=>Math.round($('#bar').getBoundingClientRect().bottom);
+const sheetH=st=>{const vh=innerHeight,top=barBottom()+8;
+  if(st==='peek')return 100+safeB();
+  if(st==='full')return Math.max(240,vh-top);
+  return Math.round(Math.min(vh*.52,vh-top-40))};
+function setSheet(st,instant){
+  sheetState=st;sheetEl.dataset.s=st;
+  sheetEl.style.transition=instant?'none':'';
+  const h=sheetH(st);sheetEl.style.height=h+'px';
+  document.documentElement.style.setProperty('--sheet-h',h+'px');
+  document.body.classList.toggle('sheet-full',st==='full');
+  const tg=$('#tg');tg.textContent=st==='peek'?'Άνοιγμα':'Σύμπτυξη';tg.setAttribute('aria-expanded',st!=='peek');
+}
+(()=>{
+  const dh=$('#dh'),dc=$('#dc');let y0,h0,drag=false,vy=0,ly=0,lt=0;
+  const start=e=>{document.body.classList.add('dragging');y0=e.clientY;h0=sheetEl.offsetHeight;drag=true;ly=y0;lt=performance.now();vy=0};
+  const move=e=>{if(!drag)return;const dy=y0-e.clientY;
+    sheetEl.style.height=Math.max(sheetH('peek'),Math.min(sheetH('full'),h0+dy))+'px';
+    const n=performance.now();vy=(ly-e.clientY)/Math.max(1,n-lt);ly=e.clientY;lt=n;
+    document.documentElement.style.setProperty('--sheet-h',sheetEl.offsetHeight+'px')};
+  const end=()=>{if(!drag)return;drag=false;document.body.classList.remove('dragging');
+    const proj=sheetEl.offsetHeight+vy*180,pts=['peek','half','full'].map(k=>[k,sheetH(k)]);
+    pts.sort((a,b)=>Math.abs(a[1]-proj)-Math.abs(b[1]-proj));setSheet(pts[0][0])};
+  dh.addEventListener('pointerdown',e=>{if(isDesk()||e.target.closest('button'))return;dh.setPointerCapture(e.pointerId);start(e)});
+  dh.addEventListener('pointermove',move);dh.addEventListener('pointerup',end);dh.addEventListener('pointercancel',end);
+  let cy=null;
+  dc.addEventListener('touchstart',e=>{cy=dc.scrollTop<=0?e.touches[0].clientY:null},{passive:true});
+  dc.addEventListener('touchmove',e=>{if(cy==null||isDesk()||sheetState==='peek')return;
+    if(e.touches[0].clientY-cy>70){cy=null;setSheet(sheetState==='full'?'half':'peek')}},{passive:true});
+  const sync=()=>{document.documentElement.style.setProperty('--dtop',barBottom()+12+'px');setSheet(sheetState,true)};
+  addEventListener('resize',sync);addEventListener('orientationchange',()=>setTimeout(sync,250));
+  if(window.ResizeObserver)new ResizeObserver(sync).observe($('#bar'));
+  $('#q').addEventListener('focus',()=>{if(sheetState==='full')setSheet('half')});
+  sync();
+})();
+
+/* ---- Map ---- */
+const map=L.map('map',{zoomControl:false,zoomSnap:.5,tap:true}).setView([ME.lat,ME.lng],13);
+L.control.zoom({position:'bottomright', zoomInTitle:'Μεγέθυνση', zoomOutTitle:'Σμίκρυνση'}).addTo(map);
+map.attributionControl.setPrefix(false);
+const basemapStatus = document.createElement('p');
+basemapStatus.id = 'basemap-status';
+basemapStatus.setAttribute('role','status');
+basemapStatus.textContent = 'Φόρτωση χάρτη…';
+map.getContainer().append(basemapStatus);
+
+const reportBasemapFailure = () => {
+  basemapStatus.textContent = 'Το φόντο του χάρτη δεν φορτώθηκε. Μπορείτε να χρησιμοποιήσετε τη λίστα πάρκινγκ.';
+  basemapStatus.hidden = false;
+};
+darkStylePromise.then(() => {
+  const basemap = L.maplibreGL({
+    style:BASE_STYLE,
+    attributionControl:false,
+    pixelRatio:Math.min(3,Math.max(2,window.devicePixelRatio||1)),
+    fadeDuration:150
+  }).addTo(map);
+  map.attributionControl.addAttribution('<a href="https://openfreemap.org/">OpenFreeMap</a> · © <a href="https://openmaptiles.org/">OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>');
+  const renderer = basemap.getMaplibreMap();
+  const timer = setTimeout(reportBasemapFailure, 15000);
+  renderer.once('load', () => {
+    parkareMapLabels(renderer);
+    for (const [layer, zoom] of [['poi_r1',14], ['poi_r7',15], ['poi_r20',16]]) {
+      if (renderer.getLayer(layer)) renderer.setLayerZoomRange(layer, zoom, 24);
+    }
+    clearTimeout(timer);
+    basemapStatus.hidden = true;
+  });
+}).catch(reportBasemapFailure);
+map.on('click',()=>{if(sel){sel=null;render()}});
+const markers={};let sel=null,filt='all';
+const FILT=[['all','Όλα'],['free','Με Ελεύθερες Θέσεις'],['ev','Φορτιστής EV ⚡'],['dis','Πρόσβαση ΑμεΑ ♿'],['cheap','Έως 3€/ώρα']];
+$('#pills').innerHTML=FILT.map(f=>`<button class="pill" data-f="${f[0]}">${f[1]}</button>`).join('');
+$('#pills').onclick=e=>{if(e.target.dataset.f){filt=e.target.dataset.f;render()}};
+const placeForm = $('#place-search');
+const placeInput = $('#q');
+const placeResults = $('#place-results');
+const placeStatus = $('#place-status');
+const placeList = $('#place-list');
+let placeRequest, placeMarker, useParkingFilter = true;
+const placeText = (el, en) => document.documentElement.lang === 'en' ? en : el;
+
+function closePlaceResults() {
+  placeRequest?.abort();
+  placeResults.hidden = true;
+}
+
+placeInput.addEventListener('input', () => {
+  closePlaceResults();
+  useParkingFilter = true;
+  if (placeMarker) {
+    placeMarker.remove();
+    placeMarker = null;
+  }
+  render();
+});
+placeInput.addEventListener('blur', () => {
+  if (placeResults.hidden) return;
+  if (!placeInput.value.trim()) closePlaceResults();
+});
+document.addEventListener('pointerdown', event => {
+  if (!placeForm.contains(event.target) && !placeResults.contains(event.target)) closePlaceResults();
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !placeResults.hidden) {
+    closePlaceResults();
+    placeInput.focus();
+  }
+});
+placeForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  closePlaceResults();
+  const query = placeInput.value.trim();
+  placeResults.hidden = false;
+  placeList.replaceChildren();
+  if (query.length < 2) {
+    placeStatus.textContent = placeText('Γράψτε τουλάχιστον δύο χαρακτήρες.', 'Enter at least two characters.');
+    return;
+  }
+  const controller = new AbortController();
+  placeRequest = controller;
+  const timeout = setTimeout(() => controller.abort('timeout'), 8000);
+  placeStatus.textContent = placeText('Αναζήτηση στον χάρτη…', 'Searching the map…');
+  try {
+    const endpoint = new URL('https://photon.komoot.io/api/');
+    endpoint.searchParams.set('q', query);
+    endpoint.searchParams.set('limit', '8');
+    const center = map.getCenter();
+    endpoint.searchParams.set('lat', center.lat.toFixed(2));
+    endpoint.searchParams.set('lon', center.lng.toFixed(2));
+    const response = await fetch(endpoint, {signal:controller.signal});
+    if (!response.ok) throw new Error('Place lookup failed');
+    const {features} = await response.json();
+    if (controller.signal.aborted || placeRequest !== controller) return;
+    const names = new Set();
+    for (const feature of features || []) {
+      if (feature.geometry?.type !== 'Point') continue;
+      const [lng,lat] = feature.geometry.coordinates;
+      if (!Number.isFinite(lat) || Math.abs(lat) > 85 || !Number.isFinite(lng) || Math.abs(lng) > 180) continue;
+      const p = feature.properties || {};
+      const label = [...new Set([p.name, [p.street,p.housenumber].filter(Boolean).join(' '),p.district,p.city,p.state,p.country].filter(Boolean))].join(', ');
+      if (!label || names.has(label)) continue;
+      names.add(label);
+      const item = document.createElement('li');
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = label;
+      button.addEventListener('click', () => {
+        closePlaceResults();
+        placeInput.value = label;
+        useParkingFilter = false;
+        sel = null;
+        if (placeMarker) placeMarker.remove();
+        const point = [lat,lng];
+        const markerName = document.createElement('span');
+        markerName.className = 'parkare-place-name';
+        markerName.textContent = label;
+        placeMarker = L.circleMarker(point,{radius:8,color:'#fff',weight:2,fillColor:'#147f73',fillOpacity:1})
+          .addTo(map).bindTooltip(markerName,{direction:'top',permanent:true,offset:[0,-10]});
+        const area = ['city','town','village','suburb','district','state','country','county'].includes(p.osm_value) ||
+          ['city','district','state','country','county','locality'].includes(p.type);
+        const zoom = ['country','state','county'].includes(p.type) ? 8 : area ? 13 : 17;
+        map.setView(point,zoom);
+        render();
+        placeInput.focus({preventScroll:true});
+      });
+      item.append(button);
+      placeList.append(item);
+    }
+    placeStatus.textContent = names.size ? '' : placeText('Δεν βρέθηκε μέρος. Δοκιμάστε περιοχή ή διεύθυνση μαζί με την πόλη.', 'No place found. Try adding the city to the address or area.');
+  } catch {
+    if (placeRequest !== controller || placeResults.hidden) return;
+    placeStatus.textContent = placeText('Η αναζήτηση δεν απάντησε. Δοκιμάστε ξανά.', 'Search is temporarily unavailable. Try again.');
+  } finally {
+    clearTimeout(timeout);
+    if (placeRequest === controller) placeRequest = null;
+  }
+});
+$('#tg').onclick=()=>setSheet(sheetState==='peek'?'half':'peek');
+function visible(){const q=useParkingFilter ? norm(placeInput.value.trim()) : '';
+ return [...lots.values()].filter(l=>(!q||norm(l.name+' '+l.area+' '+l.addr).includes(q))&&(filt=='all'||(filt=='free'&&l.free>0)||(filt=='ev'&&l.ev)||(filt=='dis'&&l.disab)||(filt=='cheap'&&l.rate<=3))).sort((a,b)=>b.free-a.free)}
+const amen=l=>`<div class="am">${l.ev?'<span>⚡ Φορτιστής EV</span>':''}${l.disab?'<span>♿ ΑμεΑ</span>':''}${l.h24?'<span>🕒 24ωρο</span>':''}</div>`;
+function render(){
+ if (activeRouteId && activeRouteId !== sel) clearRoute();
+ document.querySelectorAll('.pill').forEach(p=>p.classList.toggle('on',p.dataset.f==filt));
+ const a=visible(),dc=$('#dc'),l=sel&&lot(sel);
+ if(sel&&!l)sel=null;
+ if (!loaded) { dc.textContent = "Αναμονή δεδομένων από τη βάση."; return; }
+ if(l){$('#dt').textContent='Λεπτομέρειες';
+  dc.innerHTML=`<button class="pill" id="bk">← Λίστα</button><div class="row" style="margin-top:10px"><div><h3>${esc(l.name)}</h3><div class="m">${esc(l.area)} · ${esc(l.addr)}</div></div></div>
+  <div class="row" style="margin:10px 0"><div><span class="big">${l.free}</span><span class="m"> ελεύθερες από ${l.cap}</span></div><span class="sp ${tone(l)}">${l.free<=0?'Πλήρες':l.free<=5?'Λίγες θέσεις':'Διαθέσιμο'}</span></div>
+  <div class="grid2"><div class="kv"><span class="m">Τιμή ανά ώρα</span><b>${eur(l.rate)}</b></div><div class="kv"><span class="m">Μέγιστο ημερήσιο</span><b>${l.daily === null ? '—' : eur(l.daily)}</b></div><div class="kv" style="grid-column:1/3"><span class="m">Ωράριο λειτουργίας</span><b>${esc(l.hours || 'Δεν έχει δηλωθεί')}</b></div></div>
+  ${amen(l)}${l.notice?`<div class="note">📢 ${esc(l.notice)}</div>`:''}
+  <div class="acts"><button class="btn o" id="route-button" type="button">Διαδρομή στον χάρτη</button><button class="btn g" id="bb" ${l.free<=0?'disabled':''}>Κράτηση Θέσης</button></div>`;
+  $('#bk').onclick=()=>{sel=null;render()};$('#route-button').onclick=()=>void showRoute(l);$('#bb').onclick=()=>bookModal(l.id)}
+ else{$('#dt').textContent=`Πάρκινγκ κοντά σας (${a.length})`;
+  dc.innerHTML=a.length?a.map(x=>`<div class="card" data-id="${x.id}"><div class="row"><div><b>${esc(x.name)}</b><div class="m">${esc(x.area)} · ${esc(x.hours || 'Δεν έχει δηλωθεί')}</div></div><span class="sp ${tone(x)}">${x.free<=0?'Πλήρες':x.free+' θέσεις'}</span></div>
+  <div class="row" style="margin-top:6px"><b>${eur(x.rate)}/ώρα</b>${amen(x).replace('class="am"','class="am" style="margin:0"')}</div>${x.notice?`<div class="note">📢 ${esc(x.notice)}</div>`:''}</div>`).join(''):'<p class="m" style="padding:12px">Δεν βρέθηκαν πάρκινγκ. Δοκιμάστε άλλη περιοχή ή αφαιρέστε φίλτρα.</p>';
+  dc.onclick=e=>{const c=e.target.closest('.card');if(c)select(c.dataset.id)}}
+ const ids=new Set(a.map(x=>x.id));
+ Object.keys(markers).forEach(k=>{if(!ids.has(k)){map.removeLayer(markers[k]);delete markers[k]}});
+ a.forEach(x=>{const ic=L.divIcon({className:'',iconSize:[0,0],html:`<div class="pin ${tone(x)} ${sel==x.id?'sel':''}">${x.free === 1 ? '1 θέση' : x.free+' θέσεις'} | ${x.rate.toFixed(2).replace('.',',')}€</div>`});
+  if(markers[x.id])markers[x.id].setIcon(ic).setLatLng([x.lat,x.lng]);else markers[x.id]=L.marker([x.lat,x.lng],{icon:ic}).addTo(map).on('click',e=>{L.DomEvent.stopPropagation(e);select(x.id)})});
+ tick()}
+function select(id){sel=id;const l=lot(id);map.flyTo([l.lat,l.lng],Math.max(map.getZoom(),15),{duration:.6});setSheet('half');render()}
+const closeModal = () => {
+  if (busy) return;
+  openModal = false;
+  $('#modal').classList.remove('on');
+  $('#bb')?.focus();
+};
+$('#modal').onclick = e => { if (e.target.id === 'modal' || e.target.dataset.close != null) closeModal(); };
+document.addEventListener('keydown',e => { if (e.key === 'Escape' && openModal) closeModal(); });
+
+function bookModal(id) {
+  const parking = lot(id);
+  if (!parking || !client) return;
+  $('#mb').innerHTML = `<h2 id="booking-title">Κράτηση στο ${esc(parking.name)}</h2>
+    <p class="m">Έχεις 10 λεπτά για να φτάσεις. Η χρέωση ξεκινά με την επιβεβαίωση άφιξης, υπολογίζεται ανά μισή ώρα και πληρώνεται στο πάρκινγκ.</p>
+    <form id="bf">
+      <label for="driver">Ονοματεπώνυμο</label><input id="driver" name="driver" required minlength="2" maxlength="100" autocomplete="name">
+      <label for="plate">Πινακίδα κυκλοφορίας</label><input id="plate" name="plate" required minlength="4" maxlength="16" placeholder="ΙΚΒ-1234" autocapitalize="characters">
+      <label for="phone">Τηλέφωνο</label><input id="phone" name="phone" type="tel" required maxlength="24" autocomplete="tel">
+      <label for="hrs">Ώρες στάθμευσης</label><input id="hrs" name="hrs" type="number" min="1" max="24" value="2" required>
+      <div class="kv"><span>Εκτίμηση κόστους </span><b id="tot"></b></div>
+      <p id="book-error" role="alert"></p>
+      <div class="acts"><button type="button" class="btn o" data-close>Άκυρο</button><button id="submit-booking" class="btn g">Επιβεβαίωση κράτησης</button></div>
+    </form>`;
+  openModal = true;
+  $('#modal').classList.add('on');
+  $('#driver').focus();
+  const form = $('#bf');
+  const updateCost = () => {
+    const current = lot(id);
+    $('#tot').textContent = current && form.elements.hrs.validity.valid ? eur(cost(current,form.elements.hrs.valueAsNumber)) : '—';
+  };
+  updateCost();
+  form.elements.hrs.oninput = updateCost;
+  form.onsubmit = async event => {
+    event.preventDefault();
+    if (busy) return;
+    const current = lot(id);
+    if (!current) { $('#book-error').textContent = 'Το πάρκινγκ δεν είναι πλέον διαθέσιμο.'; return; }
+    const p_name = form.elements.driver.value.trim();
+    const p_plate = form.elements.plate.value.trim().toUpperCase();
+    const p_phone = form.elements.phone.value.trim();
+    const p_hours = form.elements.hrs.valueAsNumber;
+    if (!/^[\p{L}0-9 -]{4,16}$/u.test(p_plate) || !/^\+?[0-9 ()-]{8,24}$/.test(p_phone) ||
+        p_phone.replace(/\D/g,'').length < 8 || p_name.length < 2) {
+      $('#book-error').textContent = 'Ελέγξτε το ονοματεπώνυμο, την πινακίδα και το τηλέφωνο.';
+      return;
+    }
+    const signature = JSON.stringify([id,p_name,p_plate,p_phone,p_hours]);
+    const p_amount = Number(cost(current,p_hours).toFixed(2));
+    if (pendingRequest?.signature !== signature) {
+      if ($('#tot').textContent !== eur(p_amount)) {
+        updateCost();
+        $('#book-error').textContent = 'Η τιμή άλλαξε. Ελέγξτε το νέο σύνολο και επιβεβαιώστε ξανά.';
+        return;
+      }
+    }
+    if (!crypto.randomUUID) { $('#book-error').textContent = 'Η κράτηση απαιτεί ασφαλή σύνδεση HTTPS.'; return; }
+    if (pendingRequest?.signature !== signature) {
+      pendingRequest = {signature,payload:{p_id:crypto.randomUUID(),p_parking:id,p_name,p_plate,p_phone,p_hours,p_amount}};
+    }
+    busy = true;
+    $('#submit-booking').disabled = true;
+    for (const field of form.querySelectorAll('input')) field.readOnly = true;
+    try {
+      const {data,error} = await client.rpc('driver_create_booking',pendingRequest.payload).single();
+      if (error) throw error;
+      reservation = {code:data.booking_code,expires:data.expires_at};
+      try { localStorage.setItem(MK,JSON.stringify(reservation)); } catch {}
+      pendingRequest = null;
+      busy = false;
+      closeModal();
+      tick();
+      toast('Η κράτηση ολοκληρώθηκε. Κωδικός ' + data.booking_code);
+    } catch (error) {
+      if (error.code === 'PK001' || error.code === 'PK002' || error.code === 'PK003' || error.code === 'PK004' || error.code === '2200H') {
+        pendingRequest = null;
+      }
+      $('#book-error').textContent = ({
+        PK001:'Δεν υπάρχει πλέον ελεύθερη θέση.',
+        PK002:'Η τιμή άλλαξε. Ελέγξτε το σύνολο και επιβεβαιώστε ξανά.',
+        PK003:'Ελέγξτε τα στοιχεία της φόρμας.',
+        PK004:'Υπάρχει ήδη ενεργή κράτηση για αυτή την πινακίδα ή το τηλέφωνο.',
+        '2200H':'Η υπηρεσία κρατήσεων χρειάζεται επαναρύθμιση.',
+        PGRST202:'Η βάση χρειάζεται το SQL εγκατάστασης που υπάρχει στο αρχείο του χάρτη.'
+      })[error.code] || 'Η επιβεβαίωση δεν έφτασε. Δοκιμάστε ξανά με τα ίδια στοιχεία.';
+    } finally {
+      busy = false;
+      $('#submit-booking').disabled = false;
+      for (const field of form.querySelectorAll('input')) field.readOnly = false;
+      scheduleRefresh();
+    }
+  };
+}
+
+function tick() {
+  const remaining = Date.parse(reservation?.expires || '') - Date.now();
+  const hold = $('#hold');
+  const active = remaining > 0;
+  document.body.classList.toggle('hb',active);
+  hold.style.display = active ? 'flex' : 'none';
+  if (!active) return;
+  if (!hold.firstChild) {
+    hold.innerHTML = '<span>Χρόνος άφιξης <b id="remaining"></b></span><span id="hold-code"></span><progress max="900" aria-label="Χρόνος άφιξης"></progress>';
+  }
+  $('#remaining').textContent = mmss(remaining + 999);
+  $('#hold-code').textContent = 'Κωδικός ' + reservation.code;
+  hold.querySelector('progress').value = Math.ceil(remaining / 1000);
+}
+function restoreHold() {
+  try {
+    const value = JSON.parse(localStorage.getItem(MK));
+    if (value && /^#PK-[A-Z0-9]{4}$/.test(value.code)) reservation = value;
+  } catch {}
+  tick();
+}
+restoreHold();
+setInterval(tick,1000);
+addEventListener('storage',e => { if (e.key === MK) restoreHold(); });
+
+
+// Set a public Mapbox token (pk.) to enable traffic-aware navigation.
+const ROUTE_ORIGINS = new Set(['https://solvito.gr', 'https://www.solvito.gr']);
+const TRAFFIC_INTERVAL_MS = 120000;
+const TRAFFIC_MIN_GAIN_SECONDS = 180;
+const ROUTING_ENDPOINT = 'https://routing.openstreetmap.de/routed-car/route/v1/driving';
+let activeRouteId = null, routeLayer, routeController, locationRequest, accuracyLayer;
+let routeGeneration = 0, lastRouteRequest = -Infinity;
+
+function clearRoute() {
+  stopDriving();
+  routeGeneration++;
+  routeController?.abort();
+  routeController = null;
+  routeLayer?.remove();
+  routeLayer = null;
+  activeRouteId = null;
+  $('#route-summary').hidden = true;
+}
+$('#route-clear').onclick = clearRoute;
+
+const locateControl = L.control({position:'bottomright'});
+let mapLocate;
+locateControl.onAdd = () => {
+  const box = L.DomUtil.create('div');
+  mapLocate = L.DomUtil.create('button','map-location',box);
+  mapLocate.type = 'button';
+  mapLocate.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>';
+  mapLocate.title = 'Η θέση μου';
+  mapLocate.setAttribute('aria-label','Η θέση μου');
+  L.DomEvent.disableClickPropagation(box);
+  L.DomEvent.disableScrollPropagation(box);
+  mapLocate.onclick = () => void focusLocation();
+  return box;
+};
+locateControl.addTo(map);
+$('#gps').onclick = () => void focusLocation();
+
+function getLocation() {
+  if (!window.isSecureContext || !navigator.geolocation) {
+    return Promise.reject(new Error('Ανοίξτε τη σελίδα μέσω HTTPS ή Live Server για να χρησιμοποιήσετε την τοποθεσία σας.'));
+  }
+  if (!locationRequest) {
+    mapLocate.disabled = $('#gps').disabled = true;
+    locationRequest = new Promise((resolve,reject) => {
+      navigator.geolocation.getCurrentPosition(({coords}) => {
+        const point = [coords.latitude, coords.longitude];
+        gpsMarker?.remove();
+        accuracyLayer?.remove();
+        if (Number.isFinite(coords.accuracy) && coords.accuracy > 0) {
+          accuracyLayer = L.circle(point,{radius:coords.accuracy,color:'#2563eb',weight:1,fillOpacity:.11,interactive:false}).addTo(map);
+        }
+        gpsMarker = L.circleMarker(point,{radius:8,color:'white',weight:3,fillColor:'#2563eb',fillOpacity:1})
+          .addTo(map).bindTooltip('Η θέση σας');
+        resolve(point);
+      }, error => {
+        reject(new Error(error.code === 1
+          ? 'Επιτρέψτε την πρόσβαση στην τοποθεσία από τις ρυθμίσεις του browser.'
+          : 'Δεν βρέθηκε η θέση σας. Δοκιμάστε ξανά.'));
+      }, {enableHighAccuracy:true,timeout:12000,maximumAge:30000});
+    }).finally(() => {
+      locationRequest = null;
+      mapLocate.disabled = $('#gps').disabled = false;
+    });
+  }
+  return locationRequest;
+}
+async function focusLocation() {
+  try {
+    const point = await getLocation();
+    map.setView(point,16);
+    gpsMarker.openTooltip();
+  } catch (error) { toast(error.message); }
+}
+
+let driving = null;
+const driveView = $('#drive-view');
+const driveVoice = $('#drive-voice');
+$('#drive-close').onclick = () => driveView.close();
+driveView.addEventListener('close', () => { if (!driveView.open) stopDriving(); });
+driveVoice.onclick = () => {
+  const enabled = driveVoice.getAttribute('aria-pressed') !== 'true';
+  driveVoice.setAttribute('aria-pressed', enabled);
+  if (enabled) speakDriving($('#drive-instruction').textContent);
+  else stopDrivingSpeech();
+};
+
+let greekVoice, voiceWarned = false, speakTimer;
+function pickGreekVoice() {
+  const voices = window.speechSynthesis?.getVoices() || [];
+  const score = v => (v.localService ? 4 : 0)
+    + (/natural|neural|premium|enhanced|google/i.test(v.name) ? 3 : 0)
+    + (v.lang.toLowerCase().replace('_','-') === 'el-gr' ? 2 : 0);
+  greekVoice = voices.filter(v => v.lang.toLowerCase().split(/[-_]/)[0] === 'el').sort((x,y) => score(y) - score(x))[0];
+}
+window.speechSynthesis?.addEventListener?.('voiceschanged', pickGreekVoice);
+pickGreekVoice();
+
+function stopDrivingSpeech() {
+  clearTimeout(speakTimer);
+  window.speechSynthesis?.cancel();
+}
+
+function speakDriving(text) {
+  const synth = window.speechSynthesis;
+  if (!synth || driveVoice.getAttribute('aria-pressed') !== 'true') return;
+  const english = document.documentElement.lang === 'en';
+  if (!english && !greekVoice) pickGreekVoice();
+  if (!english && !greekVoice && !voiceWarned) {
+    voiceWarned = true;
+    toast('Δεν βρέθηκε ελληνική φωνή στη συσκευή. Προσθέστε τη από τις ρυθμίσεις γλώσσας/ομιλίας του συστήματος.');
+  }
+  if (!english && !greekVoice) return;
+  const spokenText = String(parkareText(text)).replace(/\s+/g, ' ').trim();
+  if (!spokenText) return;
+  const speech = new SpeechSynthesisUtterance(spokenText);
+  speech.lang = english ? 'en-GB' : 'el-GR';
+  const voice = english ? synth.getVoices().find(item => /^en(?:-|$)/i.test(item.lang)) : greekVoice;
+  if (voice) speech.voice = voice;
+  speech.rate = english ? .92 : .86;
+  speech.pitch = 1;
+  speech.volume = 1;
+  stopDrivingSpeech();
+  speakTimer = setTimeout(() => {
+    if (driving && driveVoice.getAttribute('aria-pressed') === 'true') synth.speak(speech);
+  }, 100);
+}
+
+function stopDriving() {
+  const trip = driving;
+  if (!trip) return;
+  driving = null;
+  clearTimeout(trip.loadTimer);
+  trip.trafficController?.abort();
+  if (trip.watch != null) navigator.geolocation.clearWatch(trip.watch);
+  stopDrivingSpeech();
+  trip.wake?.release().catch(() => {});
+  trip.renderer?.remove();
+  if (driveView.open) driveView.close();
+}
+
+function sayManeuver(step) {
+  const {type, modifier, exit} = step.maneuver;
+  if (document.documentElement.lang === 'en') {
+    const street = step.name ? ' onto ' + step.name : '';
+    if (type === 'roundabout' || type === 'rotary') {
+      return exit ? 'At the roundabout, take exit ' + exit + street : 'Enter the roundabout';
+    }
+    if (modifier === 'uturn') return 'Make a U-turn';
+    if (modifier === 'straight' || type === 'new name') return 'Continue straight' + street;
+    const side = modifier?.endsWith('left') ? 'left' : modifier?.endsWith('right') ? 'right' : '';
+    if (!side) return 'Follow the route on the map';
+    return (type === 'fork' || type === 'merge' || modifier.startsWith('slight') ? 'Keep ' : 'Turn ') + side + street;
+  }
+  const street = step.name ? ' στην οδό ' + step.name : '';
+  if (type === 'roundabout' || type === 'rotary') {
+    return exit ? 'Στον κυκλικό κόμβο πάρτε την έξοδο ' + exit + street : 'Μπείτε στον κυκλικό κόμβο';
+  }
+  if (modifier === 'uturn') return 'Κάντε αναστροφή';
+  if (modifier === 'straight' || type === 'new name') return 'Συνεχίστε ευθεία' + street;
+  const side = modifier?.endsWith('left') ? 'αριστερά' : modifier?.endsWith('right') ? 'δεξιά' : '';
+  if (!side) return 'Ακολουθήστε τη διαδρομή στον χάρτη';
+  const keepSide = type === 'fork' || type === 'merge' || modifier.startsWith('slight');
+  return (keepSide ? 'Κρατηθείτε ' : 'Στρίψτε ') + side + street;
+}
+
+function arrivalGreeting(hour) {
+  if (document.documentElement.lang === 'en') {
+    const wish = hour < 5 || hour >= 22 ? 'Good night!' : hour >= 18 ? 'Have a good evening!' : 'Have a nice day!';
+    return 'You have arrived. Thank you for choosing Parkare. ' + wish;
+  }
+  const wish = hour < 5 || hour >= 22 ? 'καλή νύχτα' : hour >= 18 ? 'καλό βράδυ' : 'καλή μέρα';
+  return 'Φτάσατε στον προορισμό σας. Ευχαριστούμε που επιλέξατε το Πάρκαρε. Να έχετε ' + wish + '!';
+}
+
+function distanceFromRoute(point, geometry) {
+  const scale = Math.cos(point[0] * Math.PI / 180);
+  let nearest = Infinity;
+  for (let i = 1; i < geometry.length; i++) {
+    const [lonA,latA] = geometry[i - 1];
+    const [lonB,latB] = geometry[i];
+    const x = (point[1] - lonA) * scale, y = point[0] - latA;
+    const dx = (lonB - lonA) * scale, dy = latB - latA;
+    const lengthSquared = dx * dx + dy * dy;
+    const fraction = lengthSquared ? Math.max(0, Math.min(1, (x * dx + y * dy) / lengthSquared)) : 0;
+    nearest = Math.min(nearest, Math.hypot(x - fraction * dx, y - fraction * dy) * 111195);
+  }
+  return nearest;
+}
+
+let driveClose = false;
+function driveCamera(center, bearing) {
+  const height = $('#drive-map').clientHeight;
+  const view = driveClose ? {zoom:19.3,pitch:72,top:.5} : {zoom:17.8,pitch:64,top:.43};
+  return {center, bearing, zoom:view.zoom, pitch:view.pitch,
+    padding:{top:Math.round(height * view.top),bottom:0,left:0,right:0}};
+}
+const driveZoom = $('#drive-zoom');
+driveZoom.onclick = () => {
+  driveClose = driveZoom.getAttribute('aria-pressed') !== 'true';
+  driveZoom.setAttribute('aria-pressed', driveClose);
+  const trip = driving;
+  if (trip?.renderer && trip.center) trip.renderer.easeTo({...driveCamera(trip.center, trip.bearing), duration:700});
+};
+
+function driveArrow({type, modifier}) {
+  if (type === 'roundabout' || type === 'rotary') return '⟳';
+  if (modifier === 'uturn') return '↶';
+  if (modifier?.endsWith('left')) return '↰';
+  if (modifier?.endsWith('right')) return '↱';
+  return '↑';
+}
+
+function trafficEnabled() {
+  return ROUTE_ORIGINS.has(location.origin);
+}
+
+async function fetchTrafficRoutes(start, destination, signal) {
+  const response = await fetch(SUPABASE_URL.replace(/\/$/, '') + '/functions/v1/parkare-directions', {
+    method:'POST',
+    headers:{apikey:SUPABASE_ANON_KEY,'content-type':'application/json'},
+    body:JSON.stringify({start,destination}),
+    signal,
+  });
+  const result = await response.json();
+  if (response.status === 429) throw new Error('Οι διαδρομές έχουν προσωρινό όριο χρήσης. Δοκιμάστε ξανά αργότερα.');
+  if (result.code === 'no_route') throw new Error('Δεν βρέθηκε διαθέσιμη διαδρομή.');
+  if (!response.ok) throw new Error('Η υπηρεσία διαδρομών με κίνηση δεν είναι διαθέσιμη.');
+  const routes = result.code === 'Ok' && Array.isArray(result.routes) ? result.routes.filter(route =>
+    Number.isFinite(route.duration) && route.geometry?.type === 'LineString' &&
+    route.geometry.coordinates.length >= 2 && route.geometry.coordinates.every(point =>
+      point.length === 2 && point.every(Number.isFinite))) : [];
+  if (!routes.length) throw new Error('Δεν βρέθηκε διαδρομή με στοιχεία κίνησης.');
+  return routes.sort((a,b) => a.duration - b.duration);
+}
+
+function routePointDistance(a,b) {
+  return map.distance([a[1],a[0]], [b[1],b[0]]);
+}
+
+function remainingRoute(geometry, point) {
+  const origin = [point[1],point[0]];
+  let nearest = 0;
+  let distance = Infinity;
+  for (let i = 0; i < geometry.length; i++) {
+    const metres = routePointDistance(origin,geometry[i]);
+    if (metres < distance) {
+      nearest = i;
+      distance = metres;
+    }
+  }
+  return [origin,...geometry.slice(nearest + 1)];
+}
+
+function pathsMatch(first, second) {
+  // Compare both ways. A shortcut must not count as the original road.
+  const follows = (points, reference) => points.every(([lng,lat]) =>
+    distanceFromRoute([lat,lng], reference) <= 23);
+  return follows(first,second) && follows(second,first);
+}
+
+function trafficAlternative(routes, currentGeometry, point) {
+  const remaining = remainingRoute(currentGeometry,point);
+  const current = routes.find(route => pathsMatch(route.geometry.coordinates,remaining));
+  if (!current || !Number.isFinite(current.duration_typical) || current.duration <= current.duration_typical) {
+    return null;
+  }
+  return routes.find(route => current.duration - route.duration >= TRAFFIC_MIN_GAIN_SECONDS &&
+    !pathsMatch(route.geometry.coordinates,remaining)) || null;
+}
+
+function startDriving(parking, route, start) {
+  const trip = {announced:-1, approaching:false, arrived:false};
+  driving = trip;
+  const destination = [Number(parking.lat), Number(parking.lng)];
+  let steps = (route.legs || []).flatMap(leg => leg.steps || []);
+  let stepIndex = steps[0]?.maneuver.type === 'depart' ? 1 : 0;
+  let bearing = steps[0]?.maneuver.bearing_after || 0;
+  let nextTrafficCheck = performance.now() + TRAFFIC_INTERVAL_MS;
+  let latestPoint = start;
+  let trafficNoticeUntil = 0;
+
+  async function checkTraffic(point) {
+    nextTrafficCheck = performance.now() + TRAFFIC_INTERVAL_MS;
+    const controller = new AbortController();
+    trip.trafficController = controller;
+    const timeout = setTimeout(() => controller.abort(),10000);
+    try {
+      const routes = await fetchTrafficRoutes(point,destination,controller.signal);
+      if (driving !== trip || trip.arrived || document.hidden || map.distance(point,latestPoint) > 85) return;
+      const next = trafficAlternative(routes,route.geometry.coordinates,point);
+      const source = trip.renderer?.getSource('drive-route');
+      if (!next || !source || distanceFromRoute(latestPoint,next.geometry.coordinates) > 28) return;
+      source.setData({type:'Feature',properties:{},geometry:next.geometry});
+      const line = next.geometry.coordinates.map(([lng,lat]) => [lat,lng]);
+      routeLayer?.eachLayer(layer => layer.setLatLngs(line));
+      route = next;
+      steps = (route.legs || []).flatMap(leg => leg.steps || []);
+      stepIndex = steps[0]?.maneuver.type === 'depart' ? 1 : 0;
+      trip.spoken = {};
+      trafficNoticeUntil = performance.now() + 4500;
+      distanceLabel.hidden = true;
+      arrow.textContent = '↑';
+      instruction.textContent = 'Υπάρχει αυξημένη κίνηση μπροστά. Βρήκαμε πιο γρήγορη διαδρομή.';
+      speakDriving(instruction.textContent);
+    } catch {
+      // Keep following the current route if the traffic service is unavailable.
+    } finally {
+      clearTimeout(timeout);
+      trip.trafficController = null;
+    }
+  }
+  const instruction = $('#drive-instruction');
+  const position = $('#drive-position');
+  const arrow = $('#drive-arrow');
+  const distanceLabel = $('#drive-distance');
+  arrow.textContent = '↑';
+  distanceLabel.hidden = true;
+  const gpsOptions = {enableHighAccuracy:true, maximumAge:0, timeout:15000};
+  const fallback = () => {
+    stopDriving();
+    $('#route-message').textContent = 'Ο χάρτης 3D δεν φορτώθηκε. Η διαδρομή εμφανίζεται στον βασικό χάρτη.';
+  };
+  $('#drive-name').textContent = parking.name || 'Πάρκαρε';
+  const first = steps[stepIndex];
+  instruction.textContent = first && first.maneuver.type !== 'arrive' ? sayManeuver(first) : 'Ακολουθήστε τη διαδρομή στον χάρτη.';
+  position.textContent = Math.max(1, Math.round(route.duration / 60)) + ' λεπτά εκτίμηση';
+  try {
+    driveView.showModal();
+    const renderer = new maplibregl.Map({
+      container:'drive-map', style:darkStyle(), pixelRatio:Math.min(1.5,window.devicePixelRatio||1),
+      fadeDuration:0,
+      center:[start[1], start[0]], zoom:17.8, pitch:64, maxPitch:80, bearing, interactive:false
+    });
+    trip.renderer = renderer;
+    trip.center = [start[1], start[0]];
+    trip.bearing = bearing;
+    trip.spoken = {};
+    navigator.wakeLock?.request('screen').then(lock => {
+      if (driving === trip) trip.wake = lock; else lock.release();
+    }).catch(() => {});
+    if (document.documentElement.lang === 'en') speakDriving('Starting navigation to ' + (parking.name || 'the car park') + '. ' + instruction.textContent);
+    else speakDriving('Ξεκινάμε την πλοήγηση προς ' + (parking.name || 'το πάρκινγκ') + '. ' + instruction.textContent);
+    renderer.jumpTo(driveCamera([start[1],start[0]], bearing));
+    const car = document.createElement('div');
+    car.className = 'drive-car';
+    car.setAttribute('aria-hidden', 'true');
+    car.innerHTML = '<svg viewBox="0 0 46 60"><path fill="#102e29" d="M7 25h5v24H7zm27 0h5v24h-5z"/><path d="M12 17l4-9q7-4 14 0l4 9 2 28q-1 8-7 9H17q-6-1-7-9z" fill="#ecfff5" stroke="#1b5445" stroke-width="2"/><path fill="#274941" d="m15 22 3-10h10l3 10zM15 38h16l-2 8H17z"/><path fill="#bcfa77" d="M15 24h16v12H15z"/><path d="M13 47h4m12 0h4" stroke="#eb6658" stroke-width="3" stroke-linecap="round"/></svg>';
+    const marker = new maplibregl.Marker({element:car}).setLngLat([start[1],start[0]]).addTo(renderer);
+    const pin = document.createElement('span');
+    pin.className = 'drive-pin';
+    pin.textContent = 'P';
+    pin.title = parking.name || 'Πάρκινγκ';
+    new maplibregl.Marker({element:pin}).setLngLat([destination[1],destination[0]]).addTo(renderer);
+    trip.loadTimer = setTimeout(fallback, 15000);
+    renderer.once('load', () => {
+      parkareMapLabels(renderer);
+      clearTimeout(trip.loadTimer);
+      renderer.addSource('drive-route', {type:'geojson', data:{type:'Feature',properties:{},geometry:route.geometry}});
+      const layers = renderer.getStyle().layers;
+      // Ρεαλιστικά κτίρια: ζεστά χρώματα τοίχων, πιο ψυχρά τα ψηλά, φωτισμός από τον ήλιο
+      const wall = ['interpolate',['linear'],['coalesce',['get','render_height'],5],
+        0,'#1f1f26',15,'#262630',40,'#2d2d38',100,'#363644'];
+      for (const layer of layers.filter(layer => layer.type === 'fill-extrusion' && layer['source-layer'] === 'building')) {
+        renderer.setPaintProperty(layer.id,'fill-extrusion-color',wall);
+        renderer.setPaintProperty(layer.id,'fill-extrusion-opacity',1);
+        renderer.setPaintProperty(layer.id,'fill-extrusion-vertical-gradient',true);
+      }
+      try { renderer.setLight({anchor:'map',position:[1.2,215,42],color:'#ffe9b0',intensity:.35}); } catch {}
+      // Ουρανός και ομίχλη ορίζοντα για βάθος
+      try {
+        renderer.setSky({'sky-color':'#050509','sky-horizon-blend':.5,'horizon-color':'#0f1a17',
+          'horizon-fog-blend':.65,'fog-color':'#09090B','fog-ground-blend':.35});
+      } catch {}
+      // Δρόμοι σαν άσφαλτος με ανοιχτό κράσπεδο
+      try {
+        for (const layer of layers) {
+          if (layer.type !== 'line' || layer['source-layer'] !== 'transportation') continue;
+          if (!/^(road|bridge)_/.test(layer.id) || /path|pier|rail|oneway|pedestrian|area/.test(layer.id)) continue;
+          const casing = layer.id.includes('casing');
+          renderer.setPaintProperty(layer.id,'line-color',casing ? '#050507' : layer.id.includes('motorway') ? '#3f3f4a' : '#2e2e37');
+        }
+      } catch {}
+      const labels = layers.find(layer => layer.type === 'symbol' && layer['source-layer'] === 'transportation_name');
+      for (const [id,color,width] of [['drive-outline','#064e3b',15],['drive-line','#34d399',9]]) {
+        renderer.addLayer({id,source:'drive-route',type:'line',
+          layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':color,'line-width':width}}, labels?.id);
+      }
+    });
+    trip.watch = navigator.geolocation.watchPosition(({coords}) => {
+      if (driving !== trip || trip.arrived) return;
+      if (coords.accuracy > 65) {
+        position.textContent = 'Αναμονή για πιο ακριβές σήμα GPS…';
+        return;
+      }
+      const point = [coords.latitude, coords.longitude];
+      latestPoint = point;
+      if (Number.isFinite(coords.heading) && coords.speed > 1) bearing = coords.heading;
+      const center = [point[1], point[0]];
+      marker.setLngLat(center);
+      trip.center = center;
+      trip.bearing = bearing;
+      const frameTime = performance.now();
+      if (frameTime - (trip.lastCameraUpdate ?? -Infinity) >= 450) {
+        trip.lastCameraUpdate = frameTime;
+        renderer.easeTo({...driveCamera(center,bearing), duration:380, easing:t => t});
+      }
+      const direct = map.distance(point, destination);
+      position.textContent = Math.round(direct) + ' μ. από τον προορισμό σε ευθεία';
+      if (direct + coords.accuracy <= 40 && coords.accuracy <= 25) {
+        arrow.textContent = 'P';
+        distanceLabel.hidden = true;
+        trip.arrived = true;
+        trip.trafficController?.abort();
+        navigator.geolocation.clearWatch(trip.watch);
+        trip.watch = null;
+        const hour = Number(new Intl.DateTimeFormat('en-GB',{
+          timeZone:'Europe/Athens',hour:'2-digit',hourCycle:'h23'
+        }).format(new Date()));
+        instruction.textContent = arrivalGreeting(hour);
+        speakDriving(instruction.textContent);
+        return;
+      }
+      if (distanceFromRoute(point, route.geometry.coordinates) > 40 + coords.accuracy) {
+        arrow.textContent = '!';
+        distanceLabel.hidden = true;
+        instruction.textContent = 'Είστε εκτός διαδρομής. Πατήστε «Έξοδος» και ξεκινήστε ξανά τη διαδρομή.';
+        trip.spoken = {};
+        return;
+      }
+      if (direct <= 100 && coords.accuracy <= 35 && !trip.approaching) {
+        arrow.textContent = 'P';
+        distanceLabel.hidden = true;
+        trip.approaching = true;
+        instruction.textContent = 'Πλησιάζουμε στον προορισμό μας.';
+        speakDriving(instruction.textContent);
+        return;
+      }
+      if (trafficEnabled() && direct > 150 && coords.accuracy <= 30 && !document.hidden &&
+          !trip.trafficController && performance.now() >= nextTrafficCheck) void checkTraffic(point);
+      if (performance.now() < trafficNoticeUntil) return;
+      const step = steps[stepIndex];
+      if (!step || step.maneuver.type === 'arrive') return;
+      const [lng, lat] = step.maneuver.location;
+      const distance = map.distance(point, [lat,lng]);
+      if (coords.accuracy > 35) return;
+      const text = sayManeuver(step);
+      arrow.textContent = driveArrow(step.maneuver);
+      distanceLabel.hidden = false;
+      distanceLabel.textContent = distance >= 1000
+        ? (distance / 1000).toFixed(1).replace('.', ',') + ' χλμ.'
+        : Math.max(5, Math.round(distance / 5) * 5) + ' μ.';
+      instruction.textContent = text;
+      const stage = distance <= 45 ? 3 : distance <= 120 ? 2 : distance <= 350 ? 1 : 0;
+      if (stage > (trip.spoken[stepIndex] || 0)) {
+        trip.spoken[stepIndex] = stage;
+        const near = Math.round(distance / 10) * 10, far = Math.round(distance / 50) * 50;
+        if (document.documentElement.lang === 'en') speakDriving(stage === 3 ? 'Now, ' + text : 'In ' + (stage === 2 ? near : far) + ' metres, ' + text);
+        else speakDriving(stage === 3 ? 'Τώρα, ' + text.toLowerCase()
+          : 'Σε ' + (stage === 2 ? near : far) + ' μέτρα, ' + text.toLowerCase());
+      }
+      if (distance <= 28) {
+        stepIndex++;
+        arrow.textContent = '↑';
+        distanceLabel.hidden = true;
+      }
+    }, () => {
+      if (driving === trip && !trip.arrived) position.textContent = 'Το GPS δεν δίνει θέση. Ελέγξτε την άδεια τοποθεσίας.';
+    }, gpsOptions);
+  } catch {
+    fallback();
+  }
+}
+
+async function showRoute(parking) {
+  try { speechSynthesis.speak(new SpeechSynthesisUtterance('')); } catch {}
+  clearRoute();
+  const generation = routeGeneration;
+  activeRouteId = parking.id;
+  const summary = $('#route-summary');
+  const message = $('#route-message');
+  $('#route-report').href = 'https://www.openstreetmap.org/fixthemap#map=17/' + parking.lat + '/' + parking.lng;
+  summary.hidden = false;
+  const local = ['127.0.0.1','localhost','[::1]'].includes(location.hostname) || location.protocol === 'file:';
+  if (!trafficEnabled() && !local && ROUTING_ENDPOINT.startsWith('https://routing.openstreetmap.de/')) {
+    message.textContent = 'Για οδηγίες χρησιμοποιήστε το Google Maps.';
+    return;
+  }
+  if (!parkareConfirm(trafficEnabled() ? 'Να υπολογιστεί η διαδρομή με ζωντανή κίνηση; Η θέση σας και ο προορισμός θα σταλούν στο Mapbox για τον υπολογισμό και τις ενημερώσεις της διαδρομής.' : 'Να σταλούν η θέση σας και ο προορισμός στην υπηρεσία δρομολόγησης FOSSGIS για τον υπολογισμό της διαδρομής;')) {
+    message.textContent = 'Δεν ζητήθηκε διαδρομή. Μπορείτε να ανοίξετε τις οδηγίες στο Google Maps.';
+    return;
+  }
+  message.textContent = 'Εντοπισμός θέσης και υπολογισμός διαδρομής…';
+  let timeout;
+  try {
+    const start = await getLocation();
+    if (generation !== routeGeneration) return;
+    if (performance.now() - lastRouteRequest < 1000) {
+      message.textContent = 'Περιμένετε ένα δευτερόλεπτο και δοκιμάστε ξανά.';
+      return;
+    }
+    const controller = new AbortController();
+    routeController = controller;
+    timeout = setTimeout(() => controller.abort(),12000);
+    const coordinates = [start,[parking.lat,parking.lng]]
+      .map(([lat,lng]) => Number(lng).toFixed(5) + ',' + Number(lat).toFixed(5)).join(';');
+    lastRouteRequest = performance.now();
+    let route;
+    if (trafficEnabled()) {
+      [route] = await fetchTrafficRoutes(start,[Number(parking.lat),Number(parking.lng)],controller.signal);
+    } else {
+      const response = await fetch(ROUTING_ENDPOINT + '/' + coordinates + '?overview=full&geometries=geojson&steps=true',
+        {signal:controller.signal});
+      if (!response.ok) throw new Error('Η υπηρεσία διαδρομών δεν απάντησε.');
+      const payload = await response.json();
+      route = payload.code === 'Ok' ? payload.routes?.[0] : null;
+    }
+    if (generation !== routeGeneration) return;
+    if (route?.geometry?.type !== 'LineString' || route.geometry.coordinates.length < 2)
+      throw new Error('Δεν βρέθηκε διαθέσιμη διαδρομή.');
+    const points = route.geometry.coordinates.map(([lng,lat]) => [lat,lng]);
+    if (points.some(point => !point.every(Number.isFinite))) throw new Error('Η διαδρομή δεν ήταν έγκυρη.');
+    routeLayer = L.layerGroup([
+      L.polyline(points,{color:'#09090B',weight:10,opacity:.85,interactive:false}),
+      L.polyline(points,{color:'#34d399',weight:5,opacity:1,interactive:false})
+    ]).addTo(map);
+    const wide = matchMedia('(min-width:900px)').matches;
+    const paddingBottom = wide ? 55 : Math.round(innerHeight * .5);
+    map.fitBounds(L.latLngBounds([start,[parking.lat,parking.lng],...points]),{
+      paddingTopLeft:wide?[450,150]:[28,Math.round($('#bar').getBoundingClientRect().bottom + 16)],
+      paddingBottomRight:[35,paddingBottom],maxZoom:17
+    });
+    const km = new Intl.NumberFormat('el-GR',{maximumFractionDigits:1}).format(route.distance / 1000);
+    const mins = Math.max(1,Math.round(route.duration / 60));
+    message.textContent = 'Οδήγηση · ' + km + ' χλμ. · περίπου ' + mins + ' λεπτά';
+    startDriving(parking, route, start);
+  } catch (error) {
+    if (generation === routeGeneration) message.textContent = error.name === 'AbortError'
+      ? 'Ο υπολογισμός της διαδρομής άργησε. Δοκιμάστε ξανά.' : error.message;
+  } finally { clearTimeout(timeout); }
+}
+
+
+render();
+if (SUPABASE_URL === 'YOUR_SUPABASE_URL' || SUPABASE_ANON_KEY === 'YOUR_SUPABASE_ANON_KEY') {
+  status('Συμπληρώστε τα SUPABASE_URL και SUPABASE_ANON_KEY στην αρχή του κύριου script.');
+} else {
+  try {
+    client = window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{
+      auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}
+    });
+    client.channel('parkomai-driver-map')
+      .on('postgres_changes',{event:'UPDATE',schema:'public',table:'driver_map_updates'},scheduleRefresh)
+      .subscribe(state => { live = state === 'SUBSCRIBED'; scheduleRefresh(); });
+    void refresh();
+    setInterval(() => { if (!document.hidden) scheduleRefresh(); },30000);
+    addEventListener('online',scheduleRefresh);
+    document.addEventListener('visibilitychange',() => { if (!document.hidden) scheduleRefresh(); });
+  } catch {
+    status('Δεν ήταν δυνατή η σύνδεση με τη Supabase. Ελέγξτε τις ρυθμίσεις της εφαρμογής.');
+  }
+}
+</script>
+<script>/* Πάρκαρε HYPER-LUX: visual layer only (no data, no network) */
+(()=>{
+ const d=document,fine=matchMedia('(hover:hover) and (pointer:fine)').matches,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ /* cursor light */
+ const cur=d.getElementById('hx-cursor');
+ if(cur&&fine&&!calm){let x=0,y=0,raf=0;addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;d.body.classList.add('hx-moved');
+  if(!raf)raf=requestAnimationFrame(()=>{raf=0;cur.style.transform=`translate3d(${x}px,${y}px,0)`})},{passive:true});
+  d.addEventListener('pointerleave',()=>d.body.classList.remove('hx-moved'))}
+ /* glare + tilt */
+ const glare=el=>{if(el.__hx)return;el.__hx=1;el.classList.add('hx-glare');if(getComputedStyle(el).position==='static')el.style.position='relative';
+  const g=d.createElement('span');g.className='hx-gl';g.setAttribute('aria-hidden','true');el.append(g);
+  if(!fine||calm)return;const tilt=el.hasAttribute('data-hx-tilt');
+  el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+   el.style.setProperty('--mx',px*100+'%');el.style.setProperty('--my',py*100+'%');
+   if(tilt)el.style.transform=`perspective(1100px) rotateX(${(.5-py)*5}deg) rotateY(${(px-.5)*7}deg)`});
+  if(tilt)el.addEventListener('pointerleave',()=>{el.style.transform=''})};
+ window.hxGlare=sel=>d.querySelectorAll(sel).forEach(glare);
+ /* number bump when a value changes */
+ window.hxWatch=sel=>{const seen=new WeakMap();const bump=el=>{const t=el.textContent;if(seen.has(el)&&seen.get(el)!==t){el.classList.remove('hx-bump');void el.offsetWidth;el.classList.add('hx-bump')}seen.set(el,t)};
+  const scan=()=>d.querySelectorAll(sel).forEach(bump);scan();new MutationObserver(scan).observe(d.body,{subtree:true,childList:true,characterData:true})};
+ d.addEventListener('animationend',e=>{if(e.animationName==='hxBump')e.target.classList.remove('hx-bump')});
+ /* remove intro node after it has played */
+ setTimeout(()=>{const i=d.getElementById('hx-intro');if(i)i.remove()},3200);
+})();
+
+(()=>{const m=document.getElementById('map');if(m){const v=document.createElement('div');v.className='hx-vig';v.setAttribute('aria-hidden','true');m.append(v)}
+ const ex=document.querySelector('.search');if(ex)ex.classList.add('hx-edge');
+ const dr=document.getElementById('drawer');if(dr&&matchMedia('(min-width:900px)').matches)dr.classList.add('hx-edge','slow');
+ hxWatch('#dc .big');})();
+</script>
+
+<!-- Εκτελέστε το SQL παρακάτω μετά το SQL εγκατάστασης του business.html.
+     Οι δύο σελίδες χρησιμοποιούν το ίδιο έργο Supabase.
+     Δημοσιεύστε αυτή τη σελίδα ως index.html δίπλα στο business.html. -->
+<script type="text/plain" id="parkomai-driver-sql">
+begin;
+
+create table public.driver_map_updates (
+  id integer primary key check (id = 1),
+  revision bigint not null default 0
+);
+insert into public.driver_map_updates (id) values (1);
+alter table public.driver_map_updates enable row level security;
+revoke all on public.driver_map_updates from public, anon, authenticated;
+grant select on public.driver_map_updates to anon, authenticated;
+create policy driver_map_updates_read on public.driver_map_updates
+  for select to anon, authenticated using (true);
+
+create function public.signal_driver_map_update()
+returns trigger language plpgsql security definer set search_path = '' as $body$
+begin
+  update public.driver_map_updates set revision = revision + 1 where id = 1;
+  return null;
+end;
+$body$;
+revoke all on function public.signal_driver_map_update() from public, anon, authenticated;
+create trigger signal_driver_map_update
+  after insert or update or delete or truncate on public.parkings
+  for each statement execute function public.signal_driver_map_update();
+alter publication supabase_realtime add table public.driver_map_updates;
+
+create sequence public.driver_booking_code minvalue 0 maxvalue 1679615 start 0 no cycle;
+revoke all on sequence public.driver_booking_code from public, anon, authenticated;
+create index driver_pending_plate on public.bookings (plate, created_at) where status = 'pending';
+create index driver_pending_phone on public.bookings (phone, created_at) where status = 'pending';
+
+create function public.driver_create_booking(
+  p_id uuid, p_parking uuid, p_name text, p_plate text, p_phone text, p_hours integer, p_amount numeric
+) returns table (booking_code text, expires_at timestamptz)
+language plpgsql security definer set search_path = '' as $body$
+declare
+  selected_parking public.parkings%rowtype;
+  existing_booking public.bookings%rowtype;
+  driver text := btrim(coalesce(p_name,''));
+  clean_plate text := regexp_replace(
+    translate(upper(coalesce(p_plate,'')), 'ΑΒΕΖΗΙΚΜΝΟΡΤΥΧ', 'ABEZHIKMNOPTYX'),
+    '[^[:alnum:]]','','g');
+  clean_phone text := regexp_replace(coalesce(p_phone,''),'[^0-9]','','g');
+  amount_due numeric;
+  booked_at timestamptz;
+  code_number integer;
+  assigned_code text;
+  alphabet constant text := '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+begin
+  if p_id is null or p_parking is null or char_length(driver) not between 2 and 100
+    or char_length(clean_plate) not between 4 and 16 or char_length(clean_phone) not between 8 and 15
+    or p_hours is null or p_hours not between 1 and 24 or p_amount is null then
+    raise exception using errcode = 'PK003', message = 'Μη έγκυρα στοιχεία κράτησης';
+  end if;
+  if clean_phone ~ '^0030[0-9]{10}$' then
+    clean_phone := substring(clean_phone from 5);
+  elsif clean_phone ~ '^30[0-9]{10}$' then
+    clean_phone := substring(clean_phone from 3);
+  end if;
+
+  perform pg_advisory_xact_lock(25101,hashtext(p_id::text));
+  select b.* into existing_booking from public.bookings b where b.id = p_id;
+  if found then
+    if existing_booking.parking_id <> p_parking or existing_booking.driver_name <> driver
+       or existing_booking.plate <> clean_plate or existing_booking.phone <> clean_phone
+       or existing_booking.hours <> p_hours or existing_booking.amount <> p_amount then
+      raise exception using errcode = 'PK003', message = 'Μη έγκυρα στοιχεία κράτησης';
+    end if;
+    return query select existing_booking.code, existing_booking.created_at + interval '10 minutes';
+    return;
+  end if;
+  perform pg_advisory_xact_lock(25102,hashtext(clean_plate));
+  perform pg_advisory_xact_lock(25103,hashtext(clean_phone));
+
+  select p.* into selected_parking from public.parkings p
+    where p.id = p_parking and p.subscription_active for update;
+  if not found or selected_parking.free_spots < 1 then
+    raise exception using errcode = 'PK001', message = 'Μη διαθέσιμη θέση';
+  end if;
+  amount_due := least(selected_parking.price_per_hour * p_hours, selected_parking.daily_max_price);
+  if amount_due <> p_amount then
+    raise exception using errcode = 'PK002', message = 'Η τιμή άλλαξε';
+  end if;
+  booked_at := clock_timestamp();
+  if exists (select 1 from public.bookings b where b.status = 'pending'
+    and b.created_at > booked_at - interval '10 minutes'
+    and (b.plate = clean_plate or b.phone = clean_phone)) then
+    raise exception using errcode = 'PK004', message = 'Υπάρχει ενεργή κράτηση';
+  end if;
+
+  code_number := nextval('public.driver_booking_code')::integer;
+  assigned_code := '#PK-'
+    || substr(alphabet,1 + code_number / 46656,1)
+    || substr(alphabet,1 + code_number / 1296 % 36,1)
+    || substr(alphabet,1 + code_number / 36 % 36,1)
+    || substr(alphabet,1 + code_number % 36,1);
+  insert into public.bookings (id,parking_id,code,driver_name,plate,phone,hours,amount,created_at)
+  values (p_id,p_parking,assigned_code,driver,clean_plate,clean_phone,p_hours,amount_due,booked_at);
+  update public.parkings set free_spots = free_spots - 1 where id = p_parking;
+  return query select assigned_code, booked_at + interval '10 minutes';
+end;
+$body$;
+revoke all on function public.driver_create_booking(uuid,uuid,text,text,text,integer,numeric) from public, anon, authenticated;
+grant execute on function public.driver_create_booking(uuid,uuid,text,text,text,integer,numeric) to anon, authenticated;
+notify pgrst, 'reload schema';
+commit;
+</script>
+<style id="solvito-credit-style">
+#solvito-credit-badge{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:2147483647;display:inline-flex;align-items:center;gap:7px;padding:7px 11px 7px 7px;border:1px solid #b8976877;border-radius:999px;background:rgba(250,248,245,.96);color:#1c1917;text-decoration:none;font:600 10px/1.1 Arial,sans-serif;letter-spacing:.04em;box-shadow:0 6px 20px #23201e25;transition:transform .2s}
+#solvito-credit-badge:hover{transform:translateY(-2px)}#solvito-credit-badge:focus-visible{outline:2px solid #9c7d44;outline-offset:3px}
+#solvito-credit-badge i{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#0f3d3e;color:#e4c18a;font:600 14px Georgia,serif}
+@media print{#solvito-credit-badge{display:none}}
+</style>
+<a id="solvito-credit-badge" href="https://solvito.gr/" target="_blank" rel="noopener noreferrer" aria-label="Provided by SOLVITO — visit solvito.gr"><i aria-hidden="true">S</i><span>Provided by <b>SOLVITO</b></span><span aria-hidden="true">↗</span></a>
+</body>
+</html>

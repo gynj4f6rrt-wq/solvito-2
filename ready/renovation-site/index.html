@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="el" class="no-js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[YOUR BRAND NAME] – Ανακαινίσεις σε όλη την Ελλάδα</title>
+<meta name="description" content="Ανακαινίσεις σπιτιών, καταστημάτων και ξενοδοχείων από την ιδέα μέχρι την παράδοση, με σταθερή τιμή και έναν υπεύθυνο για όλο το έργο.">
+<meta name="theme-color" content="#14120F">
+<meta property="og:title" content="[YOUR BRAND NAME] – Ανακαινίσεις σε όλη την Ελλάδα">
+<meta property="og:description" content="Από την πρώτη ιδέα μέχρι την παράδοση των κλειδιών.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.replace('no-js','js')</script>
+<style>
+:root{
+  --ivory:#F5F1E9;--ivory-2:#EDE7DB;--paper:#FBF9F5;
+  --ink:#14120F;--ink-2:#1E1B17;--ink-3:#2A2620;
+  --gold:#B08D57;--gold-2:#CDB385;--gold-3:#8C6C3D;
+  --text:#2B2722;--muted:#6E665B;--line:#DDD5C7;--line-d:rgba(255,255,255,.12);
+  --serif:'EB Garamond',Georgia,'Times New Roman',serif;
+  --sans:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --wrap:1240px;--pad:clamp(20px,4vw,40px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ivory);color:var(--text);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;padding-bottom:72px}
+@media(min-width:1024px){body{padding-bottom:0}}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:500;margin:0;line-height:1.08;letter-spacing:-.01em;color:var(--ink)}
+p{margin:0}
+::selection{background:var(--gold);color:#fff}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+html[lang=en] .g{display:none!important}html[lang=el] .e{display:none!important}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+.ic{width:1.1em;height:1.1em;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.ic.fill{fill:currentColor;stroke:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* type helpers */
+.eyebrow{display:inline-flex;align-items:center;gap:.9rem;font:500 .72rem/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold-3)}
+.eyebrow::before{content:"";width:34px;height:1px;background:currentColor}
+.dark .eyebrow,.eyebrow.lt{color:var(--gold-2)}
+.h-xl{font-size:clamp(2.7rem,6.4vw,5.6rem);line-height:1.02}
+.h-lg{font-size:clamp(2.2rem,4.6vw,3.9rem)}
+.h-md{font-size:clamp(1.6rem,2.6vw,2.2rem)}
+em,.it{font-style:italic;color:var(--gold-3)}
+.dark em,.hero em{color:var(--gold-2)}
+.lead{font-size:clamp(1.02rem,1.3vw,1.15rem);color:var(--muted);line-height:1.75;font-weight:300}
+.dark .lead{color:rgba(255,255,255,.66)}
+.num{font-variant-numeric:tabular-nums lining-nums}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.65rem;padding:1rem 1.6rem;font:500 .78rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;border:1px solid transparent;transition:background .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease),transform .35s var(--ease);white-space:nowrap}
+.btn .ic{transition:transform .35s var(--ease)}
+.btn:hover .ic.mv{transform:translateX(4px)}
+.btn-gold{background:var(--gold);color:#fff}
+.btn-gold:hover{background:var(--gold-3)}
+.btn-ink{background:var(--ink);color:#fff}.btn-ink:hover{background:var(--gold-3)}
+.btn-ghost{border-color:rgba(255,255,255,.4);color:#fff}
+.btn-ghost:hover{background:#fff;color:var(--ink);border-color:#fff}
+.btn-line{border-color:var(--ink);color:var(--ink)}
+.btn-line:hover{background:var(--ink);color:#fff}
+.link{display:inline-flex;align-items:center;gap:.5rem;font:500 .74rem/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ink);padding-bottom:.45rem;border-bottom:1px solid var(--gold)}
+.link .ic{transition:transform .3s var(--ease)}.link:hover .ic{transform:translate(3px,-3px)}
+
+/* header */
+.hdr{position:fixed;inset:0 0 auto;z-index:50;color:#fff;transition:background .45s var(--ease),color .45s var(--ease),box-shadow .45s var(--ease),transform .45s var(--ease)}
+.hdr .in{height:84px;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;transition:height .45s var(--ease)}
+.hdr.solid{background:rgba(245,241,233,.92);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.hdr.solid .in{height:70px}
+.brand{display:flex;align-items:center;gap:.8rem;white-space:nowrap;font-family:var(--serif);font-size:1.35rem;letter-spacing:.01em}
+.mono{width:40px;height:40px;border:1px solid currentColor;display:grid;place-items:center;font:500 1.05rem/1 var(--serif);font-style:italic;opacity:.95}
+.hdr.solid .mono{border-color:var(--gold);color:var(--gold-3)}
+.nav{display:none;gap:2.1rem;font-size:.8rem;letter-spacing:.06em}
+.nav a{position:relative;padding:.4rem 0;opacity:.85;transition:opacity .3s}
+.nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--gold);transition:right .4s var(--ease)}
+.nav a:hover{opacity:1}.nav a:hover::after{right:0}
+.nav sup{font-size:.62rem;color:var(--gold-2);margin-right:.35rem;letter-spacing:.05em}
+.hdr.solid .nav sup{color:var(--gold-3)}
+.hdr-r{display:flex;align-items:center;gap:1.1rem}
+.lang{display:flex;font:500 .7rem/1 var(--sans);letter-spacing:.14em}
+.lang button{padding:.45rem .5rem;opacity:.5;transition:opacity .3s}
+.lang button.on{opacity:1;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:5px}
+.lang span{opacity:.35;padding:.45rem 0}
+.hdr .tel{display:none;white-space:nowrap;align-items:center;gap:.5rem;font-size:.82rem;letter-spacing:.04em}
+.hdr .cta{display:none;padding:.85rem 1.25rem}
+.burger{width:42px;height:42px;display:grid;place-items:center}
+.burger .ic{width:24px;height:24px}
+@media(min-width:640px){.hdr .cta{display:inline-flex}}
+@media(min-width:1024px){.nav{display:flex}.burger{display:none}}
+@media(min-width:1480px){.hdr .tel{display:flex}}
+@media(min-width:1024px) and (max-width:1200px){.nav{gap:1.4rem}.brand{font-size:1.15rem}}
+
+/* mobile menu */
+.mm{position:fixed;inset:0;z-index:60;background:var(--ink);color:#fff;display:flex;flex-direction:column;padding:24px var(--pad) 40px;opacity:0;visibility:hidden;transition:opacity .45s var(--ease),visibility .45s}
+.mm.open{opacity:1;visibility:visible}
+.mm-top{display:flex;justify-content:space-between;align-items:center;height:60px}
+.mm nav{margin-top:auto;display:grid;gap:.4rem}
+.mm nav a{font:400 clamp(2rem,9vw,3rem)/1.15 var(--serif);display:flex;align-items:baseline;gap:1rem;transform:translateY(20px);opacity:0;transition:transform .6s var(--ease),opacity .6s var(--ease)}
+.mm nav a sup{font:500 .7rem var(--sans);color:var(--gold-2);letter-spacing:.1em}
+.mm.open nav a{transform:none;opacity:1}
+.mm.open nav a:nth-child(2){transition-delay:.05s}.mm.open nav a:nth-child(3){transition-delay:.1s}.mm.open nav a:nth-child(4){transition-delay:.15s}.mm.open nav a:nth-child(5){transition-delay:.2s}
+.mm-foot{margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--line-d);display:grid;gap:.6rem;font-size:.9rem;color:rgba(255,255,255,.7)}
+
+/* mobile sticky bar */
+.mbar{position:fixed;inset:auto 0 0;z-index:45;display:grid;grid-template-columns:1fr 1.4fr;background:var(--ink);padding:10px;gap:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+.mbar .btn{padding:.95rem .8rem}
+@media(min-width:1024px){.mbar{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;color:#fff;display:flex;flex-direction:column;overflow:hidden;background:var(--ink)}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);animation:kb 18s var(--ease) forwards}
+@keyframes kb{to{transform:scale(1)}}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,15,.55) 0%,rgba(20,18,15,.15) 35%,rgba(20,18,15,.55) 70%,rgba(20,18,15,.92) 100%),linear-gradient(90deg,rgba(20,18,15,.55),transparent 65%)}
+.hero .wrap{position:relative;flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding-top:130px;padding-bottom:40px;width:100%}
+.hero h1{color:#fff;max-width:16ch;margin-top:1.6rem}
+.hero .lead{color:rgba(255,255,255,.78);max-width:52ch;margin-top:1.6rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2.4rem}
+.hero-meta{margin-top:clamp(3rem,7vh,5rem);padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.18);display:flex;flex-wrap:wrap;gap:1rem 2.6rem;align-items:center;justify-content:space-between;font-size:.82rem;color:rgba(255,255,255,.72)}
+.hero-meta .grp{display:flex;flex-wrap:wrap;gap:.8rem 2.2rem}
+.hero-meta span,.hero-meta a{display:inline-flex;align-items:center;gap:.55rem}
+.hero-meta .ic{color:var(--gold-2)}
+.hero-tag{font-family:var(--serif);font-style:italic;font-size:1rem;color:#fff}
+.scroll-cue{position:absolute;right:var(--pad);bottom:110px;writing-mode:vertical-rl;font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.6);display:none;align-items:center;gap:1rem}
+.scroll-cue::after{content:"";width:1px;height:70px;background:linear-gradient(var(--gold-2),transparent);animation:cue 2.4s var(--ease) infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(min-width:1024px){.scroll-cue{display:flex}}
+
+/* values strip */
+.vals{background:var(--ink);color:#fff;border-top:1px solid var(--line-d)}
+.vals .wrap{display:grid;grid-template-columns:repeat(2,1fr)}
+@media(min-width:900px){.vals .wrap{grid-template-columns:repeat(4,1fr)}}
+.val{padding:2rem 1.2rem 2rem 0;display:flex;gap:1rem;align-items:flex-start}
+.val+.val{padding-left:1.2rem;border-left:1px solid var(--line-d)}
+@media(max-width:520px){.brand{font-size:1.1rem}.mono{width:34px;height:34px}}
+@media(max-width:899px){.val:nth-child(3){border-left:0;padding-left:0}.val:nth-child(n+3){border-top:1px solid var(--line-d)}}
+.val .ic{width:26px;height:26px;color:var(--gold-2);stroke-width:1.2;margin-top:2px}
+.val h3{color:#fff;font-size:1.2rem}
+.val p{font-size:.82rem;color:rgba(255,255,255,.55);margin-top:.3rem;line-height:1.5}
+
+/* sections */
+.sec{padding:clamp(80px,11vw,150px) 0}
+.sec-head{display:grid;gap:1.6rem;margin-bottom:clamp(44px,6vw,72px)}
+@media(min-width:900px){.sec-head.split{grid-template-columns:1.2fr 1fr;align-items:end;gap:4rem}}
+.sec-head h2{margin-top:1.2rem}
+.dark{background:var(--ink);color:rgba(255,255,255,.8)}
+.dark h2,.dark h3{color:#fff}
+.paper{background:var(--paper)}
+
+/* projects */
+.proj{display:grid;gap:clamp(24px,3vw,40px)}
+@media(min-width:768px){.proj{grid-template-columns:repeat(2,1fr)}.proj .big{grid-column:1/-1}}
+@media(min-width:1100px){.proj{grid-template-columns:repeat(3,1fr)}.proj .big{grid-column:span 2;grid-row:span 2}.proj .big .ba{aspect-ratio:auto;height:calc(100% - 92px);min-height:420px}}
+.pcard{display:flex;flex-direction:column}
+.ba{position:relative;aspect-ratio:4/3;overflow:hidden;background:linear-gradient(135deg,#d9d1c2,#a59a85);--p:50%;user-select:none;touch-action:pan-y}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .bf{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.ba .bf img{filter:grayscale(1) sepia(.25) brightness(.62) contrast(.85)}
+.ba .bf::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(0,0,0,.16) 0 5px,transparent 5px 13px)}
+.ba .hd{position:absolute;top:0;bottom:0;left:var(--p);width:1px;background:#fff;pointer-events:none;box-shadow:0 0 12px rgba(0,0,0,.35)}
+.ba .hd i{position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;box-shadow:0 6px 24px rgba(0,0,0,.25);transition:transform .3s var(--ease)}
+.ba:hover .hd i{transform:scale(1.08)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.ba input:focus-visible~.hd i{outline:2px solid var(--gold);outline-offset:3px}
+.ba .tg{position:absolute;top:14px;font:500 .64rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;padding:.5rem .7rem;background:rgba(20,18,15,.6);color:#fff;backdrop-filter:blur(6px);pointer-events:none}
+.ba .tg.l{left:14px}.ba .tg.r{right:14px;background:rgba(176,141,87,.88)}
+.pmeta{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;padding:1.3rem 0 0;border-top:1px solid transparent}
+.pmeta h3{font-size:1.5rem}
+.pmeta p{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:.35rem;display:flex;align-items:center;gap:.4rem}
+.pmeta .n{font:400 .9rem var(--serif);font-style:italic;color:var(--gold-3)}
+.hint{display:flex;align-items:center;gap:.6rem;font-size:.82rem;color:var(--muted)}
+.hint .ic{color:var(--gold)}
+
+/* gallery */
+.masonry{columns:2;column-gap:14px}
+@media(min-width:768px){.masonry{columns:3;column-gap:18px}}
+@media(min-width:1100px){.masonry{columns:4}}
+.masonry button{display:block;width:100%;margin-bottom:14px;break-inside:avoid;position:relative;overflow:hidden;background:linear-gradient(135deg,#d9d1c2,#a59a85)}
+@media(min-width:768px){.masonry button{margin-bottom:18px}}
+.masonry img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
+.masonry .cap{position:absolute;inset:auto 0 0;padding:2.2rem 1rem .9rem;text-align:left;color:#fff;font:400 1.05rem/1.2 var(--serif);font-style:italic;background:linear-gradient(transparent,rgba(20,18,15,.75));opacity:0;transform:translateY(8px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.masonry button:hover img{transform:scale(1.06)}
+.masonry button:hover .cap,.masonry button:focus-visible .cap{opacity:1;transform:none}
+@media(hover:none){.masonry .cap{opacity:1;transform:none;font-size:.9rem}}
+
+/* process */
+.proc{display:grid;gap:3.5rem}
+@media(min-width:1024px){.proc{grid-template-columns:5fr 7fr;gap:6rem}.proc-l{position:sticky;top:120px;align-self:start}}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.step{display:grid;grid-template-columns:auto 1fr;gap:1.6rem;padding:2rem 0;border-top:1px solid var(--line-d)}
+.step:last-child{border-bottom:1px solid var(--line-d)}
+.step .no{font:400 2.6rem/1 var(--serif);font-style:italic;color:var(--gold-2);min-width:3.2rem}
+.step h3{font-size:1.55rem}
+.step p{margin-top:.5rem;color:rgba(255,255,255,.6);font-size:.95rem;max-width:46ch}
+.quote{margin:3rem 0 0;padding:2.2rem 0 0;border-top:1px solid var(--line-d)}
+.quote p{font:400 clamp(1.4rem,2vw,1.75rem)/1.35 var(--serif);font-style:italic;color:#fff}
+.quote footer{margin-top:1.4rem;display:flex;align-items:center;gap:.9rem;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-2)}
+.quote footer::before{content:"";width:28px;height:1px;background:currentColor}
+
+/* reviews */
+.rtrack{display:flex;gap:clamp(16px,2vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding-bottom:4px}
+.rtrack::-webkit-scrollbar{display:none}
+.rev{scroll-snap-align:start;flex:0 0 86%;background:var(--paper);border:1px solid var(--line);padding:clamp(1.8rem,3vw,2.6rem);display:flex;flex-direction:column;min-height:330px;transition:border-color .4s,transform .4s var(--ease)}
+.rev:hover{border-color:var(--gold-2)}
+@media(min-width:640px){.rev{flex-basis:calc(50% - 14px)}}
+@media(min-width:1100px){.rev{flex-basis:calc(33.333% - 19px)}}
+.rev .qm{font:400 4.5rem/.6 var(--serif);color:var(--gold);height:2rem}
+.rev blockquote{margin:1rem 0 0;flex:1;font:400 1.3rem/1.45 var(--serif);color:var(--ink)}
+.rev figcaption{margin-top:2rem;padding-top:1.2rem;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:1rem;font-size:.85rem}
+.rev figcaption b{font-weight:500;letter-spacing:.04em}
+.stars{display:flex;gap:2px;color:var(--gold)}.stars .ic{width:13px;height:13px}
+.arrows{display:flex;gap:.6rem}
+.arr{width:54px;height:54px;border:1px solid var(--line);display:grid;place-items:center;transition:all .35s var(--ease);background:transparent}
+.arr:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.progress{margin-top:2.4rem;height:1px;background:var(--line);position:relative}
+.progress i{position:absolute;left:0;top:0;bottom:0;background:var(--gold);width:20%;transition:left .4s var(--ease),width .4s var(--ease)}
+
+/* videos */
+.vtrack{display:flex;gap:clamp(14px,2vw,24px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 var(--pad) 6px;max-width:var(--wrap);margin:0 auto}
+.vtrack::-webkit-scrollbar{display:none}
+.vid{scroll-snap-align:start;flex:0 0 auto;width:clamp(220px,24vw,290px);text-align:left}
+.vid .th{position:relative;overflow:hidden;background:var(--ink-3)}
+.vid .th.p{aspect-ratio:9/14}.vid .th.l{aspect-ratio:16/10}
+.vid img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease),opacity .5s;opacity:.82}
+.vid:hover img{transform:scale(1.05);opacity:.65}
+.vid .pl{position:absolute;inset:0;display:grid;place-items:center}
+.vid .pl span{width:64px;height:64px;border-radius:50%;border:1px solid rgba(255,255,255,.7);display:grid;place-items:center;color:#fff;backdrop-filter:blur(4px);transition:all .4s var(--ease)}
+.vid:hover .pl span{background:var(--gold);border-color:var(--gold);transform:scale(1.08)}
+.vid .du{position:absolute;right:12px;bottom:12px;font-size:.72rem;letter-spacing:.08em;color:#fff;background:rgba(0,0,0,.55);padding:.3rem .55rem}
+.vid p{margin-top:1rem;font:400 1.15rem/1.3 var(--serif);color:#fff}
+
+/* faq */
+.faqg{display:grid;gap:3rem}
+@media(min-width:1024px){.faqg{grid-template-columns:5fr 7fr;gap:6rem}.faqg>div:first-child{position:sticky;top:120px;align-self:start}}
+.faq{border-bottom:1px solid var(--line)}
+.faq:first-child{border-top:1px solid var(--line)}
+.faq button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:1.5rem;padding:1.7rem 0;text-align:left}
+.faq button>span:first-child{font:400 clamp(1.2rem,1.7vw,1.45rem)/1.3 var(--serif);color:var(--ink);transition:color .3s}
+.faq button:hover>span:first-child{color:var(--gold-3)}
+.faq .pm{width:36px;height:36px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;flex-shrink:0;transition:all .4s var(--ease);color:var(--gold-3)}
+.faq.open .pm{transform:rotate(45deg);background:var(--ink);border-color:var(--ink);color:#fff}
+.faq-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.faq-b>div{overflow:hidden}
+.faq.open .faq-b{grid-template-rows:1fr}
+.faq-b p{padding:0 3.5rem 1.8rem 0;color:var(--muted);line-height:1.8}
+
+/* guides */
+.guides{display:grid;gap:clamp(28px,3vw,36px)}
+@media(min-width:640px){.guides{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1100px){.guides{grid-template-columns:repeat(4,1fr)}}
+.guide{text-align:left;display:flex;flex-direction:column}
+.guide .im{aspect-ratio:4/5;overflow:hidden;background:linear-gradient(135deg,#d9d1c2,#a59a85)}
+.guide img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
+.guide:hover img{transform:scale(1.05)}
+.guide .rt{margin-top:1.3rem;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-3);display:flex;align-items:center;gap:.5rem}
+.guide h3{font-size:1.5rem;margin-top:.6rem;transition:color .3s}
+.guide:hover h3{color:var(--gold-3)}
+.guide p{font-size:.9rem;color:var(--muted);margin-top:.6rem;line-height:1.6}
+
+/* contact */
+.cgrid{display:grid;gap:clamp(28px,4vw,48px)}
+@media(min-width:1024px){.cgrid{grid-template-columns:7fr 5fr}}
+.form{background:var(--paper);border:1px solid var(--line);padding:clamp(1.6rem,4vw,3rem);display:grid;gap:1.8rem}
+.fld{display:block;position:relative}
+.fld>.fl{display:block;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem}
+.fld input,.fld textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:.7rem 0;font:400 1.05rem/1.5 var(--sans);color:var(--ink);outline:none;border-radius:0;transition:border-color .3s;resize:vertical}
+.fld input::placeholder,.fld textarea::placeholder{color:#AFA697}
+.fld input:focus,.fld textarea:focus{border-color:var(--gold)}
+.fld .err-t{display:block;color:#B42318;font-size:.78rem;margin-top:.4rem}
+.err{border-color:#B42318!important}
+.row3{display:grid;gap:1.8rem}
+@media(min-width:640px){.row3{grid-template-columns:repeat(3,1fr)}}
+fieldset{border:0;padding:0;margin:0}
+legend{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:.9rem;padding:0}
+.pills{display:flex;flex-wrap:wrap;gap:.55rem}
+.pill{position:relative}
+.pill input{position:absolute;opacity:0;width:0;height:0}
+.pill>span{display:block;border:1px solid var(--line);padding:.65rem 1.1rem;font-size:.86rem;cursor:pointer;transition:all .3s var(--ease);background:#fff}
+.pill>span:hover{border-color:var(--gold)}
+.pill input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pill input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.facts{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+.ok{display:none;gap:.8rem;align-items:flex-start;background:#EEF3EA;border:1px solid #C9D8BF;color:#2F4A25;padding:1rem 1.2rem;font-size:.92rem}
+.ok.show{display:flex}
+.ok .ic{width:20px;height:20px;margin-top:2px}
+.note{font-size:.78rem;color:var(--muted)}
+.cinfo{background:var(--ink);color:rgba(255,255,255,.75);padding:clamp(1.8rem,4vw,3rem);display:flex;flex-direction:column}
+.cinfo h3{color:#fff;font-size:2rem}
+.cinfo .big{font:400 clamp(1.7rem,2.6vw,2.2rem)/1.2 var(--serif);color:#fff;display:block;margin-top:.3rem;transition:color .3s}
+.cinfo .big:hover{color:var(--gold-2)}
+.ci{display:grid;grid-template-columns:auto 1fr;gap:1rem;padding:1.4rem 0;border-top:1px solid var(--line-d)}
+.ci:first-of-type{margin-top:1.8rem}
+.ci .ic{width:20px;height:20px;color:var(--gold-2);margin-top:3px}
+.ci h4{font:500 .68rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:.55rem}
+.ci p,.ci a{font-size:.95rem;color:rgba(255,255,255,.88);line-height:1.6}
+.ci a:hover{color:var(--gold-2)}
+
+/* footer */
+.foot{background:var(--ink);color:rgba(255,255,255,.6);font-size:.88rem;border-top:1px solid var(--line-d)}
+.foot-cta{padding:clamp(70px,10vw,120px) 0 clamp(50px,7vw,80px);display:grid;gap:2rem;border-bottom:1px solid var(--line-d)}
+@media(min-width:900px){.foot-cta{grid-template-columns:1.4fr auto;align-items:end}}
+.foot-cta h2{color:#fff}
+.foot-grid{padding:3.5rem 0;display:grid;gap:2.5rem;grid-template-columns:1fr 1fr}
+@media(min-width:900px){.foot-grid{grid-template-columns:1.6fr 1fr 1fr 1fr}}
+.foot-grid .brand{color:#fff}
+.foot h4{font:500 .68rem/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold-2);margin-bottom:1.2rem}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}
+.foot a:hover{color:#fff}
+.foot-bot{border-top:1px solid var(--line-d);padding:1.6rem 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;font-size:.75rem;letter-spacing:.04em;color:rgba(255,255,255,.42)}
+@media(max-width:899px){.foot-grid>div:first-child{grid-column:1/-1}}
+
+/* overlays */
+.lb{position:fixed;inset:0;z-index:70;background:rgba(14,12,10,.96);display:none;align-items:center;justify-content:center;padding:70px 16px}
+.lb.open{display:flex;animation:fd .35s var(--ease)}
+@keyframes fd{from{opacity:0}}
+.lb figure{margin:0;max-width:1100px;width:100%;display:flex;flex-direction:column;align-items:center}
+.lb img{max-height:76vh;width:auto;max-width:100%;object-fit:contain}
+.lb figcaption{margin-top:1.4rem;color:rgba(255,255,255,.85);font:400 1.15rem var(--serif);font-style:italic;display:flex;gap:1rem;align-items:baseline}
+.lb figcaption .num{font:500 .72rem var(--sans);font-style:normal;letter-spacing:.18em;color:var(--gold-2)}
+.ob{position:absolute;width:52px;height:52px;border:1px solid rgba(255,255,255,.25);color:#fff;display:grid;place-items:center;transition:all .3s var(--ease)}
+.ob:hover{background:#fff;color:var(--ink)}
+.ob.x{top:16px;right:16px}.ob.p{left:16px;top:50%;margin-top:-26px}.ob.n{right:16px;top:50%;margin-top:-26px}
+@media(max-width:640px){.ob.p,.ob.n{top:auto;bottom:16px;margin:0}}
+.vm{position:fixed;inset:0;z-index:70;background:rgba(14,12,10,.92);display:none;align-items:center;justify-content:center;padding:20px}
+.vm.open{display:flex;animation:fd .35s var(--ease)}
+.vm .box{background:var(--ink-2);width:100%;max-width:960px;position:relative}
+.vm .scr{aspect-ratio:16/9;background:#000}
+.vm .scr iframe,.vm .scr video{width:100%;height:100%;border:0;display:block}
+.vm .ph{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;color:rgba(255,255,255,.7);text-align:center;padding:1.5rem;font-size:.9rem}
+.vm .ph .ic{width:34px;height:34px;color:var(--gold-2)}
+.vm h3{color:#fff;padding:1.4rem 1.6rem;font-size:1.5rem}
+.vm .ob.x{top:-62px;right:0}
+.dbg{position:fixed;inset:0;z-index:70;background:rgba(14,12,10,.5);opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
+.dbg.open{opacity:1;visibility:visible}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:71;width:100%;max-width:620px;background:var(--paper);overflow-y:auto;transform:translateX(100%);transition:transform .6s var(--ease);overscroll-behavior:contain}
+.drawer.open{transform:none}
+.drawer .ob{border-color:var(--line);color:var(--ink);background:var(--paper);position:sticky;top:16px;margin:16px 16px 0 auto;z-index:2}
+.drawer .ob:hover{background:var(--ink);color:#fff}
+.dbody{padding:0 clamp(24px,5vw,56px) 56px;margin-top:-36px}
+.dbody .im{aspect-ratio:16/10;overflow:hidden;background:linear-gradient(135deg,#d9d1c2,#a59a85);margin-top:68px}
+.dbody .im img{width:100%;height:100%;object-fit:cover}
+.dbody h2{font-size:clamp(2rem,4vw,2.8rem);margin-top:.7rem}
+.dbody .ab{font:400 1.25rem/1.5 var(--serif);font-style:italic;color:var(--ink);margin-top:1.4rem;padding-bottom:1.4rem;border-bottom:1px solid var(--line)}
+.dbody ol{margin:1.6rem 0 0;padding:0;list-style:none;counter-reset:a;display:grid;gap:1.3rem}
+.dbody li{counter-increment:a;display:grid;grid-template-columns:2.2rem 1fr;color:var(--text);line-height:1.75}
+.dbody li::before{content:counter(a,decimal-leading-zero);font:400 1.1rem var(--serif);font-style:italic;color:var(--gold-3)}
+.toast{position:fixed;right:16px;bottom:88px;z-index:80;background:var(--ink);color:#fff;padding:1rem 1.3rem;font-size:.88rem;max-width:320px;border-left:2px solid var(--gold);box-shadow:0 18px 40px rgba(0,0,0,.25);transform:translateY(20px);opacity:0;visibility:hidden;transition:all .45s var(--ease)}
+.toast.show{transform:none;opacity:1;visibility:visible}
+@media(min-width:1024px){.toast{bottom:24px}}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+.js .rv.d1{transition-delay:.1s}.js .rv.d2{transition-delay:.2s}.js .rv.d3{transition-delay:.3s}
+.hero .rv{transition-duration:1.3s}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a href="#main" class="sr"><span class="g">Μετάβαση στο περιεχόμενο</span><span class="e">Skip to content</span></a>
+
+<!-- HEADER -->
+<header class="hdr" id="hdr">
+  <div class="wrap in">
+    <a href="#top" class="brand" aria-label="[YOUR BRAND NAME]"><span class="mono">B</span>[YOUR BRAND NAME]</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#erga"><sup>01</sup><span class="g">Έργα</span><span class="e">Projects</span></a>
+      <a href="#process"><sup>02</sup><span class="g">Μέθοδος</span><span class="e">Method</span></a>
+      <a href="#reviews"><sup>03</sup><span class="g">Κριτικές</span><span class="e">Reviews</span></a>
+      <a href="#faq"><sup>04</sup><span class="g">Ερωτήσεις</span><span class="e">FAQ</span></a>
+      <a href="#contact"><sup>05</sup><span class="g">Επικοινωνία</span><span class="e">Contact</span></a>
+    </nav>
+    <div class="hdr-r">
+      <div class="lang" role="group" aria-label="Language"><button id="bGR" type="button">GR</button><span>/</span><button id="bEN" type="button">EN</button></div>
+      <a href="tel:+3069XXXXXXXX" class="tel num"><i data-ic="phone"></i>69X XXX XXXX</a>
+      <a href="#contact" class="btn btn-gold cta"><span class="g">Ζητήστε προσφορά</span><span class="e">Request a quote</span></a>
+      <button id="burger" class="burger" type="button" aria-label="Menu" aria-expanded="false"><i data-ic="menu"></i></button>
+    </div>
+  </div>
+</header>
+
+<!-- MOBILE MENU -->
+<div id="mm" class="mm" aria-hidden="true">
+  <div class="mm-top"><span class="brand"><span class="mono">B</span>[YOUR BRAND NAME]</span><button id="mmX" class="burger" type="button" aria-label="Close"><i data-ic="x"></i></button></div>
+  <nav>
+    <a href="#erga"><sup>01</sup><span class="g">Έργα</span><span class="e">Projects</span></a>
+    <a href="#process"><sup>02</sup><span class="g">Μέθοδος</span><span class="e">Method</span></a>
+    <a href="#reviews"><sup>03</sup><span class="g">Κριτικές</span><span class="e">Reviews</span></a>
+    <a href="#faq"><sup>04</sup><span class="g">Ερωτήσεις</span><span class="e">FAQ</span></a>
+    <a href="#contact"><sup>05</sup><span class="g">Επικοινωνία</span><span class="e">Contact</span></a>
+  </nav>
+  <div class="mm-foot">
+    <a href="tel:+3069XXXXXXXX" class="num">69X XXX XXXX</a>
+    <a href="mailto:info@yourbrand.gr">info@yourbrand.gr</a>
+    <span><span class="g">Δευ–Σαβ 07:00–21:00</span><span class="e">Mon–Sat 07:00–21:00</span></span>
+  </div>
+</div>
+
+<!-- MOBILE STICKY BAR -->
+<div class="mbar">
+  <a href="tel:+3069XXXXXXXX" class="btn btn-ghost"><i data-ic="phone"></i><span class="g">Κλήση</span><span class="e">Call</span></a>
+  <a href="#contact" class="btn btn-gold"><span class="g">Ζητήστε προσφορά</span><span class="e">Request a quote</span></a>
+</div>
+
+<main id="main">
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg"><img data-k="hero" alt="" fetchpriority="high"></div>
+  <div class="wrap">
+    <span class="eyebrow lt rv"><span class="g">Ανακαινίσεις υψηλής αισθητικής</span><span class="e">Renovations, crafted</span></span>
+    <h1 class="h-xl rv d1"><span class="g">Σπίτια, καταστήματα &amp; ξενοδοχεία, <em>ανακαινισμένα</em> σε όλη την Ελλάδα</span><span class="e">Homes, shops &amp; hotels, <em>renovated</em> across Greece</span></h1>
+    <p class="lead rv d2"><span class="g">Από την πρώτη ιδέα μέχρι την παράδοση των κλειδιών, με σταθερή τιμή και έναν υπεύθυνο για όλο το έργο.</span><span class="e">From first idea to handing over the keys, with a fixed price and one person responsible for the whole project.</span></p>
+    <div class="hero-cta rv d3">
+      <a href="#contact" class="btn btn-gold"><span class="g">Ζητήστε προσφορά</span><span class="e">Request a quote</span><i data-ic="arrow-right" class="mv"></i></a>
+      <a href="#erga" class="btn btn-ghost"><span class="g">Δείτε τα έργα</span><span class="e">View projects</span></a>
+    </div>
+    <div class="hero-meta rv d3">
+      <div class="grp">
+        <span><i data-ic="map-pin"></i><span class="g">Οδός Παραδείγματος 12, Αθήνα</span><span class="e">12 Example St, Athens</span></span>
+        <span><i data-ic="clock"></i><span class="g">Δευ–Σαβ 07:00–21:00</span><span class="e">Mon–Sat 07:00–21:00</span></span>
+        <a href="tel:+3021XXXXXXXX" class="num"><i data-ic="phone"></i>21X XXXX XXXX</a>
+      </div>
+      <span class="hero-tag"><span class="g">Στη φωτογραφία: ανακαίνιση βίλας, Μύκονος</span><span class="e">Pictured: villa renovation, Mykonos</span></span>
+    </div>
+  </div>
+  <span class="scroll-cue">Scroll</span>
+</section>
+
+<!-- VALUES -->
+<section class="vals" aria-label="Values">
+  <div class="wrap" id="vals"></div>
+</section>
+
+<!-- PROJECTS -->
+<section id="erga" class="sec">
+  <div class="wrap">
+    <div class="sec-head split">
+      <div class="rv"><span class="eyebrow">01 — <span class="g">Έργα</span><span class="e">Projects</span></span>
+        <h2 class="h-lg"><span class="g">Πριν και <em>μετά</em></span><span class="e">Before and <em>after</em></span></h2></div>
+      <div class="rv d1"><p class="lead"><span class="g">Δείτε πώς ήταν ο χώρος και πώς τον παραδώσαμε.</span><span class="e">See how each space was and how we handed it over.</span></p>
+        <p class="hint" style="margin-top:1rem"><i data-ic="move"></i><span class="g">Σύρετε τη λαβή σε κάθε φωτογραφία.</span><span class="e">Drag the handle on each photo.</span></p></div>
+    </div>
+    <div id="projects" class="proj"></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="sec paper">
+  <div class="wrap">
+    <div class="sec-head split">
+      <div class="rv"><span class="eyebrow"><span class="g">Λεπτομέρειες</span><span class="e">Details</span></span>
+        <h2 class="h-lg"><span class="g">Η τέχνη είναι στις <em>λεπτομέρειες</em></span><span class="e">The craft is in the <em>details</em></span></h2></div>
+      <p class="lead rv d1"><span class="g">Στιγμές από την κατασκευή. Πατήστε σε μια φωτογραφία για μεγέθυνση.</span><span class="e">Moments from the build. Tap a photo to enlarge.</span></p>
+    </div>
+    <div id="masonry" class="masonry"></div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="sec dark">
+  <div class="wrap proc">
+    <div class="proc-l rv">
+      <span class="eyebrow">02 — <span class="g">Μέθοδος</span><span class="e">Method</span></span>
+      <h2 class="h-lg" style="margin-top:1.2rem"><span class="g">Πώς <em>δουλεύουμε</em></span><span class="e">How we <em>work</em></span></h2>
+      <p class="lead" style="margin-top:1.6rem"><span class="g">Κάθε έργο ξεκινά με επίσκεψη στον χώρο. Η προσφορά είναι αναλυτική, με τιμές ανά εργασία. Επιλέγουμε υλικά που αντέχουν και τα συζητάμε μαζί σας πριν παραγγελθούν. Η πληρωμή γίνεται με μετρητά ή τραπεζική μεταφορά.</span><span class="e">Every project starts with a visit to the site. Quotes are itemised, with a price for each task. We choose materials that last and agree them with you before ordering. Payment is by cash or bank transfer.</span></p>
+      <blockquote class="quote">
+        <p><span class="g">«Η τιμή που συμφωνούμε είναι η τιμή που πληρώνετε. Χωρίς εκπλήξεις στην πορεία και χωρίς κρυφά έξτρα.»</span><span class="e">“The price we agree is the price you pay. No surprises along the way and no hidden extras.”</span></p>
+        <footer><span class="g">[Όνομα Ιδρυτή], ιδρυτής</span><span class="e">[Founder Name], founder</span></footer>
+      </blockquote>
+      <a href="#contact" class="btn btn-gold" style="margin-top:2.6rem"><span class="g">Ζητήστε προσφορά</span><span class="e">Request a quote</span><i data-ic="arrow-right" class="mv"></i></a>
+    </div>
+    <ol id="steps" class="steps"></ol>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="sec">
+  <div class="wrap">
+    <div class="sec-head split">
+      <div class="rv"><span class="eyebrow">03 — <span class="g">Κριτικές</span><span class="e">Reviews</span></span>
+        <h2 class="h-lg"><span class="g">Τι λένε οι <em>πελάτες</em> μας</span><span class="e">What our <em>clients</em> say</span></h2></div>
+      <div class="arrows rv d1" style="justify-self:end">
+        <button id="rPrev" class="arr" type="button" aria-label="Previous"><i data-ic="arrow-left"></i></button>
+        <button id="rNext" class="arr" type="button" aria-label="Next"><i data-ic="arrow-right"></i></button>
+      </div>
+    </div>
+    <div id="rev" class="rtrack rv d1"></div>
+    <div class="progress"><i id="rProg"></i></div>
+  </div>
+</section>
+
+<!-- VIDEOS -->
+<section id="videos" class="sec dark" style="padding-bottom:clamp(80px,10vw,130px)">
+  <div class="wrap">
+    <div class="sec-head split">
+      <div class="rv"><span class="eyebrow"><span class="g">Βίντεο</span><span class="e">Video</span></span>
+        <h2 class="h-lg"><span class="g">Δείτε τα έργα <em>σε κίνηση</em></span><span class="e">See the work <em>in motion</em></span></h2></div>
+      <p class="lead rv d1"><span class="g">Ξεναγήσεις, συνεντεύξεις πελατών και η εξέλιξη κάθε έργου.</span><span class="e">Walkthroughs, client interviews and how each project came together.</span></p>
+    </div>
+  </div>
+  <div id="vids" class="vtrack rv d1"></div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="sec paper">
+  <div class="wrap faqg">
+    <div class="rv">
+      <span class="eyebrow">04 — <span class="g">Ερωτήσεις</span><span class="e">Questions</span></span>
+      <h2 class="h-lg" style="margin-top:1.2rem"><span class="g">Συχνές <em>ερωτήσεις</em></span><span class="e">Frequently <em>asked</em></span></h2>
+      <p class="lead" style="margin-top:1.4rem"><span class="g">Δεν βρίσκετε την απάντηση που ψάχνετε; Καλέστε μας ή στείλτε μας μήνυμα.</span><span class="e">Can’t find what you’re looking for? Call us or send us a message.</span></p>
+      <a href="#contact" class="link" style="margin-top:2rem"><span class="g">Επικοινωνήστε μαζί μας</span><span class="e">Get in touch</span><i data-ic="arrow-up-right"></i></a>
+    </div>
+    <div id="faqs" class="rv d1"></div>
+  </div>
+</section>
+
+<!-- GUIDES -->
+<section id="guides" class="sec">
+  <div class="wrap">
+    <div class="sec-head split">
+      <div class="rv"><span class="eyebrow"><span class="g">Οδηγοί</span><span class="e">Guides</span></span>
+        <h2 class="h-lg"><span class="g">Πριν την <em>ανακαίνιση</em></span><span class="e">Before you <em>renovate</em></span></h2></div>
+      <p class="lead rv d1"><span class="g">Σύντομοι οδηγοί για να ξέρετε τι να περιμένετε, πριν ξεκινήσετε.</span><span class="e">Short guides so you know what to expect before you begin.</span></p>
+    </div>
+    <div id="arts" class="guides"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="sec paper">
+  <div class="wrap">
+    <div class="sec-head split">
+      <div class="rv"><span class="eyebrow">05 — <span class="g">Επικοινωνία</span><span class="e">Contact</span></span>
+        <h2 class="h-lg"><span class="g">Ας ξεκινήσουμε το <em>έργο σας</em></span><span class="e">Let’s begin <em>your project</em></span></h2></div>
+      <p class="lead rv d1"><span class="g">Πείτε μας τι θέλετε να ανακαινίσετε και θα σας καλέσουμε για να κανονίσουμε επίσκεψη στον χώρο.</span><span class="e">Tell us what you’d like to renovate and we’ll call you to arrange a site visit.</span></p>
+    </div>
+    <div class="cgrid">
+      <form id="form" class="form rv" novalidate>
+        <label class="fld"><span class="fl"><span class="g">Περιγραφή έργου</span><span class="e">Project description</span></span>
+          <textarea id="fDesc" rows="3" data-ph-el="Τι θέλετε να ανακαινίσετε;" data-ph-en="What would you like to renovate?"></textarea><small class="err-t" hidden></small></label>
+        <fieldset><legend><span class="g">Είδος ακινήτου</span><span class="e">Property type</span></legend><div class="pills" id="types"></div></fieldset>
+        <div class="row3">
+          <label class="fld"><span class="fl"><span class="g">Περιοχή</span><span class="e">Area</span></span><input id="fArea" autocomplete="address-level2"><small class="err-t" hidden></small></label>
+          <label class="fld"><span class="fl"><span class="g">Ονοματεπώνυμο</span><span class="e">Full name</span></span><input id="fName" autocomplete="name"><small class="err-t" hidden></small></label>
+          <label class="fld"><span class="fl"><span class="g">Τηλέφωνο</span><span class="e">Phone</span></span><input id="fPhone" type="tel" inputmode="tel" autocomplete="tel"><small class="err-t" hidden></small></label>
+        </div>
+        <div class="facts">
+          <button type="submit" class="btn btn-ink"><span class="g">Αποστολή αιτήματος</span><span class="e">Send request</span><i data-ic="arrow-right" class="mv"></i></button>
+          <a id="viber" href="viber://chat?number=%2B3069XXXXXXXX" class="btn btn-line"><i data-ic="message"></i><span class="g">Μήνυμα στο Viber</span><span class="e">Message on Viber</span></a>
+        </div>
+        <p class="note"><span class="g">Η προσφορά είναι δωρεάν και χωρίς δέσμευση.</span><span class="e">Quotes are free and without obligation.</span></p>
+        <p id="ok" class="ok" role="status"><i data-ic="check"></i><span><span class="g">Ευχαριστούμε! Λάβαμε το αίτημά σας και θα σας καλέσουμε σύντομα.</span><span class="e">Thank you! We have your request and will call you shortly.</span></span></p>
+      </form>
+      <aside class="cinfo rv d1">
+        <span class="eyebrow lt"><span class="g">Απευθείας</span><span class="e">Direct</span></span>
+        <a href="tel:+3069XXXXXXXX" class="big num" style="margin-top:1.2rem">69X XXX XXXX</a>
+        <a href="tel:+3021XXXXXXXX" class="big num">21X XXXX XXXX</a>
+        <div id="cc"></div>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-cta">
+      <h2 class="h-lg"><span class="g">Έχετε έναν χώρο που αξίζει <em>περισσότερα</em>;</span><span class="e">Have a space that deserves <em>more</em>?</span></h2>
+      <a href="#contact" class="btn btn-gold"><span class="g">Ζητήστε προσφορά</span><span class="e">Request a quote</span><i data-ic="arrow-right" class="mv"></i></a>
+    </div>
+    <div class="foot-grid">
+      <div><span class="brand"><span class="mono">B</span>[YOUR BRAND NAME]</span><p style="margin-top:1.2rem;max-width:34ch;line-height:1.7"><span class="g">Ανακαινίσεις σπιτιών, καταστημάτων και ξενοδοχείων σε όλη την Ελλάδα, νησιά και ηπειρωτική χώρα.</span><span class="e">Renovations for homes, shops and hotels across Greece, islands and mainland.</span></p></div>
+      <div><h4><span class="g">Επικοινωνία</span><span class="e">Contact</span></h4><ul><li><a class="num" href="tel:+3069XXXXXXXX">69X XXX XXXX</a></li><li><a class="num" href="tel:+3021XXXXXXXX">21X XXXX XXXX</a></li><li><a href="mailto:info@yourbrand.gr">info@yourbrand.gr</a></li></ul></div>
+      <div><h4><span class="g">Οδηγοί</span><span class="e">Guides</span></h4><ul id="fg"></ul></div>
+      <div><h4><span class="g">Ενότητες</span><span class="e">Sections</span></h4><ul><li><a href="#erga"><span class="g">Έργα</span><span class="e">Projects</span></a></li><li><a href="#process"><span class="g">Πώς δουλεύουμε</span><span class="e">How we work</span></a></li><li><a href="#reviews"><span class="g">Κριτικές</span><span class="e">Reviews</span></a></li><li><a href="#faq"><span class="g">Ερωτήσεις</span><span class="e">FAQ</span></a></li></ul></div>
+    </div>
+    <div class="foot-bot"><span><span class="g">© <b class="yr"></b> [YOUR BRAND NAME]. Με επιφύλαξη παντός δικαιώματος.</span><span class="e">© <b class="yr"></b> [YOUR BRAND NAME]. All rights reserved.</span></span><span><span class="g">ΑΦΜ: XXXXXXXXX</span><span class="e">VAT no.: XXXXXXXXX</span></span></div>
+  </div>
+</footer>
+
+<!-- Lightbox -->
+<div id="lb" class="lb" role="dialog" aria-modal="true" aria-label="Gallery">
+  <button id="lbX" class="ob x" type="button" aria-label="Close"><i data-ic="x"></i></button>
+  <button id="lbP" class="ob p" type="button" aria-label="Previous"><i data-ic="chevron-left"></i></button>
+  <button id="lbN" class="ob n" type="button" aria-label="Next"><i data-ic="chevron-right"></i></button>
+  <figure><img id="lbI" alt=""><figcaption id="lbC"></figcaption></figure>
+</div>
+<!-- Video modal -->
+<div id="vm" class="vm" role="dialog" aria-modal="true" aria-label="Video">
+  <div class="box">
+    <button id="vX" class="ob x" type="button" aria-label="Close"><i data-ic="x"></i></button>
+    <div id="vBox" class="scr"></div>
+    <h3 id="vT"></h3>
+  </div>
+</div>
+<!-- Article drawer -->
+<div id="dBg" class="dbg"></div>
+<aside id="drawer" class="drawer" role="dialog" aria-modal="true" aria-label="Article">
+  <button id="dX" class="ob" type="button" aria-label="Close"><i data-ic="x"></i></button>
+  <div id="dBody" class="dbody"></div>
+</aside>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ================= Icons (inline SVG, no external library) ================= */
+const ICONS={
+ phone:'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
+ 'map-pin':'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+ clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+ mail:'<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+ map:'<path d="M9 3 3 6v15l6-3 6 3 6-3V3l-6 3-6-3Z"/><path d="M9 3v15M15 6v15"/>',
+ menu:'<path d="M3 7h18M3 12h18M9 17h12"/>',
+ x:'<path d="M18 6 6 18M6 6l12 12"/>',
+ 'arrow-right':'<path d="M5 12h14M13 6l6 6-6 6"/>',
+ 'arrow-left':'<path d="M19 12H5M11 18l-6-6 6-6"/>',
+ 'arrow-up-right':'<path d="M7 17 17 7M8 7h9v9"/>',
+ 'chevron-left':'<path d="m15 18-6-6 6-6"/>',
+ 'chevron-right':'<path d="m9 18 6-6-6-6"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ move:'<path d="m8 7-5 5 5 5M16 7l5 5-5 5M3 12h18"/>',
+ message:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+ check:'<circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/>',
+ video:'<rect x="2" y="6" width="14" height="12" rx="2"/><path d="m22 8-6 4 6 4V8Z"/>',
+ shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+ doc:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',
+ globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>',
+ star:'<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>',
+ play:'<path d="M7 4v16l13-8z"/>'
+};
+const FILLED={star:1,play:1};
+const ic=(n,c='')=>`<svg class="ic${FILLED[n]?' fill':''}${c?' '+c:''}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]||''}</svg>`;
+const drawIcons=(root=document)=>root.querySelectorAll('i[data-ic]').forEach(i=>{i.outerHTML=ic(i.dataset.ic,i.className)});
+
+/* ================= Helpers ================= */
+const b=(g,e)=>`<span class="g">${g}</span><span class="e">${e}</span>`;
+let L='el';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const lockScroll=on=>{document.body.style.overflow=on?'hidden':''};
+
+/* ================= Images: replace with your own project photos ================= */
+const U=(id,w=1400)=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;
+const P={bath:U('photo-1584622650111-993a426fbf0a'),kit:U('photo-1556911220-bff31c812dba'),home:U('photo-1600585154340-be6161a56a0c'),int:U('photo-1600607687939-ce8a6c25118c'),pool:U('photo-1576013551627-0cc20b96c2a7'),stone:U('photo-1600566753190-17f0baa2a6c3'),hero:U('photo-1600585154340-be6161a56a0c',2200)};
+const img=(k,alt='',lazy=true)=>`<img src="${P[k]||k}" alt="${alt}"${lazy?' loading="lazy"':''} decoding="async" onerror="this.style.visibility='hidden'">`;
+$$('img[data-k]').forEach(i=>{i.onerror=()=>i.style.visibility='hidden';i.src=P[i.dataset.k]});
+
+/* ================= Values strip ================= */
+const VAL=[['shield','Σταθερή τιμή','Fixed price','Η τιμή της προσφοράς είναι η τελική.','The quoted price is the final price.'],
+['user','Ένας υπεύθυνος','One point of contact','Συντονίζει όλα τα συνεργεία για εσάς.','Coordinates every trade for you.'],
+['doc','Γραπτή, αναλυτική προσφορά','Written, itemised quote','Τιμή για κάθε εργασία και υλικό.','A price for every task and material.'],
+['globe','Όλη η Ελλάδα','All of Greece','Νησιά και ηπειρωτική χώρα.','Islands and mainland.']];
+$('#vals').innerHTML=VAL.map((v,i)=>`<div class="val rv d${i%4}">${ic(v[0])}<div><h3>${b(v[1],v[2])}</h3><p>${b(v[3],v[4])}</p></div></div>`).join('');
+
+/* ================= Projects: Before / After slider ================= */
+const PROJ=[
+ ['Ανακαίνιση μπάνιου','Bathroom remodel','Αθήνα','Athens','bath'],
+ ['Ανακαίνιση κουζίνας','Kitchen remodel','Θεσσαλονίκη','Thessaloniki','kit'],
+ ['Κυκλαδίτικη πέτρινη βεράντα','Cycladic stone terrace','Πάρος','Paros','stone'],
+ ['Χώρος εστίασης ξενοδοχείου','Hotel dining space','Μύκονος','Mykonos','int'],
+ ['Πισίνα και διαμόρφωση κήπου','Swimming pool and landscaping','Κρήτη','Crete','pool'],
+ ['Ψηφιδωτό σε μέτρο','Custom mosaic feature','Ρόδος','Rhodes','home']
+];
+$('#projects').innerHTML=PROJ.map((p,i)=>`<article class="pcard rv d${i%3} ${i===0?'big':''}">
+ <div class="ba">${img(p[4],p[1])}<div class="bf">${img(p[4],'')}</div>
+  <span class="tg l">${b('Πριν','Before')}</span><span class="tg r">${b('Μετά','After')}</span>
+  <input type="range" min="0" max="100" value="50" aria-label="${p[1]}: before / after">
+  <span class="hd"><i>${ic('move')}</i></span></div>
+ <div class="pmeta"><div><h3>${b(p[0],p[1])}</h3><p>${ic('map-pin')}${b(p[2],p[3])}</p></div><span class="n">${String(i+1).padStart(2,'0')}</span></div></article>`).join('');
+$$('.ba').forEach(ba=>{const r=ba.querySelector('input');const set=()=>ba.style.setProperty('--p',r.value+'%');r.addEventListener('input',set);set()});
+
+/* ================= Gallery + Lightbox ================= */
+const GAL=[
+ ['Πλάκες τύπου μάρμαρο','Marble-look slabs','int','3/4'],['Μπαρ με πέτρινη επένδυση','Stone-clad bar','stone','1/1'],['Σκούρα κουζίνα','Dark kitchen','kit','4/3'],
+ ['Φωτιζόμενη πέτρινη καμάρα','Illuminated stone arch','stone','3/4'],['Τοίχος με βότσαλο','Pebble wall','pool','1/1'],['Δάπεδο ψαροκόκαλο σε κατάστημα','Herringbone shop floor','int','4/3'],
+ ['Τοιχογραφία από ψηφιδωτό','Mosaic mural','home','3/4'],['Μπάνιο με φυσική πέτρα','Natural-stone bathroom','bath','4/3'],['Πέτρινη σκάλα','Stone staircase','stone','1/1'],
+ ['Νησίδα κουζίνας','Kitchen island','kit','3/4'],['Περιβάλλον πισίνας','Pool surround','pool','4/3'],['Είσοδος με λεπτομέρειες','Entrance detail','home','1/1']];
+$('#masonry').innerHTML=GAL.map((g,i)=>`<button type="button" class="rv d${i%4}" data-i="${i}" aria-label="${g[1]}" style="aspect-ratio:${g[3]}">${img(g[2],g[1])}<span class="cap">${b(g[0],g[1])}</span></button>`).join('');
+let gi=0;
+function lb(i){gi=(i+GAL.length)%GAL.length;const g=GAL[gi],im=$('#lbI');im.style.visibility='';im.src=P[g[2]];im.alt=L==='el'?g[0]:g[1];
+ $('#lbC').innerHTML=`<span class="num">${String(gi+1).padStart(2,'0')} / ${GAL.length}</span>${b(g[0],g[1])}`;$('#lb').classList.add('open');lockScroll(true)}
+$$('#masonry button').forEach(x=>x.onclick=()=>lb(+x.dataset.i));
+const closeLb=()=>{$('#lb').classList.remove('open');lockScroll(false)};
+$('#lbX').onclick=closeLb;$('#lbP').onclick=()=>lb(gi-1);$('#lbN').onclick=()=>lb(gi+1);$('#lb').onclick=e=>{if(e.target.id==='lb')closeLb()};
+let tx=0;$('#lb').addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+$('#lb').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)lb(gi+(d<0?1:-1))});
+
+/* ================= Process ================= */
+const ST=[['Επίσκεψη στον χώρο (30–60 λεπτά)','Site visit (30–60 min)','Βλέπουμε τον χώρο, μετράμε και ακούμε τι χρειάζεστε.','We see the space, measure it and listen to what you need.'],
+['Αναλυτική προσφορά','Itemised quote','Τιμή για κάθε εργασία και υλικό, γραπτώς.','A price for every task and material, in writing.'],
+['Χρονοδιάγραμμα εργασιών','Work schedule','Ξέρετε από την αρχή πότε ξεκινά και πότε τελειώνει κάθε φάση.','You know from the start when each phase begins and ends.'],
+['Συντονισμός συνεργείων','Crew coordination','Ένας υπεύθυνος συντονίζει όλες τις ειδικότητες.','One lead coordinates every trade.'],
+['Έγκριση πριν από κάθε αλλαγή','Approval before any change','Τίποτα δεν αλλάζει χωρίς τη δική σας συμφωνία.','Nothing changes without your agreement.'],
+['Τελική παράδοση','Final handover','Έλεγχος μαζί σας και παράδοση καθαρού χώρου.','We inspect together and hand over a clean space.']];
+$('#steps').innerHTML=ST.map((s,i)=>`<li class="step rv"><span class="no">${String(i+1).padStart(2,'0')}</span><div><h3>${b(s[0],s[1])}</h3><p>${b(s[2],s[3])}</p></div></li>`).join('');
+
+/* ================= Reviews =================
+   SAMPLE TEXT ONLY: replace with your real client reviews (e.g. copied from your Google Business profile)
+   before publishing the site. */
+const RV=[['Μαρία Κ.','Maria K.','Το μπάνιο παραδόθηκε στην ώρα του και η τελική τιμή ήταν ακριβώς αυτή της προσφοράς.','The bathroom was delivered on time and the final price was exactly the quote.'],
+['Γιώργος Π.','Giorgos P.','Καθαροί, συνεπείς και ενημέρωναν για κάθε βήμα. Η κουζίνα μας έγινε όπως την ονειρευόμασταν.','Clean, reliable and they updated us on every step. Our kitchen turned out just as we imagined.'],
+['Ελένη Σ.','Eleni S.','Ανακαίνιση ολόκληρου διαμερίσματος σε 8 εβδομάδες, χωρίς άγχος.','A full apartment renovation in 8 weeks, without any stress.'],
+['Δημήτρης Α.','Dimitris A.','Για το κατάστημά μας δούλεψαν και τα Σαββατοκύριακα για να ανοίξουμε εγκαίρως.','For our shop they worked weekends so we could open on time.'],
+['Κατερίνα Μ.','Katerina M.','Η πέτρινη βεράντα είναι ό,τι καλύτερο έχουμε στο σπίτι. Άψογη δουλειά.','The stone terrace is the best part of our house. Flawless work.'],
+['Νίκος Τ.','Nikos T.','Ξεκαθάρισαν από την αρχή τι θα κοστίσει κάθε εργασία. Δεν υπήρξαν εκπλήξεις.','They made clear upfront what every task would cost. There were no surprises.']];
+$('#rev').innerHTML=RV.map(r=>`<figure class="rev"><span class="qm" aria-hidden="true">“</span><blockquote>${b(r[2],r[3])}</blockquote><figcaption><b>${b(r[0],r[1])}</b><span class="stars" aria-label="5/5">${ic('star').repeat(5)}</span></figcaption></figure>`).join('');
+const rv=$('#rev'),rs=()=>rv.firstElementChild.offsetWidth+parseFloat(getComputedStyle(rv).columnGap||24);
+$('#rNext').onclick=()=>rv.scrollLeft+rv.clientWidth>=rv.scrollWidth-10?rv.scrollTo({left:0}):rv.scrollBy({left:rs()});
+$('#rPrev').onclick=()=>rv.scrollLeft<=5?rv.scrollTo({left:rv.scrollWidth}):rv.scrollBy({left:-rs()});
+const rProg=()=>{const max=rv.scrollWidth-rv.clientWidth,w=rv.clientWidth/rv.scrollWidth*100;$('#rProg').style.width=w+'%';$('#rProg').style.left=(max>0?rv.scrollLeft/max*(100-w):0)+'%'};
+rv.addEventListener('scroll',rProg,{passive:true});addEventListener('resize',rProg);
+
+/* ================= Videos: put a YouTube/Vimeo embed URL or an MP4 path in field 5 ================= */
+const VD=[['Συνέντευξη πελάτη: ανακαίνιση σπιτιού','Client interview: home renovation','2:14','int','',1],['Ξενάγηση στην πισίνα','Pool tour','1:48','pool','',1],['Κατασκευή από το μηδέν','Ground-up build','3:05','home','',1],['Πριν και μετά: επαγγελματικός χώρος','Commercial before and after','1:32','stone','',0],['Συνέντευξη πελάτη: κουζίνα','Client interview: kitchen','2:40','kit','',1]];
+$('#vids').innerHTML=VD.map((v,i)=>`<button type="button" class="vid" data-v="${i}"><div class="th ${v[5]?'p':'l'}">${img(v[3],'')}<span class="pl"><span>${ic('play')}</span></span><span class="du num">${v[2]}</span></div><p>${b(v[0],v[1])}</p></button>`).join('');
+$$('#vids button').forEach(x=>x.onclick=()=>{const v=VD[+x.dataset.v];$('#vT').innerHTML=b(v[0],v[1]);
+ $('#vBox').innerHTML=!v[4]?`<div class="ph">${ic('video')}${b('Προσθέστε εδώ το βίντεό σας (πεδίο src στη λίστα VD).','Add your video here (src field in the VD list).')}</div>`:/youtu|vimeo/.test(v[4])?`<iframe src="${v[4]}" allow="autoplay;fullscreen" allowfullscreen title="${v[1]}"></iframe>`:`<video src="${v[4]}" controls autoplay playsinline></video>`;
+ $('#vm').classList.add('open');lockScroll(true)});
+const closeV=()=>{$('#vm').classList.remove('open');$('#vBox').innerHTML='';lockScroll(false)};
+$('#vX').onclick=closeV;$('#vm').onclick=e=>{if(e.target.id==='vm')closeV()};
+
+/* ================= FAQ ================= */
+const FQ=[['Από τι εξαρτάται το κόστος μιας ανακαίνισης;','What determines the cost of a renovation?','Από τα τετραγωνικά, την κατάσταση του χώρου, τις εργασίες υποδομής (υδραυλικά, ηλεκτρολογικά) και την ποιότητα των υλικών. Γι’ αυτό δίνουμε αναλυτική προσφορά μετά την επίσκεψη.','From the floor area, the condition of the space, infrastructure work (plumbing, electrics) and the quality of materials. That is why we give an itemised quote after the site visit.'],
+['Πώς δουλεύετε βήμα βήμα;','How do you work, step by step?','Επίσκεψη στον χώρο, αναλυτική προσφορά, χρονοδιάγραμμα, συντονισμός συνεργείων, έγκριση για κάθε αλλαγή και τελική παράδοση.','Site visit, itemised quote, schedule, crew coordination, approval for each change and final handover.'],
+['Πόσο διαρκεί μια ανακαίνιση;','How long does a renovation take?','Ένα μπάνιο συνήθως 2–3 εβδομάδες και ένα ολόκληρο διαμέρισμα 6–10 εβδομάδες. Το ακριβές χρονοδιάγραμμα ορίζεται στην προσφορά.','A bathroom usually takes 2–3 weeks and a full apartment 6–10 weeks. The exact schedule is set in the quote.'],
+['Πώς αντιμετωπίζετε την υγρασία;','How do you deal with dampness?','Εντοπίζουμε πρώτα την πηγή (διαρροή, συμπύκνωση, ανερχόμενη υγρασία) και μετά εφαρμόζουμε την κατάλληλη στεγανοποίηση, πριν από οποιαδήποτε επένδυση.','We first find the source (leak, condensation, rising damp), then apply the right waterproofing before any finishing.'],
+['Θα έχω έναν υπεύθυνο για τα συνεργεία;','Will I have one person coordinating the crews?','Ναι. Ένας υπεύθυνος συντονίζει όλες τις ειδικότητες και είναι το μόνο πρόσωπο με το οποίο χρειάζεται να μιλάτε.','Yes. One lead coordinates all trades and is the only person you need to talk to.']];
+$('#faqs').innerHTML=FQ.map((f,i)=>`<div class="faq ${i===0?'open':''}"><button type="button" aria-expanded="${i===0}"><span>${b(f[0],f[1])}</span><span class="pm">${ic('plus')}</span></button><div class="faq-b"><div><p>${b(f[2],f[3])}</p></div></div></div>`).join('');
+$$('.faq>button').forEach(x=>x.onclick=()=>{const f=x.parentElement,o=f.classList.contains('open');
+ $$('.faq').forEach(y=>{y.classList.remove('open');y.firstElementChild.setAttribute('aria-expanded','false')});
+ if(!o){f.classList.add('open');x.setAttribute('aria-expanded','true')}});
+
+/* ================= Guides ================= */
+const AR=[['Πόσο κοστίζει μια ανακαίνιση','What a renovation costs','5 λεπτά','5 min','int','Τι επηρεάζει την τιμή ανά τετραγωνικό και πώς να συγκρίνετε προσφορές.','What affects the price per square metre and how to compare quotes.',['Ξεκινήστε από τον προϋπολογισμό, αλλά κρατήστε περιθώριο 10–15% για απρόβλεπτα που εμφανίζονται όταν ανοίξουν οι τοίχοι.','Συγκρίνετε προσφορές μόνο όταν αναλύουν τις ίδιες εργασίες και υλικά. Μια φθηνή προσφορά χωρίς ανάλυση συχνά κρύβει επιπλέον χρεώσεις.','Ζητήστε γραπτώς τι περιλαμβάνεται: κατεδαφίσεις, μπάζα, υλικά, εργασία και ΦΠΑ.'],['Start with a budget, but keep a 10–15% margin for surprises that appear once walls are opened.','Compare quotes only when they cover the same tasks and materials. A cheap quote without a breakdown often hides extras.','Ask in writing what is included: demolition, waste removal, materials, labour and VAT.']],
+['Ανακαίνιση μπάνιου βήμα βήμα','Bathroom renovation step by step','6 λεπτά','6 min','bath','Από την κατεδάφιση και τα υδραυλικά μέχρι τα πλακάκια και τους υαλοπίνακες.','From demolition and plumbing to tiling and glass.',['Αρχίζουμε με κατεδάφιση και έλεγχο σωληνώσεων. Ό,τι είναι παλιό αντικαθίσταται τώρα, όχι μετά.','Ακολουθεί στεγανοποίηση δαπέδου και τοίχων. Είναι το βήμα που προστατεύει το σπίτι για χρόνια.','Τέλος πλακάκια, είδη υγιεινής, φωτισμός και τελικός έλεγχος.'],['We begin with demolition and checking the pipework. Anything old is replaced now, not later.','Waterproofing of the floor and walls follows. This is the step that protects the home for years.','Finally tiling, fixtures, lighting and a final check.']],
+['Ανακαίνιση ολόκληρου σπιτιού','Renovating a whole home','6 λεπτά','6 min','home','Πώς οργανώνεται ένα μεγάλο έργο ώστε να μην ξεφύγει σε χρόνο και κόστος.','How to organise a large project so time and cost stay under control.',['Ξεκινήστε με σχέδιο: τι αλλάζει, τι μένει και με ποια σειρά γίνονται οι εργασίες.','Πρώτα υποδομές (ηλεκτρολογικά, υδραυλικά), μετά επιχρίσματα και δάπεδα, και τελευταία βαφές και επιπλώσεις.','Ορίστε έναν υπεύθυνο συντονισμού για να μην συγκρούονται τα συνεργεία.'],['Start with a plan: what changes, what stays and in which order work happens.','Infrastructure first (electrics, plumbing), then plaster and floors, with painting and furnishing last.','Appoint one coordinator so trades do not clash.']],
+['Πώς λύνεται η υγρασία στο σπίτι','Solving dampness at home','5 λεπτά','5 min','stone','Οι τρεις βασικές αιτίες υγρασίας και πώς αντιμετωπίζεται η καθεμία.','The three main causes of dampness and how to fix each.',['Διαρροές: εντοπίζονται με έλεγχο σωληνώσεων και επισκευάζονται πριν από οτιδήποτε άλλο.','Συμπύκνωση: λύνεται με αερισμό και θερμομόνωση, όχι με βαφή.','Ανερχόμενη υγρασία: απαιτεί ειδική στεγάνωση και αποκατάσταση των επιχρισμάτων.'],['Leaks: found by checking the pipework and repaired before anything else.','Condensation: solved with ventilation and insulation, not paint.','Rising damp: needs specialist waterproofing and restoring the plaster.']]];
+$('#arts').innerHTML=AR.map((a,i)=>`<button type="button" class="guide rv d${i%4}" data-a="${i}"><div class="im">${img(a[4],'')}</div><span class="rt">${ic('clock')}${b(a[2],a[3])}</span><h3>${b(a[0],a[1])}</h3><p>${b(a[5],a[6])}</p><span class="link" style="margin-top:1.2rem;align-self:flex-start">${b('Διαβάστε','Read')}${ic('arrow-up-right')}</span></button>`).join('');
+$('#fg').innerHTML=AR.map((a,i)=>`<li><a href="#guides" data-a="${i}">${b(a[0],a[1])}</a></li>`).join('');
+function art(i){const a=AR[i];$('#dBody').innerHTML=`<div class="im">${img(a[4],'',false)}</div><p class="eyebrow" style="margin-top:2rem">${b(a[2],a[3])}</p><h2>${b(a[0],a[1])}</h2><p class="ab">${b(a[5],a[6])}</p><ol>${a[7].map((t,j)=>`<li><span>${b(t,a[8][j])}</span></li>`).join('')}</ol><a href="#contact" class="btn btn-gold" style="margin-top:2.6rem" onclick="closeD()">${b('Ζητήστε προσφορά','Request a quote')}${ic('arrow-right','mv')}</a>`;
+ $('#dBg').classList.add('open');$('#drawer').classList.add('open');$('#drawer').scrollTop=0;lockScroll(true)}
+function closeD(){$('#drawer').classList.remove('open');$('#dBg').classList.remove('open');lockScroll(false)}
+$$('[data-a]').forEach(x=>x.onclick=e=>{e.preventDefault();art(+x.dataset.a)});$('#dX').onclick=closeD;$('#dBg').onclick=closeD;
+
+/* ================= Contact details ================= */
+const CC=[['mail','Email','Email','<a href="mailto:info@yourbrand.gr">info@yourbrand.gr</a>'],
+['clock','Ωράριο','Hours',`<p>${b('Δευτέρα–Σάββατο, 07:00–21:00','Monday–Saturday, 07:00–21:00')}</p>`],
+['map','Περιοχές εξυπηρέτησης','Service areas',`<p>${b('Όλη η Ελλάδα, ηπειρωτική χώρα και νησιά','All of Greece, mainland and islands')}</p>`],
+['map-pin','Γραφείο','Office',`<p>${b('Οδός Παραδείγματος 12, Αθήνα','12 Example St, Athens')}</p>`]];
+$('#cc').innerHTML=CC.map(c=>`<div class="ci">${ic(c[0])}<div><h4>${b(c[1],c[2])}</h4>${c[3]}</div></div>`).join('');
+
+/* ================= Form ================= */
+const TY=[['Σπίτι','Home'],['Κατάστημα ή γραφείο','Shop or office'],['Ξενοδοχείο','Hotel'],['Άλλο','Other']];
+$('#types').innerHTML=TY.map((t,i)=>`<label class="pill"><input type="radio" name="pt" value="${t[1]}" data-g="${t[0]}" data-e="${t[1]}" ${i===0?'checked':''}><span>${b(t[0],t[1])}</span></label>`).join('');
+const MSG={req:['Συμπληρώστε αυτό το πεδίο.','Please fill in this field.'],ph:['Γράψτε έγκυρο τηλέφωνο, π.χ. 69X XXX XXXX.','Enter a valid phone number, e.g. 69X XXX XXXX.']};
+function toast(g,e){const t=$('#toast');t.textContent=L==='el'?g:e;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),3800)}
+const RULES=[['#fDesc',v=>v.trim().length>=5],['#fArea',v=>v.trim().length>=2],['#fName',v=>v.trim().length>=3],['#fPhone',v=>/^[+\d\s()-]{8,}$/.test(v.trim()),'ph']];
+function validate(){let ok=true,first=null;
+ RULES.forEach(([s,f,m])=>{const el=$(s),er=el.parentElement.querySelector('.err-t'),good=f(el.value);
+  el.classList.toggle('err',!good);el.setAttribute('aria-invalid',!good);er.hidden=good;er.innerHTML=good?'':b(...MSG[m||'req']);
+  if(!good){ok=false;first=first||el}});
+ if(first)first.focus({preventScroll:false});return ok}
+RULES.forEach(([s])=>$(s).addEventListener('input',()=>{$(s).classList.remove('err');$(s).removeAttribute('aria-invalid');$(s).parentElement.querySelector('.err-t').hidden=true}));
+function summary(){const t=$('input[name=pt]:checked');return `${t.dataset.g} / ${t.dataset.e}\n${$('#fDesc').value}\nΠεριοχή / Area: ${$('#fArea').value}\nΌνομα / Name: ${$('#fName').value}\nΤηλ. / Phone: ${$('#fPhone').value}`}
+$('#form').onsubmit=e=>{e.preventDefault();$('#ok').classList.remove('show');
+ if(!validate()){toast('Ελέγξτε τα πεδία που επισημαίνονται.','Please check the highlighted fields.');return}
+ /* Connect to your form endpoint (Formspree, backend...) here */
+ $('#ok').classList.add('show');e.target.reset();$('#ok').scrollIntoView({block:'nearest',behavior:'smooth'})};
+$('#viber').onclick=e=>{if(!validate()){e.preventDefault();toast('Συμπληρώστε πρώτα τα στοιχεία σας.','Please fill in your details first.');return}
+ try{navigator.clipboard&&navigator.clipboard.writeText(summary())}catch(_){}
+ toast('Το μήνυμα αντιγράφηκε. Επικολλήστε το στο Viber.','Message copied. Paste it into Viber.')};
+
+/* ================= Language ================= */
+function setLang(l){L=l;document.documentElement.lang=l;
+ $('#bGR').classList.toggle('on',l==='el');$('#bEN').classList.toggle('on',l==='en');
+ $('#bGR').setAttribute('aria-pressed',l==='el');$('#bEN').setAttribute('aria-pressed',l==='en');
+ $$('[data-ph-el]').forEach(x=>x.placeholder=x.dataset[l==='el'?'phEl':'phEn']);
+ document.title=l==='el'?'[YOUR BRAND NAME] – Ανακαινίσεις σε όλη την Ελλάδα':'[YOUR BRAND NAME] – Renovations across Greece';
+ try{localStorage.setItem('lang',l)}catch(_){}}
+$('#bGR').onclick=()=>setLang('el');$('#bEN').onclick=()=>setLang('en');
+
+/* ================= Header, menu, misc ================= */
+const hdr=$('#hdr'),onScroll=()=>hdr.classList.toggle('solid',scrollY>40);addEventListener('scroll',onScroll,{passive:true});onScroll();
+const mm=$('#mm'),setMenu=o=>{mm.classList.toggle('open',o);mm.setAttribute('aria-hidden',!o);$('#burger').setAttribute('aria-expanded',o);lockScroll(o)};
+$('#burger').onclick=()=>setMenu(true);$('#mmX').onclick=()=>setMenu(false);$$('#mm a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+$$('.yr').forEach(y=>y.textContent=new Date().getFullYear());
+document.addEventListener('keydown',e=>{
+ if($('#lb').classList.contains('open')){if(e.key==='Escape')closeLb();if(e.key==='ArrowRight')lb(gi+1);if(e.key==='ArrowLeft')lb(gi-1);return}
+ if(e.key==='Escape'){if($('#vm').classList.contains('open'))closeV();if($('#drawer').classList.contains('open'))closeD();if(mm.classList.contains('open'))setMenu(false)}});
+
+/* Reveal on scroll */
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});$$('.rv').forEach(el=>io.observe(el))}
+else $$('.rv').forEach(el=>el.classList.add('in'));
+
+let sl='el';try{sl=localStorage.getItem('lang')||'el'}catch(_){}
+setLang(sl);drawIcons();rProg();
+</script>
+
+<style id="solvito-credit-style">
+#solvito-credit-badge{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:2147483647;display:inline-flex;align-items:center;gap:9px;padding:9px 13px;border:1px solid rgba(235,230,218,.25);border-radius:999px;background:rgba(20,21,21,.94);color:#e9e7e1;text-decoration:none;font:500 10px/1.2 Arial,sans-serif;letter-spacing:.07em;box-shadow:0 6px 22px rgba(0,0,0,.24);transition:background .2s,border-color .2s,transform .2s;backdrop-filter:blur(10px)}
+#solvito-credit-badge i{display:grid;place-items:center;width:25px;height:25px;border:1px solid rgba(235,230,218,.4);border-radius:50%;background:transparent;color:#f2efe9;font:400 15px/1 Georgia,serif;font-style:normal}
+#solvito-credit-badge b{font-weight:600;letter-spacing:.17em;color:#f2efe9}
+#solvito-credit-badge:hover{background:#242525;border-color:rgba(235,230,218,.6);transform:translateY(-2px)}
+#solvito-credit-badge:focus-visible{outline:2px solid #e9e7e1;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){#solvito-credit-badge{transition:none}}
+@media print{#solvito-credit-badge{display:none}}
+</style>
+<a id="solvito-credit-badge" href="https://solvito.gr/" target="_blank" rel="noopener noreferrer" aria-label="Designed by SOLVITO — visit solvito.gr"><i aria-hidden="true">S</i><span>Designed by <b>SOLVITO.</b></span></a>
+</body>
+</html>
+
