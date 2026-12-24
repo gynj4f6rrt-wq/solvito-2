@@ -1,4 +1,4 @@
 window.SITE_INFO = {
-  owner: "Solvito",
+  owner: "SOLVITO",
   email: "info.solvito@gmail.com"
 };
