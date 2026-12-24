@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maison Fleur — Patisserie</title>
+<meta name="description" content="Γαλλική ζαχαροπλαστική. Κλασική τεχνική, σύγχρονη ματιά.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=GFS+Didot&amp;family=Manrope:wght@400;500;600&amp;family=Parisienne&amp;display=swap">
+<style>
+:root{--bg:#FBE3E6;--fg:#4A1424;--mut:#7D4353;--acc:#B8345A;--acc2:#9A2648;--acc-ink:#fff;--soft:#FFF8F8;--soft-fg:#4A1424;--soft-mut:#7D5560;--r:26px;--disp:"GFS Didot",Didot,Georgia,serif;--sans:"Manrope",Arial,sans-serif;--ls:40px;--logo:400 var(--ls)/1 "Parisienne","Brush Script MT",cursive;--pw:60%;--pos:50% 72%}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body:has(dialog[open]){overflow:hidden}
+h1,h2,h3,p,ul,ol,dl,dd,fieldset{margin:0;padding:0;border:0}
+ul,ol{list-style:none}
+main{overflow-x:clip}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{padding:0;border:0;background:none;cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{width:min(1320px,100% - 2*clamp(20px,5vw,80px));margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:1px solid var(--acc);border-radius:var(--r);background:var(--acc);color:var(--acc-ink);font-weight:600;font-size:15px;line-height:1.2;text-align:center;transition:background-color .25s,color .25s,border-color .25s,transform .25s}
+.btn:hover{background:var(--acc2);border-color:var(--acc2)}
+.btn:active{transform:translateY(1px)}
+.btn.line{background:transparent;color:inherit;border-color:currentColor}
+.btn.line:hover{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+/* Hero */
+.hero{position:relative;display:flex;flex-direction:column;min-height:min(780px,82svh);overflow:hidden;isolation:isolate}
+.pic{position:absolute;inset:0 0 0 auto;z-index:-1;width:var(--pw,68%);background-size:cover;background-position:var(--pos,50% 50%)}
+.pic img{object-position:var(--pos,50% 50%)}
+.pic::after{content:"";position:absolute;inset:-1px;background:linear-gradient(90deg,var(--bg) 0,color-mix(in srgb,var(--bg) 70%,transparent) 14%,color-mix(in srgb,var(--bg) 18%,transparent) 36%,transparent 54%),linear-gradient(180deg,color-mix(in srgb,var(--bg) 78%,transparent),transparent 26%)}
+.top{display:flex;align-items:center;gap:clamp(14px,2.2vw,34px);padding-block:24px}
+.logo{display:block;margin-right:auto;line-height:1.05;text-align:center}
+.logo b{display:block;font:var(--logo);white-space:nowrap}
+.logo small{display:block;margin-top:5px;font-size:10.5px;letter-spacing:.2em;white-space:nowrap}
+.logo svg{display:block;margin:0 auto 3px}
+.top nav{display:flex;gap:clamp(14px,2vw,32px);font-size:15px;font-weight:500}
+.top nav a{padding:10px 0;white-space:nowrap;background:linear-gradient(currentColor,currentColor) 0 80%/0 1px no-repeat;transition:background-size .35s}
+.top nav a:hover{background-size:100% 1px}
+.lang{display:flex;font-size:13px;font-weight:600}
+.lang button{min-width:34px;height:44px;opacity:.6}
+.lang button[aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px;text-decoration-color:var(--acc)}
+.top .btn{min-height:44px;padding-inline:20px;font-size:14px;white-space:nowrap}
+.say{margin-block:auto;padding-block:26px 70px}
+.say>*{max-width:46%}
+h1{font:var(--h1w,400) clamp(42px,5.3vw,82px)/1.05 var(--disp);letter-spacing:-.022em;text-wrap:balance}
+.sub{margin:20px 0 30px;font-size:16px;color:var(--mut)}
+/* Τίτλος ενότητας με γραμμές, όπως στο σχέδιο */
+.soft{background:var(--soft);color:var(--soft-fg)}
+.sec{padding-block:clamp(40px,5vw,72px) clamp(64px,8vw,120px)}
+.rule{display:flex;align-items:center;justify-content:center;gap:24px;margin-bottom:clamp(28px,3.4vw,48px)}
+.rule::before,.rule::after{content:"";width:clamp(28px,6vw,84px);height:1px;background:var(--rule,currentColor);opacity:.6}
+h2{font:var(--h2w,400) clamp(30px,3.3vw,50px)/1.14 var(--disp);letter-spacing:-.015em;text-wrap:balance}
+.rule h2{font-size:clamp(23px,2.1vw,32px);letter-spacing:0;text-align:center}
+h3{font:var(--h2w,400) 24px/1.22 var(--disp)}
+.price{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.2vw,34px)}
+.card{display:flex;flex-direction:column}
+.ph{overflow:hidden;aspect-ratio:4/3;border-radius:var(--r);background:color-mix(in srgb,currentColor 10%,transparent)}
+.ph img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.card:hover .ph img{transform:scale(1.05)}
+.card .hd{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin:18px 0 6px}
+.card p{color:var(--soft-mut);font-size:15px;margin-bottom:18px}
+.card .btn{margin-top:auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,100px);align-items:center}
+.two .ph{aspect-ratio:5/4}
+.two p{margin-top:18px;max-width:34em}
+.info{margin-top:28px;border-top:1px solid color-mix(in srgb,currentColor 22%,transparent);font-size:15px}
+.info div{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid color-mix(in srgb,currentColor 22%,transparent)}
+.info dt{opacity:.75}
+footer{padding-block:30px;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 30px}
+footer a{text-decoration:underline;text-underline-offset:3px}
+/* Dialogs */
+dialog{width:min(560px,100vw - 28px);max-width:none;max-height:calc(100dvh - 28px);padding:0;border:0;border-radius:calc(var(--r) + 4px);background:var(--dlg,#fff);color:var(--dlg-fg,#1d1a18);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(0,0,0,.62);backdrop-filter:blur(4px)}
+dialog[open]{animation:in .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(22px)}}
+#cart{width:min(460px,100vw);height:100dvh;max-height:none;margin:0 0 0 auto;border-radius:0}
+#cart[open]{animation-name:side}
+@keyframes side{from{transform:translateX(100%)}}
+.dl{padding:28px clamp(20px,4vw,34px) 34px}
+.dl .t{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}
+.dl h2{font-size:32px}
+.x{flex:none;width:44px;height:44px;font-size:26px;line-height:1;border-radius:50%}
+.x:hover{background:color-mix(in srgb,currentColor 9%,transparent)}
+.dl label,.dl legend{display:block;margin:16px 0 6px;font-size:14px;font-weight:600}
+.dl :is(input:not([type=radio]),select,textarea){width:100%;min-height:48px;padding:10px 14px;border:1px solid color-mix(in srgb,currentColor 45%,transparent);border-radius:var(--r);background:transparent}
+.dl select option{color:#111}
+.dl [aria-invalid=true]{border-color:#b3261e;border-width:2px}
+.err{color:var(--bad,#b3261e);font-size:14px}
+.err:not(:empty){margin-top:6px}
+.dl .btn{width:100%;margin-top:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;margin:0;font-weight:500}
+.chips input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chips span{display:block;padding:10px 15px;border:1px solid color-mix(in srgb,currentColor 35%,transparent);border-radius:var(--r);transition:background-color .2s,color .2s}
+.chips input:checked+span{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.chips input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
+fieldset{margin-top:16px}
+.dl legend{margin-top:0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:40px;height:40px;border:1px solid color-mix(in srgb,currentColor 35%,transparent);border-radius:50%;font-size:19px;line-height:1}
+.qty b{min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums}
+.line-i{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:15px 0;border-bottom:1px solid color-mix(in srgb,currentColor 16%,transparent)}
+.line-i small{display:block;opacity:.78;font-size:14px}
+.sum{display:flex;justify-content:space-between;padding:18px 0 4px;font-size:19px;font-weight:600}
+.done{text-align:center;padding:26px 0 6px}
+.done p{margin:14px auto 0;max-width:30em}
+.done .code{display:inline-block;margin-top:20px;padding:10px 20px;border:1px dashed currentColor;border-radius:var(--r);font-weight:600;letter-spacing:.06em}
+.toast{position:fixed;z-index:9;left:50%;bottom:24px;width:max-content;max-width:calc(100vw - 32px);padding:14px 22px;border-radius:var(--r);background:var(--acc);color:var(--acc-ink);font-weight:600;font-size:15px;translate:-50% 0;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .3s,transform .3s,visibility 0s .3s}
+.toast.on{opacity:1;visibility:visible;transform:none;transition:opacity .3s,transform .3s}
+@media(max-width:1000px){
+  .top nav{position:absolute;inset:auto 0 0;justify-content:center;gap:24px;padding:4px 16px;overflow-x:auto;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(8px)}
+  .say{padding-bottom:84px}
+  .say>*{max-width:62%}
+}
+@media(max-width:720px){
+  .top{gap:8px;padding-block:16px}
+  .logo{min-width:0}
+  .logo b{font-size:calc(var(--ls,26px)*.76);white-space:normal;text-wrap:balance}
+  .lang button{min-width:30px}
+  .logo small{font-size:9.5px;letter-spacing:.14em}
+  .top .btn{padding-inline:14px}
+  .top nav{gap:18px;font-size:14px;justify-content:safe center}
+  .hero{min-height:86svh}
+  .pic{width:100%;inset:auto 0 0;height:66%}
+  .pic::after{background:linear-gradient(180deg,var(--bg) 0,color-mix(in srgb,var(--bg) 66%,transparent) 30%,transparent 62%)}
+  .say{margin-block:0;padding-block:22px 0}
+  .say>*{max-width:none}
+  .sub{margin:12px 0 20px}
+  .cards,.two{grid-template-columns:1fr}
+  .cards{gap:40px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- Maison Fleur ---------- */
+.logo b{color:var(--acc)}.cards .ph{aspect-ratio:3/4;border-radius:200px 200px 18px 18px}.card{text-align:center}.card .hd{flex-direction:column;align-items:center;gap:2px}.card .btn{align-self:center}
+.maker .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(30px,6vw,100px);align-items:center}.maker p{margin:16px 0 26px;color:var(--mut)}
+.fl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.fl button{display:grid;justify-items:center;gap:8px;padding:16px 8px;border:1px solid #b8345a44;border-radius:18px;background:#fff8f8aa;font-size:14px;transition:background-color .25s,border-color .25s}.fl button:hover{background:#fff;border-color:var(--acc)}
+.mac{display:block;width:62px;height:46px;border-radius:26px/22px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 82%,#fff) 0 38%,color-mix(in srgb,var(--c) 72%,#5b2a30) 38% 43%,#FFF6EC 43% 57%,color-mix(in srgb,var(--c) 72%,#5b2a30) 57% 62%,var(--c) 62%);box-shadow:0 7px 10px -6px #4a142466}
+.box{padding:26px;border-radius:14px;background:#fff;box-shadow:0 30px 60px -34px #9a264899;border:1px solid #b8345a33}.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.slots button,.slots span{display:grid;place-items:center;aspect-ratio:1;border-radius:14px;background:#FBE3E6;box-shadow:inset 0 5px 10px -5px #4a142455}.slots .mac{width:70%;height:auto;aspect-ratio:1.35;animation:in .35s}
+.box .hd{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:20px}.box .btn:disabled{opacity:.5;cursor:default}
+@media(max-width:900px){.maker .wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+<div class="pic"><img src="https://images.unsplash.com/photo-1558326567-98ae2405596b?auto=format&amp;fit=crop&amp;w=1800&amp;q=75" alt="Στοίβα από πολύχρωμα macarons σε ροζ φόντο" fetchpriority="high"></div>
+<div class="wrap top"><a class="logo" href="#top"><b>Maison Fleur</b><small data-en="patisserie">patisserie</small></a><nav data-aria="Πλοήγηση|Navigation" aria-label="Πλοήγηση"><a href="#items"><span data-en="Pastries">Γλυκά</span></a><a href="#more"><span data-en="Macarons">Macarons</span></a><a href="#visit"><span data-en="Our Story">Πού είμαστε</span></a></nav><div class="lang"><button type="button" data-lang="el" aria-label="Ελληνικά">GR</button><button type="button" data-lang="en" aria-label="English">EN</button></div><button type="button" class="btn" data-cart><span data-en="Pre-Order">Παραγγελία</span><span data-count></span></button></div>
+<div class="wrap say"><h1 data-en="French Patisserie">Γαλλική ζαχαροπλαστική</h1><p class="sub" data-en="Classic technique, modern flair">Κλασική τεχνική, σύγχρονη ματιά</p><a class="btn" href="#items"><span data-en="Pre-Order Cakes">Παραγγείλτε γλυκά</span></a></div>
+</header>
+<main>
+<section class="sec soft" id="items"><div class="wrap"><div class="rule"><h2 data-en="Our Creations">Οι δημιουργίες μας</h2></div>
+<div class="cards"><article class="card"><div class="ph" ><img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&amp;fit=crop&amp;w=900&amp;q=75" loading="lazy" alt="Κέικ με φραμπουάζ"></div><div class="hd"><h3 data-en="Raspberry Layer">Κέικ με φραμπουάζ</h3><span class="price" data-price="6.8"></span></div><p data-en="Pistachio sponge, cream, fresh raspberries.">Παντεσπάνι φιστικιού, κρέμα, φρέσκα φραμπουάζ.</p><button type="button" class="btn" data-add=fram><span data-en="Pre-order">Προπαραγγελία</span></button></article><article class="card"><div class="ph" ><img src="https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&amp;fit=crop&amp;w=900&amp;q=75" loading="lazy" alt="Τάρτα με μαρέγκα"></div><div class="hd"><h3 data-en="Meringue Tart">Τάρτα με μαρέγκα</h3><span class="price" data-price="32"></span></div><p data-en="Blood orange, crisp pastry, torched meringue.">Σαγκουίνι, τραγανή ζύμη, καμένη μαρέγκα.</p><button type="button" class="btn" data-add=tart><span data-en="Pre-order">Προπαραγγελία</span></button></article><article class="card"><div class="ph" ><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&amp;fit=crop&amp;w=900&amp;q=75" loading="lazy" alt="Τούρτα σοκολάτα"></div><div class="hd"><h3 data-en="Chocolate Cake">Τούρτα σοκολάτα</h3><span class="price" data-price="44"></span></div><p data-en="70% ganache, serves ten.">Γκανάς 70%, για δέκα άτομα.</p><button type="button" class="btn" data-add=choc><span data-en="Pre-order">Προπαραγγελία</span></button></article></div>
+</div></section>
+<section class="sec maker" id="more"><div class="wrap"><div><h2 data-en="Make your own box">Φτιάξτε το δικό σας κουτί</h2><p data-en="Choose six macarons. Tap one in the box to take it out.">Διαλέξτε έξι macarons. Πατήστε ένα μέσα στο κουτί για να το βγάλετε.</p><div class="fl" id="fl"></div></div><div class="box"><div class="slots" id="slots"></div><div class="hd"><strong id="left" aria-live="polite"></strong><button type="button" class="btn" id="boxgo"></button></div></div></div></section><section class="sec soft" id="visit"><div class="wrap"><h2 data-en="On the corner with the camellias">Στη γωνία με τις καμέλιες</h2><dl class="info"><div><dt data-en="Address">Διεύθυνση</dt><dd data-en="30 Patriarchou Ioakeim St, Kolonaki, Athens">Πατριάρχου Ιωακείμ 30, Κολωνάκι, Αθήνα</dd></div><div><dt data-en="Hours">Ώρες</dt><dd data-en="Tuesday to Sunday, 10:00 to 20:00">Τρίτη ως Κυριακή, 10:00 με 20:00</dd></div><div><dt data-en="Cakes">Τούρτες</dt><dd data-en="Please pre-order 48 hours ahead">Προπαραγγελία 48 ώρες πριν</dd></div></dl></div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 Maison Fleur</span><span data-en="Demonstration website. Photos from &lt;a href=&#x27;https://unsplash.com&#x27;&gt;Unsplash&lt;/a&gt;.">Ιστοσελίδα επίδειξης. Φωτογραφίες από το <a href='https://unsplash.com'>Unsplash</a>.</span><span><span data-en="Design">Σχεδιασμός</span> SOLVITO</span></div></footer>
+<dialog id="cart" data-aria="Καλάθι|Basket"></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const CODE="MF",LEAD=2,SLOTS=["11:00", "13:00", "16:00", "19:00"],ITEMS={"fram": {"name": ["Κέικ με φραμπουάζ", "Raspberry Layer"], "desc": ["Παντεσπάνι φιστικιού, κρέμα, φρέσκα φραμπουάζ.", "Pistachio sponge, cream, fresh raspberries."], "price": 6.8, "img": "1565958011703-44f9829ba187"}, "tart": {"name": ["Τάρτα με μαρέγκα", "Meringue Tart"], "desc": ["Σαγκουίνι, τραγανή ζύμη, καμένη μαρέγκα.", "Blood orange, crisp pastry, torched meringue."], "price": 32, "img": "1519915028121-7d3463d20b13"}, "choc": {"name": ["Τούρτα σοκολάτα", "Chocolate Cake"], "desc": ["Γκανάς 70%, για δέκα άτομα.", "70% ganache, serves ten."], "price": 44, "img": "1578985545062-69928b1d9587"}, "box": {"name": ["Κουτί με 6 macarons", "Box of 6 macarons"], "desc": ["", ""], "price": 15, "img": ""}};
+'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+let lang='el';
+const tr=p=>Array.isArray(p)?p[lang==='el'?0:1]:p;
+const eur=n=>new Intl.NumberFormat(lang==='el'?'el-GR':'en-GB',{style:'currency',currency:'EUR',minimumFractionDigits:n%1?2:0}).format(n);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const S={
+ cart:['Η παραγγελία σας','Your order'],empty:['Το καλάθι είναι άδειο. Διαλέξτε κάτι από τη σελίδα.','Your basket is empty. Pick something from the page.'],total:['Σύνολο','Total'],
+ slot:['Ώρα παραλαβής','Pickup time'],name:['Ονοματεπώνυμο','Full name'],phone:['Τηλέφωνο','Phone'],send:['Ολοκλήρωση παραγγελίας','Place order'],
+ added:['Προστέθηκε','Added'],close:['Κλείσιμο','Close'],less:['Λιγότερα','Fewer'],more:['Περισσότερα','More'],
+ date:['Ημερομηνία','Date'],time:['Ώρα','Time'],guests:['Άτομα','Guests'],note:['Σημείωση (προαιρετικά)','Note (optional)'],book:['Κράτηση','Book'],
+ eName:['Γράψτε το όνομά σας','Enter your name'],ePhone:['Γράψτε ένα τηλέφωνο με 10 ψηφία','Enter a phone number with at least 10 digits'],eDate:['Επιλέξτε ημερομηνία από αύριο και μετά','Choose a date from tomorrow onwards'],
+ ok:['Όλα έτοιμα','All set'],demo:['Αυτή είναι επίδειξη: δεν στάλθηκαν στοιχεία.','This is a demo: no details were sent.']
+};
+const t=k=>tr(S[k]);
+const ahead=n=>{const d=new Date();d.setDate(d.getDate()+n);return d};
+const nice=d=>new Intl.DateTimeFormat(lang==='el'?'el-GR':'en-GB',{weekday:'long',day:'numeric',month:'long'}).format(d);
+/* Αν η ώρα παραλαβής πέρασε για σήμερα, η παραγγελία πάει στην επόμενη μέρα */
+const pickup=slot=>{const now=new Date(),[h,m]=slot.split(':');return nice(ahead(LEAD||(h*60+ +m<now.getHours()*60+now.getMinutes()+30?1:0)))};
+/* ---------- Γλώσσα: τα ελληνικά είναι στο HTML, τα αγγλικά στο data-en ---------- */
+const spots=$$('[data-en]').map(n=>({n,el:n.innerHTML,en:n.dataset.en}));
+const hooks=[];                      /* κάθε site δηλώνει εδώ ό,τι ξανασχεδιάζεται */
+function setLang(next){
+ lang=next;document.documentElement.lang=next;
+ spots.forEach(s=>s.n.innerHTML=s[next]);
+ $$('[data-aria]').forEach(n=>n.setAttribute('aria-label',n.dataset.aria.split('|')[next==='el'?0:1]));
+ $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===next)));
+ $$('[data-price]').forEach(n=>n.textContent=eur(+n.dataset.price)+(n.dataset.unit||''));
+ hooks.forEach(f=>f());
+ try{localStorage.setItem('lang',next)}catch{}
+}
+$$('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+$$('img').forEach(i=>i.addEventListener('error',()=>i.style.visibility='hidden'));
+/* ---------- Βοηθητικά ---------- */
+let timer;
+function toast(text){const b=$('#toast');b.textContent=text;b.classList.add('on');clearTimeout(timer);timer=setTimeout(()=>b.classList.remove('on'),2600)}
+function field(id,label,attrs='',tag='input'){return `<label for="${id}">${label}</label><${tag} id="${id}" ${attrs}>${tag==='textarea'?'</textarea>':''}<p class="err" id="${id}-e"></p>`}
+function person(p){return field(p+'n',t('name'),'autocomplete="name" maxlength="80"')+field(p+'p',t('phone'),'type="tel" autocomplete="tel" maxlength="20"')}
+function valid(id,ok,msg){const i=$('#'+id);i.setAttribute('aria-invalid',String(!ok));i.setAttribute('aria-describedby',id+'-e');$('#'+id+'-e').textContent=ok?'':msg;return ok}
+function people(p){const a=valid(p+'n',$('#'+p+'n').value.trim().length>1,t('eName')),b=valid(p+'p',$('#'+p+'p').value.replace(/\D/g,'').length>=10,t('ePhone'));return a&&b}
+function chips(name,list){return `<div class="chips">${list.map((v,i)=>`<label><input type="radio" name="${name}" value="${esc(v)}" ${i?'':'checked'}><span>${v}</span></label>`).join('')}</div>`}
+function shell(title,body){return `<div class="dl"><div class="t"><h2>${title}</h2><button type="button" class="x" data-x aria-label="${t('close')}">×</button></div>${body}</div>`}
+function finish(box,text){box.innerHTML=shell(t('ok'),`<div class="done"><p>${text}</p><span class="code">${CODE}-${Math.random().toString(36).slice(2,6).toUpperCase()}</span><p>${t('demo')}</p></div>`)}
+function focusBad(box){const b=$('[aria-invalid=true]',box);if(b)b.focus()}
+/* Χωρίς native submit: δουλεύει και μέσα σε sandboxed iframe */
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('dialog input:not([type=radio])')){e.preventDefault();$('[data-go]',e.target.closest('dialog'))?.click()}});
+$$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-x]'))d.close()}));
+/* ---------- Παραγγελία ---------- */
+const basket=[];
+function add(id,opt=null,price=null,qty=1){
+ const item=ITEMS[id],key=id+'|'+JSON.stringify(opt),line=basket.find(l=>l.key===key);
+ line?line.qty+=qty:basket.push({key,id,opt,price:price??item.price,qty});
+ drawCount();toast(t('added')+': '+tr(item.name));
+}
+function drawCount(){const n=basket.reduce((s,l)=>s+l.qty,0);$$('[data-count]').forEach(b=>b.textContent=n?` (${n})`:'')}
+function drawCart(){
+ const box=$('#cart'),keep={n:$('#cn')?.value,p:$('#cp')?.value,s:$('input[name=slot]:checked')?.value};
+ if(!basket.length){box.innerHTML=shell(t('cart'),`<p>${t('empty')}</p>`);return}
+ const sum=basket.reduce((s,l)=>s+l.price*l.qty,0);
+ box.innerHTML=shell(t('cart'),basket.map((l,i)=>`<div class="line-i"><div><strong>${tr(ITEMS[l.id].name)}</strong>${l.opt?`<small>${tr(l.opt)}</small>`:''}</div><span class="price">${eur(l.price*l.qty)}</span><div class="qty"><button type="button" data-q="${i}" data-d="-1" aria-label="${t('less')}">−</button><b>${l.qty}</b><button type="button" data-q="${i}" data-d="1" aria-label="${t('more')}">+</button></div></div>`).join('')+`<div class="sum"><span>${t('total')}</span><span>${eur(sum)}</span></div><fieldset><legend>${t('slot')}</legend>${chips('slot',SLOTS)}</fieldset>${person('c')}<button type="button" class="btn" data-go>${t('send')}</button>`);
+ if(keep.n)$('#cn').value=keep.n;if(keep.p)$('#cp').value=keep.p;if(keep.s)$$('input[name=slot]').forEach(r=>r.checked=r.value===keep.s);
+}
+if($('#cart'))$('#cart').addEventListener('click',e=>{
+ const q=e.target.closest('[data-q]');
+ if(q){const i=+q.dataset.q,l=basket[i];l.qty+=+q.dataset.d;const gone=l.qty<1;if(gone)basket.splice(i,1);drawCart();drawCount();(gone?$('[data-x]',$('#cart')):$(`[data-q="${i}"][data-d="${q.dataset.d}"]`)).focus()}
+ else if(e.target.closest('[data-go]')){
+  if(!people('c'))return focusBad($('#cart'));
+  const slot=$('input[name=slot]:checked').value,name=esc($('#cn').value.trim());
+  basket.length=0;drawCount();
+  finish($('#cart'),tr([`${name}, η παραγγελία σας θα είναι έτοιμη ${pickup(slot)} στις ${slot}.`,`${name}, your order will be ready on ${pickup(slot)} at ${slot}.`]));
+ }
+});
+/* ---------- Κράτηση ---------- */
+let party=2;
+const localDay=(d=new Date())=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+function drawBook(){
+ $('#book').innerHTML=shell(t('book'),`<div class="row2"><div>${field('bd',t('date'),`type="date" min="${localDay(ahead(1))}" value="${localDay(ahead(1))}"`)}</div><div><label id="gl">${t('guests')}</label><div class="qty" role="group" aria-labelledby="gl"><button type="button" data-g="-1" aria-label="${t('less')}">−</button><b aria-live="polite">${party}</b><button type="button" data-g="1" aria-label="${t('more')}">+</button></div></div></div><fieldset><legend>${t('time')}</legend>${chips('slot',SLOTS)}</fieldset>${person('b')}${field('bm',t('note'),`maxlength="200" value="${esc(tr(bookNote)||'')}"`)}<button type="button" class="btn" data-go>${t('book')}</button>`);
+}
+let bookNote='';
+if($('#book'))$('#book').addEventListener('click',e=>{
+ const g=e.target.closest('[data-g]');
+ if(g){party=Math.min(12,Math.max(1,party+ +g.dataset.g));$('.qty b',$('#book')).textContent=party}
+ else if(e.target.closest('[data-go]')){
+  const day=$('#bd').value,okD=valid('bd',day>=localDay(ahead(1)),t('eDate')),okP=people('b');
+  if(!okD||!okP)return focusBad($('#book'));
+  const when=nice(new Date(day+'T12:00')),slot=$('input[name=slot]:checked').value,name=esc($('#bn').value.trim());
+  finish($('#book'),tr([`${name}, σας περιμένουμε ${when} στις ${slot}. Άτομα: ${party}.`,`${name}, we look forward to seeing you on ${when} at ${slot}. Guests: ${party}.`]));
+ }
+});
+document.addEventListener('click',e=>{
+ if(e.target.closest('[data-cart]')){drawCart();$('#cart').showModal()}
+ const b=e.target.closest('[data-book]');if(b){bookNote=b.dataset.note?b.dataset.note.split('|'):'';drawBook();$('#book').showModal()}
+ const a=e.target.closest('[data-add]');if(a)add(a.dataset.add);
+});
+
+/* ---------- Μόνο για αυτό το site ---------- */
+const FL=[['Τριαντάφυλλο','Rose','#F2A0A8'],['Κάσις','Blackcurrant','#A9789C'],['Φιστίκι','Pistachio','#B5CC6E'],['Λεμόνι','Lemon','#F3C74F'],['Σοκολάτα','Chocolate','#7A4A35'],['Βανίλια','Vanilla','#EBD9B4']],mine=[];
+function pack(){
+ $('#fl').innerHTML=FL.map((f,i)=>`<button type="button" data-fl="${i}"><i class="mac" style="--c:${f[2]}"></i>${tr(f)}</button>`).join('');
+ $('#slots').innerHTML=Array.from({length:6},(_,i)=>mine[i]===undefined?'<span></span>':`<button type="button" data-out="${i}" aria-label="${tr(['Αφαίρεση','Remove'])}: ${tr(FL[mine[i]])}"><i class="mac" style="--c:${FL[mine[i]][2]}"></i></button>`).join('');
+ const r=6-mine.length;$('#left').textContent=r?tr([r===1?'Μένει ακόμα 1':'Μένουν ακόμα '+r,r+' to go']):tr(['Το κουτί είναι γεμάτο','Your box is full']);
+ $('#boxgo').disabled=r>0;$('#boxgo').textContent=tr(['Στο καλάθι, ','Add, '])+eur(ITEMS.box.price);
+}
+hooks.push(pack);
+$('#fl').addEventListener('click',e=>{const b=e.target.closest('[data-fl]');if(!b)return;const i=b.dataset.fl;if(mine.length<6){mine.push(+i);pack();$(`[data-fl="${i}"]`).focus()}else toast(tr(['Το κουτί είναι γεμάτο','Your box is full']))});
+$('#slots').addEventListener('click',e=>{const b=e.target.closest('[data-out]');if(b){mine.splice(+b.dataset.out,1);pack()}});
+$('#boxgo').onclick=()=>{const c={};mine.forEach(i=>c[i]=(c[i]||0)+1);const s=l=>Object.entries(c).map(([i,n])=>n+' '+FL[i][l]).join(', ');add('box',[s(0),s(1)]);mine.length=0;pack()};
+let saved='el';try{saved=localStorage.getItem('lang')||'el'}catch{}
+setLang(saved==='en'?'en':'el');
+</script>
+</body>
+</html>
