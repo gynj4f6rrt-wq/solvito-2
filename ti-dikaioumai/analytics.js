@@ -82,7 +82,7 @@ let lastCompletionStep = 0;
 let completionRecorded = false;
 
 const findBenefitKey = (text) => {
-  const normalized = String(text || "").replace(/\\s+/g, " ").trim().toLocaleLowerCase("el-GR");
+  const normalized = String(text || "").replace(/\s+/g, " ").trim().toLocaleLowerCase("el-GR");
   for (const [name, key] of keyByName) if (normalized.includes(name)) return key;
   return "";
 };
@@ -104,7 +104,7 @@ observer.observe(document.getElementById("root"), { childList: true, subtree: tr
 document.addEventListener("click", (event) => {
   const control = event.target?.closest?.("a,button,[role=button]");
   if (!control) return;
-  const label = (control.innerText || control.getAttribute("aria-label") || "").replace(/\\s+/g, " ").trim();
+  const label = (control.innerText || control.getAttribute("aria-label") || "").replace(/\s+/g, " ").trim();
   const normalized = label.toLocaleLowerCase("el-GR");
 
   if (/viber|whatsapp|αντιγραφή/.test(normalized)) record("share");
