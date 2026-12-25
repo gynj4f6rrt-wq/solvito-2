@@ -15,7 +15,6 @@ exports.refreshLiveCount = onSchedule(
     memory: "256MiB"
   },
   async () => {
-    const activeSince = Timestamp.fromMillis(Date.now() + 120_000);
     const snapshot = await database
       .collection("livePresence")
       .where("expiresAt", ">", Timestamp.now())
@@ -24,8 +23,6 @@ exports.refreshLiveCount = onSchedule(
     const count = snapshot.data().count;
     await database.doc("liveSummary/current").set({
       count,
-      updatedAt: FieldValue.serverTimestamp(),
-      activeWindowEndsAt: activeSince
     });
   }
 );
