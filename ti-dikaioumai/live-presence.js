@@ -84,6 +84,7 @@ rootObserver.observe(document.getElementById("root"), { childList: true, subtree
 mountBadge();
 
 try {
+  await authSdk.setPersistence(auth, authSdk.inMemoryPersistence);
   const { user } = await authSdk.signInAnonymously(auth);
   presenceRef = firestoreSdk.doc(database, "livePresence", user.uid);
 
