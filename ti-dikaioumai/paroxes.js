@@ -5,6 +5,13 @@ window.PAROXES = {
  "changes": [
   [
    "2026-12-25",
+   "Προσθέσαμε επτά θέματα: Σπίτι μου 3, έξοδα κηδείας, εποχικό βοήθημα, επίδομα απόλυτης αναπηρίας, βοήθημα για ελεύθερους επαγγελματίες, επίδομα αναδοχής και βραβεία Αγροτικής Εστίας.",
+   "We added seven topics: My Home 3, funeral costs, seasonal workers' aid, the absolute disability allowance, aid for the self-employed, the foster care allowance and the farmers' fund awards.",
+   "Shtuam shtatë tema: Shtëpia ime 3, shpenzimet e varrimit, ndihma sezonale, shtesa për aftësi të kufizuar të plotë, ndihma për të vetëpunësuarit, ndihma për familjet kujdestare dhe çmimet e fondit të fermerëve.",
+   "Добавлено семь тем: Мой дом 3, расходы на похороны, сезонная помощь, надбавка при полной инвалидности, пособие для самозанятых, пособие для приёмных семей и премии фонда для фермеров."
+  ],
+  [
+   "2026-12-25",
    "Προσθέσαμε δέκα θέματα: τέλη κυκλοφορίας 2027, ακινησία οχήματος, απαλλαγή λόγω αναπηρίας, ΕΝΦΙΑ, νταντάδες, προληπτικές εξετάσεις, ανακαίνιση, φοιτητική σίτιση, ορεινές περιοχές και δελτίο μετακίνησης.",
    "We added ten topics: road tax 2027, taking a vehicle off the road, the disability exemption, ENFIA, nannies, preventive health checks, home renovation, student meals, mountain areas and the travel card.",
    "Shtuam dhjetë tema: taksa e qarkullimit 2027, nxjerrja e mjetit nga qarkullimi, përjashtimi për aftësi të kufizuar, ENFIA, dadot, kontrollet parandaluese, rinovimi, ushqimi për studentët, zonat malore dhe karta e udhëtimit.",
@@ -33,6 +40,872 @@ window.PAROXES = {
   ]
  ],
  "benefits": [
+  {
+   "id": "spiti3",
+   "slug": "spiti-mou-3",
+   "remind": [
+    "2027-01-07",
+    "Δες αν άνοιξαν οι αιτήσεις"
+   ],
+   "cat": "housing",
+   "title": "Σπίτι μου 3",
+   "amount": "Δάνειο έως 230.000 €",
+   "amountNote": "με το μισό χωρίς τόκο",
+   "status": "soon",
+   "deadline": "Οι αιτήσεις αναμένονται αρχές Ιανουαρίου 2027",
+   "note": "Για ηλικίες 25 έως 55 και εισόδημα από 10.000 €",
+   "what": "Φθηνότερο δάνειο για να αγοράσεις το πρώτο σου σπίτι. Δεν είναι επίδομα. Τα χρήματα τα επιστρέφεις στην τράπεζα.",
+   "who": "Για εισόδημα έως 25.000 € αν είσαι άγαμος ή έως 35.000 € αν είσαι παντρεμένος, και 7.000 € παραπάνω για κάθε παιδί. Το σπίτι πρέπει να κοστίζει έως 300.000 € και να έχει χτιστεί έως το 2009. Τρίτεκνοι, πολύτεκνοι, μονογονείς και άτομα με αναπηρία πληρώνουν ακόμη λιγότερο τόκο.",
+   "docs": [
+    "Ταυτότητα",
+    "Κωδικοί Taxisnet",
+    "Εκκαθαριστικό της εφορίας",
+    "Έντυπο Ε9 με τα ακίνητά σου",
+    "Ό,τι άλλο ζητήσει η τράπεζα"
+   ],
+   "steps": [
+    "Περίμενε να ανακοινωθεί η ημερομηνία στις σελίδες των τραπεζών.",
+    "Κάνε αίτηση σε μία μόνο τράπεζα που συμμετέχει.",
+    "Περίμενε την πρώτη έγκριση από την τράπεζα.",
+    "Βρες σπίτι που ταιριάζει στους όρους και δώσε τα χαρτιά του στην τράπεζα."
+   ],
+   "tip": "Το δάνειο καλύπτει έως το 90% της αξίας. Το υπόλοιπο 10% και τα έξοδα της αγοράς τα βάζεις εσύ. Μη δώσεις προκαταβολή πριν μιλήσεις με την τράπεζα.",
+   "phases": [
+    [
+     "2027-01-15",
+     "soon"
+    ],
+    [
+     "2027-10-31",
+     "check",
+     "Έως 31 Οκτωβρίου 2027, όσο υπάρχουν χρήματα"
+    ]
+   ],
+   "infoOnly": true,
+   "url": "https://stegasi.gov.gr",
+   "src": [
+    "Το Βήμα, όροι του προγράμματος, 22/12/2026",
+    "https://www.tovima.gr/2026/12/22/finance/spiti-mou-iii-arxizei-i-diadikasia-ypovolis-aitiseon-oi-dikaiouxoi-kai-ta-kritiria/"
+   ],
+   "rules": {
+    "age": [
+     "18-29",
+     "30-64"
+    ],
+    "home": [
+     "rent",
+     "guest"
+    ],
+    "income": [
+     "i2",
+     "i3",
+     "i4",
+     "i5"
+    ],
+    "cap": {
+     "single": [
+      25000,
+      25000
+     ],
+     "married": [
+      35000,
+      35000
+     ],
+     "kids": [
+      [
+       32000,
+       42000
+      ],
+      [
+       39000,
+       49000
+      ],
+      [
+       46000,
+       56000
+      ],
+      [
+       53000,
+       84000
+      ]
+     ]
+    }
+   },
+   "en": {
+    "title": "My Home 3 (Spiti mou 3)",
+    "amount": "Loan up to €230,000",
+    "amountNote": "with half of it interest-free",
+    "deadline": "Applications are expected in early January 2027",
+    "phases": [
+     null,
+     "Until 31 October 2027, while funds last"
+    ],
+    "note": "For ages 25 to 55 with income from €10,000",
+    "what": "A cheaper loan to buy your first home. It is not a benefit. You pay the money back to the bank.",
+    "who": "For income up to €25,000 if you are single or up to €35,000 if you are married, plus €7,000 for each child. The home must cost up to €300,000 and be built by 2009. Families with three or more children, single parents and people with disabilities pay even less interest.",
+    "docs": [
+     "ID card",
+     "Taxisnet codes",
+     "Tax assessment",
+     "E9 form with the property you own",
+     "Anything else the bank asks for"
+    ],
+    "steps": [
+     "Wait for the date to be announced on the banks' websites.",
+     "Apply to only one participating bank.",
+     "Wait for the bank's first approval.",
+     "Find a home that meets the terms and give its documents to the bank."
+    ],
+    "tip": "The loan covers up to 90% of the value. You pay the other 10% and the buying costs yourself. Do not pay a deposit before you talk to the bank.",
+    "remind": "Check if applications are open",
+    "src": "To Vima, programme terms, 22/12/2026"
+   },
+   "sq": {
+    "title": "Shtëpia ime 3 (Spiti mou 3)",
+    "amount": "Kredi deri 230.000 €",
+    "amountNote": "gjysma pa interes",
+    "deadline": "Aplikimet priten në fillim të janarit 2027",
+    "phases": [
+     null,
+     "Deri më 31 tetor 2027, për sa kohë ka fonde"
+    ],
+    "note": "Për moshat 25 deri 55 dhe të ardhura nga 10.000 €",
+    "what": "Kredi më e lirë për të blerë shtëpinë tuaj të parë. Nuk është ndihmë. Paratë ia ktheni bankës.",
+    "who": "Për të ardhura deri 25.000 € nëse jeni beqar ose deri 35.000 € nëse jeni i martuar, plus 7.000 € për çdo fëmijë. Shtëpia duhet të kushtojë deri 300.000 € dhe të jetë ndërtuar deri në 2009. Familjet me tre ose më shumë fëmijë, prindërit e vetëm dhe personat me aftësi të kufizuar paguajnë edhe më pak interes.",
+    "docs": [
+     "Letërnjoftimi",
+     "Kodet Taxisnet",
+     "Vlerësimi tatimor",
+     "Formulari E9 me pronat tuaja",
+     "Çdo gjë tjetër që kërkon banka"
+    ],
+    "steps": [
+     "Prisni të njoftohet data në faqet e bankave.",
+     "Aplikoni vetëm në një bankë pjesëmarrëse.",
+     "Prisni miratimin e parë nga banka.",
+     "Gjeni një shtëpi që i plotëson kushtet dhe jepini bankës dokumentet e saj."
+    ],
+    "tip": "Kredia mbulon deri 90% të vlerës. 10% që mbetet dhe shpenzimet e blerjes i paguani vetë. Mos jepni paradhënie para se të flisni me bankën.",
+    "remind": "Shihni nëse janë hapur aplikimet",
+    "src": "To Vima, kushtet e programit, 22/12/2026"
+   },
+   "ru": {
+    "title": "Мой дом 3 (Spiti mou 3)",
+    "amount": "Кредит до 230 000 €",
+    "amountNote": "половина без процентов",
+    "deadline": "Приём заявлений ожидается в начале января 2027 года",
+    "phases": [
+     null,
+     "До 31 октября 2027 года, пока есть средства"
+    ],
+    "note": "Для возраста от 25 до 55 лет и дохода от 10 000 €",
+    "what": "Более дешёвый кредит на покупку первого жилья. Это не пособие. Деньги вы возвращаете банку.",
+    "who": "При доходе до 25 000 €, если вы не в браке, или до 35 000 €, если в браке, плюс 7 000 € на каждого ребёнка. Жильё должно стоить до 300 000 € и быть построено не позднее 2009 года. Семьи с тремя и более детьми, родители-одиночки и люди с инвалидностью платят ещё меньше процентов.",
+    "docs": [
+     "Удостоверение личности",
+     "Коды Taxisnet",
+     "Налоговое уведомление",
+     "Форма E9 с вашей недвижимостью",
+     "Всё остальное, что попросит банк"
+    ],
+    "steps": [
+     "Дождитесь, когда дату объявят на сайтах банков.",
+     "Подайте заявление только в один участвующий банк.",
+     "Дождитесь первого одобрения банка.",
+     "Найдите жильё, которое подходит под условия, и передайте документы на него банку."
+    ],
+    "tip": "Кредит покрывает до 90% стоимости. Остальные 10% и расходы на покупку вы платите сами. Не вносите задаток, пока не поговорите с банком.",
+    "remind": "Проверьте, открыт ли приём заявлений",
+    "src": "To Vima, условия программы, 22/12/2026"
+   }
+  },
+  {
+   "id": "kideia",
+   "slug": "exoda-kideias",
+   "cat": "income",
+   "title": "Έξοδα Κηδείας από τον ΕΦΚΑ",
+   "amount": "883,92 € για το πρώην ΙΚΑ",
+   "amountNote": "σε άλλα ταμεία το ποσό διαφέρει",
+   "status": "open",
+   "deadline": "Κάνε την αίτηση σύντομα, μερικά ταμεία έχουν προθεσμία",
+   "what": "Ο ΕΦΚΑ επιστρέφει ένα μέρος από τα έξοδα της κηδείας. Τα χρήματα τα παίρνει όποιος την πλήρωσε.",
+   "who": "Για όποιον πλήρωσε την κηδεία ενός συνταξιούχου ή ασφαλισμένου του ΕΦΚΑ. Για το πρώην ΟΓΑ το ποσό είναι 800 € και για τους συνταξιούχους του πρώην ΟΑΕΕ 762 €.",
+   "docs": [
+    "Κωδικοί Taxisnet",
+    "Ληξιαρχική πράξη θανάτου",
+    "Τιμολόγιο του γραφείου τελετών στο όνομά σου",
+    "IBAN"
+   ],
+   "steps": [
+    "Δες ότι ο θάνατος έχει δηλωθεί στο ληξιαρχείο.",
+    "Ζήτησε το τιμολόγιο στο όνομα εκείνου που πλήρωσε.",
+    "Πάτησε το μπλε κουμπί και συνδέσου με Taxisnet.",
+    "Έλεγξε τα στοιχεία, γράψε το IBAN σου και κάνε υποβολή."
+   ],
+   "tip": "Από τις 6 Οκτωβρίου 2026 το τιμολόγιο πρέπει να έχει αριθμό ΜΑΡΚ της ΑΑΔΕ. Ζήτησέ το από το γραφείο τελετών. Για βοήθεια πάρε το 1555.",
+   "url": "https://www.gov.gr/el/services/1001476/plerome-exodon-kedeias",
+   "src": [
+    "myEpidoma, με στοιχεία του e-ΕΦΚΑ",
+    "https://myepidoma.gr/el/benefits/voithima-exodon-kideias"
+   ],
+   "rules": {
+    "extra": [
+     "funeral"
+    ]
+   },
+   "en": {
+    "title": "Funeral Costs from EFKA",
+    "amount": "€883.92 for the former IKA",
+    "amountNote": "the amount differs in other funds",
+    "deadline": "Apply soon, as some funds have a deadline",
+    "what": "EFKA pays back part of the funeral costs. The money goes to the person who paid for the funeral.",
+    "who": "For anyone who paid for the funeral of a pensioner or insured person of EFKA. For the former OGA the amount is €800, and for pensioners of the former OAEE it is €762.",
+    "docs": [
+     "Taxisnet codes",
+     "Death certificate",
+     "Funeral home invoice in your name",
+     "IBAN"
+    ],
+    "steps": [
+     "Check that the death has been registered at the registry office.",
+     "Ask for the invoice in the name of the person who paid.",
+     "Press the blue button and log in with Taxisnet.",
+     "Check the details, enter your IBAN and submit."
+    ],
+    "tip": "Since 6 October 2026 the invoice must carry an AADE MARK number. Ask the funeral home for it. For help call 1555.",
+    "src": "myEpidoma, with e-EFKA data"
+   },
+   "sq": {
+    "title": "Shpenzimet e Varrimit nga EFKA",
+    "amount": "883,92 € për ish-IKA",
+    "amountNote": "në fonde të tjera shuma ndryshon",
+    "deadline": "Aplikoni shpejt, disa fonde kanë afat",
+    "what": "EFKA kthen një pjesë të shpenzimeve të varrimit. Paratë i merr ai që e pagoi.",
+    "who": "Për këdo që pagoi varrimin e një pensionisti ose të siguruari të EFKA-s. Për ish-OGA shuma është 800 € dhe për pensionistët e ish-OAEE 762 €.",
+    "docs": [
+     "Kodet Taxisnet",
+     "Certifikata e vdekjes",
+     "Fatura e agjencisë së varrimit në emrin tuaj",
+     "IBAN"
+    ],
+    "steps": [
+     "Shihni që vdekja të jetë deklaruar në gjendjen civile.",
+     "Kërkoni faturën në emrin e personit që pagoi.",
+     "Shtypni butonin blu dhe hyni me Taxisnet.",
+     "Kontrolloni të dhënat, shkruani IBAN-in tuaj dhe dërgojeni."
+    ],
+    "tip": "Nga 6 tetori 2026 fatura duhet të ketë numrin MARK të AADE-s. Kërkojeni nga agjencia e varrimit. Për ndihmë telefononi 1555.",
+    "src": "myEpidoma, me të dhëna të e-EFKA-s"
+   },
+   "ru": {
+    "title": "Расходы на похороны от EFKA",
+    "amount": "883,92 € для бывшего IKA",
+    "amountNote": "в других фондах сумма отличается",
+    "deadline": "Подайте заявление скорее, у некоторых фондов есть срок",
+    "what": "EFKA возвращает часть расходов на похороны. Деньги получает тот, кто за них заплатил.",
+    "who": "Для тех, кто оплатил похороны пенсионера или застрахованного в EFKA. Для бывшего OGA сумма 800 €, а для пенсионеров бывшего OAEE — 762 €.",
+    "docs": [
+     "Коды Taxisnet",
+     "Свидетельство о смерти",
+     "Счёт похоронного бюро на ваше имя",
+     "IBAN"
+    ],
+    "steps": [
+     "Проверьте, что смерть зарегистрирована в загсе.",
+     "Попросите счёт на имя того, кто заплатил.",
+     "Нажмите синюю кнопку и войдите через Taxisnet.",
+     "Проверьте данные, введите свой IBAN и отправьте заявление."
+    ],
+    "tip": "С 6 октября 2026 года в счёте должен быть номер MARK от AADE. Попросите его в похоронном бюро. Помощь по телефону 1555.",
+    "src": "myEpidoma, по данным e-EFKA"
+   }
+  },
+  {
+   "id": "epochiko",
+   "slug": "epochiko-voithima-dypa",
+   "remind": [
+    "2027-09-10",
+    "Δες αν άνοιξαν οι αιτήσεις"
+   ],
+   "cat": "work",
+   "title": "Εποχικό Βοήθημα ΔΥΠΑ",
+   "amount": "719–1.438 €",
+   "amountNote": "μία φορά τον χρόνο",
+   "status": "closed",
+   "deadline": "Έληξε στις 30 Νοεμβρίου 2026. Ανοίγει συνήθως τον Σεπτέμβριο",
+   "note": "Μόνο για ορισμένα εποχικά επαγγέλματα",
+   "what": "Χρήματα μία φορά τον χρόνο για όσους κάνουν δουλειές που σταματούν κάποιους μήνες.",
+   "who": "Για οικοδόμους, εργαζόμενους σε τουρισμό και εστίαση, μουσικούς, ηθοποιούς, δασεργάτες, χειριστές μηχανημάτων και μερικά ακόμη επαγγέλματα. Μετρούν τα ένσημα της προηγούμενης χρονιάς. Για τουρισμό και εστίαση χρειάστηκαν τουλάχιστον 75.",
+   "docs": [
+    "Κωδικοί Taxisnet",
+    "Ένσημα της προηγούμενης χρονιάς",
+    "Βεβαίωση σωματείου, για μουσικούς και χορευτές",
+    "IBAN"
+   ],
+   "steps": [
+    "Δες στον ΕΦΚΑ πόσα ένσημα έχεις και με ποιο επάγγελμα.",
+    "Τον Σεπτέμβριο μπες στη σελίδα της ΔΥΠΑ ή στο gov.gr.",
+    "Συνδέσου με Taxisnet και διάλεξε το επάγγελμά σου.",
+    "Αν δυσκολεύεσαι, πήγαινε σε ΚΕΠ."
+   ],
+   "tip": "Αν δικαιούσαι κανονικό επίδομα ανεργίας το ίδιο διάστημα, συνήθως δεν παίρνεις και αυτό. Εξαίρεση είναι οι οικοδόμοι.",
+   "phases": [
+    [
+     "2027-08-31",
+     "closed"
+    ]
+   ],
+   "infoOnly": true,
+   "url": "https://www.dypa.gov.gr",
+   "src": [
+    "Newmoney, όροι για το 2026",
+    "https://www.newmoney.gr/roh/palmos-oikonomias/oikonomia/dipa-pente-imeres-gia-epidoma-eos-1-438-evro-pii-to-dikeounte-ke-pos-ginete-i-etisi/"
+   ],
+   "rules": {
+    "work": [
+     "employee",
+     "unemployed"
+    ]
+   },
+   "en": {
+    "title": "Seasonal Workers' Aid (DYPA)",
+    "amount": "€719–1,438",
+    "amountNote": "once a year",
+    "deadline": "Ended on 30 November 2026. It usually opens in September",
+    "phases": [
+     null
+    ],
+    "note": "Only for certain seasonal jobs",
+    "what": "Money once a year for people whose work stops for some months.",
+    "who": "For builders, tourism and restaurant workers, musicians, actors, forestry workers, machinery operators and a few more jobs. The insurance days of the previous year count. Tourism and restaurant workers needed at least 75.",
+    "docs": [
+     "Taxisnet codes",
+     "Insurance days of the previous year",
+     "Union certificate, for musicians and dancers",
+     "IBAN"
+    ],
+    "steps": [
+     "Check with EFKA how many insurance days you have and for which job.",
+     "In September go to the DYPA website or gov.gr.",
+     "Log in with Taxisnet and choose your job.",
+     "If you find it hard, visit a KEP."
+    ],
+    "tip": "If you are entitled to regular unemployment benefit in the same period, you usually don't get this one too. Builders are the exception.",
+    "remind": "Check if applications are open",
+    "src": "Newmoney, 2026 terms"
+   },
+   "sq": {
+    "title": "Ndihma Sezonale (DYPA)",
+    "amount": "719–1.438 €",
+    "amountNote": "një herë në vit",
+    "deadline": "Mbaroi më 30 nëntor 2026. Zakonisht hapet në shtator",
+    "phases": [
+     null
+    ],
+    "note": "Vetëm për disa profesione sezonale",
+    "what": "Para një herë në vit për ata që bëjnë punë që ndalen disa muaj.",
+    "who": "Për ndërtuesit, punonjësit e turizmit dhe restoranteve, muzikantët, aktorët, punëtorët e pyjeve, drejtuesit e makinerive dhe disa profesione të tjera. Llogariten ditët e sigurimit të vitit të kaluar. Për turizmin dhe restorantet u deshën të paktën 75.",
+    "docs": [
+     "Kodet Taxisnet",
+     "Ditët e sigurimit të vitit të kaluar",
+     "Vërtetim nga sindikata, për muzikantët dhe kërcimtarët",
+     "IBAN"
+    ],
+    "steps": [
+     "Shihni në EFKA sa ditë sigurimi keni dhe me cilin profesion.",
+     "Në shtator hyni në faqen e DYPA-s ose në gov.gr.",
+     "Hyni me Taxisnet dhe zgjidhni profesionin tuaj.",
+     "Nëse e keni të vështirë, shkoni në KEP."
+    ],
+    "tip": "Nëse ju takon ndihma e rregullt e papunësisë në të njëjtën periudhë, zakonisht nuk e merrni edhe këtë. Përjashtim bëjnë ndërtuesit.",
+    "remind": "Shihni nëse janë hapur aplikimet",
+    "src": "Newmoney, kushtet për 2026"
+   },
+   "ru": {
+    "title": "Сезонная помощь DYPA",
+    "amount": "719–1 438 €",
+    "amountNote": "один раз в год",
+    "deadline": "Приём закончился 30 ноября 2026 года. Обычно открывается в сентябре",
+    "phases": [
+     null
+    ],
+    "note": "Только для некоторых сезонных профессий",
+    "what": "Деньги один раз в год для тех, чья работа прерывается на несколько месяцев.",
+    "who": "Для строителей, работников туризма и общепита, музыкантов, актёров, лесорубов, операторов машин и ещё нескольких профессий. Учитываются страховые дни за прошлый год. Для туризма и общепита нужно было не менее 75.",
+    "docs": [
+     "Коды Taxisnet",
+     "Страховые дни за прошлый год",
+     "Справка от профсоюза для музыкантов и танцоров",
+     "IBAN"
+    ],
+    "steps": [
+     "Узнайте в EFKA, сколько у вас страховых дней и по какой профессии.",
+     "В сентябре зайдите на сайт DYPA или gov.gr.",
+     "Войдите через Taxisnet и выберите свою профессию.",
+     "Если сложно, обратитесь в KEP."
+    ],
+    "tip": "Если в тот же период вам положено обычное пособие по безработице, эту помощь обычно не дают. Исключение — строители.",
+    "remind": "Проверьте, открыт ли приём заявлений",
+    "src": "Newmoney, условия на 2026 год"
+   }
+  },
+  {
+   "id": "apolyto",
+   "slug": "epidoma-apolytis-anapirias",
+   "cat": "disability",
+   "title": "Επίδομα Απόλυτης Αναπηρίας",
+   "amount": "201,71 € έως 671,40 € τον μήνα",
+   "status": "open",
+   "deadline": "Έως 4 μήνες μετά την απόφαση ΚΕΠΑ",
+   "note": "Μόνο αν χρειάζεται φροντίδα από άλλον άνθρωπο",
+   "what": "Επιπλέον χρήματα στη σύνταξη, για συνταξιούχο που χρειάζεται άλλον άνθρωπο δίπλα του κάθε μέρα.",
+   "who": "Κυρίως για όσους παίρνουν σύνταξη αναπηρίας. Για σύνταξη γήρατος δίνεται γενικά μόνο σε τυφλούς. Για σύνταξη χηρείας, μόνο αν ο άνθρωπος που πέθανε είχε ασφαλιστεί πριν από το 1993.",
+   "docs": [
+    "Κωδικοί Taxisnet",
+    "Απόφαση ΚΕΠΑ που γράφει ότι χρειάζεται βοήθεια άλλου προσώπου",
+    "Στοιχεία της σύνταξης",
+    "IBAN"
+   ],
+   "steps": [
+    "Κάνε αίτηση για ΚΕΠΑ στην Εθνική Πύλη Αναπηρίας.",
+    "Περίμενε την απόφαση και δες αν γράφει «συμπαράσταση ετέρου προσώπου».",
+    "Κάνε αίτηση στον ΕΦΚΑ με Taxisnet, μέσα σε 4 μήνες.",
+    "Για βοήθεια πάρε το 1555."
+   ],
+   "tip": "Όσοι ασφαλίστηκαν πριν από το 1993 παίρνουν 50% πάνω στη σύνταξη, έως 671,40 €. Οι νεότεροι παίρνουν 201,71 €. Αν η αίτηση γίνει στους 4 μήνες, τα χρήματα δίνονται αναδρομικά.",
+   "infoOnly": true,
+   "url": "https://www.efka.gov.gr",
+   "src": [
+    "Τα Νέα, ποσά του 2026",
+    "https://www.tanea.gr/2026/05/01/economy/epidoma-apolytis-anapirias-poioi-to-dikaiountai-kai-pos-xorigeitai-apo-ton-efka/"
+   ],
+   "rules": {
+    "work": [
+     "pensioner"
+    ],
+    "extra": [
+     "disability"
+    ]
+   },
+   "en": {
+    "title": "Absolute Disability Allowance",
+    "amount": "€201.71 to €671.40 a month",
+    "deadline": "Within 4 months of the KEPA decision",
+    "note": "Only if care by another person is needed",
+    "what": "Extra money on top of the pension, for a pensioner who needs another person beside them every day.",
+    "who": "Mainly for people on a disability pension. With an old-age pension it is generally given only to blind people. With a widow's or widower's pension, only if the person who died was first insured before 1993.",
+    "docs": [
+     "Taxisnet codes",
+     "KEPA decision stating that help from another person is needed",
+     "Pension details",
+     "IBAN"
+    ],
+    "steps": [
+     "Apply for a KEPA assessment on the National Disability Portal.",
+     "Wait for the decision and see whether it mentions help from another person.",
+     "Apply to EFKA with Taxisnet, within 4 months.",
+     "For help call 1555."
+    ],
+    "tip": "People insured before 1993 get 50% on top of the pension, up to €671.40. Those insured later get €201.71. If you apply within the 4 months, the money is backdated.",
+    "src": "Ta Nea, 2026 amounts"
+   },
+   "sq": {
+    "title": "Shtesa për Aftësi të Kufizuar të Plotë",
+    "amount": "201,71 € deri 671,40 € në muaj",
+    "deadline": "Deri 4 muaj pas vendimit të KEPA-s",
+    "note": "Vetëm nëse duhet kujdes nga një person tjetër",
+    "what": "Para shtesë mbi pensionin, për pensionistin që ka nevojë çdo ditë për një person tjetër pranë.",
+    "who": "Kryesisht për ata që marrin pension për aftësi të kufizuar. Me pension pleqërie jepet përgjithësisht vetëm për të verbrit. Me pension vejushërie, vetëm nëse personi që vdiq ishte siguruar para vitit 1993.",
+    "docs": [
+     "Kodet Taxisnet",
+     "Vendimi i KEPA-s që shkruan se duhet ndihma e një personi tjetër",
+     "Të dhënat e pensionit",
+     "IBAN"
+    ],
+    "steps": [
+     "Aplikoni për KEPA në Portalin Kombëtar të Aftësisë së Kufizuar.",
+     "Prisni vendimin dhe shihni nëse e përmend ndihmën e një personi tjetër.",
+     "Aplikoni në EFKA me Taxisnet, brenda 4 muajve.",
+     "Për ndihmë telefononi 1555."
+    ],
+    "tip": "Ata që u siguruan para vitit 1993 marrin 50% mbi pensionin, deri 671,40 €. Të tjerët marrin 201,71 €. Nëse aplikoni brenda 4 muajve, paratë jepen me prapaveprim.",
+    "src": "Ta Nea, shumat e vitit 2026"
+   },
+   "ru": {
+    "title": "Надбавка при полной инвалидности",
+    "amount": "от 201,71 € до 671,40 € в месяц",
+    "deadline": "В течение 4 месяцев после решения KEPA",
+    "note": "Только если нужен уход другого человека",
+    "what": "Дополнительные деньги к пенсии для пенсионера, которому каждый день нужна помощь другого человека.",
+    "who": "В основном для тех, кто получает пенсию по инвалидности. При пенсии по старости её обычно дают только незрячим. При пенсии по потере супруга — только если умерший был застрахован до 1993 года.",
+    "docs": [
+     "Коды Taxisnet",
+     "Решение KEPA, где указано, что нужна помощь другого человека",
+     "Данные о пенсии",
+     "IBAN"
+    ],
+    "steps": [
+     "Подайте заявление на KEPA на Национальном портале инвалидности.",
+     "Дождитесь решения и проверьте, указана ли там помощь другого человека.",
+     "Подайте заявление в EFKA через Taxisnet в течение 4 месяцев.",
+     "Помощь по телефону 1555."
+    ],
+    "tip": "Застрахованные до 1993 года получают 50% сверх пенсии, до 671,40 €. Остальные получают 201,71 €. Если подать заявление в эти 4 месяца, деньги выплатят и за прошедшее время.",
+    "src": "Ta Nea, суммы 2026 года"
+   }
+  },
+  {
+   "id": "aftoapascholoumenoi",
+   "slug": "voithima-anergias-aftoapascholoumenon",
+   "cat": "work",
+   "title": "Βοήθημα Ανεργίας για Ελεύθερους Επαγγελματίες",
+   "amount": "565 € τον μήνα",
+   "amountNote": "για 3 έως 9 μήνες",
+   "status": "open",
+   "deadline": "Αφού κλείσεις τη δουλειά σου. Ρώτα τη ΔΥΠΑ για την προθεσμία",
+   "note": "Μόνο αν έκλεισες την επιχείρησή σου",
+   "what": "Χρήματα κάθε μήνα για όποιον είχε δική του δουλειά και την έκλεισε.",
+   "who": "Χρειάζεσαι τουλάχιστον 3 χρόνια ασφάλισης και πληρωμένες εισφορές ανεργίας. Τα τελευταία δύο χρόνια μαζί, το εισόδημά σου πρέπει να είναι έως 30.000 € και της οικογένειας έως 40.000 €. Δεν δίνεται αν έπιασες άλλη δουλειά.",
+   "docs": [
+    "Κωδικοί Taxisnet",
+    "Βεβαίωση διακοπής από την εφορία",
+    "Στοιχεία ασφάλισης από τον ΕΦΚΑ",
+    "Εκκαθαριστικά των δύο τελευταίων χρόνων",
+    "IBAN"
+   ],
+   "steps": [
+    "Κάνε διακοπή επαγγέλματος στην εφορία και στον ΕΦΚΑ.",
+    "Βγάλε κάρτα ανεργίας.",
+    "Ρώτα τη ΔΥΠΑ, στο 1555, τι προθεσμία και τι χαρτιά χρειάζονται.",
+    "Κάνε την αίτηση στη ΔΥΠΑ."
+   ],
+   "tip": "Όσο περισσότερα χρόνια ασφάλισης έχεις, τόσο περισσότερους μήνες πληρώνεσαι. Οι 9 μήνες δίνονται με 15 χρόνια και πάνω.",
+   "infoOnly": true,
+   "url": "https://mitos.gov.gr/index.php/ΔΔ:Βοήθημα_ανεργίας_αυτοτελώς_και_ανεξαρτήτως_απασχολούμενων",
+   "src": [
+    "Workenter, όροι για το 2026",
+    "https://workenter.gr/dypa-poioi-menoun-ektos-apo-to-voithima-ton-565-evro-1002578"
+   ],
+   "rules": {
+    "age": [
+     "18-29",
+     "30-64"
+    ],
+    "work": [
+     "unemployed",
+     "freelancer"
+    ]
+   },
+   "en": {
+    "title": "Unemployment Aid for the Self-Employed",
+    "amount": "€565 a month",
+    "amountNote": "for 3 to 9 months",
+    "deadline": "After you close your business. Ask DYPA about the deadline",
+    "note": "Only if you closed your business",
+    "what": "Money every month for people who had their own business and closed it.",
+    "who": "You need at least 3 years of insurance and paid unemployment contributions. Over the last two years together, your income must be up to €30,000 and the family's up to €40,000. You can't get it if you have started another job.",
+    "docs": [
+     "Taxisnet codes",
+     "Certificate of closure from the tax office",
+     "Insurance details from EFKA",
+     "Tax assessments of the last two years",
+     "IBAN"
+    ],
+    "steps": [
+     "Close your business at the tax office and at EFKA.",
+     "Get an unemployment card.",
+     "Ask DYPA, on 1555, about the deadline and the documents.",
+     "Apply to DYPA."
+    ],
+    "tip": "The more years of insurance you have, the more months you get paid. You get 9 months with 15 years or more.",
+    "src": "Workenter, 2026 terms"
+   },
+   "sq": {
+    "title": "Ndihma e Papunësisë për të Vetëpunësuarit",
+    "amount": "565 € në muaj",
+    "amountNote": "për 3 deri 9 muaj",
+    "deadline": "Pasi të mbyllni aktivitetin. Pyesni DYPA-n për afatin",
+    "note": "Vetëm nëse e mbyllët biznesin tuaj",
+    "what": "Para çdo muaj për ata që kishin punën e tyre dhe e mbyllën.",
+    "who": "Ju duhen të paktën 3 vjet sigurim dhe kontribute papunësie të paguara. Për dy vitet e fundit bashkë, të ardhurat tuaja duhet të jenë deri 30.000 € dhe të familjes deri 40.000 €. Nuk jepet nëse keni filluar punë tjetër.",
+    "docs": [
+     "Kodet Taxisnet",
+     "Vërtetimi i mbylljes nga zyra tatimore",
+     "Të dhënat e sigurimit nga EFKA",
+     "Vlerësimet tatimore të dy viteve të fundit",
+     "IBAN"
+    ],
+    "steps": [
+     "Mbyllni aktivitetin në zyrën tatimore dhe në EFKA.",
+     "Merrni kartën e papunësisë.",
+     "Pyesni DYPA-n, në 1555, për afatin dhe dokumentet.",
+     "Aplikoni në DYPA."
+    ],
+    "tip": "Sa më shumë vite sigurimi të keni, aq më shumë muaj paguheni. 9 muajt jepen me 15 vjet e lart.",
+    "src": "Workenter, kushtet për 2026"
+   },
+   "ru": {
+    "title": "Пособие по безработице для самозанятых",
+    "amount": "565 € в месяц",
+    "amountNote": "от 3 до 9 месяцев",
+    "deadline": "После закрытия дела. Срок уточните в DYPA",
+    "note": "Только если вы закрыли своё дело",
+    "what": "Ежемесячные деньги для тех, у кого было своё дело и кто его закрыл.",
+    "who": "Нужно не менее 3 лет страхования и уплаченные взносы на случай безработицы. За последние два года вместе ваш доход должен быть до 30 000 €, а доход семьи — до 40 000 €. Не платят, если вы начали другую работу.",
+    "docs": [
+     "Коды Taxisnet",
+     "Справка о закрытии из налоговой",
+     "Данные о страховании из EFKA",
+     "Налоговые уведомления за последние два года",
+     "IBAN"
+    ],
+    "steps": [
+     "Закройте дело в налоговой и в EFKA.",
+     "Оформите карту безработного.",
+     "Узнайте в DYPA по телефону 1555 срок и нужные документы.",
+     "Подайте заявление в DYPA."
+    ],
+    "tip": "Чем больше лет страхования, тем больше месяцев платят. 9 месяцев дают при стаже от 15 лет.",
+    "src": "Workenter, условия на 2026 год"
+   }
+  },
+  {
+   "id": "anadochi",
+   "slug": "epidoma-anadochis",
+   "cat": "family",
+   "title": "Επίδομα Αναδοχής",
+   "amount": "525 ή 750 € τον μήνα",
+   "amountNote": "για κάθε παιδί",
+   "status": "open",
+   "deadline": "Όλο τον χρόνο",
+   "what": "Χρήματα κάθε μήνα για οικογένειες που μεγαλώνουν στο σπίτι τους ένα παιδί ως ανάδοχοι γονείς.",
+   "who": "Για ανάδοχους γονείς όταν η αναδοχή είναι γραμμένη στο Εθνικό Μητρώο. Δίνονται 525 € για κάθε παιδί, ή 750 € αν το παιδί έχει πάθηση με αναπηρία.",
+   "docs": [
+    "Κωδικοί Taxisnet",
+    "Απόφαση ή σύμβαση αναδοχής",
+    "ΑΜΚΑ δικό σου και του παιδιού",
+    "Γνωμάτευση, αν το παιδί έχει αναπηρία",
+    "IBAN"
+   ],
+   "steps": [
+    "Ρώτα την κοινωνική λειτουργό αν η αναδοχή μπήκε στο Εθνικό Μητρώο.",
+    "Πάτησε το μπλε κουμπί και συνδέσου με Taxisnet.",
+    "Συμπλήρωσε την αίτηση οικονομικής ενίσχυσης αναδοχής.",
+    "Κάνε μία αίτηση για κάθε παιδί."
+   ],
+   "tip": "Τα χρήματα δίνονται όσο κρατά η αναδοχή. Σε παιδιά με αναπηρία ή που σπουδάζουν μπορεί να συνεχιστούν και μετά τα 18.",
+   "url": "https://www.anynet.gr",
+   "src": [
+    "ΟΠΕΚΑ, Επίδομα Αναδοχής",
+    "https://opeka.gov.gr/oikogeneia/epidoma-anadochis/"
+   ],
+   "rules": {
+    "extra": [
+     "foster"
+    ]
+   },
+   "en": {
+    "title": "Foster Care Allowance",
+    "amount": "€525 or €750 a month",
+    "amountNote": "for each child",
+    "deadline": "All year round",
+    "what": "Money every month for families who are raising a child at home as foster parents.",
+    "who": "For foster parents when the placement is recorded in the National Register. You get €525 for each child, or €750 if the child has a condition that causes a disability.",
+    "docs": [
+     "Taxisnet codes",
+     "Foster care decision or agreement",
+     "Your AMKA and the child's AMKA",
+     "Medical certificate, if the child has a disability",
+     "IBAN"
+    ],
+    "steps": [
+     "Ask the social worker whether the placement is in the National Register.",
+     "Press the blue button and log in with Taxisnet.",
+     "Fill in the application for foster care support.",
+     "Make one application for each child."
+    ],
+    "tip": "The money is paid for as long as the foster care lasts. For children with a disability or in education it may continue after 18.",
+    "src": "OPEKA, Foster Care Allowance"
+   },
+   "sq": {
+    "title": "Ndihma për Familjet Kujdestare",
+    "amount": "525 ose 750 € në muaj",
+    "amountNote": "për çdo fëmijë",
+    "deadline": "Gjatë gjithë vitit",
+    "what": "Para çdo muaj për familjet që rritin në shtëpi një fëmijë si prindër kujdestarë.",
+    "who": "Për prindërit kujdestarë kur kujdestaria është e regjistruar në Regjistrin Kombëtar. Jepen 525 € për çdo fëmijë, ose 750 € nëse fëmija ka një sëmundje me aftësi të kufizuar.",
+    "docs": [
+     "Kodet Taxisnet",
+     "Vendimi ose marrëveshja e kujdestarisë",
+     "AMKA juaj dhe e fëmijës",
+     "Raport mjekësor, nëse fëmija ka aftësi të kufizuar",
+     "IBAN"
+    ],
+    "steps": [
+     "Pyesni punonjësin social nëse kujdestaria është në Regjistrin Kombëtar.",
+     "Shtypni butonin blu dhe hyni me Taxisnet.",
+     "Plotësoni aplikimin për mbështetje financiare të kujdestarisë.",
+     "Bëni një aplikim për çdo fëmijë."
+    ],
+    "tip": "Paratë jepen për sa kohë zgjat kujdestaria. Për fëmijët me aftësi të kufizuar ose që studiojnë mund të vazhdojnë edhe pas moshës 18 vjeç.",
+    "src": "OPEKA, Ndihma për Familjet Kujdestare"
+   },
+   "ru": {
+    "title": "Пособие для приёмных семей",
+    "amount": "525 или 750 € в месяц",
+    "amountNote": "на каждого ребёнка",
+    "deadline": "Круглый год",
+    "what": "Ежемесячные деньги для семей, которые воспитывают дома ребёнка как приёмные родители.",
+    "who": "Для приёмных родителей, если передача ребёнка внесена в Национальный реестр. Платят 525 € на каждого ребёнка или 750 €, если у ребёнка есть заболевание с инвалидностью.",
+    "docs": [
+     "Коды Taxisnet",
+     "Решение или договор о приёмной семье",
+     "Ваш AMKA и AMKA ребёнка",
+     "Медицинское заключение, если у ребёнка инвалидность",
+     "IBAN"
+    ],
+    "steps": [
+     "Узнайте у социального работника, внесены ли вы в Национальный реестр.",
+     "Нажмите синюю кнопку и войдите через Taxisnet.",
+     "Заполните заявление на поддержку приёмной семьи.",
+     "Подайте отдельное заявление на каждого ребёнка."
+    ],
+    "tip": "Деньги платят, пока ребёнок живёт в приёмной семье. Для детей с инвалидностью или тех, кто учится, выплаты могут продолжиться и после 18 лет.",
+    "src": "OPEKA, пособие для приёмных семей"
+   }
+  },
+  {
+   "id": "agrotiki",
+   "slug": "vraveia-agrotikis-estias",
+   "remind": [
+    "2027-06-15",
+    "Δες αν άνοιξαν οι αιτήσεις"
+   ],
+   "cat": "youth",
+   "title": "Βραβεία και Βοηθήματα Αγροτικής Εστίας",
+   "amount": "700 ή 1.000 €",
+   "amountNote": "μία φορά",
+   "status": "closed",
+   "deadline": "Έληξαν για το 2026. Το 2026 άνοιξαν στις 15 Ιουνίου",
+   "note": "Μόνο για οικογένειες ασφαλισμένες ως αγρότες",
+   "what": "Χρήματα από τον ΟΠΕΚΑ για αγροτικές οικογένειες, για παιδιά που πέρασαν σε πανεπιστήμιο και για μεγάλες οικογένειες.",
+   "who": "Για ασφαλισμένους ή συνταξιούχους του πρώην ΟΓΑ. Το 2026 έδωσε 1.000 € σε παιδιά που πέρασαν με Πανελλαδικές σε δημόσιο πανεπιστήμιο, 700 € σε τρίτεκνους και 1.000 € σε πολύτεκνους. Υπάρχουν και εισοδηματικά όρια.",
+   "docs": [
+    "Κωδικοί Taxisnet",
+    "ΑΜΚΑ γονέα και παιδιού",
+    "Βεβαίωση εγγραφής στη σχολή, για το βραβείο",
+    "Εκκαθαριστικό",
+    "IBAN"
+   ],
+   "steps": [
+    "Από τον Ιούνιο κοίτα τη σελίδα της Αγροτικής Εστίας στον ΟΠΕΚΑ.",
+    "Διάλεξε το πρόγραμμα που σου ταιριάζει.",
+    "Κάνε την αίτηση ηλεκτρονικά. Συνήθως την κάνει ο γονέας.",
+    "Αν οι αιτήσεις είναι πολλές, γίνεται κλήρωση. Δες τα αποτελέσματα στην ίδια σελίδα."
+   ],
+   "tip": "Η Αγροτική Εστία έχει και άλλα προγράμματα, όπως διακοπές και εκδρομές. Στην ίδια σελίδα είναι όλα μαζί.",
+   "phases": [
+    [
+     "2027-06-14",
+     "closed"
+    ]
+   ],
+   "infoOnly": true,
+   "url": "https://opeka.gov.gr/agrotiki-estia/",
+   "src": [
+    "ΟΠΕΚΑ, Αγροτική Εστία",
+    "https://opeka.gov.gr/agrotiki-estia/"
+   ],
+   "rules": {
+    "extra": [
+     "farmer"
+    ]
+   },
+   "en": {
+    "title": "Farmers' Fund Awards (Agrotiki Estia)",
+    "amount": "€700 or €1,000",
+    "amountNote": "one-off",
+    "deadline": "Ended for 2026. In 2026 they opened on 15 June",
+    "phases": [
+     null
+    ],
+    "note": "Only for families insured as farmers",
+    "what": "Money from OPEKA for farming families, for children who got into university and for large families.",
+    "who": "For people insured with, or retired from, the former OGA. In 2026 it gave €1,000 to children who entered a public university through the national exams, €700 to families with three children and €1,000 to larger families. Income limits also apply.",
+    "docs": [
+     "Taxisnet codes",
+     "The parent's and the child's AMKA",
+     "University enrolment certificate, for the award",
+     "Tax assessment",
+     "IBAN"
+    ],
+    "steps": [
+     "From June check the Agrotiki Estia page on the OPEKA website.",
+     "Choose the programme that suits you.",
+     "Apply online. Usually the parent applies.",
+     "If there are too many applications, there is a draw. See the results on the same page."
+    ],
+    "tip": "Agrotiki Estia has other programmes too, such as holidays and trips. They are all on the same page.",
+    "remind": "Check if applications are open",
+    "src": "OPEKA, Agrotiki Estia"
+   },
+   "sq": {
+    "title": "Çmimet e Fondit të Fermerëve (Agrotiki Estia)",
+    "amount": "700 ose 1.000 €",
+    "amountNote": "një herë",
+    "deadline": "Mbaruan për 2026. Në 2026 u hapën më 15 qershor",
+    "phases": [
+     null
+    ],
+    "note": "Vetëm për familjet e siguruara si fermerë",
+    "what": "Para nga OPEKA për familjet e fermerëve, për fëmijët që hynë në universitet dhe për familjet e mëdha.",
+    "who": "Për të siguruarit ose pensionistët e ish-OGA. Në 2026 dha 1.000 € për fëmijët që hynë me provimet kombëtare në universitet publik, 700 € për familjet me tre fëmijë dhe 1.000 € për familjet më të mëdha. Ka edhe kufij të ardhurash.",
+    "docs": [
+     "Kodet Taxisnet",
+     "AMKA e prindit dhe e fëmijës",
+     "Vërtetimi i regjistrimit në universitet, për çmimin",
+     "Vlerësimi tatimor",
+     "IBAN"
+    ],
+    "steps": [
+     "Nga qershori shihni faqen Agrotiki Estia të OPEKA-s.",
+     "Zgjidhni programin që ju përshtatet.",
+     "Aplikoni në internet. Zakonisht aplikon prindi.",
+     "Nëse ka shumë aplikime, bëhet short. Shihni rezultatet në të njëjtën faqe."
+    ],
+    "tip": "Agrotiki Estia ka edhe programe të tjera, si pushime dhe ekskursione. Të gjitha janë në të njëjtën faqe.",
+    "remind": "Shihni nëse janë hapur aplikimet",
+    "src": "OPEKA, Agrotiki Estia"
+   },
+   "ru": {
+    "title": "Премии фонда для фермеров (Agrotiki Estia)",
+    "amount": "700 или 1 000 €",
+    "amountNote": "один раз",
+    "deadline": "Приём за 2026 год закончился. В 2026 году он открылся 15 июня",
+    "phases": [
+     null
+    ],
+    "note": "Только для семей, застрахованных как фермеры",
+    "what": "Деньги от OPEKA для фермерских семей: для детей, поступивших в университет, и для больших семей.",
+    "who": "Для застрахованных или пенсионеров бывшего OGA. В 2026 году давали 1 000 € детям, поступившим по национальным экзаменам в государственный университет, 700 € семьям с тремя детьми и 1 000 € более многодетным. Есть и ограничения по доходу.",
+    "docs": [
+     "Коды Taxisnet",
+     "AMKA родителя и ребёнка",
+     "Справка о зачислении в университет, для премии",
+     "Налоговое уведомление",
+     "IBAN"
+    ],
+    "steps": [
+     "С июня следите за страницей Agrotiki Estia на сайте OPEKA.",
+     "Выберите подходящую программу.",
+     "Подайте заявление через интернет. Обычно это делает родитель.",
+     "Если заявлений слишком много, проводят жеребьёвку. Результаты смотрите на той же странице."
+    ],
+    "tip": "У Agrotiki Estia есть и другие программы, например отдых и экскурсии. Все они на одной странице.",
+    "remind": "Проверьте, открыт ли приём заявлений",
+    "src": "OPEKA, Agrotiki Estia"
+   }
+  },
   {
    "id": "teli",
    "slug": "teli-kykloforias",

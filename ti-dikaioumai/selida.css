@@ -23,4 +23,4 @@ footer{background:#0c0a09;color:#fff;padding:28px 0;font-size:16px}footer a{colo
 .auto{display:inline-flex;width:auto}#read-msg{display:block;font-weight:600}
 .dates{margin:0;padding:0;list-style:none;border-top:2px solid #e7e5e4}.dates li{display:grid;gap:2px 32px;padding:16px 0;border-bottom:2px solid #e7e5e4;break-inside:avoid}.when{font-size:21px;line-height:1.3;font-weight:800;color:#1e40af}.when span{display:block;font-size:17px;font-weight:600;color:#292524}.dates a{font-size:20px;font-weight:700}.dates a+span{display:block}
 @media(min-width:640px){.dates li{grid-template-columns:260px 1fr}}
-@media print{.dates li{padding:7px 0;grid-template-columns:190px 1fr}.dates a,.when{font-size:15px}.when span,.dates span{font-size:13px}}
+@media print{.dates li{padding:4px 0;grid-template-columns:190px 1fr}.dates a,.when{font-size:15px}.when span,.dates span{font-size:13px}}
