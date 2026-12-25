@@ -1,8 +1,7 @@
 const firebaseBase = "https://www.gstatic.com/firebasejs/13.5.0/";
-const [appSdk, authSdk, databaseSdk] = await Promise.all([
+const [appSdk, authSdk] = await Promise.all([
   import(firebaseBase + "firebase-app.js"),
-  import(firebaseBase + "firebase-auth.js"),
-  import(firebaseBase + "firebase-database.js")
+  import(firebaseBase + "firebase-auth.js")
 ]);
 const firebaseConfig = {
   apiKey: "AIzaSyArs_XtPjd_Jrur2a1sMwqyjFCnzK1WxmM",
@@ -38,10 +37,11 @@ loginButton.addEventListener("click", async () => {
     message.textContent = "";
     gate.hidden = true;
     dashboard.hidden = false;
-    window.__tdStatsUser = user;
-    const module = await import("./dashboard.js?v=1");
+    const module = await import("./dashboard.js?v=2");
     await module.startDashboard();
   } catch (error) {
+    dashboard.hidden = true;
+    gate.hidden = false;
     message.textContent = error?.message || "Δεν έγινε η σύνδεση. Δοκίμασε ξανά.";
     loginButton.disabled = false;
   }
