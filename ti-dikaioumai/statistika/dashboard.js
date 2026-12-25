@@ -73,6 +73,18 @@ const render = () => {
   $("meter").firstElementChild.style.width = (yes + no ? yes / (yes + no) * 100 : 0) + "%";
   $("votes").textContent = yes + no ? money(yes) + " είπαν «Ναι» και " + money(no) + " είπαν «Όχι»." : "Δεν έχουν καταγραφεί ακόμη απαντήσεις.";
   const sorted = topBenefits(period);
+  const ticker = $("tape");
+  if (ticker) {
+    const topics = sorted.filter((item) => item.opens > 0).slice(0, 12);
+    const labels = topics.length
+      ? topics.map((item) => item.name + " · " + money(item.opens) + (item.opens === 1 ? " άνοιγμα" : " ανοίγματα"))
+      : ["Περιμένουμε τα πρώτα ανοίγματα οδηγιών"];
+    ticker.replaceChildren(...[...labels, ...labels, ...labels, ...labels].map((label) => {
+      const item = document.createElement("span");
+      item.textContent = label;
+      return item;
+    }));
+  }
   const withOpens = sorted.filter((item) => item.opens > 0).slice(0, 6);
   const max = Math.max(1, ...withOpens.map((item) => item.opens));
   $("popular").innerHTML = withOpens.length ? withOpens.map((item) => '<div class="popular-row"><span><span>' + item.name + '</span><b>' + money(item.opens) + '</b></span><span class="bar"><i style="width:' + Math.max(2, item.opens / max * 100) + '%"></i></span></div>').join("") : '<p class="empty">Δεν έχουν ανοιχτεί ακόμη οδηγοί.</p>';
