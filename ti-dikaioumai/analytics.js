@@ -135,7 +135,7 @@ document.addEventListener("click", (event) => {
     }
   }
 
-  if (/^(δες αποτελέσματα|δείτε αποτελέσματα|βρες τι δικαιούσαι|δείξε μου τι δικαιούμαι)$/i.test(label)) {
+  if (/^(δες τι δικαιούσαι|δες αποτελέσματα|δείτε αποτελέσματα|βρες τι δικαιούσαι|δείξε μου τι δικαιούμαι)$/i.test(label)) {
     if (!completionRecorded) {
       completionRecorded = true;
       record("done");
