@@ -112,5 +112,4 @@ export async function startDashboard() {
     render();
   }));
   window.addEventListener("resize", render);
-  document.getElementById("logout").addEventListener("click", () => authSdk.signOut(authSdk.getAuth(app)));
 }
