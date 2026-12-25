@@ -43,6 +43,26 @@ service cloud.firestore {
         && request.resource.data.seenAt == request.time && request.resource.data.source == 'qr';
       allow read, update, delete: if isOwner();
     }
+    match /livePresence/{uid} {
+      function ownsAnonymousPresence() {
+        return request.auth != null
+          && request.auth.uid == uid
+          && request.auth.token.firebase.sign_in_provider == 'anonymous';
+      }
+      allow read: if false;
+      allow create, update: if ownsAnonymousPresence()
+        && request.resource.data.keys().hasOnly(['lastSeen', 'expiresAt'])
+        && request.resource.data.keys().hasAll(['lastSeen', 'expiresAt'])
+        && request.resource.data.lastSeen == request.time
+        && request.resource.data.expiresAt is timestamp
+        && request.resource.data.expiresAt > request.time
+        && request.resource.data.expiresAt <= request.time + duration.value(120, 's');
+      allow delete: if ownsAnonymousPresence();
+    }
+    match /liveSummary/{summaryId} {
+      allow get: if summaryId == 'current';
+      allow list, create, update, delete: if false;
+    }
     match /projectViews/{id} {
       allow create: if id.matches('^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$')
         && request.resource.data.keys().hasOnly(['project','at'])
