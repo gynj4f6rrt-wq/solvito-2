@@ -1,13 +1,14 @@
 const firebaseBase = "https://www.gstatic.com/firebasejs/13.5.0/";
-const [appSdk, authSdk, firestoreSdk] = await Promise.all([
+const [appSdk, authSdk, databaseSdk] = await Promise.all([
   import(firebaseBase + "firebase-app.js"),
   import(firebaseBase + "firebase-auth.js"),
-  import(firebaseBase + "firebase-firestore.js")
+  import(firebaseBase + "firebase-database.js")
 ]);
 
 const firebaseConfig = {
   apiKey: "AIzaSyArs_XtPjd_Jrur2a1sMwqyjFCnzK1WxmM",
   authDomain: "solvito-admin.firebaseapp.com",
+  databaseURL: "https://solvito-admin-default-rtdb.europe-west1.firebasedatabase.app",
   projectId: "solvito-admin",
   storageBucket: "solvito-admin.firebasestorage.app",
   messagingSenderId: "733390887070",
@@ -17,7 +18,7 @@ const appName = "ti-dikaioumai-live-presence";
 const firebaseApp = appSdk.getApps().find((item) => item.name === appName)
   || appSdk.initializeApp(firebaseConfig, appName);
 const auth = authSdk.getAuth(firebaseApp);
-const database = firestoreSdk.getFirestore(firebaseApp);
+const database = databaseSdk.getDatabase(firebaseApp);
 
 const locale = (() => {
   const path = location.pathname;
@@ -63,16 +64,17 @@ const messages = {
 const copy = messages[locale];
 let badge;
 let feedback;
-let heartbeatTimer;
-let latestCount = 0;
-let latestHelpfulCount = 0;
-let currentUser = null;
+let currentUser;
+let stopPresence = () => {};
+let stopVotes = () => {};
 
-function mountBadge() {
+function mount() {
   const root = document.getElementById("root");
   const heading = root?.querySelector("h1");
-  if (!heading) {
+  const hero = root?.querySelector("main > div.bg-yellow-300");
+  if (!heading || !hero) {
     badge?.remove();
+    feedback?.remove();
     return;
   }
   if (!badge) {
@@ -91,23 +93,6 @@ function mountBadge() {
     badge.append(dot, label);
   }
   if (!badge.isConnected) heading.insertAdjacentElement("afterend", badge);
-}
-function showCount(count) {
-  mountBadge();
-  const label = badge?.querySelector("[data-live-count]");
-  if (!label) return;
-  latestCount = count;
-  label.textContent = copy.online(count);
-  badge.hidden = false;
-  badge.style.display = "inline-flex";
-}
-function mountFeedback() {
-  const root = document.getElementById("root");
-  const hero = root?.querySelector("main > div.bg-yellow-300");
-  if (!hero) {
-    feedback?.remove();
-    return;
-  }
   if (!feedback) {
     feedback = document.createElement("section");
     feedback.id = "td-social-proof";
@@ -135,11 +120,7 @@ function mountFeedback() {
       button.disabled = true;
       button.setAttribute("aria-busy", "true");
       try {
-        await firestoreSdk.setDoc(
-          firestoreSdk.doc(database, "helpfulVotes", currentUser.uid),
-          { createdAt: firestoreSdk.serverTimestamp() }
-        );
-        try { localStorage.setItem("td-helpful-voted-v1", "yes"); } catch {}
+        await databaseSdk.set(databaseSdk.ref(database, "helpfulVotes/" + currentUser.uid), true);
         button.textContent = copy.thanks;
         button.style.background = "#116b45";
       } catch (error) {
@@ -156,75 +137,63 @@ function mountFeedback() {
     feedback.append(row, online);
   }
   if (!feedback.isConnected) hero.insertAdjacentElement("afterend", feedback);
-  const online = feedback.querySelector("[data-live-summary]");
-  if (online) online.textContent = copy.online(latestCount);
-  const helped = feedback.querySelector("[data-helpful-count]");
-  if (helped) helped.textContent = copy.helped(latestHelpfulCount);
-  const vote = feedback.querySelector("[data-helpful-vote]");
-  if (vote) {
-    let voted = false;
-    try { voted = localStorage.getItem("td-helpful-voted-v1") === "yes"; } catch {}
-    if (voted) {
-      vote.disabled = true;
-      vote.textContent = copy.thanks;
-      vote.style.background = "#116b45";
-    } else if (!vote.hasAttribute("aria-busy")) {
-      vote.disabled = false;
-      vote.textContent = copy.vote;
-      vote.style.background = "#214de2";
-    }
-  }
 }
 
 const root = document.getElementById("root");
-const rootObserver = new MutationObserver(() => {
-  mountBadge();
-  mountFeedback();
-});
+const rootObserver = new MutationObserver(mount);
 if (root) rootObserver.observe(root, { childList: true, subtree: true });
-mountBadge();
-mountFeedback();
+mount();
 
 try {
-  await authSdk.setPersistence(auth, authSdk.inMemoryPersistence);
+  await authSdk.setPersistence(auth, authSdk.browserLocalPersistence);
   const { user } = await authSdk.signInAnonymously(auth);
   currentUser = user;
-  const presenceRef = firestoreSdk.doc(database, "livePresence", user.uid);
-  const refreshPresence = () => firestoreSdk.setDoc(presenceRef, {
-    lastSeen: firestoreSdk.serverTimestamp(),
-    expiresAt: firestoreSdk.Timestamp.fromMillis(Date.now() + 90_000)
-  });
-  await refreshPresence();
-  heartbeatTimer = setInterval(() => {
-    if (!document.hidden) refreshPresence().catch(() => {});
-  }, 30_000);
-
-  const summaryRef = firestoreSdk.doc(database, "liveSummary", "current");
-  const unsubscribe = firestoreSdk.onSnapshot(summaryRef, (snapshot) => {
-    if (snapshot.exists()) {
-      const data = snapshot.data();
-      const count = data.count;
-      if (Number.isInteger(count) && count >= 0) showCount(count);
-      const helpfulCount = data.helpfulCount;
-      if (Number.isInteger(helpfulCount) && helpfulCount >= 0) {
-        latestHelpfulCount = helpfulCount;
-        mountFeedback();
-      }
+  const presenceRoot = databaseSdk.ref(database, "presence/" + user.uid);
+  const connectedRef = databaseSdk.ref(database, ".info/connected");
+  const stopConnection = databaseSdk.onValue(connectedRef, async (snapshot) => {
+    if (snapshot.val() !== true) return;
+    try {
+      const connectionRef = databaseSdk.push(presenceRoot);
+      await databaseSdk.onDisconnect(connectionRef).remove();
+      await databaseSdk.set(connectionRef, true);
+    } catch (error) {
+      console.error("Could not register live presence", error);
     }
-  }, () => {
-    rootObserver.disconnect();
-    badge?.remove();
-    feedback?.remove();
   });
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) refreshPresence().catch(() => {});
+  const stopLive = databaseSdk.onValue(databaseSdk.ref(database, "presence"), (snapshot) => {
+    const people = snapshot.val() || {};
+    const count = Object.keys(people).length;
+    mount();
+    const label = badge?.querySelector("[data-live-count]");
+    if (label) {
+      label.textContent = copy.online(count);
+      badge.hidden = false;
+      badge.style.display = "inline-flex";
+    }
+    const online = feedback?.querySelector("[data-live-summary]");
+    if (online) online.textContent = copy.online(count);
   });
+  const stopHelpful = databaseSdk.onValue(databaseSdk.ref(database, "helpfulVotes"), (snapshot) => {
+    const count = Object.keys(snapshot.val() || {}).length;
+    mount();
+    const total = feedback?.querySelector("[data-helpful-count]");
+    if (total) total.textContent = copy.helped(count);
+    const button = feedback?.querySelector("[data-helpful-vote]");
+    if (button && snapshot.child(user.uid).exists()) {
+      button.disabled = true;
+      button.textContent = copy.thanks;
+      button.style.background = "#116b45";
+    }
+  });
+  stopPresence = () => { stopConnection(); stopLive(); };
+  stopVotes = stopHelpful;
   window.addEventListener("pagehide", () => {
-    clearInterval(heartbeatTimer);
-    unsubscribe();
-    firestoreSdk.deleteDoc(presenceRef).catch(() => {});
+    rootObserver.disconnect();
+    stopPresence();
+    stopVotes();
   }, { once: true });
-} catch {
+} catch (error) {
+  console.error("Could not initialize anonymous counters", error);
   rootObserver.disconnect();
   badge?.remove();
   feedback?.remove();
