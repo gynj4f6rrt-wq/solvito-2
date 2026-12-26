@@ -1,0 +1,20 @@
+{
+  "rules": {
+    "presence": {
+      ".read": "auth != null && auth.token.firebase.sign_in_provider === 'anonymous'",
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid && auth.token.firebase.sign_in_provider === 'anonymous'",
+        "$connectionId": {
+          ".validate": "newData.val() === true"
+        }
+      }
+    },
+    "helpfulVotes": {
+      ".read": "auth != null && auth.token.firebase.sign_in_provider === 'anonymous'",
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid && auth.token.firebase.sign_in_provider === 'anonymous' && !data.exists()",
+        ".validate": "newData.val() === true"
+      }
+    }
+  }
+}
