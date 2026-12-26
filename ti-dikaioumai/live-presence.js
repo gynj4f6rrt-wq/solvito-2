@@ -31,9 +31,9 @@ const messages = {
   el: {
     online: (n) => n === 1 ? "1 άτομο online τώρα" : n + " άτομα online τώρα",
     title: "Σε βοήθησε αυτή η σελίδα;",
-    vote: "👍 Με βοήθησε",
+    vote: "👍 Ναι, με βοήθησε",
     thanks: "✓ Ευχαριστούμε για το like",
-    helped: (n) => n === 1 ? "1 άτομο είπε ότι το βοήθησε" : n + " άτομα είπαν ότι τα βοήθησε",
+    helped: (n) => n === 1 ? "1 άτομο δήλωσε ότι το βοήθησε" : n + " άτομα δήλωσαν ότι τους βοήθησε",
     error: "Δεν καταχωρήθηκε τώρα. Δοκίμασε ξανά."
   },
   en: {
@@ -84,7 +84,7 @@ function mount() {
     badge.setAttribute("aria-live", "polite");
     badge.setAttribute("aria-atomic", "true");
     badge.hidden = true;
-    badge.style.cssText = "display:inline-flex;align-items:center;gap:9px;width:max-content;max-width:100%;box-sizing:border-box;margin:8px 0 14px;padding:8px 13px;border:1px solid #ded7c3;border-radius:999px;background:#fffdf5;color:#292821;font:600 14px/1.35 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;letter-spacing:0";
+    badge.style.cssText = "display:inline-flex;align-items:center;gap:9px;width:max-content;max-width:100%;box-sizing:border-box;margin:10px 0 16px;padding:8px 13px;border:1px solid #dce9df;border-radius:999px;background:#f4faf5;color:#1b5131;font:650 13px/1.35 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;letter-spacing:0";
     const dot = document.createElement("span");
     dot.setAttribute("aria-hidden", "true");
     dot.style.cssText = "display:inline-block;flex:0 0 9px;width:9px;height:9px;border-radius:50%;background:#20a464;box-shadow:0 0 0 3px #20a4641c";
@@ -97,24 +97,27 @@ function mount() {
     feedback = document.createElement("section");
     feedback.id = "td-social-proof";
     feedback.setAttribute("aria-label", copy.title);
-    feedback.style.cssText = "box-sizing:border-box;width:min(100% - 32px,1120px);margin:18px auto 28px;padding:20px 22px;border:1px solid #e8e3d6;border-radius:20px;background:#fff;box-shadow:0 8px 24px #1515150a;color:#171717;font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif";
+    feedback.style.cssText = "box-sizing:border-box;width:min(100% - 32px,1120px);margin:18px auto 30px;padding:22px 24px;border:1px solid #e5e9f2;border-radius:20px;background:linear-gradient(135deg,#fff 0%,#fbfcff 100%);box-shadow:0 12px 30px rgba(20,35,75,.07);color:#171a24;font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif";
     const row = document.createElement("div");
     row.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap";
     const left = document.createElement("div");
-    left.style.cssText = "display:grid;gap:7px";
+    left.style.cssText = "display:grid;gap:6px;flex:1 1 240px";
     const title = document.createElement("p");
     title.textContent = copy.title;
-    title.style.cssText = "margin:0;font-size:18px;font-weight:750;line-height:1.35";
+    title.style.cssText = "margin:0;font-size:20px;font-weight:760;letter-spacing:-.02em;line-height:1.3";
+    const subtitle = document.createElement("p");
+    subtitle.textContent = "Πες μας αν ο οδηγός σου φάνηκε χρήσιμος.";
+    subtitle.style.cssText = "margin:0;color:#626b7a;font-size:14px;line-height:1.5";
     const total = document.createElement("p");
     total.dataset.helpfulCount = "true";
     total.textContent = copy.helped(0);
-    total.style.cssText = "margin:0;color:#57534e;font-size:14px;line-height:1.45";
-    left.append(title, total);
+    total.style.cssText = "margin:0;color:#3e4758;font-size:13px;font-weight:650;line-height:1.45";
+    left.append(title, subtitle, total);
     const button = document.createElement("button");
     button.type = "button";
     button.dataset.helpfulVote = "true";
     button.textContent = copy.vote;
-    button.style.cssText = "min-height:46px;padding:10px 17px;border:0;border-radius:13px;background:#214de2;color:#fff;font:700 15px/1.25 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;cursor:pointer";
+    button.style.cssText = "min-height:46px;padding:11px 18px;border:0;border-radius:12px;background:#214de2;color:#fff;font:700 14px/1.25 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;cursor:pointer;box-shadow:0 5px 12px rgba(33,77,226,.18);transition:transform .15s ease,background .15s ease";
     button.addEventListener("click", async () => {
       if (!currentUser || button.disabled) return;
       button.disabled = true;
@@ -132,7 +135,7 @@ function mount() {
     });
     const online = document.createElement("p");
     online.dataset.liveSummary = "true";
-    online.style.cssText = "margin:15px 0 0;padding-top:13px;border-top:1px solid #eeece6;color:#4b5563;font-size:13px;font-weight:650";
+    online.style.cssText = "margin:15px 0 0;padding:12px 14px;border:1px solid #e8ebf2;border-radius:12px;background:#f7f8fb;color:#3e4758;font-size:13px;font-weight:650;line-height:1.4";
     row.append(left, button);
     feedback.append(row, online);
   }
