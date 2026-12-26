@@ -38,7 +38,8 @@ const messages = {
   },
   en: {
     online: (n) => n === 1 ? "1 person online now" : n + " people online now",
-    title: "Did this page help you?",
+    title: "Your feedback matters",
+    subtitle: "Tell us whether this guide was useful.",
     vote: "👍 It helped me",
     thanks: "✓ Thanks for your feedback",
     helped: (n) => n === 1 ? "1 person said it helped" : n + " people said it helped",
@@ -46,7 +47,8 @@ const messages = {
   },
   sq: {
     online: (n) => n === 1 ? "1 person online tani" : n + " persona online tani",
-    title: "A të ndihmoi kjo faqe?",
+    title: "Mendimi yt ka rëndësi",
+    subtitle: "Na thuaj nëse udhëzuesi të ndihmoi.",
     vote: "👍 Më ndihmoi",
     thanks: "✓ Faleminderit për përgjigjen",
     helped: (n) => n === 1 ? "1 person tha se u ndihmua" : n + " persona thanë se u ndihmuan",
@@ -54,7 +56,8 @@ const messages = {
   },
   ru: {
     online: (n) => n === 1 ? "Сейчас онлайн: 1 человек" : "Сейчас онлайн: " + n + " чел.",
-    title: "Вам помогла эта страница?",
+    title: "Ваше мнение важно",
+    subtitle: "Расскажите, был ли полезен этот гид.",
     vote: "👍 Да, помогла",
     thanks: "✓ Спасибо за ответ",
     helped: (n) => n === 1 ? "1 человек сказал, что ему помогло" : n + " человек сказали, что им помогло",
@@ -106,7 +109,7 @@ function mount() {
     title.textContent = copy.title;
     title.style.cssText = "margin:0;font-size:20px;font-weight:760;letter-spacing:-.02em;line-height:1.3";
     const subtitle = document.createElement("p");
-    subtitle.textContent = "Πες μας αν ο οδηγός σου φάνηκε χρήσιμος.";
+    subtitle.textContent = copy.subtitle;
     subtitle.style.cssText = "margin:0;color:#626b7a;font-size:14px;line-height:1.5";
     const total = document.createElement("p");
     total.dataset.helpfulCount = "true";
