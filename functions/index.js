@@ -15,14 +15,16 @@ exports.refreshLiveCount = onSchedule(
     memory: "256MiB"
   },
   async () => {
-    const snapshot = await database
-      .collection("livePresence")
-      .where("expiresAt", ">", Timestamp.now())
-      .count()
-      .get();
-    const count = snapshot.data().count;
+    const [presenceSnapshot, helpfulSnapshot] = await Promise.all([
+      database.collection("livePresence")
+        .where("expiresAt", ">", Timestamp.now())
+        .count()
+        .get(),
+      database.collection("helpfulVotes").count().get()
+    ]);
     await database.doc("liveSummary/current").set({
-      count,
+      count: presenceSnapshot.data().count,
+      helpfulCount: helpfulSnapshot.data().count
     });
   }
 );
