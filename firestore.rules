@@ -59,6 +59,18 @@ service cloud.firestore {
         && request.resource.data.expiresAt <= request.time + duration.value(120, 's');
       allow delete: if ownsAnonymousPresence();
     }
+    match /helpfulVotes/{uid} {
+      function ownsAnonymousVote() {
+        return request.auth != null
+          && request.auth.uid == uid
+          && request.auth.token.firebase.sign_in_provider == 'anonymous';
+      }
+      allow create: if ownsAnonymousVote()
+        && request.resource.data.keys().hasOnly(['createdAt'])
+        && request.resource.data.keys().hasAll(['createdAt'])
+        && request.resource.data.createdAt == request.time;
+      allow read, update, delete: if false;
+    }
     match /liveSummary/{summaryId} {
       allow get: if summaryId == 'current';
       allow list, create, update, delete: if false;
