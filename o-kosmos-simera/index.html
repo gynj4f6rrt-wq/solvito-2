@@ -1828,7 +1828,7 @@ const attr=document.documentElement.dataset.theme;
 let dark=load('dark',attr?attr==='dark':matchMedia('(prefers-color-scheme: dark)').matches);
 const ready=/^https:\/\//.test(SUPABASE_URL)&&!!window.supabase;
 const sb=ready?supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
-let page='home',cat='Όλα',query='',all=[],liked=new Set(),saved=new Set(),me=null,admin_=false,state='loading',hasMore=false,mode='login',recover=false,authNote='';
+let page='home',cat='Όλα',query='',all=[],liked=new Set(),saved=new Set(),me=null,admin_=false,state='loading',hasMore=false,mode='login',recover=false,authNote='',profileEditing=false,profileTab='mine',profileComments=null;
 const PAGE=50;
 let draft={category:'Ελλάδα',title:'',summary:'',tags:'',...load('draft',{})},photos=[],busy=false,avatarDraft=null,openPost=null;
 const slide={},expanded=new Set();
@@ -1901,7 +1901,20 @@ function auth(){
  const t={login:'Σύνδεση',signup:'Εγγραφή',resend:'Επιβεβαίωση email',forgot:'Ξέχασες τον κωδικό;',recover:'Νέος κωδικός'}[mode];
  return wide(`<div class="pb-24 md:pt-8 max-w-[400px] mx-auto px-4"><h2 class="py-4 text-xl font-bold text-center text-neutral-900 dark:text-white">${t}</h2><form id="auth" class="space-y-4">${mode==='signup'?`<div><label for="sname" class="${label}">Όνομα</label><input id="sname" required maxlength="50" autocomplete="name" placeholder="Το όνομά σου" class="${input}"></div>`:''}${mode==='recover'?'':mail()}${mode==='login'?pw('pass','Κωδικός','current-password'):mode==='signup'||mode==='recover'?pw('pass','Κωδικός (τουλάχιστον 8 χαρακτήρες)','new-password')+pw('pass2','Επανάληψη κωδικού','new-password'):''}<p id="amsg" role="alert" class="text-sm ${authNote?'text-neutral-600 dark:text-neutral-300':'text-red-500'}">${esc(authNote)}</p><button id="abtn" class="${big}">${{login:'Σύνδεση',signup:'Δημιουργία λογαριασμού',resend:'Αποστολή email επιβεβαίωσης',forgot:'Στείλε μου σύνδεσμο',recover:'Αποθήκευση κωδικού'}[mode]}</button></form>${GOOGLE_LOGIN&&(mode==='login'||mode==='signup')?`<button data-a="google" class="mt-3 w-full rounded-lg border border-neutral-300 dark:border-dark-border text-neutral-900 dark:text-white hover:bg-neutral-50 dark:hover:bg-dark-elevated font-semibold text-sm py-2.5 transition">Συνέχεια με Google</button>`:''}<div class="mt-4 flex flex-col items-center">${mode==='login'?`<button data-a="mode" data-v="signup" class="${link}">Δεν έχεις λογαριασμό; Εγγραφή</button><button data-a="mode" data-v="resend" class="${link}">Δεν πήρες email επιβεβαίωσης; Στείλε ξανά</button><button data-a="mode" data-v="forgot" class="${link}">Ξέχασες τον κωδικό;</button>`:mode==='recover'?'':`<button data-a="mode" data-v="login" class="${link}">Έχεις ήδη λογαριασμό; Σύνδεση</button>`}</div></div>`);
 }
-const profile=()=>recover||!me?auth():wide(`<div class="pb-24 md:pb-8 md:mt-6 max-w-[600px] mx-auto px-4 md:px-0"><h2 class="py-3 text-lg font-bold text-neutral-900 dark:text-white">Το προφίλ μου</h2><div class="flex flex-col items-center gap-3 py-4"><div class="relative" id="av">${avBox()}</div><input id="avfile" type="file" accept="image/*" hidden><p class="text-xs text-neutral-500 dark:text-dark-muted">${esc(me.email)}</p></div><div class="space-y-4 mt-2"><div><label for="name" class="${label}">Όνομα</label><input id="name" value="${esc(me.name)}" maxlength="50" placeholder="Το όνομά σου" class="${input}"></div><button data-a="saveme" id="saveme" class="${big}">Αποθήκευση προφίλ</button><button data-a="newpass" class="w-full rounded-lg border border-neutral-300 dark:border-dark-border text-neutral-900 dark:text-white hover:bg-neutral-50 dark:hover:bg-dark-elevated font-semibold text-sm py-2.5 transition">Αλλαγή κωδικού</button><button data-a="logout" class="w-full flex items-center justify-center gap-2 rounded-lg border border-neutral-300 dark:border-dark-border text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10 font-semibold text-sm py-2.5 transition">${ic('logout',16)}Αποσύνδεση</button></div></div>`);
+const profile=()=>{
+ if(recover||!me)return auth();
+ const mine=all.filter(p=>p.user_id===me.id),likes=mine.reduce((n,p)=>n+(Number(p.likes)||0),0),comments=mine.reduce((n,p)=>n+(Number(p.comments)||0),0);
+ let website='';
+ if(me.website){try{const u=new URL(/^https?:\/\//i.test(me.website)?me.website:'https://'+me.website);if(/^https?:$/.test(u.protocol)&&u.hostname.includes('.'))website=u.href}catch{}}
+ if(profileEditing)return wide('<div class="pb-24 md:pb-8 md:mt-6 max-w-[720px] mx-auto px-4 md:px-0"><button data-a="cancelprofile" class="mb-4 text-sm font-semibold text-neutral-600 dark:text-dark-muted">← Πίσω στο προφίλ</button><h2 class="text-xl font-bold text-neutral-900 dark:text-white mb-5">Επεξεργασία προφίλ</h2><div class="flex items-center gap-4 mb-5"><div class="relative" id="av">'+avBox()+'</div><input id="avfile" type="file" accept="image/*" hidden><div class="min-w-0"><b class="block text-neutral-900 dark:text-white">'+esc(me.username?'@'+me.username:me.name)+'</b><span class="text-sm text-neutral-500 dark:text-dark-muted">'+esc(me.email)+'</span></div></div><div class="space-y-4"><div><label for="name" class="'+label+'">Όνομα</label><input id="name" value="'+esc(me.name)+'" maxlength="50" class="'+input+'"></div><div><label for="username" class="'+label+'">Όνομα χρήστη</label><input id="username" value="'+esc(me.username||'')+'" maxlength="30" autocapitalize="none" placeholder="to_onoma_sou" class="'+input+'"><p class="mt-1 text-xs text-neutral-500 dark:text-dark-muted">Γράμματα, αριθμοί, τελείες και κάτω παύλες.</p></div><div><label for="bio" class="'+label+'">Βιογραφικό</label><textarea id="bio" maxlength="150" rows="3" placeholder="Γράψε λίγα λόγια για σένα" class="'+input+' resize-none">'+esc(me.bio||'')+'</textarea></div><div><label for="website" class="'+label+'">Ιστοσελίδα</label><input id="website" value="'+esc(me.website||'')+'" maxlength="200" inputmode="url" autocapitalize="none" placeholder="example.gr" class="'+input+'"></div><button data-a="saveme" id="saveme" class="w-full rounded-lg bg-sky-500 hover:bg-sky-600 disabled:opacity-60 text-white font-bold text-sm py-3 transition">Αποθήκευση προφίλ</button></div></div>');
+ const defs=[['mine','Δημοσιεύσεις','grid'],['saved','Αποθηκευμένα','bookmark'],['liked','Μου αρέσει','heart'],['comments','Σχόλια','message']];
+ const tabs=defs.map(x=>'<button role="tab" data-a="profiletab" data-v="'+x[0]+'" aria-selected="'+(profileTab===x[0])+'" class="flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2 min-h-14 px-2 border-t-2 '+(profileTab===x[0]?'border-neutral-900 dark:border-white text-neutral-900 dark:text-white':'border-transparent text-neutral-500 dark:text-dark-muted')+'">'+ic(x[2],19)+'<span class="text-[11px] sm:text-sm font-semibold">'+x[1]+'</span></button>').join('');
+ const list=profileTab==='mine'?mine:profileTab==='saved'?all.filter(p=>saved.has(p.id)):all.filter(p=>liked.has(p.id));
+ const grid=list.length?'<div class="grid grid-cols-3 gap-[3px] pb-16 md:pb-8">'+list.map(p=>'<button data-a="open" data-id="'+esc(p.id)+'" aria-label="'+esc(p.title)+'" class="relative aspect-square overflow-hidden bg-neutral-100 dark:bg-dark-elevated group"><img src="'+esc(p.images?.[0]||'')+'" alt="" loading="lazy" class="w-full h-full object-cover"><span class="absolute inset-0 flex items-center justify-center gap-4 bg-black/45 text-white opacity-0 group-hover:opacity-100 transition"><span class="flex items-center gap-1">'+ic('heart',18)+'<b>'+num(p.likes)+'</b></span><span class="flex items-center gap-1">'+ic('message',18)+'<b>'+num(p.comments)+'</b></span></span>'+(p.images?.length>1?'<span class="absolute top-2 right-2 rounded bg-black/60 px-2 py-0.5 text-xs text-white">1/'+p.images.length+'</span>':'')+'</button>').join('')+'</div>':'<div class="flex flex-col items-center justify-center py-16 px-6 text-center text-neutral-500 dark:text-dark-muted">'+ic(profileTab==='saved'?'bookmark':'image',42,'mb-3 text-neutral-300 dark:text-neutral-700')+'<h3 class="font-bold text-neutral-900 dark:text-white">'+(profileTab==='mine'?'Δεν έχεις δημοσιεύσεις ακόμη':profileTab==='saved'?'Δεν έχεις αποθηκευμένες ειδήσεις':'Δεν έχεις κάνει ακόμη like')+'</h3><p class="mt-1 text-sm">'+(profileTab==='mine'?'Οι δημοσιεύσεις σου θα εμφανιστούν εδώ.':profileTab==='saved'?'Αποθήκευσε μια είδηση για να τη βρεις εδώ.':'Όσα σου αρέσουν θα εμφανιστούν εδώ.')+'</p>'+(profileTab==='mine'?'<button data-a="go" data-v="admin" class="mt-4 rounded-lg bg-sky-500 px-4 py-2 text-sm font-bold text-white">Νέα δημοσίευση</button>':'')+'</div>';
+ const commentList=profileComments===null?'<div class="py-12 text-center text-sm text-neutral-500">Φόρτωση σχολίων…</div>':profileComments==='error'?'<div class="py-12 text-center text-sm text-neutral-500">Δεν φορτώθηκαν τα σχόλια. Δοκίμασε ξανά.</div>':profileComments.length?'<div class="divide-y divide-neutral-200 dark:divide-dark-border">'+profileComments.map(c=>'<div class="py-4"><p class="text-sm text-neutral-900 dark:text-white">'+esc(c.content)+'</p><p class="mt-1 text-xs text-neutral-500 dark:text-dark-muted">'+new Date(c.created_at).toLocaleDateString('el-GR')+(find(c.post_id)?' · '+esc(find(c.post_id).title):'')+'</p></div>').join('')+'</div>':'<div class="py-16 text-center text-sm text-neutral-500 dark:text-dark-muted">Δεν έχεις γράψει σχόλια ακόμη.</div>';
+ const body=profileTab==='comments'?commentList:grid;
+ return wide('<div class="pb-20 md:pb-8 md:mt-6 max-w-[935px] mx-auto px-4 md:px-8"><section class="grid grid-cols-[88px_minmax(0,1fr)] sm:grid-cols-[150px_minmax(0,1fr)] gap-x-5 sm:gap-x-10 gap-y-5 items-center py-5 sm:py-8"><button data-a="pickav" aria-label="Αλλαγή εικόνας προφίλ" class="justify-self-center rounded-full p-1 bg-gradient-to-tr from-amber-400 via-rose-500 to-sky-500">'+avatar(avatarDraft?.url||me.avatar,'w-[76px] h-[76px] sm:w-[132px] sm:h-[132px]',48)+'</button><div class="min-w-0"><div class="flex flex-wrap items-center gap-2"><h1 class="flex items-center gap-1.5 text-lg sm:text-2xl font-semibold text-neutral-900 dark:text-white break-all">'+esc(me.username?'@'+me.username:me.name)+(admin_?ic('badge',20,'text-sky-500'):'')+'</h1><button data-a="editprofile" class="rounded-lg border border-neutral-300 dark:border-dark-border px-3 py-2 text-xs sm:text-sm font-semibold text-neutral-900 dark:text-white hover:bg-neutral-50 dark:hover:bg-dark-elevated">Επεξεργασία προφίλ</button><button data-a="go" data-v="admin" class="rounded-lg bg-sky-500 hover:bg-sky-600 px-3 py-2 text-xs sm:text-sm font-bold text-white">Νέα δημοσίευση</button></div><div class="hidden sm:flex items-center gap-8 mt-5 text-sm text-neutral-800 dark:text-neutral-200"><span><b>'+num(mine.length)+'</b> δημοσιεύσεις</span><span><b>'+num(likes)+'</b> likes</span><span><b>'+num(comments)+'</b> σχόλια</span></div><div class="mt-4 text-sm text-neutral-800 dark:text-neutral-200"><b>'+esc(me.name)+'</b>'+(me.bio?'<p class="mt-1 whitespace-pre-line">'+esc(me.bio)+'</p>':'')+(website?'<a class="mt-1 inline-block text-sky-600 dark:text-sky-400" href="'+esc(website)+'" target="_blank" rel="noopener noreferrer">'+esc(website.replace(/^https?:\/\//,'').replace(/\/$/,''))+'</a>':'')+(admin_?'<p class="mt-2 text-xs text-neutral-500 dark:text-dark-muted">Προφίλ διαχειριστή</p>':'')+'</div></div><div class="col-span-2 sm:hidden grid grid-cols-3 border-y border-neutral-200 dark:border-dark-border py-3 text-center text-xs text-neutral-600 dark:text-dark-muted"><span><b class="block text-base text-neutral-900 dark:text-white">'+num(mine.length)+'</b>δημοσιεύσεις</span><span><b class="block text-base text-neutral-900 dark:text-white">'+num(likes)+'</b>likes</span><span><b class="block text-base text-neutral-900 dark:text-white">'+num(comments)+'</b>σχόλια</span></div></section><div class="mb-3 text-xs text-neutral-500 dark:text-dark-muted">'+ic('lock',14,'inline-block mr-1 align-[-2px]')+'Το προφίλ σου και οι αποθηκεύσεις σου είναι ορατά μόνο σε εσένα.</div><div role="tablist" aria-label="Περιεχόμενο προφίλ" class="grid grid-cols-4 border-t border-neutral-200 dark:border-dark-border">'+tabs+'</div>'+body+'</div>');
+}
 const avBox=()=>{const a=avatarDraft?.url??me?.avatar;return(a?`<img src="${esc(a)}" alt="Εικόνα προφίλ" class="w-24 h-24 rounded-full object-cover">`:`<span class="flex items-center justify-center w-24 h-24 rounded-full bg-neutral-100 dark:bg-dark-elevated text-neutral-400">${ic('user',44)}</span>`)+`<button data-a="pickav" aria-label="Αλλαγή εικόνας προφίλ" class="absolute -bottom-1 -right-1 flex items-center justify-center w-9 h-9 rounded-full bg-sky-500 hover:bg-sky-600 text-white shadow transition">${ic('camera',16)}</button>`};
 
 root.innerHTML='<div class="min-h-screen bg-white dark:bg-dark-surface"><div id="frame"></div><main id="main" class="md:ml-[240px] pb-16"></main><div id="bot"></div></div><div id="modal"></div><div id="toast"></div>';
@@ -1985,12 +1998,34 @@ async function fetchPosts(add){
  all=add?[...all.filter(p=>!ids.has(p.id)),...n]:n;all.sort((a,b)=>b.created_at-a.created_at);hasMore=n.length===PAGE;state='ok';await mine(n.map(p=>p.id));refresh();
 }
 let oldest=0;
-async function fetchSaved(){if(!me)return;const {data}=await sb.from('kosmos_saves').select('post_id').eq('user_id',me.id).limit(200),miss=(data||[]).map(x=>x.post_id).filter(i=>!find(i));if(miss.length){const {data:d}=await sb.from('kosmos_posts').select(PSEL).in('id',miss);if(d){all=[...all,...d.map(toP).filter(p=>!find(p.id))];await mine(d.map(p=>p.id))}}if(page==='saved')render()}
+async function fetchSaved(){
+ if(!me)return;
+ const {data,error}=await sb.from('kosmos_saves').select('post_id').eq('user_id',me.id).limit(200);
+ if(error)return;
+ const ids=(data||[]).map(x=>x.post_id),miss=ids.filter(i=>!find(i));
+ if(miss.length){const {data:d}=await sb.from('kosmos_posts').select(PSEL).in('id',miss);if(d){all=[...all,...d.map(toP).filter(p=>!find(p.id))];await mine(d.map(p=>p.id))}}
+ if(page==='saved'||(page==='profile'&&profileTab==='saved'))render()
+}
+async function fetchLiked(){
+ if(!me)return;
+ const {data,error}=await sb.from('kosmos_likes').select('post_id').eq('user_id',me.id).limit(200);
+ if(error)return;
+ const ids=(data||[]).map(x=>x.post_id),miss=ids.filter(i=>!find(i));
+ if(miss.length){const {data:d}=await sb.from('kosmos_posts').select(PSEL).in('id',miss);if(d){all=[...all,...d.map(toP).filter(p=>!find(p.id))];await mine(d.map(p=>p.id))}}
+ if(page==='profile'&&profileTab==='liked')render()
+}
+async function fetchProfileComments(){
+ if(!me)return;
+ profileComments=null;render();
+ const {data,error}=await sb.from('kosmos_comments').select('id,content,created_at,post_id').eq('user_id',me.id).order('created_at',{ascending:false}).limit(100);
+ profileComments=error?'error':(data||[]);
+ if(page==='profile'&&profileTab==='comments')render()
+}
 async function setUser(u){
- if(!u){me=null;admin_=false;liked.clear();saved.clear();return}
+ if(!u){me=null;admin_=false;profileComments=null;profileEditing=false;liked.clear();saved.clear();return}
  if(me?.id===u.id)return;
- const [{data:p},{data:a}]=await Promise.all([sb.from('kosmos_profiles').select('display_name,avatar_url').eq('id',u.id).maybeSingle(),sb.rpc('kosmos_is_admin')]);
- me={id:u.id,email:u.email,name:p?.display_name||'Χρήστης',avatar:p?.avatar_url||null};admin_=!!a;liked.clear();saved.clear();await mine(all.map(x=>x.id));
+ const [{data:p},{data:a}]=await Promise.all([sb.from('kosmos_profiles').select('display_name,avatar_url').eq('id',u.id).maybeSingle(),sb.rpc('kosmos_is_admin')]),x=u.user_metadata||{};
+ me={id:u.id,email:u.email,name:p?.display_name||'Χρήστης',avatar:p?.avatar_url||null,username:x.kosmos_username||'',bio:x.kosmos_bio||'',website:x.kosmos_website||''};admin_=!!a;profileEditing=false;profileComments=null;liked.clear();saved.clear();await mine(all.map(x=>x.id));
 }
 const ERR={invalid_credentials:'Λάθος email ή κωδικός.',email_not_confirmed:'Επιβεβαίωσε πρώτα το email σου από το μήνυμα που σου στείλαμε.',user_already_exists:'Υπάρχει ήδη λογαριασμός με αυτό το email.',email_exists:'Υπάρχει ήδη λογαριασμός με αυτό το email.',weak_password:'Ο κωδικός είναι αδύναμος. Βάλε έναν πιο δύσκολο.',same_password:'Ο νέος κωδικός πρέπει να διαφέρει από τον παλιό.',email_address_invalid:'Το email δεν είναι έγκυρο.',email_address_not_authorized:'Η αποστολή email δεν έχει ρυθμιστεί ακόμη στο site.',over_email_send_rate_limit:'Στάλθηκαν πολλά email. Δοκίμασε ξανά σε λίγο.',over_request_rate_limit:'Πολλές προσπάθειες. Δοκίμασε ξανά σε λίγο.',signup_disabled:'Οι εγγραφές είναι κλειστές.'};
 async function submitAuth(){
@@ -2005,9 +2040,9 @@ async function submitAuth(){
   if(m==='resend')r=await sb.auth.resend({type:'signup',email,options:{emailRedirectTo:here}});
   if(m==='forgot')r=await sb.auth.resetPasswordForEmail(email,{redirectTo:here});
   if(m==='recover')r=await sb.auth.updateUser({password:pass});
- }catch{r={error:{}}}
+ }catch(e){r={error:{code:e?.code,message:e?.message,status:e?.status}}}
  b.disabled=false;
- if(r.error)return say(ERR[r.error.code]||'Κάτι πήγε στραβά. Δοκίμασε ξανά.');
+ if(r.error){const known=ERR[r.error.code],detail=String(r.error.message||'').toLowerCase(),fallback=r.error.status===429||detail.includes('rate limit')?'Έγιναν πολλές προσπάθειες. Περίμενε λίγο πριν ξαναδοκιμάσεις.':r.error.status>=500||detail.includes('fetch')||detail.includes('network')?'Η υπηρεσία εγγραφής αντιμετωπίζει προσωρινό πρόβλημα. Δοκίμασε ξανά σε λίγο.':'Κάτι πήγε στραβά. Δοκίμασε ξανά.';return say(known||fallback)}
  if(m==='recover'){recover=false;mode='login';go('home');return toast('Ο κωδικός άλλαξε')}
  if(m==='forgot'){mode='login';authNote='Αν υπάρχει λογαριασμός με αυτό το email, θα λάβεις σύνδεσμο για νέο κωδικό.';return render()}
  if(m==='resend'){mode='login';authNote='Στείλαμε νέο email επιβεβαίωσης. Άνοιξε τον πιο πρόσφατο σύνδεσμο.';return render()}
@@ -2045,8 +2080,28 @@ const A={
  phdel(b){photos.splice(+b.dataset.v,1);drawPhotos()},
  phmove(b){const i=+b.dataset.v,j=i+ +b.dataset.d;[photos[i],photos[j]]=[photos[j],photos[i]];drawPhotos()},
  publish,
- async saveme(){const n=$('#name').value.trim(),b=$('#saveme');if(!n)return toast('Γράψε ένα όνομα');b.disabled=true;
-  try{const old=me.avatar,url=avatarDraft?await upload(avatarDraft.blob):old;const {error}=await sb.from('kosmos_profiles').update({display_name:n,avatar_url:url}).eq('id',me.id);if(error)throw error;if(avatarDraft&&old)removeFiles([old]);me.name=n;me.avatar=url;avatarDraft=null;all.forEach(p=>{if(p.user_id===me.id){p.author=n;p.avatar=url}});if(page==='profile')render();toast('Το προφίλ αποθηκεύτηκε')}catch{b.disabled=false;toast('Απέτυχε η αποθήκευση')}},
+ editprofile(){profileEditing=true;render()},
+ cancelprofile(){profileEditing=false;avatarDraft=null;render()},
+ profiletab(b){profileTab=b.dataset.v;render();if(profileTab==='saved')fetchSaved();if(profileTab==='liked')fetchLiked();if(profileTab==='comments')fetchProfileComments()},
+ async saveme(){
+  const n=$('#name').value.trim(),rawUser=$('#username').value.trim().replace(/^@/,''),bio=$('#bio').value.trim(),rawWeb=$('#website').value.trim(),b=$('#saveme');
+  if(!n)return toast('Γράψε ένα όνομα');
+  if(rawUser&&!/^[\p{L}\p{N}._]+$/u.test(rawUser))return toast('Το όνομα χρήστη έχει μη έγκυρους χαρακτήρες');
+  let website='';
+  if(rawWeb){try{const u=new URL(/^https?:\/\//i.test(rawWeb)?rawWeb:'https://'+rawWeb);if(!/^https?:$/.test(u.protocol)||!u.hostname.includes('.'))return toast('Η διεύθυνση ιστοσελίδας δεν είναι έγκυρη');website=u.href}catch{return toast('Η διεύθυνση ιστοσελίδας δεν είναι έγκυρη')}}
+  b.disabled=true;
+  try{
+   const {error:metaError}=await sb.auth.updateUser({data:{kosmos_username:rawUser,kosmos_bio:bio,kosmos_website:website}});
+   if(metaError)throw metaError;
+   const old=me.avatar,url=avatarDraft?await upload(avatarDraft.blob):old;
+   const {error}=await sb.from('kosmos_profiles').update({display_name:n,avatar_url:url}).eq('id',me.id);
+   if(error)throw error;
+   if(avatarDraft&&old)removeFiles([old]);
+   Object.assign(me,{name:n,username:rawUser,bio,website,avatar:url});avatarDraft=null;profileEditing=false;
+   all.forEach(p=>{if(p.user_id===me.id){p.author=n;p.avatar=url}});
+   if(page==='profile')render();toast('Το προφίλ αποθηκεύτηκε')
+  }catch{b.disabled=false;toast('Η αποθήκευση απέτυχε. Δοκίμασε ξανά.')}
+ },
  async logout(){await sb.auth.signOut();await setUser(null);go('home');toast('Αποσυνδέθηκες')}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b,e)});
