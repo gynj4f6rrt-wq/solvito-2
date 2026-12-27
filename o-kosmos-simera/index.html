@@ -1,0 +1,2087 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ο Κόσμος Σήμερα</title>
+<meta name="description" content="Οι ειδήσεις της ημέρας σε μία εφαρμογή.">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>/*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
+@layer properties;
+@layer theme, base, components, utilities;
+@layer theme {
+  :root, :host {
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+      "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+      "Segoe UI Symbol", "Noto Color Emoji";
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+      "Courier New", monospace;
+    --color-red-50: #fef2f2;
+    --color-red-500: #ef4444;
+    --color-red-600: #dc2626;
+    --color-red-700: #b91c1c;
+    --color-orange-500: #f97316;
+    --color-amber-500: #f59e0b;
+    --color-amber-600: #d97706;
+    --color-green-700: #15803d;
+    --color-emerald-500: #10b981;
+    --color-teal-600: #0d9488;
+    --color-cyan-500: #06b6d4;
+    --color-sky-300: #7dd3fc;
+    --color-sky-400: #38bdf8;
+    --color-sky-500: #0ea5e9;
+    --color-sky-600: #0284c7;
+    --color-blue-500: #3b82f6;
+    --color-blue-600: #2563eb;
+    --color-blue-700: #1d4ed8;
+    --color-neutral-50: #fafafa;
+    --color-neutral-100: #f5f5f5;
+    --color-neutral-200: #e5e5e5;
+    --color-neutral-300: #d4d4d4;
+    --color-neutral-400: #a3a3a3;
+    --color-neutral-500: #737373;
+    --color-neutral-600: #525252;
+    --color-neutral-700: #404040;
+    --color-neutral-800: #262626;
+    --color-neutral-900: #171717;
+    --color-black: #000;
+    --color-white: #fff;
+    --spacing: 0.25rem;
+    --text-xs: 0.75rem;
+    --text-xs--line-height: calc(1 / 0.75);
+    --text-sm: 0.875rem;
+    --text-sm--line-height: calc(1.25 / 0.875);
+    --text-lg: 1.125rem;
+    --text-lg--line-height: calc(1.75 / 1.125);
+    --text-xl: 1.25rem;
+    --text-xl--line-height: calc(1.75 / 1.25);
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --tracking-tight: -0.025em;
+    --leading-tight: 1.25;
+    --leading-relaxed: 1.625;
+    --radius-lg: 0.5rem;
+    --radius-xl: 0.75rem;
+    --radius-2xl: 1rem;
+    --drop-shadow-lg: 0 4px 4px rgb(0 0 0 / 0.15);
+    --animate-spin: spin 1s linear infinite;
+    --default-transition-duration: 150ms;
+    --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    --default-font-family: var(--font-sans);
+    --default-mono-font-family: var(--font-mono);
+  }
+}
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+  html, :host {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+    font-family: var(--default-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");
+    font-feature-settings: var(--default-font-feature-settings, normal);
+    font-variation-settings: var(--default-font-variation-settings, normal);
+    -webkit-tap-highlight-color: transparent;
+  }
+  hr {
+    height: 0;
+    color: inherit;
+    border-top-width: 1px;
+  }
+  abbr:where([title]) {
+    -webkit-text-decoration: underline dotted;
+    text-decoration: underline dotted;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  a {
+    color: inherit;
+    -webkit-text-decoration: inherit;
+    text-decoration: inherit;
+  }
+  b, strong {
+    font-weight: bolder;
+  }
+  code, kbd, samp, pre {
+    font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);
+    font-feature-settings: var(--default-mono-font-feature-settings, normal);
+    font-variation-settings: var(--default-mono-font-variation-settings, normal);
+    font-size: 1em;
+  }
+  small {
+    font-size: 80%;
+  }
+  sub, sup {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+  sub {
+    bottom: -0.25em;
+  }
+  sup {
+    top: -0.5em;
+  }
+  table {
+    text-indent: 0;
+    border-color: inherit;
+    border-collapse: collapse;
+  }
+  :-moz-focusring:where(:not(iframe)) {
+    outline: auto;
+  }
+  progress {
+    vertical-align: baseline;
+  }
+  summary {
+    display: list-item;
+  }
+  ol, ul, menu {
+    list-style: none;
+  }
+  img, svg, video, canvas, audio, iframe, embed, object {
+    display: block;
+    vertical-align: middle;
+  }
+  img, video {
+    max-width: 100%;
+    height: auto;
+  }
+  button, input, select, optgroup, textarea, ::file-selector-button {
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    border-radius: 0;
+    background-color: transparent;
+    opacity: 1;
+  }
+  :where(select:is([multiple], [size])) optgroup {
+    font-weight: bolder;
+  }
+  :where(select:is([multiple], [size])) optgroup option {
+    padding-inline-start: 20px;
+  }
+  ::file-selector-button {
+    margin-inline-end: 4px;
+  }
+  ::placeholder {
+    opacity: 1;
+  }
+  @supports (not (-webkit-appearance: -apple-pay-button))  or (contain-intrinsic-size: 1px) {
+    ::placeholder {
+      color: currentcolor;
+      @supports (color: color-mix(in lab, red, red)) {
+        color: color-mix(in oklab, currentcolor 50%, transparent);
+      }
+    }
+  }
+  textarea {
+    resize: vertical;
+  }
+  ::-webkit-search-decoration {
+    -webkit-appearance: none;
+  }
+  ::-webkit-date-and-time-value {
+    min-height: 1lh;
+    text-align: inherit;
+  }
+  ::-webkit-datetime-edit {
+    display: inline-flex;
+  }
+  ::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
+  }
+  ::-webkit-datetime-edit, ::-webkit-datetime-edit-year-field, ::-webkit-datetime-edit-month-field, ::-webkit-datetime-edit-day-field, ::-webkit-datetime-edit-hour-field, ::-webkit-datetime-edit-minute-field, ::-webkit-datetime-edit-second-field, ::-webkit-datetime-edit-millisecond-field, ::-webkit-datetime-edit-meridiem-field {
+    padding-block: 0;
+  }
+  ::-webkit-calendar-picker-indicator {
+    line-height: 1;
+  }
+  :-moz-ui-invalid {
+    box-shadow: none;
+  }
+  button, input:where([type="button"], [type="reset"], [type="submit"]), ::file-selector-button {
+    appearance: button;
+  }
+  ::-webkit-inner-spin-button, ::-webkit-outer-spin-button {
+    height: auto;
+  }
+  [hidden]:where(:not([hidden="until-found"])) {
+    display: none !important;
+  }
+}
+@layer utilities {
+  .pointer-events-none {
+    pointer-events: none;
+  }
+  .absolute {
+    position: absolute;
+  }
+  .fixed {
+    position: fixed;
+  }
+  .relative {
+    position: relative;
+  }
+  .sticky {
+    position: sticky;
+  }
+  .inset-0 {
+    inset: 0px;
+  }
+  .inset-x-0 {
+    inset-inline: 0px;
+  }
+  .inset-y-0 {
+    inset-block: 0px;
+  }
+  .top-0 {
+    top: 0px;
+  }
+  .top-1 {
+    top: var(--spacing);
+  }
+  .top-1\.5 {
+    top: calc(var(--spacing) * 1.5);
+  }
+  .top-1\/2 {
+    top: calc(1 / 2 * 100%);
+  }
+  .top-3 {
+    top: calc(var(--spacing) * 3);
+  }
+  .top-4 {
+    top: calc(var(--spacing) * 4);
+  }
+  .top-14 {
+    top: calc(var(--spacing) * 14);
+  }
+  .-right-1 {
+    right: calc(var(--spacing) * -1);
+  }
+  .right-0 {
+    right: 0px;
+  }
+  .right-1 {
+    right: var(--spacing);
+  }
+  .right-1\.5 {
+    right: calc(var(--spacing) * 1.5);
+  }
+  .right-2 {
+    right: calc(var(--spacing) * 2);
+  }
+  .right-3 {
+    right: calc(var(--spacing) * 3);
+  }
+  .right-4 {
+    right: calc(var(--spacing) * 4);
+  }
+  .-bottom-1 {
+    bottom: calc(var(--spacing) * -1);
+  }
+  .bottom-0 {
+    bottom: 0px;
+  }
+  .bottom-3 {
+    bottom: calc(var(--spacing) * 3);
+  }
+  .bottom-20 {
+    bottom: calc(var(--spacing) * 20);
+  }
+  .left-0 {
+    left: 0px;
+  }
+  .left-1\/2 {
+    left: calc(1 / 2 * 100%);
+  }
+  .left-2 {
+    left: calc(var(--spacing) * 2);
+  }
+  .z-20 {
+    z-index: 20;
+  }
+  .z-30 {
+    z-index: 30;
+  }
+  .z-40 {
+    z-index: 40;
+  }
+  .z-50 {
+    z-index: 50;
+  }
+  .z-\[60\] {
+    z-index: 60;
+  }
+  .z-\[70\] {
+    z-index: 70;
+  }
+  .mx-auto {
+    margin-inline: auto;
+  }
+  .mt-0\.5 {
+    margin-top: calc(var(--spacing) * 0.5);
+  }
+  .mt-1 {
+    margin-top: var(--spacing);
+  }
+  .mt-2 {
+    margin-top: calc(var(--spacing) * 2);
+  }
+  .mt-3 {
+    margin-top: calc(var(--spacing) * 3);
+  }
+  .mt-4 {
+    margin-top: calc(var(--spacing) * 4);
+  }
+  .mt-auto {
+    margin-top: auto;
+  }
+  .mr-1\.5 {
+    margin-right: calc(var(--spacing) * 1.5);
+  }
+  .mr-2 {
+    margin-right: calc(var(--spacing) * 2);
+  }
+  .mb-1 {
+    margin-bottom: var(--spacing);
+  }
+  .mb-2 {
+    margin-bottom: calc(var(--spacing) * 2);
+  }
+  .mb-4 {
+    margin-bottom: calc(var(--spacing) * 4);
+  }
+  .mb-8 {
+    margin-bottom: calc(var(--spacing) * 8);
+  }
+  .ml-1 {
+    margin-left: var(--spacing);
+  }
+  .ml-2 {
+    margin-left: calc(var(--spacing) * 2);
+  }
+  .ml-auto {
+    margin-left: auto;
+  }
+  .line-clamp-2 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  .block {
+    display: block;
+  }
+  .flex {
+    display: flex;
+  }
+  .grid {
+    display: grid;
+  }
+  .hidden {
+    display: none;
+  }
+  .aspect-square {
+    aspect-ratio: 1 / 1;
+  }
+  .h-1\.5 {
+    height: calc(var(--spacing) * 1.5);
+  }
+  .h-5 {
+    height: calc(var(--spacing) * 5);
+  }
+  .h-6 {
+    height: calc(var(--spacing) * 6);
+  }
+  .h-8 {
+    height: calc(var(--spacing) * 8);
+  }
+  .h-9 {
+    height: calc(var(--spacing) * 9);
+  }
+  .h-10 {
+    height: calc(var(--spacing) * 10);
+  }
+  .h-14 {
+    height: calc(var(--spacing) * 14);
+  }
+  .h-24 {
+    height: calc(var(--spacing) * 24);
+  }
+  .h-\[60px\] {
+    height: 60px;
+  }
+  .h-full {
+    height: 100%;
+  }
+  .max-h-\[75vh\] {
+    max-height: 75vh;
+  }
+  .max-h-\[85vh\] {
+    max-height: 85vh;
+  }
+  .min-h-\[200px\] {
+    min-height: 200px;
+  }
+  .min-h-screen {
+    min-height: 100vh;
+  }
+  .w-1\.5 {
+    width: calc(var(--spacing) * 1.5);
+  }
+  .w-6 {
+    width: calc(var(--spacing) * 6);
+  }
+  .w-8 {
+    width: calc(var(--spacing) * 8);
+  }
+  .w-9 {
+    width: calc(var(--spacing) * 9);
+  }
+  .w-10 {
+    width: calc(var(--spacing) * 10);
+  }
+  .w-14 {
+    width: calc(var(--spacing) * 14);
+  }
+  .w-24 {
+    width: calc(var(--spacing) * 24);
+  }
+  .w-\[240px\] {
+    width: 240px;
+  }
+  .w-full {
+    width: 100%;
+  }
+  .max-w-\[400px\] {
+    max-width: 400px;
+  }
+  .max-w-\[600px\] {
+    max-width: 600px;
+  }
+  .max-w-full {
+    max-width: 100%;
+  }
+  .min-w-0 {
+    min-width: 0px;
+  }
+  .flex-1 {
+    flex: 1;
+  }
+  .shrink-0 {
+    flex-shrink: 0;
+  }
+  .-translate-x-1\/2 {
+    --tw-translate-x: calc(calc(1 / 2 * 100%) * -1);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+  .-translate-y-1\/2 {
+    --tw-translate-y: calc(calc(1 / 2 * 100%) * -1);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+  .-scale-x-100 {
+    --tw-scale-x: calc(100% * -1);
+    scale: var(--tw-scale-x) var(--tw-scale-y);
+  }
+  .transform {
+    transform: var(--tw-rotate-x,) var(--tw-rotate-y,) var(--tw-rotate-z,) var(--tw-skew-x,) var(--tw-skew-y,);
+  }
+  .animate-bigHeart {
+    animation: bigHeart .9s ease-out forwards;
+  }
+  .animate-fadeIn {
+    animation: fadeIn .2s ease-out;
+  }
+  .animate-heartPop {
+    animation: heartPop .45s ease-in-out;
+  }
+  .animate-slideUp {
+    animation: slideUp .3s cubic-bezier(.22,.61,.36,1);
+  }
+  .animate-spin {
+    animation: var(--animate-spin);
+  }
+  .animate-toastIn {
+    animation: toastIn .25s ease-out;
+  }
+  .cursor-grab {
+    cursor: grab;
+  }
+  .cursor-pointer {
+    cursor: pointer;
+  }
+  .resize-none {
+    resize: none;
+  }
+  .scroll-mt-16 {
+    scroll-margin-top: calc(var(--spacing) * 16);
+  }
+  .grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .flex-col {
+    flex-direction: column;
+  }
+  .flex-wrap {
+    flex-wrap: wrap;
+  }
+  .items-center {
+    align-items: center;
+  }
+  .items-end {
+    align-items: flex-end;
+  }
+  .justify-around {
+    justify-content: space-around;
+  }
+  .justify-between {
+    justify-content: space-between;
+  }
+  .justify-center {
+    justify-content: center;
+  }
+  .gap-1 {
+    gap: var(--spacing);
+  }
+  .gap-1\.5 {
+    gap: calc(var(--spacing) * 1.5);
+  }
+  .gap-2 {
+    gap: calc(var(--spacing) * 2);
+  }
+  .gap-2\.5 {
+    gap: calc(var(--spacing) * 2.5);
+  }
+  .gap-3 {
+    gap: calc(var(--spacing) * 3);
+  }
+  .gap-4 {
+    gap: calc(var(--spacing) * 4);
+  }
+  .gap-\[3px\] {
+    gap: 3px;
+  }
+  :where(.space-y-1 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(var(--spacing) * var(--tw-space-y-reverse));
+    margin-block-end: calc(var(--spacing) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  :where(.space-y-4 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 4) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  :where(.space-y-5 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 5) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 5) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  .self-center {
+    align-self: center;
+  }
+  .truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .overflow-hidden {
+    overflow: hidden;
+  }
+  .overflow-x-auto {
+    overflow-x: auto;
+  }
+  .overflow-y-auto {
+    overflow-y: auto;
+  }
+  .rounded {
+    border-radius: 0.25rem;
+  }
+  .rounded-full {
+    border-radius: calc(infinity * 1px);
+  }
+  .rounded-lg {
+    border-radius: var(--radius-lg);
+  }
+  .rounded-xl {
+    border-radius: var(--radius-xl);
+  }
+  .rounded-t-2xl {
+    border-top-left-radius: var(--radius-2xl);
+    border-top-right-radius: var(--radius-2xl);
+  }
+  .border {
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+  }
+  .border-2 {
+    border-style: var(--tw-border-style);
+    border-width: 2px;
+  }
+  .border-t {
+    border-top-style: var(--tw-border-style);
+    border-top-width: 1px;
+  }
+  .border-r {
+    border-right-style: var(--tw-border-style);
+    border-right-width: 1px;
+  }
+  .border-b {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 1px;
+  }
+  .border-dashed {
+    --tw-border-style: dashed;
+    border-style: dashed;
+  }
+  .border-neutral-200 {
+    border-color: var(--color-neutral-200);
+  }
+  .border-neutral-300 {
+    border-color: var(--color-neutral-300);
+  }
+  .border-sky-500 {
+    border-color: var(--color-sky-500);
+  }
+  .border-white {
+    border-color: var(--color-white);
+  }
+  .bg-black\/40 {
+    background-color: color-mix(in srgb, #000 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-black) 40%, transparent);
+    }
+  }
+  .bg-black\/60 {
+    background-color: color-mix(in srgb, #000 60%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-black) 60%, transparent);
+    }
+  }
+  .bg-black\/95 {
+    background-color: color-mix(in srgb, #000 95%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-black) 95%, transparent);
+    }
+  }
+  .bg-neutral-100 {
+    background-color: var(--color-neutral-100);
+  }
+  .bg-neutral-200 {
+    background-color: var(--color-neutral-200);
+  }
+  .bg-neutral-900 {
+    background-color: var(--color-neutral-900);
+  }
+  .bg-neutral-900\/70 {
+    background-color: color-mix(in srgb, #171717 70%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-neutral-900) 70%, transparent);
+    }
+  }
+  .bg-sky-500 {
+    background-color: var(--color-sky-500);
+  }
+  .bg-transparent {
+    background-color: transparent;
+  }
+  .bg-white {
+    background-color: var(--color-white);
+  }
+  .bg-white\/45 {
+    background-color: color-mix(in srgb, #fff 45%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-white) 45%, transparent);
+    }
+  }
+  .bg-white\/90 {
+    background-color: color-mix(in srgb, #fff 90%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-white) 90%, transparent);
+    }
+  }
+  .bg-white\/95 {
+    background-color: color-mix(in srgb, #fff 95%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-white) 95%, transparent);
+    }
+  }
+  .bg-gradient-to-t {
+    --tw-gradient-position: to top in oklab;
+    background-image: linear-gradient(var(--tw-gradient-stops));
+  }
+  .bg-gradient-to-tr {
+    --tw-gradient-position: to top right in oklab;
+    background-image: linear-gradient(var(--tw-gradient-stops));
+  }
+  .from-amber-500 {
+    --tw-gradient-from: var(--color-amber-500);
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .from-black\/70 {
+    --tw-gradient-from: color-mix(in srgb, #000 70%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-gradient-from: color-mix(in oklab, var(--color-black) 70%, transparent);
+    }
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .from-blue-500 {
+    --tw-gradient-from: var(--color-blue-500);
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .from-cyan-500 {
+    --tw-gradient-from: var(--color-cyan-500);
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .from-emerald-500 {
+    --tw-gradient-from: var(--color-emerald-500);
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .from-neutral-400 {
+    --tw-gradient-from: var(--color-neutral-400);
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .from-orange-500 {
+    --tw-gradient-from: var(--color-orange-500);
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .from-red-500 {
+    --tw-gradient-from: var(--color-red-500);
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .from-sky-500 {
+    --tw-gradient-from: var(--color-sky-500);
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .via-red-500 {
+    --tw-gradient-via: var(--color-red-500);
+    --tw-gradient-via-stops: var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position);
+    --tw-gradient-stops: var(--tw-gradient-via-stops);
+  }
+  .to-amber-600 {
+    --tw-gradient-to: var(--color-amber-600);
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .to-blue-600 {
+    --tw-gradient-to: var(--color-blue-600);
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .to-blue-700 {
+    --tw-gradient-to: var(--color-blue-700);
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .to-green-700 {
+    --tw-gradient-to: var(--color-green-700);
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .to-neutral-600 {
+    --tw-gradient-to: var(--color-neutral-600);
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .to-red-700 {
+    --tw-gradient-to: var(--color-red-700);
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .to-sky-300 {
+    --tw-gradient-to: var(--color-sky-300);
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .to-teal-600 {
+    --tw-gradient-to: var(--color-teal-600);
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .to-transparent {
+    --tw-gradient-to: transparent;
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .fill-neutral-900 {
+    fill: var(--color-neutral-900);
+  }
+  .fill-red-500 {
+    fill: var(--color-red-500);
+  }
+  .fill-white {
+    fill: var(--color-white);
+  }
+  .object-contain {
+    object-fit: contain;
+  }
+  .object-cover {
+    object-fit: cover;
+  }
+  .p-1\.5 {
+    padding: calc(var(--spacing) * 1.5);
+  }
+  .p-2 {
+    padding: calc(var(--spacing) * 2);
+  }
+  .p-4 {
+    padding: calc(var(--spacing) * 4);
+  }
+  .p-6 {
+    padding: calc(var(--spacing) * 6);
+  }
+  .p-\[2\.5px\] {
+    padding: 2.5px;
+  }
+  .p-\[2px\] {
+    padding: 2px;
+  }
+  .px-1 {
+    padding-inline: var(--spacing);
+  }
+  .px-1\.5 {
+    padding-inline: calc(var(--spacing) * 1.5);
+  }
+  .px-2 {
+    padding-inline: calc(var(--spacing) * 2);
+  }
+  .px-2\.5 {
+    padding-inline: calc(var(--spacing) * 2.5);
+  }
+  .px-3 {
+    padding-inline: calc(var(--spacing) * 3);
+  }
+  .px-3\.5 {
+    padding-inline: calc(var(--spacing) * 3.5);
+  }
+  .px-4 {
+    padding-inline: calc(var(--spacing) * 4);
+  }
+  .px-5 {
+    padding-inline: calc(var(--spacing) * 5);
+  }
+  .px-6 {
+    padding-inline: calc(var(--spacing) * 6);
+  }
+  .py-1 {
+    padding-block: var(--spacing);
+  }
+  .py-1\.5 {
+    padding-block: calc(var(--spacing) * 1.5);
+  }
+  .py-2 {
+    padding-block: calc(var(--spacing) * 2);
+  }
+  .py-2\.5 {
+    padding-block: calc(var(--spacing) * 2.5);
+  }
+  .py-3 {
+    padding-block: calc(var(--spacing) * 3);
+  }
+  .py-4 {
+    padding-block: calc(var(--spacing) * 4);
+  }
+  .py-6 {
+    padding-block: calc(var(--spacing) * 6);
+  }
+  .py-20 {
+    padding-block: calc(var(--spacing) * 20);
+  }
+  .py-24 {
+    padding-block: calc(var(--spacing) * 24);
+  }
+  .pt-2 {
+    padding-top: calc(var(--spacing) * 2);
+  }
+  .pt-3 {
+    padding-top: calc(var(--spacing) * 3);
+  }
+  .pt-10 {
+    padding-top: calc(var(--spacing) * 10);
+  }
+  .pt-\[3px\] {
+    padding-top: 3px;
+  }
+  .pr-20 {
+    padding-right: calc(var(--spacing) * 20);
+  }
+  .pb-3 {
+    padding-bottom: calc(var(--spacing) * 3);
+  }
+  .pb-16 {
+    padding-bottom: calc(var(--spacing) * 16);
+  }
+  .pb-24 {
+    padding-bottom: calc(var(--spacing) * 24);
+  }
+  .text-center {
+    text-align: center;
+  }
+  .text-left {
+    text-align: left;
+  }
+  .text-lg {
+    font-size: var(--text-lg);
+    line-height: var(--tw-leading, var(--text-lg--line-height));
+  }
+  .text-sm {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+  }
+  .text-xl {
+    font-size: var(--text-xl);
+    line-height: var(--tw-leading, var(--text-xl--line-height));
+  }
+  .text-xs {
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+  }
+  .text-\[10px\] {
+    font-size: 10px;
+  }
+  .text-\[11px\] {
+    font-size: 11px;
+  }
+  .text-\[15px\] {
+    font-size: 15px;
+  }
+  .leading-relaxed {
+    --tw-leading: var(--leading-relaxed);
+    line-height: var(--leading-relaxed);
+  }
+  .leading-tight {
+    --tw-leading: var(--leading-tight);
+    line-height: var(--leading-tight);
+  }
+  .font-bold {
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+  }
+  .font-medium {
+    --tw-font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-medium);
+  }
+  .font-semibold {
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+  }
+  .tracking-tight {
+    --tw-tracking: var(--tracking-tight);
+    letter-spacing: var(--tracking-tight);
+  }
+  .break-words {
+    overflow-wrap: break-word;
+  }
+  .whitespace-pre-line {
+    white-space: pre-line;
+  }
+  .text-amber-500 {
+    color: var(--color-amber-500);
+  }
+  .text-neutral-300 {
+    color: var(--color-neutral-300);
+  }
+  .text-neutral-400 {
+    color: var(--color-neutral-400);
+  }
+  .text-neutral-500 {
+    color: var(--color-neutral-500);
+  }
+  .text-neutral-600 {
+    color: var(--color-neutral-600);
+  }
+  .text-neutral-700 {
+    color: var(--color-neutral-700);
+  }
+  .text-neutral-800 {
+    color: var(--color-neutral-800);
+  }
+  .text-neutral-900 {
+    color: var(--color-neutral-900);
+  }
+  .text-red-500 {
+    color: var(--color-red-500);
+  }
+  .text-sky-500 {
+    color: var(--color-sky-500);
+  }
+  .text-sky-600 {
+    color: var(--color-sky-600);
+  }
+  .text-white {
+    color: var(--color-white);
+  }
+  .tabular-nums {
+    --tw-numeric-spacing: tabular-nums;
+    font-variant-numeric: var(--tw-ordinal,) var(--tw-slashed-zero,) var(--tw-numeric-figure,) var(--tw-numeric-spacing,) var(--tw-numeric-fraction,);
+  }
+  .opacity-0 {
+    opacity: 0%;
+  }
+  .opacity-90 {
+    opacity: 90%;
+  }
+  .shadow {
+    --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-xl {
+    --tw-shadow: 0 20px 25px -5px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 8px 10px -6px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .ring-2 {
+    --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .ring-neutral-900 {
+    --tw-ring-color: var(--color-neutral-900);
+  }
+  .ring-offset-2 {
+    --tw-ring-offset-width: 2px;
+    --tw-ring-offset-shadow: var(--tw-ring-inset,) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+  }
+  .ring-offset-white {
+    --tw-ring-offset-color: var(--color-white);
+  }
+  .drop-shadow-lg {
+    --tw-drop-shadow-size: drop-shadow(0 4px 4px var(--tw-drop-shadow-color, rgb(0 0 0 / 0.15)));
+    --tw-drop-shadow: drop-shadow(var(--drop-shadow-lg));
+    filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,);
+  }
+  .backdrop-blur {
+    --tw-backdrop-blur: blur(8px);
+    -webkit-backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+    backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+  }
+  .transition {
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .transition-all {
+    transition-property: all;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .transition-colors {
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .transition-opacity {
+    transition-property: opacity;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .transition-transform {
+    transition-property: transform, translate, scale, rotate;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .duration-200 {
+    --tw-duration: 200ms;
+    transition-duration: 200ms;
+  }
+  .duration-300 {
+    --tw-duration: 300ms;
+    transition-duration: 300ms;
+  }
+  .outline-none {
+    --tw-outline-style: none;
+    outline-style: none;
+  }
+  .select-none {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  @media (hover: hover) {
+    .group-hover\:scale-105:is(:where(.group):hover *) {
+      --tw-scale-x: 105%;
+      --tw-scale-y: 105%;
+      --tw-scale-z: 105%;
+      scale: var(--tw-scale-x) var(--tw-scale-y);
+    }
+    .group-hover\:opacity-100:is(:where(.group):hover *) {
+      opacity: 100%;
+    }
+  }
+  .placeholder\:font-normal::placeholder {
+    --tw-font-weight: var(--font-weight-normal);
+    font-weight: var(--font-weight-normal);
+  }
+  .placeholder\:text-neutral-400::placeholder {
+    color: var(--color-neutral-400);
+  }
+  .placeholder\:text-neutral-500::placeholder {
+    color: var(--color-neutral-500);
+  }
+  @media (hover: hover) {
+    .hover\:border-neutral-400:hover {
+      border-color: var(--color-neutral-400);
+    }
+    .hover\:bg-neutral-50:hover {
+      background-color: var(--color-neutral-50);
+    }
+    .hover\:bg-neutral-100:hover {
+      background-color: var(--color-neutral-100);
+    }
+    .hover\:bg-neutral-200:hover {
+      background-color: var(--color-neutral-200);
+    }
+    .hover\:bg-neutral-900:hover {
+      background-color: var(--color-neutral-900);
+    }
+    .hover\:bg-red-50:hover {
+      background-color: var(--color-red-50);
+    }
+    .hover\:bg-sky-600:hover {
+      background-color: var(--color-sky-600);
+    }
+    .hover\:bg-white:hover {
+      background-color: var(--color-white);
+    }
+    .hover\:text-neutral-700:hover {
+      color: var(--color-neutral-700);
+    }
+    .hover\:text-red-600:hover {
+      color: var(--color-red-600);
+    }
+    .hover\:text-sky-600:hover {
+      color: var(--color-sky-600);
+    }
+    .hover\:underline:hover {
+      text-decoration-line: underline;
+    }
+  }
+  .focus\:border-neutral-500:focus {
+    border-color: var(--color-neutral-500);
+  }
+  .active\:scale-90:active {
+    --tw-scale-x: 90%;
+    --tw-scale-y: 90%;
+    --tw-scale-z: 90%;
+    scale: var(--tw-scale-x) var(--tw-scale-y);
+  }
+  .disabled\:opacity-25:disabled {
+    opacity: 25%;
+  }
+  .disabled\:opacity-40:disabled {
+    opacity: 40%;
+  }
+  .disabled\:opacity-60:disabled {
+    opacity: 60%;
+  }
+  @media (width >= 40rem) {
+    .sm\:items-center {
+      align-items: center;
+    }
+    .sm\:rounded-2xl {
+      border-radius: var(--radius-2xl);
+    }
+  }
+  @media (width >= 48rem) {
+    .md\:top-\[60px\] {
+      top: 60px;
+    }
+    .md\:bottom-8 {
+      bottom: calc(var(--spacing) * 8);
+    }
+    .md\:mt-6 {
+      margin-top: calc(var(--spacing) * 6);
+    }
+    .md\:ml-\[240px\] {
+      margin-left: 240px;
+    }
+    .md\:flex {
+      display: flex;
+    }
+    .md\:hidden {
+      display: none;
+    }
+    .md\:max-w-\[935px\] {
+      max-width: 935px;
+    }
+    .md\:px-0 {
+      padding-inline: 0px;
+    }
+    .md\:pt-8 {
+      padding-top: calc(var(--spacing) * 8);
+    }
+    .md\:pb-8 {
+      padding-bottom: calc(var(--spacing) * 8);
+    }
+  }
+  .dark\:border-dark-border:where(.dark, .dark *) {
+    border-color: #262626;
+  }
+  .dark\:border-dark-surface:where(.dark, .dark *) {
+    border-color: #000000;
+  }
+  .dark\:bg-dark-border:where(.dark, .dark *) {
+    background-color: #262626;
+  }
+  .dark\:bg-dark-elevated:where(.dark, .dark *) {
+    background-color: #121212;
+  }
+  .dark\:bg-dark-surface:where(.dark, .dark *) {
+    background-color: #000000;
+  }
+  .dark\:bg-dark-surface\/95:where(.dark, .dark *) {
+    background-color: color-mix(in oklab, #000000 95%, transparent);
+  }
+  .dark\:bg-white:where(.dark, .dark *) {
+    background-color: var(--color-white);
+  }
+  .dark\:fill-white:where(.dark, .dark *) {
+    fill: var(--color-white);
+  }
+  .dark\:text-black:where(.dark, .dark *) {
+    color: var(--color-black);
+  }
+  .dark\:text-dark-muted:where(.dark, .dark *) {
+    color: #a8a8a8;
+  }
+  .dark\:text-neutral-100:where(.dark, .dark *) {
+    color: var(--color-neutral-100);
+  }
+  .dark\:text-neutral-200:where(.dark, .dark *) {
+    color: var(--color-neutral-200);
+  }
+  .dark\:text-neutral-300:where(.dark, .dark *) {
+    color: var(--color-neutral-300);
+  }
+  .dark\:text-neutral-600:where(.dark, .dark *) {
+    color: var(--color-neutral-600);
+  }
+  .dark\:text-neutral-700:where(.dark, .dark *) {
+    color: var(--color-neutral-700);
+  }
+  .dark\:text-neutral-900:where(.dark, .dark *) {
+    color: var(--color-neutral-900);
+  }
+  .dark\:text-sky-400:where(.dark, .dark *) {
+    color: var(--color-sky-400);
+  }
+  .dark\:text-white:where(.dark, .dark *) {
+    color: var(--color-white);
+  }
+  .dark\:ring-white:where(.dark, .dark *) {
+    --tw-ring-color: var(--color-white);
+  }
+  .dark\:ring-offset-dark-surface:where(.dark, .dark *) {
+    --tw-ring-offset-color: #000000;
+  }
+  @media (hover: hover) {
+    .dark\:hover\:bg-dark-border:where(.dark, .dark *):hover {
+      background-color: #262626;
+    }
+    .dark\:hover\:bg-dark-elevated:where(.dark, .dark *):hover {
+      background-color: #121212;
+    }
+    .dark\:hover\:bg-red-500\/10:where(.dark, .dark *):hover {
+      background-color: color-mix(in srgb, #ef4444 10%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .dark\:hover\:bg-red-500\/10:where(.dark, .dark *):hover {
+        background-color: color-mix(in oklab, var(--color-red-500) 10%, transparent);
+      }
+    }
+    .dark\:hover\:text-neutral-300:where(.dark, .dark *):hover {
+      color: var(--color-neutral-300);
+    }
+  }
+}
+body {
+  font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background: #fff;
+  color: #171717;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+.dark body {
+  background: #000;
+  color: #f5f5f5;
+}
+html {
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+[hidden] {
+  display: none !important;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+:focus-visible {
+  outline: 2px solid #0ea5e9;
+  outline-offset: 2px;
+}
+input:focus-visible,textarea:focus-visible {
+  outline: none;
+}
+@media (max-width:767px) {
+  input,textarea {
+    font-size: 16px !important;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration: .01ms !important;
+    transition: none !important;
+  }
+}
+button:not(:disabled) {
+  cursor: pointer;
+}
+@property --tw-translate-x {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-translate-y {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-translate-z {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-scale-x {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+@property --tw-scale-y {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+@property --tw-scale-z {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+@property --tw-rotate-x {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-rotate-y {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-rotate-z {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-skew-x {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-skew-y {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-gradient-position {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-gradient-from {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --tw-gradient-via {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --tw-gradient-to {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --tw-gradient-stops {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-gradient-via-stops {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-gradient-from-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+@property --tw-gradient-via-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 50%;
+}
+@property --tw-gradient-to-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-tracking {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ordinal {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-slashed-zero {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-numeric-figure {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-numeric-spacing {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-numeric-fraction {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-inset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-ring-inset {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-offset-width {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --tw-ring-offset-color {
+  syntax: "*";
+  inherits: false;
+  initial-value: #fff;
+}
+@property --tw-ring-offset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-blur {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-brightness {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-contrast {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-grayscale {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-hue-rotate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-invert {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-opacity {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-saturate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-sepia {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-drop-shadow-size {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-blur {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-brightness {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-contrast {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-grayscale {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-hue-rotate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-invert {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-opacity {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-saturate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-sepia {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-duration {
+  syntax: "*";
+  inherits: false;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes bigHeart {
+  0% {
+    transform: scale(0);
+    opacity: 0.9;
+  }
+  40% {
+    transform: scale(1.3);
+    opacity: 1;
+  }
+  70% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes heartPop {
+  0% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.35);
+  }
+  50% {
+    transform: scale(.9);
+  }
+  75% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes slideUp {
+  0% {
+    transform: translateY(100%);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+@keyframes toastIn {
+  0% {
+    transform: translate(-50%,12px);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(-50%,0);
+    opacity: 1;
+  }
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-translate-x: 0;
+      --tw-translate-y: 0;
+      --tw-translate-z: 0;
+      --tw-scale-x: 1;
+      --tw-scale-y: 1;
+      --tw-scale-z: 1;
+      --tw-rotate-x: initial;
+      --tw-rotate-y: initial;
+      --tw-rotate-z: initial;
+      --tw-skew-x: initial;
+      --tw-skew-y: initial;
+      --tw-space-y-reverse: 0;
+      --tw-border-style: solid;
+      --tw-gradient-position: initial;
+      --tw-gradient-from: #0000;
+      --tw-gradient-via: #0000;
+      --tw-gradient-to: #0000;
+      --tw-gradient-stops: initial;
+      --tw-gradient-via-stops: initial;
+      --tw-gradient-from-position: 0%;
+      --tw-gradient-via-position: 50%;
+      --tw-gradient-to-position: 100%;
+      --tw-leading: initial;
+      --tw-font-weight: initial;
+      --tw-tracking: initial;
+      --tw-ordinal: initial;
+      --tw-slashed-zero: initial;
+      --tw-numeric-figure: initial;
+      --tw-numeric-spacing: initial;
+      --tw-numeric-fraction: initial;
+      --tw-shadow: 0 0 #0000;
+      --tw-shadow-color: initial;
+      --tw-shadow-alpha: 100%;
+      --tw-inset-shadow: 0 0 #0000;
+      --tw-inset-shadow-color: initial;
+      --tw-inset-shadow-alpha: 100%;
+      --tw-ring-color: initial;
+      --tw-ring-shadow: 0 0 #0000;
+      --tw-inset-ring-color: initial;
+      --tw-inset-ring-shadow: 0 0 #0000;
+      --tw-ring-inset: initial;
+      --tw-ring-offset-width: 0px;
+      --tw-ring-offset-color: #fff;
+      --tw-ring-offset-shadow: 0 0 #0000;
+      --tw-blur: initial;
+      --tw-brightness: initial;
+      --tw-contrast: initial;
+      --tw-grayscale: initial;
+      --tw-hue-rotate: initial;
+      --tw-invert: initial;
+      --tw-opacity: initial;
+      --tw-saturate: initial;
+      --tw-sepia: initial;
+      --tw-drop-shadow: initial;
+      --tw-drop-shadow-color: initial;
+      --tw-drop-shadow-alpha: 100%;
+      --tw-drop-shadow-size: initial;
+      --tw-backdrop-blur: initial;
+      --tw-backdrop-brightness: initial;
+      --tw-backdrop-contrast: initial;
+      --tw-backdrop-grayscale: initial;
+      --tw-backdrop-hue-rotate: initial;
+      --tw-backdrop-invert: initial;
+      --tw-backdrop-opacity: initial;
+      --tw-backdrop-saturate: initial;
+      --tw-backdrop-sepia: initial;
+      --tw-duration: initial;
+    }
+  }
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+// ===== ΡΥΘΜΙΣΕΙΣ: συμπλήρωσε τα δύο στοιχεία από το Supabase =====
+const SUPABASE_URL = 'https://owahjnswixcavjdoueii.supabase.co';          // https://xxxx.supabase.co
+const SUPABASE_KEY = 'sb_publishable_FXOKqzI6Na_RJDZsVtHQjw_PQ9L-QRb';      // sb_publishable_...  ΠΟΤΕ το secret key
+const GOOGLE_LOGIN = false;                              // true αφού ενεργοποιήσεις το Google στο Supabase
+// ==================================================================
+{
+// ---------- Εικονίδια ----------
+const P=(...d)=>d.map(x=>`<path d="${x}"/>`).join('');
+const ICONS={
+ grid:'<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
+ zap:P('M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z'),
+ earth:P('M21.54 15H17a2 2 0 0 0-2 2v4.54','M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17','M11 21.95V18a2 2 0 0 0-2-2a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05')+'<circle cx="12" cy="12" r="10"/>',
+ flag:P('M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z','M4 22v-7'),
+ cpu:'<rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/>'+P('M15 2v2','M15 20v2','M2 15h2','M2 9h2','M20 15h2','M20 9h2','M9 2v2','M9 20v2'),
+ trend:'<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
+ trophy:P('M6 9H4.5a2.5 2.5 0 0 1 0-5H6','M18 9h1.5a2.5 2.5 0 0 0 0-5H18','M4 22h16','M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22','M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22','M18 2H6v7a6 6 0 0 0 12 0V2Z'),
+ house:P('M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8','M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'),
+ search:'<circle cx="11" cy="11" r="8"/>'+P('m21 21-4.3-4.3'),
+ bookmark:P('m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z'),
+ bookmarkX:P('m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z','m14.5 7.5-5 5','m9.5 7.5 5 5'),
+ plus:P('M5 12h14','M12 5v14'),
+ user:'<circle cx="12" cy="8" r="5"/>'+P('M20 21a8 8 0 0 0-16 0'),
+ moon:P('M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z'),
+ sun:'<circle cx="12" cy="12" r="4"/>'+P('M12 2v2','M12 20v2','m4.93 4.93 1.41 1.41','m17.66 17.66 1.41 1.41','M2 12h2','M20 12h2','m6.34 17.66-1.41 1.41','m19.07 4.93-1.41 1.41'),
+ badge:P('M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z','m9 12 2 2 4-4'),
+ heart:P('M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z'),
+ message:P('M7.9 20A9 9 0 1 0 4 16.1L2 22Z'),
+ send:P('M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z','m21.854 2.147-10.94 10.939'),
+ x:P('M18 6 6 18','m6 6 12 12'),
+ left:P('m15 18-6-6 6-6'), right:P('m9 18 6-6-6-6'),
+ paper:P('M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2','M18 14h-8','M15 18h-5','M10 6h8v4h-8V6Z'),
+ image:P('M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7','M16 5h6','M19 2v6','m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21')+'<circle cx="9" cy="9" r="2"/>',
+ camera:P('M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z')+'<circle cx="12" cy="13" r="3"/>',
+ logout:P('M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4','m16 17 5-5-5-5','M21 12H9'),
+ alert:P('m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3','M12 9v4','M12 17h.01'),
+ refresh:P('M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8','M21 3v5h-5','M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16','M8 16H3v5'),
+ loader:P('M21 12a9 9 0 1 1-6.219-8.56')
+};
+const ic=(n,size=24,cls='',sw=2,extra='')=>`<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" class="${cls}" ${extra}>${ICONS[n]}</svg>`;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const svg=b=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">${b}</svg>`);
+const LOGO=svg(`<rect width="1000" height="1000" fill="#1668c0"/><g transform="translate(212 212) scale(24)" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONS.earth}</g>`);
+
+// ---------- Κατάσταση ----------
+const load=(k,d)=>{try{const v=localStorage.getItem('okosmos-'+k);return v===null?d:JSON.parse(v)}catch{return d}};
+const save=(k,v)=>{try{localStorage.setItem('okosmos-'+k,JSON.stringify(v));return true}catch{return false}};
+const root=document.getElementById('root'), $=s=>document.querySelector(s);
+const attr=document.documentElement.dataset.theme;
+let dark=load('dark',attr?attr==='dark':matchMedia('(prefers-color-scheme: dark)').matches);
+const ready=/^https:\/\//.test(SUPABASE_URL)&&!!window.supabase;
+const sb=ready?supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
+let page='home',cat='Όλα',query='',all=[],liked=new Set(),saved=new Set(),me=null,admin_=false,state='loading',hasMore=false,mode='login',recover=false,authNote='';
+const PAGE=50;
+let draft={category:'Ελλάδα',title:'',summary:'',tags:'',...load('draft',{})},photos=[],busy=false,avatarDraft=null,openPost=null;
+const slide={},expanded=new Set();
+const posts=()=>all;
+const CATS=[['Όλα','grid','from-neutral-400 to-neutral-600'],['Έκτακτα','zap','from-red-500 to-red-700'],['Κόσμος','earth','from-sky-500 to-blue-700'],['Ελλάδα','flag','from-blue-500 to-sky-300'],['Τεχνολογία','cpu','from-cyan-500 to-teal-600'],['Οικονομία','trend','from-emerald-500 to-green-700'],['Αθλητικά','trophy','from-orange-500 to-amber-600']];
+const NAV=[['home','Αρχική','house'],['explore','Εξερεύνηση','search'],['saved','Αποθηκευμένα','bookmark'],['admin','Δημοσίευση','plus'],['profile','Προφίλ','user']];
+function ago(t){
+ const m=Math.floor((Date.now()-t)/6e4),f=(n,a,b)=>`Πριν ${n} ${n===1?a:b}`;
+ if(m<1)return'μόλις τώρα';if(m<60)return f(m,'λεπτό','λεπτά');
+ const h=Math.floor(m/60);if(h<24)return f(h,'ώρα','ώρες');
+ const d=Math.floor(h/24);if(d<7)return f(d,'ημέρα','ημέρες');
+ if(d<35)return f(Math.floor(d/7),'εβδομάδα','εβδομάδες');
+ if(d<365)return f(Math.floor(d/30),'μήνα','μήνες');
+ return f(Math.floor(d/365),'χρόνο','χρόνια');
+}
+let toastT;
+function toast(m){$('#toast').innerHTML=`<div role="status" class="fixed bottom-20 md:bottom-8 left-1/2 -translate-x-1/2 z-[70] animate-toastIn rounded-lg bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 px-4 py-2.5 text-sm font-medium shadow-xl">${esc(m)}</div>`;clearTimeout(toastT);toastT=setTimeout(()=>$('#toast').innerHTML='',2400)}
+// Μικραίνει τη φωτογραφία ώστε να χωράει στην αποθήκευση του browser
+async function shrink(file,max){
+ const u=URL.createObjectURL(file);
+ try{const i=new Image();i.src=u;await i.decode();const k=Math.min(1,max/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(i.naturalWidth*k));c.height=Math.max(1,Math.round(i.naturalHeight*k));const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height);return await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(Error()),'image/jpeg',.82))}finally{URL.revokeObjectURL(u)}
+}
+
+// ---------- Κομμάτια διεπαφής ----------
+const input='w-full rounded-lg border border-neutral-300 dark:border-dark-border bg-transparent px-3 py-2.5 text-sm text-neutral-900 dark:text-white outline-none focus:border-neutral-500 transition placeholder:text-neutral-400';
+const label='block text-sm font-semibold text-neutral-800 dark:text-neutral-200 mb-2';
+const round='flex items-center justify-center w-10 h-10 rounded-full hover:bg-neutral-100 dark:hover:bg-dark-elevated transition';
+const logo=()=>`<div class="flex items-center gap-2 select-none"><span class="flex items-center justify-center w-8 h-8 shrink-0 rounded-lg bg-neutral-900 dark:bg-white text-white dark:text-black">${ic('earth',19,'',2.2)}</span><span class="font-semibold tracking-tight text-neutral-900 dark:text-white text-lg" style="font-family:Georgia,'Times New Roman',serif">Ο Κόσμος Σήμερα</span></div>`;
+const avatar=(src,s,i)=>src?`<img src="${esc(src)}" alt="" class="${s} rounded-full object-cover">`:`<span class="flex items-center justify-center ${s} rounded-full bg-neutral-200 dark:bg-dark-border text-neutral-500">${ic('user',i)}</span>`;
+const themeBtn=n=>`<button data-a="theme" aria-label="Εναλλαγή θέματος" class="${round}">${ic(dark?'sun':'moon',n)}</button>`;
+const aside=()=>`<aside class="hidden md:flex fixed left-0 top-0 h-full w-[240px] flex-col border-r border-neutral-200 dark:border-dark-border bg-white dark:bg-dark-surface px-4 py-6 z-30"><div class="px-2 mb-8">${logo()}</div><nav class="flex flex-col gap-1">${NAV.map(([k,l,i])=>`<button data-a="go" data-v="${k}" ${page===k?'aria-current="page"':''} class="flex items-center gap-4 rounded-lg px-3 py-2.5 text-[15px] transition-colors ${page===k?'font-bold bg-neutral-100 dark:bg-dark-elevated text-neutral-900 dark:text-white':'text-neutral-700 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-dark-elevated'}">${ic(i,22,'',page===k?2.4:1.8)}${l}</button>`).join('')}</nav><div class="mt-auto flex items-center gap-2.5 px-3">${me?`<button data-a="go" data-v="profile" class="flex items-center gap-2.5 w-full rounded-lg px-1 py-1.5 hover:bg-neutral-50 dark:hover:bg-dark-elevated transition">${avatar(me.avatar,'w-8 h-8',16)}<span class="text-sm font-semibold text-neutral-900 dark:text-white truncate">${esc(me.name)}</span></button>`:`<button data-a="go" data-v="profile" class="text-sm font-semibold text-sky-500 hover:text-sky-600 transition">Σύνδεση / Εγγραφή</button>`}</div><div class="mt-3 px-3 text-[11px] text-neutral-400 dark:text-neutral-600">© ${new Date().getFullYear()} Ο Κόσμος Σήμερα</div></aside>`;
+const topbar=()=>`<header class="hidden md:flex sticky top-0 z-40 h-[60px] items-center justify-between border-b border-neutral-200 dark:border-dark-border bg-white/95 dark:bg-dark-surface/95 backdrop-blur px-6 md:ml-[240px]"><span class="text-sm text-neutral-500 dark:text-dark-muted">${new Date().toLocaleDateString('el-GR',{weekday:'long',day:'numeric',month:'long'})}</span><div class="flex items-center gap-3"><button data-a="go" data-v="admin" class="flex items-center gap-1.5 rounded-lg bg-sky-500 hover:bg-sky-600 text-white text-sm font-semibold px-3.5 py-2 transition">${ic('plus',17,'',2.5)}Δημοσίευση</button>${themeBtn(20)}</div></header>`;
+const mobileTop=()=>`<header class="md:hidden sticky top-0 z-40 flex items-center justify-between gap-2 border-b border-neutral-200 dark:border-dark-border bg-white/95 dark:bg-dark-surface/95 backdrop-blur px-4 h-14">${logo()}<div class="flex items-center gap-1">${themeBtn(21)}<button data-a="go" data-v="profile" aria-label="Προφίλ" class="${round}">${me?avatar(me.avatar,'w-8 h-8',16):ic('user',22,'text-neutral-600 dark:text-dark-muted')}</button></div></header>`;
+const bottom=()=>`<nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 flex items-center justify-around border-t border-neutral-200 dark:border-dark-border bg-white/95 dark:bg-dark-surface/95 backdrop-blur h-14">${NAV.map(([k,l,i])=>`<button data-a="go" data-v="${k}" aria-label="${l}" class="p-2 transition-transform active:scale-90">${ic(i,25,page===k?'text-neutral-900 dark:text-white':'text-neutral-500 dark:text-dark-muted',page===k?2.4:1.8)}</button>`).join('')}</nav>`;
+const stories=()=>`<div id="stories" class="no-scrollbar flex gap-4 overflow-x-auto border-b border-neutral-200 dark:border-dark-border px-4 py-3">${CATS.map(([n,i,g])=>`<button data-a="cat" data-v="${n}" aria-pressed="${cat===n}" class="flex flex-col items-center gap-1.5 shrink-0 group"><span class="rounded-full p-[2.5px] bg-gradient-to-tr transition-all duration-200 ${g} ${cat===n?'ring-2 ring-offset-2 ring-neutral-900 dark:ring-white ring-offset-white dark:ring-offset-dark-surface':'group-hover:scale-105'}"><span class="flex items-center justify-center w-14 h-14 rounded-full border-2 border-white dark:border-dark-surface bg-white dark:bg-dark-elevated">${ic(i,24,'text-neutral-800 dark:text-neutral-100',1.8)}</span></span><span class="text-xs ${cat===n?'font-semibold text-neutral-900 dark:text-white':'text-neutral-600 dark:text-dark-muted'}">${n}</span></button>`).join('')}</div>`;
+const arrow=(id,d,side,i,l)=>`<button data-a="slide" data-id="${id}" data-v="${d}" aria-label="${l}" class="hidden md:flex absolute ${side} top-1/2 -translate-y-1/2 items-center justify-center w-8 h-8 rounded-full bg-white/90 hover:bg-white text-neutral-900 shadow transition">${ic(i,20)}</button>`;
+function gallery(p){
+ const n=p.images.length,s=slide[p.id]||0;
+ return `<div class="relative bg-neutral-100 dark:bg-dark-elevated select-none" data-gallery="${esc(p.id)}"><button data-a="zoom" data-id="${esc(p.id)}" aria-label="Μεγέθυνση φωτογραφίας" class="block w-full"><img src="${esc(p.images[s])}" alt="${esc(p.title)}" draggable="false" class="w-full aspect-square object-cover"></button>${n>1?arrow(esc(p.id),-1,'left-2','left','Προηγούμενη φωτογραφία')+arrow(esc(p.id),1,'right-2','right','Επόμενη φωτογραφία')+`<div class="pointer-events-none absolute top-3 right-3 flex items-center justify-center h-6 px-2.5 rounded-full bg-neutral-900/70 text-white text-xs font-medium tabular-nums">${s+1}/${n}</div><div class="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5">${p.images.map((_,i)=>`<span class="w-1.5 h-1.5 rounded-full ${i===s?'bg-white':'bg-white/45'}"></span>`).join('')}</div>`:''}<div data-burst class="pointer-events-none absolute inset-0 flex items-center justify-center"></div></div>`;
+}
+function card(p,del){
+ const id=esc(p.id),L=liked.has(p.id),S=saved.has(p.id),long=p.summary.length>180,open=expanded.has(p.id),nc=p.comments,ink='text-neutral-900 dark:text-white',act='transition-transform active:scale-90';
+ return `<article id="p-${id}" class="border-b border-neutral-200 dark:border-dark-border pb-3 scroll-mt-16"><div class="flex items-center gap-2.5 px-4 py-2.5">${p.user_id?avatar(p.avatar,'w-9 h-9',18):`<img src="${LOGO}" alt="Λογότυπο" class="w-9 h-9 rounded-full object-cover p-[2px] bg-gradient-to-tr from-amber-500 via-red-500 to-blue-600">`}<div class="flex-1 min-w-0 leading-tight"><div class="flex items-center gap-1"><span class="text-sm font-semibold ${ink} truncate">${esc(p.author||'Ο Κόσμος Σήμερα')}</span>${p.author?'':ic('badge',15,'text-sky-500 shrink-0',2,'style="fill:currentColor;stroke:#fff"')}</div><div class="text-[11px] text-neutral-500 dark:text-dark-muted flex items-center gap-1.5"><span class="truncate">${esc(p.category)}</span><span>•</span><span class="shrink-0">${ago(p.created_at)}</span></div></div>${me&&(p.user_id===me.id||admin_)?`<button data-a="del" data-id="${id}" class="text-xs font-medium text-red-500 hover:text-red-600 transition py-2">Διαγραφή</button>`:''}</div>${gallery(p)}<div class="flex items-center gap-4 px-4 pt-3"><button data-a="like" data-id="${id}" aria-pressed="${L}" aria-label="Μου αρέσει" class="${act} ${L?'animate-heartPop':''}">${ic('heart',26,L?'text-red-500 fill-red-500':ink)}</button><button data-a="talk" data-id="${id}" aria-label="Σχόλια" class="${act}">${ic('message',26,'-scale-x-100 '+ink)}</button><button data-a="share" data-id="${id}" aria-label="Κοινοποίηση" class="${act}">${ic('send',25,ink)}</button><button data-a="save" data-id="${id}" aria-pressed="${S}" aria-label="Αποθήκευση" class="ml-auto ${act}">${ic('bookmark',26,ink+(S?' fill-neutral-900 dark:fill-white':''))}</button></div><div class="px-4 pt-2 text-sm space-y-1"><div class="font-semibold ${ink} tabular-nums">${p.likes.toLocaleString('el-GR')} likes</div><p class="text-neutral-900 dark:text-neutral-100 leading-relaxed break-words"><span class="font-bold mr-1.5">${esc(p.title)}</span><span class="text-neutral-800 dark:text-neutral-200 whitespace-pre-line">${esc(long&&!open?p.summary.slice(0,180).trimEnd()+'…':p.summary)}</span>${long?`<button data-a="more" data-id="${id}" class="text-neutral-500 dark:text-dark-muted ml-1 hover:text-neutral-700 dark:hover:text-neutral-300 transition">${open?'λιγότερα':'περισσότερα'}</button>`:''}</p>${p.hashtags.length?`<p class="text-sky-600 dark:text-sky-400">${p.hashtags.map(h=>`<button data-a="tag" data-v="${esc(h)}" class="mr-2 hover:underline">#${esc(h)}</button>`).join('')}</p>`:''}${nc?`<button data-a="talk" data-id="${id}" class="block text-neutral-500 dark:text-dark-muted">Προβολή σχολίων (${nc})</button>`:''}</div></article>`;
+}
+const more=()=>hasMore?'<div class="py-6 text-center"><button data-a="loadmore" class="text-sm font-semibold text-sky-500 hover:text-sky-600 p-2">Περισσότερες ειδήσεις</button></div>':'';
+const status=()=>state==='loading'?`<div class="flex items-center justify-center py-24 text-neutral-400">${ic('loader',28,'animate-spin')}</div>`:state==='setup'?`<div class="flex flex-col items-center gap-3 py-24 px-6 text-center">${ic('alert',36,'text-amber-500')}<p class="text-sm text-neutral-600 dark:text-neutral-300">Η σελίδα δεν έχει συνδεθεί ακόμη με το Supabase. Συμπλήρωσε τα SUPABASE_URL και SUPABASE_KEY στο index.html.</p></div>`:state==='error'?`<div class="flex flex-col items-center gap-3 py-24 px-6 text-center">${ic('alert',36,'text-amber-500')}<p class="text-sm text-neutral-600 dark:text-neutral-300">Δεν ήταν δυνατή η φόρτωση των ειδήσεων.</p><button data-a="retry" class="flex items-center gap-2 rounded-lg bg-neutral-900 dark:bg-white text-white dark:text-black text-sm font-semibold px-4 py-2">${ic('refresh',15)}Δοκιμή ξανά</button></div>`:'';
+function home(){
+ const l=posts().filter(p=>cat==='Όλα'||p.category===cat);
+ return stories()+`<div class="max-w-[600px] mx-auto">${status()||(l.length?l.map(p=>card(p)).join(''):'<p class="text-center text-sm text-neutral-500 dark:text-dark-muted py-24">Δεν υπάρχουν ειδήσεις σε αυτή την κατηγορία ακόμη.</p>')+more()}</div>`;
+}
+const wide=h=>`<div class="max-w-[600px] mx-auto md:max-w-[935px]">${h}</div>`;
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ς/g,'σ');
+function results(){
+ if(status())return status();
+ const q=norm(query.trim().replace(/^#/,'')),l=posts().filter(p=>!q||norm([p.title,p.summary,p.category,...p.hashtags].join(' ')).includes(q));
+ return l.length?`<div class="grid grid-cols-3 gap-[3px] pt-[3px] pb-16 md:pb-8">${l.map(p=>`<button data-a="open" data-id="${esc(p.id)}" class="relative aspect-square overflow-hidden group bg-neutral-100 dark:bg-dark-elevated"><img src="${esc(p.images[0])}" alt="${esc(p.title)}" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">${p.images.length>1?`<span class="absolute top-1.5 right-1.5 flex items-center justify-center h-5 px-1.5 rounded-full bg-neutral-900/70 text-white text-[10px] font-medium">1/${p.images.length}</span>`:''}<span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-1.5 text-left text-[10px] font-medium text-white line-clamp-2 opacity-0 group-hover:opacity-100 transition-opacity">${esc(p.title)}</span></button>`).join('')}</div>${more()}`:'<p class="text-center text-sm text-neutral-500 dark:text-dark-muted py-20">Δεν βρέθηκαν αποτελέσματα.</p>'+more();
+}
+const explore=()=>wide(`<div class="px-4 py-3 sticky top-14 md:top-[60px] z-20 bg-white/95 dark:bg-dark-surface/95 backdrop-blur border-b border-neutral-200 dark:border-dark-border md:mt-6"><div class="flex items-center gap-2 rounded-lg bg-neutral-100 dark:bg-dark-elevated px-3 py-2.5">${ic('search',18,'text-neutral-500 dark:text-dark-muted shrink-0')}<input id="q" value="${esc(query)}" aria-label="Αναζήτηση ειδήσεων" placeholder="Αναζήτηση ειδήσεων…" class="flex-1 min-w-0 bg-transparent outline-none text-sm text-neutral-900 dark:text-white placeholder:text-neutral-500"><button id="clear" data-a="clear" aria-label="Καθαρισμός" ${query?'':'hidden'}>${ic('x',16,'text-neutral-500')}</button></div></div><div id="results">${results()}</div>`);
+function savedPage(){
+ const l=posts().filter(p=>saved.has(p.id));
+ return wide(l.length?`<div class="pb-16 md:pb-8 md:mt-6 max-w-[600px] mx-auto"><h2 class="px-4 py-3 text-lg font-bold text-neutral-900 dark:text-white">Αποθηκευμένα</h2>${l.map(p=>card(p,false)).join('')}</div>`:`<div class="flex flex-col items-center justify-center py-24 px-6 text-center">${ic('bookmarkX',48,'text-neutral-300 dark:text-neutral-700 mb-4')}<h2 class="text-xl font-bold text-neutral-900 dark:text-white mb-1">Αποθηκευμένα</h2><p class="text-sm text-neutral-500 dark:text-dark-muted">Αποθήκευσε ειδήσεις πατώντας το εικονίδιο σε κάθε ανάρτηση και θα εμφανιστούν εδώ.</p></div>`);
+}
+const photoGrid=()=>photos.length?`<div class="mt-3 grid grid-cols-3 gap-2">${photos.map((p,i)=>`<div draggable="true" data-ph="${i}" class="group relative aspect-square overflow-hidden rounded-lg border border-neutral-200 dark:border-dark-border bg-neutral-100 dark:bg-dark-elevated cursor-grab"><img src="${p.url}" alt="Φωτογραφία ${i+1}" draggable="false" class="w-full h-full object-cover"><button data-a="phdel" data-v="${i}" aria-label="Αφαίρεση" class="absolute top-1 right-1 flex items-center justify-center w-6 h-6 rounded-full bg-neutral-900/70 text-white opacity-90 hover:bg-neutral-900 transition">${ic('x',13)}</button><div class="absolute inset-x-0 bottom-0 flex justify-between bg-black/40"><button data-a="phmove" data-v="${i}" data-d="-1" ${i?'':'disabled'} aria-label="Μετακίνηση αριστερά" class="flex-1 py-1 text-white disabled:opacity-25">${ic('left',16,'mx-auto')}</button><span class="text-[10px] text-white self-center">${i+1}</span><button data-a="phmove" data-v="${i}" data-d="1" ${i<photos.length-1?'':'disabled'} aria-label="Μετακίνηση δεξιά" class="flex-1 py-1 text-white disabled:opacity-25">${ic('right',16,'mx-auto')}</button></div></div>`).join('')}</div>`:'';
+const chips=()=>CATS.slice(1).map(([n])=>`<button data-a="dcat" data-v="${n}" aria-pressed="${draft.category===n}" class="rounded-full px-3.5 py-1.5 text-sm font-medium transition ${draft.category===n?'bg-neutral-900 dark:bg-white text-white dark:text-black':'bg-neutral-100 dark:bg-dark-elevated text-neutral-700 dark:text-neutral-300 hover:bg-neutral-200 dark:hover:bg-dark-border'}">${n}</button>`).join('');
+const admin=()=>wide(me?`<div class="pb-24 md:pb-8 md:mt-6 max-w-[600px] mx-auto"><h2 class="flex items-center gap-2 px-4 md:px-0 py-3 text-lg font-bold text-neutral-900 dark:text-white">${ic('paper',22)}Νέα Δημοσίευση</h2><div class="px-4 md:px-0 space-y-5"><div><span class="${label}">Κατηγορία</span><div id="chips" class="flex flex-wrap gap-2">${chips()}</div></div><div><span class="${label}">Φωτογραφίες (<span id="phn">${photos.length}</span>/5)</span><button data-a="pick" id="drop" class="block w-full cursor-pointer rounded-xl border-2 border-dashed transition-colors p-6 text-center border-neutral-300 dark:border-dark-border hover:border-neutral-400">${ic('image',28,'mx-auto text-neutral-400 dark:text-neutral-600 mb-2')}<span class="block text-sm text-neutral-600 dark:text-neutral-300">Σύρε φωτογραφίες εδώ ή πάτα για επιλογή</span><span class="block text-xs text-neutral-400 mt-1">JPG, PNG ή WEBP — 1 έως 5 εικόνες</span></button><input id="files" type="file" accept="image/*" multiple hidden><div id="phs">${photoGrid()}</div></div><div><label for="d-title" class="${label}">Τίτλος</label><input id="d-title" data-d="title" value="${esc(draft.title)}" maxlength="140" placeholder="Ο τίτλος της είδησης" class="${input} font-semibold placeholder:font-normal"><p id="tl" class="mt-1 text-[11px] text-neutral-400">${draft.title.length}/140</p></div><div><label for="d-sum" class="${label}">Περιγραφή</label><textarea id="d-sum" data-d="summary" rows="5" maxlength="2000" placeholder="Το πλήρες κείμενο της είδησης…" class="${input} resize-none">${esc(draft.summary)}</textarea></div><div><label for="d-tags" class="${label}">Hashtags</label><input id="d-tags" data-d="tags" value="${esc(draft.tags)}" placeholder="hashtags, διαχωρισμένα, με, κόμμα" class="${input}"></div><button data-a="publish" id="pub" class="w-full flex items-center justify-center gap-2 rounded-lg bg-sky-500 hover:bg-sky-600 disabled:opacity-60 text-white font-bold text-sm py-3 transition">Δημοσίευση</button></div></div>`:`<div class="flex flex-col items-center gap-4 py-24 px-6 text-center"><p class="text-sm text-neutral-600 dark:text-neutral-300">Συνδέσου ή φτιάξε δωρεάν λογαριασμό για να δημοσιεύσεις τις ειδήσεις σου.</p><button data-a="go" data-v="profile" class="rounded-lg bg-sky-500 hover:bg-sky-600 text-white font-semibold text-sm px-5 py-2.5 transition">Σύνδεση / Εγγραφή</button></div>`);
+const pw=(id,l,ac)=>`<div><label for="${id}" class="${label}">${l}</label><div class="relative"><input id="${id}" type="password" minlength="8" required autocomplete="${ac}" class="${input} pr-20"><button type="button" data-a="eye" data-v="${id}" class="absolute right-0 inset-y-0 px-3 text-xs font-semibold text-neutral-500 dark:text-dark-muted">Εμφάνιση</button></div></div>`;
+const mail=()=>`<div><label for="email" class="${label}">Email</label><input id="email" type="email" required autocomplete="email" placeholder="onoma@gmail.com" class="${input}"></div>`;
+const big='w-full rounded-lg bg-sky-500 hover:bg-sky-600 disabled:opacity-60 text-white font-semibold text-sm py-2.5 transition',link='text-sm font-semibold text-sky-500 hover:text-sky-600 transition py-2';
+function auth(){
+ const t={login:'Σύνδεση',signup:'Εγγραφή',forgot:'Ξέχασες τον κωδικό;',recover:'Νέος κωδικός'}[mode];
+ return wide(`<div class="pb-24 md:pt-8 max-w-[400px] mx-auto px-4"><h2 class="py-4 text-xl font-bold text-center text-neutral-900 dark:text-white">${t}</h2><form id="auth" class="space-y-4">${mode==='signup'?`<div><label for="sname" class="${label}">Όνομα</label><input id="sname" required maxlength="50" autocomplete="name" placeholder="Το όνομά σου" class="${input}"></div>`:''}${mode==='recover'?'':mail()}${mode==='login'?pw('pass','Κωδικός','current-password'):mode==='forgot'?'':pw('pass','Κωδικός (τουλάχιστον 8 χαρακτήρες)','new-password')+pw('pass2','Επανάληψη κωδικού','new-password')}<p id="amsg" role="alert" class="text-sm ${authNote?'text-neutral-600 dark:text-neutral-300':'text-red-500'}">${esc(authNote)}</p><button id="abtn" class="${big}">${{login:'Σύνδεση',signup:'Δημιουργία λογαριασμού',forgot:'Στείλε μου σύνδεσμο',recover:'Αποθήκευση κωδικού'}[mode]}</button></form>${GOOGLE_LOGIN&&(mode==='login'||mode==='signup')?`<button data-a="google" class="mt-3 w-full rounded-lg border border-neutral-300 dark:border-dark-border text-neutral-900 dark:text-white hover:bg-neutral-50 dark:hover:bg-dark-elevated font-semibold text-sm py-2.5 transition">Συνέχεια με Google</button>`:''}<div class="mt-4 flex flex-col items-center">${mode==='login'?`<button data-a="mode" data-v="signup" class="${link}">Δεν έχεις λογαριασμό; Εγγραφή</button><button data-a="mode" data-v="forgot" class="${link}">Ξέχασες τον κωδικό;</button>`:mode==='recover'?'':`<button data-a="mode" data-v="login" class="${link}">Έχεις ήδη λογαριασμό; Σύνδεση</button>`}</div></div>`);
+}
+const profile=()=>recover||!me?auth():wide(`<div class="pb-24 md:pb-8 md:mt-6 max-w-[600px] mx-auto px-4 md:px-0"><h2 class="py-3 text-lg font-bold text-neutral-900 dark:text-white">Το προφίλ μου</h2><div class="flex flex-col items-center gap-3 py-4"><div class="relative" id="av">${avBox()}</div><input id="avfile" type="file" accept="image/*" hidden><p class="text-xs text-neutral-500 dark:text-dark-muted">${esc(me.email)}</p></div><div class="space-y-4 mt-2"><div><label for="name" class="${label}">Όνομα</label><input id="name" value="${esc(me.name)}" maxlength="50" placeholder="Το όνομά σου" class="${input}"></div><button data-a="saveme" id="saveme" class="${big}">Αποθήκευση προφίλ</button><button data-a="newpass" class="w-full rounded-lg border border-neutral-300 dark:border-dark-border text-neutral-900 dark:text-white hover:bg-neutral-50 dark:hover:bg-dark-elevated font-semibold text-sm py-2.5 transition">Αλλαγή κωδικού</button><button data-a="logout" class="w-full flex items-center justify-center gap-2 rounded-lg border border-neutral-300 dark:border-dark-border text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10 font-semibold text-sm py-2.5 transition">${ic('logout',16)}Αποσύνδεση</button></div></div>`);
+const avBox=()=>{const a=avatarDraft?.url??me?.avatar;return(a?`<img src="${esc(a)}" alt="Εικόνα προφίλ" class="w-24 h-24 rounded-full object-cover">`:`<span class="flex items-center justify-center w-24 h-24 rounded-full bg-neutral-100 dark:bg-dark-elevated text-neutral-400">${ic('user',44)}</span>`)+`<button data-a="pickav" aria-label="Αλλαγή εικόνας προφίλ" class="absolute -bottom-1 -right-1 flex items-center justify-center w-9 h-9 rounded-full bg-sky-500 hover:bg-sky-600 text-white shadow transition">${ic('camera',16)}</button>`};
+
+root.innerHTML='<div class="min-h-screen bg-white dark:bg-dark-surface"><div id="frame"></div><main id="main" class="md:ml-[240px] pb-16"></main><div id="bot"></div></div><div id="modal"></div><div id="toast"></div>';
+function render(){
+ document.documentElement.classList.toggle('dark',dark);
+ const sx=$('#stories')?.scrollLeft||0;
+ $('#frame').innerHTML=aside()+topbar();$('#bot').innerHTML=bottom();
+ $('#main').innerHTML=mobileTop()+({home,explore,saved:savedPage,admin,profile})[page]();
+ if($('#stories'))$('#stories').scrollLeft=sx;
+}
+function go(p){page=p;avatarDraft=null;authNote='';if(p!=='profile')recover=false;if(mode==='recover'&&!recover)mode='login';render();scrollTo(0,0)}
+const find=id=>posts().find(p=>p.id===id);
+function redraw(id){const e=document.getElementById('p-'+id),p=find(id);if(e&&p){const f=document.activeElement,k=e.contains(f)&&f.dataset.a,v=f?.dataset?.v;e.outerHTML=card(p);if(k)[...document.getElementById('p-'+id).querySelectorAll(`[data-a="${k}"]`)].find(b=>!v||b.dataset.v===v)?.focus({preventScroll:true})}}
+const need=()=>{if(me)return false;go('profile');toast('Συνδέσου για να συνεχίσεις');return true};
+const inflight=new Set();
+async function like(id,only){
+ if(need())return;const p=find(id),was=liked.has(id);
+ if(!was||only){const b=()=>document.querySelector(`#p-${CSS.escape(id)} [data-burst]`);setTimeout(()=>{if(b()){b().innerHTML=ic('heart',110,'text-white fill-white animate-bigHeart drop-shadow-lg');setTimeout(()=>{if(b())b().innerHTML=''},900)}})}
+ if(was&&only||inflight.has(id))return;inflight.add(id);
+ const set=on=>{on?liked.add(id):liked.delete(id);p.likes+=on?1:-1;redraw(id)};set(!was);
+ const {error}=was?await sb.from('kosmos_likes').delete().eq('post_id',id).eq('user_id',me.id):await sb.from('kosmos_likes').insert({post_id:id});
+ inflight.delete(id);if(error){set(was);toast('Δεν αποθηκεύτηκε. Δοκίμασε ξανά.')}
+}
+function move(id,d){const p=find(id);slide[id]=((slide[id]||0)+d+p.images.length)%p.images.length;redraw(id)}
+
+// ---------- Παράθυρα ----------
+let back=null;
+function closeModal(){$('#modal').innerHTML='';openPost=null;clist=null;document.body.style.overflow='';back?.isConnected&&back.focus({preventScroll:true});back=null}
+function zoom(id){back=document.activeElement;$('#modal').innerHTML=`<div role="dialog" aria-modal="true" aria-label="Φωτογραφία" data-a="close" class="fixed inset-0 z-[60] bg-black/95 flex items-center justify-center p-4 animate-fadeIn"><button data-a="close" aria-label="Κλείσιμο" class="absolute top-4 right-4 text-white p-2">${ic('x',28)}</button><img src="${esc(find(id).images[slide[id]||0])}" alt="" class="max-h-[85vh] max-w-full object-contain rounded"></div>`;document.body.style.overflow='hidden';$('#modal button').focus()}
+let clist=null;
+const cList=()=>clist===null?`<div class="flex justify-center pt-10 text-neutral-400">${ic('loader',24,'animate-spin')}</div>`:clist==='error'?'<p class="text-center text-sm text-neutral-500 dark:text-dark-muted pt-10">Δεν φορτώθηκαν τα σχόλια. Κλείσε και δοκίμασε ξανά.</p>':clist.length?clist.map(c=>`<div class="flex gap-2.5">${c.avatar?avatar(c.avatar,'w-8 h-8 shrink-0',16):`<div class="w-8 h-8 rounded-full bg-neutral-200 dark:bg-dark-border flex items-center justify-center text-xs font-semibold text-neutral-600 dark:text-dark-muted shrink-0">${esc([...c.author][0])}</div>`}<div class="min-w-0 flex-1"><p class="text-sm text-neutral-900 dark:text-white break-words"><span class="font-semibold mr-1.5">${esc(c.author)}</span>${esc(c.content)}</p><p class="text-[11px] text-neutral-500 dark:text-dark-muted mt-0.5">${ago(c.t)}${me&&(c.user_id===me.id||admin_)?` <button data-a="cdel" data-id="${esc(c.id)}" class="ml-2 text-red-500">Διαγραφή</button>`:''}</p></div></div>`).join(''):'<p class="text-center text-sm text-neutral-500 dark:text-dark-muted pt-10">Δεν υπάρχουν ακόμη σχόλια. Γράψε το πρώτο!</p>';
+const CSEL='id,content,created_at,user_id,profiles:kosmos_profiles!kosmos_comments_user_id_fkey(display_name,avatar_url)';
+const toC=c=>({id:c.id,content:c.content,t:+new Date(c.created_at),user_id:c.user_id,author:c.profiles?.display_name||'Χρήστης',avatar:c.profiles?.avatar_url});
+async function loadComments(id){const {data,error}=await sb.from('kosmos_comments').select(CSEL).eq('post_id',id).order('created_at',{ascending:false}).limit(200);if(openPost!==id)return;clist=error?'error':data.map(toC).reverse();$('#clist').innerHTML=cList();$('#clist').scrollTop=1e6}
+function talk(id){back=document.activeElement;openPost=id;clist=null;$('#modal').innerHTML=`<div role="dialog" aria-modal="true" aria-label="Σχόλια" class="fixed inset-0 z-50 flex items-end justify-center sm:items-center"><div data-a="close" class="absolute inset-0 bg-black/60 animate-fadeIn"></div><div class="relative w-full max-w-[600px] bg-white dark:bg-dark-elevated rounded-t-2xl sm:rounded-2xl animate-slideUp max-h-[75vh] flex flex-col"><div class="flex items-center justify-between px-4 py-3 border-b border-neutral-200 dark:border-dark-border"><h3 class="font-semibold text-neutral-900 dark:text-white">Σχόλια</h3><button data-a="close" aria-label="Κλείσιμο">${ic('x',22,'text-neutral-600 dark:text-dark-muted')}</button></div><div id="clist" class="flex-1 overflow-y-auto px-4 py-3 space-y-4 min-h-[200px]">${cList()}</div><div class="flex items-center gap-2 border-t border-neutral-200 dark:border-dark-border px-3 py-2.5"><input id="cin" maxlength="500" aria-label="Σχόλιο" placeholder="Γράψε ένα σχόλιο…" class="flex-1 min-w-0 bg-transparent text-sm text-neutral-900 dark:text-white placeholder:text-neutral-400 outline-none"><button id="csend" data-a="comment" disabled aria-label="Αποστολή σχολίου" class="text-sky-500 disabled:opacity-40 transition">${ic('send',20)}</button></div></div></div>`;document.body.style.overflow='hidden';$('#cin').focus();loadComments(id)}
+async function comment(){
+ const i=$('#cin'),v=i.value.trim(),id=openPost;if(!v||i.disabled)return;if(!me){closeModal();need();return}
+ i.disabled=$('#csend').disabled=true;
+ const {data,error}=await sb.from('kosmos_comments').insert({post_id:id,content:v}).select(CSEL).single();
+ if(!error){const p=find(id);if(p)p.comments++;redraw(id)}else toast('Το σχόλιο δεν στάλθηκε. Δοκίμασε ξανά.');
+ if(openPost!==id)return;i.disabled=false;
+ if(error)$('#csend').disabled=false;else{i.value='';if(Array.isArray(clist))clist.push(toC(data));$('#clist').innerHTML=cList();$('#clist').scrollTop=1e6}
+ i.focus();
+}
+
+// ---------- Δημοσίευση ----------
+function drawPhotos(){if($('#phs')){$('#phs').innerHTML=photoGrid();$('#phn').textContent=photos.length}}
+async function addPhotos(list){
+ const f=[...list].filter(x=>x.type.startsWith('image/')),room=5-photos.length;
+ if(f.length>room)toast('Μέχρι 5 φωτογραφίες ανά δημοσίευση');
+ for(const x of f.slice(0,Math.max(0,room)))try{const d=await shrink(x,1080);if(photos.length<5)photos.push({blob:d,url:URL.createObjectURL(d)})}catch{toast('Αυτή η εικόνα δεν ανοίγει. Δοκίμασε JPG ή PNG.')}
+ drawPhotos();
+}
+async function upload(blob){const path=`${me.id}/${crypto.randomUUID()}.jpg`,{error}=await sb.storage.from('kosmos-media').upload(path,blob,{contentType:'image/jpeg',cacheControl:'31536000'});if(error)throw error;return sb.storage.from('kosmos-media').getPublicUrl(path).data.publicUrl}
+const removeFiles=urls=>{const k=urls.map(u=>u?.split('/object/public/kosmos-media/')[1]).filter(Boolean).map(decodeURIComponent);if(k.length)sb.storage.from('kosmos-media').remove(k).catch(()=>{})};
+async function publish(){
+ if(busy||need())return;
+ if(!photos.length)return toast('Πρόσθεσε τουλάχιστον 1 φωτογραφία');
+ if(!draft.title.trim()||!draft.summary.trim())return toast('Συμπλήρωσε τίτλο και περιγραφή');
+ busy=true;const say=h=>{const b=$('#pub');if(b){b.disabled=busy;b.innerHTML=h}},up=[],list=[...photos],d={...draft};
+ try{
+  for(const p of list){say(`${ic('loader',17,'animate-spin')}Ανεβαίνουν φωτογραφίες… (${up.length+1}/${list.length})`);up.push(await upload(p.blob))}
+  const {error}=await sb.from('kosmos_posts').insert({category:d.category,title:d.title.trim(),summary:d.summary.trim(),hashtags:d.tags.split(/[,\s]+/).map(t=>t.replace(/^#+/,'')).filter(Boolean).slice(0,15),images:up});
+  if(error)throw error;
+ }catch{removeFiles(up);busy=false;say('Δημοσίευση');return toast('Η δημοσίευση δεν ανέβηκε. Δοκίμασε ξανά.')}
+ busy=false;list.forEach(p=>URL.revokeObjectURL(p.url));photos=[];draft={category:'Ελλάδα',title:'',summary:'',tags:''};save('draft',draft);cat='Όλα';go('home');toast('Η δημοσίευση ανέβηκε επιτυχώς');fetchPosts();
+}
+
+// ---------- Βάση δεδομένων ----------
+const PSEL='id,user_id,category,title,summary,hashtags,images,created_at,profiles:kosmos_profiles!kosmos_posts_user_id_fkey(display_name,avatar_url),likes:kosmos_likes(count),comments:kosmos_comments(count)';
+const toP=p=>({...p,created_at:+new Date(p.created_at),author:p.profiles?.display_name||'Χρήστης',avatar:p.profiles?.avatar_url,likes:p.likes?.[0]?.count||0,comments:p.comments?.[0]?.count||0});
+const refresh=()=>{if(page==='home'||page==='saved')render();else if(page==='explore')$('#results').innerHTML=results()};
+async function mine(ids){if(!me||!ids.length)return;const [a,b]=await Promise.all(['kosmos_likes','kosmos_saves'].map(t=>sb.from(t).select('post_id').eq('user_id',me.id).in('post_id',ids)));a.data?.forEach(x=>liked.add(x.post_id));b.data?.forEach(x=>saved.add(x.post_id))}
+async function fetchPosts(add){
+ if(!sb){state='setup';return refresh()}
+ let q=sb.from('kosmos_posts').select(PSEL).order('created_at',{ascending:false}).limit(PAGE);
+ if(add&&all.length)q=q.lt('created_at',new Date(oldest).toISOString());
+ const {data,error}=await q;
+ if(error){if(all.length)toast('Δεν ήταν δυνατή η φόρτωση των ειδήσεων.');else state='error';return refresh()}
+ const n=data.map(toP),ids=new Set(n.map(p=>p.id));if(n.length)oldest=n.at(-1).created_at;
+ all=add?[...all.filter(p=>!ids.has(p.id)),...n]:n;all.sort((a,b)=>b.created_at-a.created_at);hasMore=n.length===PAGE;state='ok';await mine(n.map(p=>p.id));refresh();
+}
+let oldest=0;
+async function fetchSaved(){if(!me)return;const {data}=await sb.from('kosmos_saves').select('post_id').eq('user_id',me.id).limit(200),miss=(data||[]).map(x=>x.post_id).filter(i=>!find(i));if(miss.length){const {data:d}=await sb.from('kosmos_posts').select(PSEL).in('id',miss);if(d){all=[...all,...d.map(toP).filter(p=>!find(p.id))];await mine(d.map(p=>p.id))}}if(page==='saved')render()}
+async function setUser(u){
+ if(!u){me=null;admin_=false;liked.clear();saved.clear();return}
+ if(me?.id===u.id)return;
+ const [{data:p},{data:a}]=await Promise.all([sb.from('kosmos_profiles').select('display_name,avatar_url').eq('id',u.id).maybeSingle(),sb.rpc('kosmos_is_admin')]);
+ me={id:u.id,email:u.email,name:p?.display_name||'Χρήστης',avatar:p?.avatar_url||null};admin_=!!a;liked.clear();saved.clear();await mine(all.map(x=>x.id));
+}
+const ERR={invalid_credentials:'Λάθος email ή κωδικός.',email_not_confirmed:'Επιβεβαίωσε πρώτα το email σου από το μήνυμα που σου στείλαμε.',user_already_exists:'Υπάρχει ήδη λογαριασμός με αυτό το email.',email_exists:'Υπάρχει ήδη λογαριασμός με αυτό το email.',weak_password:'Ο κωδικός είναι αδύναμος. Βάλε έναν πιο δύσκολο.',same_password:'Ο νέος κωδικός πρέπει να διαφέρει από τον παλιό.',email_address_invalid:'Το email δεν είναι έγκυρο.',email_address_not_authorized:'Η αποστολή email δεν έχει ρυθμιστεί ακόμη στο site.',over_email_send_rate_limit:'Στάλθηκαν πολλά email. Δοκίμασε ξανά σε λίγο.',over_request_rate_limit:'Πολλές προσπάθειες. Δοκίμασε ξανά σε λίγο.',signup_disabled:'Οι εγγραφές είναι κλειστές.'};
+async function submitAuth(){
+ const say=m=>{const e=$('#amsg');if(e){e.textContent=m;e.className='text-sm text-red-500'}},b=$('#abtn');if(b.disabled)return;
+ if(!sb)return say('Η σελίδα δεν έχει συνδεθεί ακόμη με το Supabase.');
+ const email=$('#email')?.value.trim(),pass=$('#pass')?.value,m=mode,here=location.origin+location.pathname;
+ if($('#pass2')&&pass!==$('#pass2').value)return say('Οι δύο κωδικοί δεν είναι ίδιοι.');
+ b.disabled=true;say('');let r;
+ try{
+  if(m==='login')r=await sb.auth.signInWithPassword({email,password:pass});
+  if(m==='signup')r=await sb.auth.signUp({email,password:pass,options:{data:{display_name:$('#sname').value.trim()||'Χρήστης'},emailRedirectTo:here}});
+  if(m==='forgot')r=await sb.auth.resetPasswordForEmail(email,{redirectTo:here});
+  if(m==='recover')r=await sb.auth.updateUser({password:pass});
+ }catch{r={error:{}}}
+ b.disabled=false;
+ if(r.error)return say(ERR[r.error.code]||'Κάτι πήγε στραβά. Δοκίμασε ξανά.');
+ if(m==='recover'){recover=false;mode='login';go('home');return toast('Ο κωδικός άλλαξε')}
+ if(m==='forgot'){mode='login';authNote='Αν υπάρχει λογαριασμός με αυτό το email, θα λάβεις σύνδεσμο για νέο κωδικό.';return render()}
+ if(m==='signup'&&!r.data.session){mode='login';authNote='Σου στείλαμε email επιβεβαίωσης. Άνοιξέ το και μετά συνδέσου. Αν έχεις ήδη λογαριασμό, συνδέσου κανονικά.';return render()}
+ await setUser(r.data.user);go('home');toast(`Καλώς ήρθες, ${me.name}!`);
+}
+
+// ---------- Συμβάντα ----------
+let zt;
+const A={
+ go(b){go(b.dataset.v);if(b.dataset.v==='saved')fetchSaved()},
+ theme(){dark=!dark;save('dark',dark);if(page==='profile'){const v=[...document.querySelectorAll('#main input:not([type=file])')].map(i=>[i.id,i.value]);render();v.forEach(([i,x])=>$('#'+i).value=x)}else render()},
+ cat(b){cat=b.dataset.v;render()},
+ like:b=>like(b.dataset.id),
+ async save(b){if(need())return;const id=b.dataset.id,was=saved.has(id);if(inflight.has('s'+id))return;inflight.add('s'+id);
+  const {error}=was?await sb.from('kosmos_saves').delete().eq('post_id',id).eq('user_id',me.id):await sb.from('kosmos_saves').insert({post_id:id});inflight.delete('s'+id);
+  if(error)return toast('Δεν αποθηκεύτηκε. Δοκίμασε ξανά.');was?saved.delete(id):saved.add(id);toast(was?'Η αποθήκευση αφαιρέθηκε':'Η είδηση αποθηκεύτηκε');page==='saved'?render():redraw(id)},
+ async share(b){try{await navigator.clipboard.writeText(`${location.origin}${location.pathname}?news=${b.dataset.id}`);toast('Ο σύνδεσμος αντιγράφηκε')}catch{toast('Δεν επιτράπηκε η αντιγραφή')}},
+ loadmore(b){b.disabled=true;fetchPosts(true)},retry(){state='loading';refresh();fetchPosts()},
+ mode(b){mode=b.dataset.v;authNote='';render()},
+ eye(b){const i=$('#'+b.dataset.v),s=i.type==='password';i.type=s?'text':'password';b.textContent=s?'Απόκρυψη':'Εμφάνιση'},
+ google(){sb?.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}})},
+ newpass(){recover=true;mode='recover';render()},
+ async cdel(b){const id=b.dataset.id,pid=openPost;b.disabled=true;const {data,error}=await sb.from('kosmos_comments').delete().eq('id',id).select('id');if(error||!data.length){b.disabled=false;return toast('Απέτυχε η διαγραφή')}const p=find(pid);if(p)p.comments--;redraw(pid);if(openPost===pid){clist=clist.filter(c=>c.id!==id);$('#clist').innerHTML=cList()}},
+ more(b){const id=b.dataset.id;expanded.delete(id)||expanded.add(id);redraw(id)},
+ slide:b=>move(b.dataset.id,+b.dataset.v),
+ zoom(b,e){clearTimeout(zt);if(e.detail>1)return like(b.dataset.id,true);const id=b.dataset.id;zt=setTimeout(()=>zoom(id),e.detail?280:0)},
+ talk:b=>talk(b.dataset.id),comment,close:closeModal,
+ tag(b){query='#'+b.dataset.v;go('explore')},
+ clear(){query='';$('#q').value='';$('#clear').hidden=true;$('#results').innerHTML=results();$('#q').focus()},
+ open(b){cat='Όλα';const id=b.dataset.id;go('home');document.getElementById('p-'+id)?.scrollIntoView()},
+ async del(b){if(b.dataset.sure){b.disabled=true;const id=b.dataset.id,p=find(id),{data,error}=await sb.from('kosmos_posts').delete().eq('id',id).select('id');if(error||!data.length){b.disabled=false;return toast('Απέτυχε η διαγραφή')}removeFiles(p.images);all=all.filter(x=>x.id!==id);render();toast('Η δημοσίευση διαγράφηκε')}else{b.dataset.sure=1;b.textContent='Σίγουρα;';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Διαγραφή'}},3000)}},
+ dcat(b){draft.category=b.dataset.v;save('draft',draft);$('#chips').innerHTML=chips()},
+ pick:()=>$('#files').click(),pickav:()=>$('#avfile').click(),
+ phdel(b){photos.splice(+b.dataset.v,1);drawPhotos()},
+ phmove(b){const i=+b.dataset.v,j=i+ +b.dataset.d;[photos[i],photos[j]]=[photos[j],photos[i]];drawPhotos()},
+ publish,
+ async saveme(){const n=$('#name').value.trim(),b=$('#saveme');if(!n)return toast('Γράψε ένα όνομα');b.disabled=true;
+  try{const old=me.avatar,url=avatarDraft?await upload(avatarDraft.blob):old;const {error}=await sb.from('kosmos_profiles').update({display_name:n,avatar_url:url}).eq('id',me.id);if(error)throw error;if(avatarDraft&&old)removeFiles([old]);me.name=n;me.avatar=url;avatarDraft=null;all.forEach(p=>{if(p.user_id===me.id){p.author=n;p.avatar=url}});if(page==='profile')render();toast('Το προφίλ αποθηκεύτηκε')}catch{b.disabled=false;toast('Απέτυχε η αποθήκευση')}},
+ async logout(){await sb.auth.signOut();await setUser(null);go('home');toast('Αποσυνδέθηκες')}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b,e)});
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='auth')submitAuth()});
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.id==='q'){query=t.value;$('#clear').hidden=!query;$('#results').innerHTML=results()}
+ else if(t.id==='cin')$('#csend').disabled=!t.value.trim();
+ else if(t.dataset.d){draft[t.dataset.d]=t.value;save('draft',draft);if(t.id==='d-title')$('#tl').textContent=t.value.length+'/140'}});
+document.addEventListener('change',async e=>{const t=e.target;
+ if(t.id==='files'){const f=[...t.files];t.value='';addPhotos(f)}
+ if(t.id==='avfile'&&t.files[0]){const f=t.files[0];t.value='';try{const bl=await shrink(f,240);avatarDraft={blob:bl,url:URL.createObjectURL(bl)};if($('#av'))$('#av').innerHTML=avBox()}catch{toast('Επίλεξε μια εικόνα')}}});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&$('#modal').innerHTML)closeModal();
+ if(e.key==='Enter'&&e.target.id==='cin'&&!e.isComposing)comment();
+ if(e.key==='Enter'&&e.target.id==='name')A.saveme();
+ if(e.key==='Tab'&&$('#modal').innerHTML){const f=[...$('#modal').querySelectorAll('button:not(:disabled),input')],i=f.indexOf(document.activeElement);if(e.shiftKey?i<=0:i===f.length-1){e.preventDefault();f[e.shiftKey?f.length-1:0].focus()}}});
+let dragI=null,tx=null;
+document.addEventListener('dragstart',e=>{const p=e.target.closest?.('[data-ph]');dragI=p?+p.dataset.ph:null});
+document.addEventListener('dragover',e=>{if(page==='admin'&&me){e.preventDefault();$('#drop').classList.toggle('border-sky-500',dragI===null&&!!e.target.closest('#drop'))}});
+document.addEventListener('drop',e=>{if(page!=='admin'||!me)return;e.preventDefault();$('#drop').classList.remove('border-sky-500');const p=e.target.closest('[data-ph]');if(dragI!==null){if(p){const[x]=photos.splice(dragI,1);photos.splice(+p.dataset.ph,0,x);drawPhotos()}dragI=null}else addPhotos(e.dataTransfer.files)});
+document.addEventListener('touchstart',e=>{tx=e.target.closest('[data-gallery]')?e.touches[0].clientX:null},{passive:true});
+document.addEventListener('touchend',e=>{const g=e.target.closest?.('[data-gallery]');if(g&&tx!==null){const d=e.changedTouches[0].clientX-tx,p=find(g.dataset.gallery);if(Math.abs(d)>45&&p.images.length>1)move(p.id,d<0?1:-1)}tx=null},{passive:true});
+render();
+(async()=>{
+ if(!sb)return fetchPosts();
+ // Το setTimeout χρειάζεται: κλήσεις στη βάση μέσα στο callback μπλοκάρουν το supabase-js
+ sb.auth.onAuthStateChange((ev,s)=>setTimeout(async()=>{
+  if(ev==='PASSWORD_RECOVERY'){await setUser(s?.user);recover=true;mode='recover';page='profile';return render()}
+  const was=me?.id;await setUser(s?.user);if(was!==me?.id&&page!=='admin'&&!recover)render();
+ }));
+ if(/error_description=/.test(location.hash)){mode='login';page='profile';authNote='Ο σύνδεσμος έληξε ή χρησιμοποιήθηκε. Ζήτησε νέο.';render()}
+ await fetchPosts();
+ const id=new URLSearchParams(location.search).get('news');
+ if(id&&/^[0-9a-f-]{36}$/i.test(id)){if(!find(id)){const {data}=await sb.from('kosmos_posts').select(PSEL).eq('id',id).maybeSingle();if(data){all.push(toP(data));await mine([id]);refresh()}}document.getElementById('p-'+id)?.scrollIntoView()}
+})();
+}
+</script>
+</body>
+</html>
+
