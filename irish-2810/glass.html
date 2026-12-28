@@ -73,7 +73,7 @@ const id=i=>i===0?0:i===1?2:i===2?6:i===3?8:10;let A=id(k),B=id(Math.min(4,k+1))
 // glass: strong at first, clears as you scroll the hero, returns for every change of scene
 const heroP=clamp(ys/(vh*.55)),rest=k===0?1-ss(.15,1,heroP)*.97:k===1?.55:k===2?.6:k===3?.12:.85,intro=still?0:1-ss(300,2600,n-t0),gls=still?rest*.5:Math.max(rest,Math.sin(Math.PI*clamp(K))*1.1)+intro*2.4;
 [A,A+1,B,B+1].forEach((q,i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,tx[q])});
-const auto=still?0:(1-m.o)*(k===0?.9:.6);gl.uniform1f(U.N,Math.round(W/(tall?25:44)));gl.uniform1f(U.G,gls);gl.uniform1f(U.K,K);gl.uniform1f(U.T,T%60);gl.uniform1f(U.a,W/H);gl.uniform1f(U.X1,tall?.42:.9);const zo=.97-.025*Math.sin(T*.25);gl.uniform1f(U.Z,zo-(k===0?heroP*.05:0));gl.uniform1f(U.ZB,zo);
+const auto=still?0:(1-m.o)*(k===0?.9:.6);gl.uniform1f(U.N,1);gl.uniform1f(U.G,0);gl.uniform1f(U.K,K);gl.uniform1f(U.T,T%60);gl.uniform1f(U.a,W/H);gl.uniform1f(U.X1,tall?.42:.9);const zo=.97-.025*Math.sin(T*.25);gl.uniform1f(U.Z,zo-(k===0?heroP*.05:0));gl.uniform1f(U.ZB,zo);
 gl.uniform3f(U.M,m.x,m.y,m.o);gl.uniform3f(U.M2,m.o>.02?m.x2*m.o+(1-m.o)*(.58+.2*Math.sin(T*.5)):.58+.2*Math.sin(T*.5),m.o>.02?m.y2*m.o+(1-m.o)*(.34+.1*Math.cos(T*.37)):.34+.1*Math.cos(T*.37),Math.max(m.o,auto));gl.uniform2f(U.P,still?0:(m.x-.5)*m.o,still?0:(m.y-.5)*m.o);gl.drawArrays(gl.TRIANGLES,0,3)}
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(innerWidth!==W||Math.abs(cv.clientHeight-H)>2)size();else tops=secs.map(s=>s.offsetTop)},140)});
 img=new Image();img.onload=()=>{size();ready=true;lastT=performance.now();requestAnimationFrame(frame);document.fonts?.load('600 100px Commissioner','IRISH.2810').then(()=>gl&&scenes()).catch(()=>{})};img.src=PHOTO;
