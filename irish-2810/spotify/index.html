@@ -44,5 +44,5 @@ function press(k,s){clr();const b=B[k];b.classList.add('dn');at(()=>b.classList.
  if(k==='0'){show('Όλα μαζί','IRISH','9 κομμάτια');link(me,'Όλα στο Spotify')}else song(+k-1)}
 ph.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){user=true;press(b.dataset.k,true)}});
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.repeat||!B[e.key])return;user=true;press(e.key,true)});
-song(0);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setTimeout(()=>{if(user)return;B['1'].classList.add('dn');setTimeout(()=>B['1'].classList.remove('dn'),700)},180);
+song(0);B['1'].classList.add('dn');
 }</script></body></html>
