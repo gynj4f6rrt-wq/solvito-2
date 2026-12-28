@@ -94,7 +94,6 @@ sec.innerHTML = `
   <div class="lv-film"><video muted loop playsinline preload="none" poster="${base}stage-poster.jpg" aria-label="Ο IRISH στη σκηνή, μπροστά σε κοινό με αναμμένα κινητά"></video></div>
   <canvas aria-hidden="true"></canvas>
   <div class="w"><h2>Live</h2><div>
-    <p>Το κοινό με τα κινητά αναμμένα. Πάτα πάνω στην εικόνα και άναψε κι εσύ το δικό σου.</p>
     <div class="lv-act"><button class="bt" type="button" data-film="stage" data-at="0">Δες το με ήχο</button><a class="ln" href="#booking">Booking για live</a></div>
   </div></div>
 </div>
