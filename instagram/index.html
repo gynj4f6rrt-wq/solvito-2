@@ -369,9 +369,9 @@ const IMAGES = {
     }
     const missing = auditAnswers.map((v, i) => v ? -1 : i).filter(i => i >= 0);
     const level = score >= 8 ? 'Πολύ καλή βάση' : score >= 5 ? 'Καλή αρχή — υπάρχουν εύκολες βελτιώσεις' : 'Ξεκίνα από τα βασικά';
-    const tips = missing.slice(0, 3).map((i, n) => `${n + 1}. ${auditTips[i]}`);
-    auditSummary = `Mini audit Solvito — ${score}/10\n${level}\n\n${tips.length ? 'Οι 3 πρώτες βελτιώσεις:\n' + tips.join('\n') : 'Συγχαρητήρια! Έχεις καλύψει και τα 10 σημεία.'}`;
-    auditResult.innerHTML = `<p class="m-0 font-display text-lg font-bold">${score}/10 · ${esc(level)}</p>${tips.length ? `<p class="mb-2 mt-3 font-semibold">Οι πρώτες βελτιώσεις:</p><ol class="mb-0 mt-2 list-decimal space-y-2 pl-5">${tips.map(t => `<li>${esc(t.replace(/^\\d+\\. /, ''))}</li>`).join('')}</ol>` : '<p class="mb-0 mt-3">Συγχαρητήρια! Έχεις καλύψει και τα 10 σημεία.</p>'}`;
+    const tips = missing.slice(0, 3).map(i => auditTips[i]);
+    auditSummary = `Mini audit Solvito — ${score}/10\n${level}\n\n${tips.length ? 'Οι 3 πρώτες βελτιώσεις:\n' + tips.map((t, i) => `${i + 1}. ${t}`).join('\n') : 'Συγχαρητήρια! Έχεις καλύψει και τα 10 σημεία.'}`;
+    auditResult.innerHTML = `<p class="m-0 font-display text-lg font-bold">${score}/10 · ${esc(level)}</p>${tips.length ? `<p class="mb-2 mt-3 font-semibold">Οι πρώτες βελτιώσεις:</p><ol class="mb-0 mt-2 list-decimal space-y-2 pl-5">${tips.map(t => `<li>${esc(t)}</li>`).join('')}</ol>` : '<p class="mb-0 mt-3">Συγχαρητήρια! Έχεις καλύψει και τα 10 σημεία.</p>'}`;
     auditCopy.disabled = false;
   };
   auditBox.addEventListener('click', e => {
@@ -385,6 +385,7 @@ const IMAGES = {
   const unlockKey = 'solvito-checklist-follow-v2';
   const unlock = focus => {
     showHooks(HOOKS.length);
+    renderAudit();
     $('gate').hidden = $('hook-lock').hidden = true;
     $('unlocked').hidden = false;
     if (CONFIG.guideUrl) { $('guide-link').href = CONFIG.guideUrl; $('guide-link').hidden = false; }
