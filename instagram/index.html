@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Solvito στο Instagram</title>
-<meta name="claude:search" content="Σελίδα link-in-bio (τύπου Linktree) του web design studio Solvito, στα ελληνικά. Ο επισκέπτης ακολουθεί στο Instagram, ξεκλειδώνει ένα δωρεάν checklist για ιστοσελίδες, βλέπει επιλεγμένες δημοσιεύσεις και ζητάει προσφορά. Μαύρο φόντο με δέσμες φωτός, χρυσές λεπτομέρειες και gradient κουμπιά.">
-<meta name="description" content="Ιστοσελίδες με χαρακτήρα. Δες τη δουλειά μας, πάρε το δωρεάν checklist και ακολούθησέ μας στο Instagram.">
+<meta name="claude:search" content="Σελίδα link-in-bio του web design studio Solvito. Ο επισκέπτης βλέπει επιλεγμένες δημοσιεύσεις, ακολουθεί το Instagram και επικοινωνεί για ιστοσελίδα, e-shop ή brand identity.">
+<meta name="description" content="Ιστοσελίδες με χαρακτήρα. Δες επιλεγμένα έργα και επικοινώνησε με το Solvito για ιστοσελίδα, e-shop ή brand identity.">
 <meta name="theme-color" content="#0e1012">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -74,7 +74,7 @@ radial-gradient(60rem 40rem at 10% 82%,#ffffff17,transparent 70%);isolation:isol
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.4"/></svg>
       <span>Ακολούθησέ μας στο Instagram</span>
     </a>
-    <p class="mt-4"><a href="#freebie" class="inline-flex min-h-[44px] items-center font-medium underline decoration-rose decoration-2 underline-offset-4 hover:text-peach">Πάρε το δωρεάν checklist</a></p>
+
   </div>
 </header>
 
@@ -82,44 +82,6 @@ radial-gradient(60rem 40rem at 10% 82%,#ffffff17,transparent 70%);isolation:isol
 <!-- ============ 2. STATS ============ -->
 <section aria-label="Με αριθμούς" class="mx-auto max-w-6xl px-5">
   <dl id="stats" class="glass grid grid-cols-3 divide-x divide-white/15 rounded-3xl py-6 text-center md:py-9"></dl>
-</section>
-
-<!-- ============ 3. FREEBIE ============ -->
-<style>
-.sheet{background:#ece9e3;color:#17191b;border-radius:1rem;box-shadow:0 30px 60px -20px #000c}
-.audit-question{border:1px solid #ffffff20;border-radius:1rem;background:#00000024;padding:1rem}
-.audit-answer{min-height:42px;border:1px solid #ffffff35;border-radius:.75rem;padding:.45rem 1rem;font-weight:700;color:#e8e7e5;transition:background .2s,border-color .2s}
-.audit-answer[aria-pressed=true]{background:#e9c14b;border-color:#e9c14b;color:#17191b}
-#copy-audit:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
-</style>
-<section id="freebie" class="mx-auto max-w-6xl scroll-mt-6 px-5 py-16 md:py-24">
-  <div class="glass grid gap-8 rounded-[2rem] p-6 md:grid-cols-[1.15fr_1fr] md:gap-12 md:p-12">
-    <div>
-      <h2 class="font-title text-[2rem] font-medium leading-tight md:text-5xl">Το site σου, από 0 έως 10</h2>
-      <p class="mt-3 max-w-md text-haze">Κάνε το δωρεάν mini audit σε δύο λεπτά. Πάρε βαθμολογία και τις τρεις πιο χρήσιμες βελτιώσεις για την ιστοσελίδα σου.</p>
-
-      <div id="gate" class="mt-7">
-        <p class="mb-3 text-sm text-haze">Πάτησε follow στο Instagram. Μόλις επιστρέψεις σε αυτή τη σελίδα, το checklist θα ανοίξει αυτόματα.</p>
-        <a id="follow-unlock" data-link="instagram" class="cta brand flex min-h-[56px] items-center justify-center rounded-2xl px-6 font-display font-semibold text-white" href="https://www.instagram.com/solvito.web/" target="_blank" rel="noopener"><span>Ακολούθησε το <span data-bind="at">@solvito.web</span></span></a>
-      </div>
-
-      <div id="unlocked" class="mt-7" tabindex="-1" hidden>
-        <p class="font-display text-xl font-semibold">Βαθμολόγησε την ιστοσελίδα σου</p>
-        <p class="mt-2 text-sm text-haze">Για κάθε σημείο, διάλεξε «Ναι» ή «Όχι». Στο τέλος θα πάρεις τη βαθμολογία σου και τρεις συγκεκριμένες προτάσεις.</p>
-        <div id="audit-questions" class="mt-5 space-y-3"></div>
-        <div id="audit-result" class="mt-5 rounded-2xl border border-white/15 bg-black/20 p-4 text-sm" aria-live="polite">Απάντησε στις 10 ερωτήσεις για να δεις το αποτέλεσμά σου.</div>
-        <div class="mt-4 flex flex-wrap gap-3">
-          <button id="copy-audit" class="cta brand min-h-[52px] rounded-2xl px-6 font-display font-semibold text-white" disabled><span>Αντιγραφή αποτελέσματος</span></button>
-          <a id="guide-link" class="inline-flex min-h-[52px] items-center rounded-2xl border border-white/30 px-6 font-semibold hover:bg-white/10" target="_blank" rel="noopener" hidden>Άνοιξε τον πλήρη οδηγό</a>
-        </div>
-      </div>
-    </div>
-    <div class="sheet relative self-center overflow-hidden p-6 md:rotate-2 md:p-7">
-      <p class="font-display text-lg font-bold">Τα 10 σημεία του mini audit</p>
-      <ol id="hooks" class="mt-3 list-decimal space-y-2 pl-6 text-[15px] leading-snug marker:font-semibold marker:text-[#80610a]"></ol>
-      <div id="hook-lock" class="mt-3 rounded-xl bg-plum px-4 py-3 text-center text-sm font-semibold text-white">Ολοκλήρωσε το follow για να ξεκινήσεις</div>
-    </div>
-  </div>
 </section>
 
 <!-- ============ 4. FEATURED REELS ============ -->
@@ -227,18 +189,7 @@ const CONFIG = {
   ]
 };
 
-const HOOKS = [
-  'Λέει τι κάνεις στην πρώτη οθόνη, χωρίς scroll.',
-  'Διαβάζεται άνετα από κινητό.',
-  'Ανοίγει γρήγορα και με δεδομένα κινητής.',
-  'Έχει ένα ξεκάθαρο κουμπί: κλήση, κράτηση ή αγορά.',
-  'Το τηλέφωνο καλεί με ένα πάτημα.',
-  'Δείχνει δικές σου φωτογραφίες, όχι έτοιμες.',
-  'Γράφει ωράριο, διεύθυνση και χάρτη.',
-  'Έχει πραγματικές κριτικές πελατών.',
-  'Έχει δικό του τίτλο και περιγραφή για τη Google σε κάθε σελίδα.',
-  'Έχει https, πολιτική απορρήτου και σωστό μήνυμα για cookies.'
-];
+
 </script>
 <script>
 /* Εικόνες των δημοσιεύσεων, μέσα στο αρχείο */
@@ -317,98 +268,6 @@ const IMAGES = {
   };
   $('share').onclick = () => copy(CONFIG.siteUrl || location.href.split('#')[0], 'Το link αντιγράφηκε!');
   $('copy-email').onclick = () => copy(CONFIG.email, 'Το email αντιγράφηκε');
-  let auditSummary = '';
-  $('copy-audit').onclick = () => { if (auditSummary) copy(auditSummary, 'Το αποτέλεσμα αντιγράφηκε'); };
-
-  /* ---------- Freebie ---------- */
-  const showHooks = n => $('hooks').innerHTML = HOOKS.slice(0, n).map(h => `<li>${esc(h)}</li>`).join('');
-  showHooks(3);
-  const auditQuestions = [
-    'Η πρώτη οθόνη λέει ξεκάθαρα τι προσφέρεις;',
-    'Το site διαβάζεται άνετα από κινητό;',
-    'Φορτώνει γρήγορα με δεδομένα κινητής;',
-    'Υπάρχει ένα ξεκάθαρο επόμενο βήμα, όπως κλήση, κράτηση ή αγορά;',
-    'Το τηλέφωνο πατιέται για να γίνει απευθείας κλήση;',
-    'Χρησιμοποιείς δικές σου φωτογραφίες;',
-    'Είναι εύκολο να βρει κάποιος ωράριο, διεύθυνση και χάρτη;',
-    'Έχεις αληθινές κριτικές πελατών;',
-    'Έχει κάθε σελίδα ξεχωριστό τίτλο και περιγραφή για τη Google;',
-    'Έχει HTTPS, πολιτική απορρήτου και σωστή ενημέρωση για cookies;'
-  ];
-  const auditTips = [
-    'Κάνε την πρώτη πρόταση συγκεκριμένη: τι προσφέρεις και σε ποιους.',
-    'Έλεγξε τη σελίδα από κινητό: γράμματα, κενά και κουμπιά πρέπει να διαβάζονται και να πατιούνται εύκολα.',
-    'Μίκρυνε τις φωτογραφίες και αφαίρεσε ό,τι καθυστερεί το άνοιγμα.',
-    'Διάλεξε μία κύρια ενέργεια και κάνε το αντίστοιχο κουμπί ευδιάκριτο.',
-    'Σύνδεσε τον αριθμό τηλεφώνου ώστε να καλεί με ένα πάτημα.',
-    'Πρόσθεσε αυθεντικές φωτογραφίες της επιχείρησης, των προϊόντων ή της δουλειάς σου.',
-    'Βάλε ωράριο, διεύθυνση και χάρτη σε σημείο που βρίσκονται εύκολα.',
-    'Ζήτησε από ικανοποιημένους πελάτες να αφήσουν ειλικρινή κριτική.',
-    'Γράψε μοναδικό τίτλο και περιγραφή για κάθε σημαντική σελίδα.',
-    'Έλεγξε το HTTPS, την πολιτική απορρήτου και το μήνυμα cookies.'
-  ];
-  const auditAnswers = Array(auditQuestions.length).fill(null);
-  const auditBox = $('audit-questions'), auditResult = $('audit-result'), auditCopy = $('copy-audit');
-  const renderAudit = () => {
-    auditBox.innerHTML = auditQuestions.map((q, i) => `<div class="audit-question" role="group" aria-labelledby="audit-q-${i}">
-      <p id="audit-q-${i}" class="m-0 text-[15px] font-semibold">${i + 1}. ${esc(q)}</p>
-      <div class="mt-3 flex gap-2">
-        <button type="button" class="audit-answer" data-audit-index="${i}" data-audit-value="yes" aria-pressed="${auditAnswers[i] === true}">Ναι</button>
-        <button type="button" class="audit-answer" data-audit-index="${i}" data-audit-value="no" aria-pressed="${auditAnswers[i] === false}">Όχι</button>
-      </div>
-    </div>`).join('');
-  };
-  const updateAudit = () => {
-    const answered = auditAnswers.filter(v => v !== null).length;
-    const score = auditAnswers.filter(v => v === true).length;
-    if (answered < auditQuestions.length) {
-      auditResult.textContent = `Έχεις απαντήσει ${answered} από τις 10 ερωτήσεις. Απάντησε σε όλες για να πάρεις το αποτέλεσμα.`;
-      auditCopy.disabled = true;
-      auditSummary = '';
-      return;
-    }
-    const missing = auditAnswers.map((v, i) => v ? -1 : i).filter(i => i >= 0);
-    const level = score >= 8 ? 'Πολύ καλή βάση' : score >= 5 ? 'Καλή αρχή — υπάρχουν εύκολες βελτιώσεις' : 'Ξεκίνα από τα βασικά';
-    const tips = missing.slice(0, 3).map(i => auditTips[i]);
-    auditSummary = `Mini audit Solvito — ${score}/10\n${level}\n\n${tips.length ? 'Οι 3 πρώτες βελτιώσεις:\n' + tips.map((t, i) => `${i + 1}. ${t}`).join('\n') : 'Συγχαρητήρια! Έχεις καλύψει και τα 10 σημεία.'}`;
-    auditResult.innerHTML = `<p class="m-0 font-display text-lg font-bold">${score}/10 · ${esc(level)}</p>${tips.length ? `<p class="mb-2 mt-3 font-semibold">Οι πρώτες βελτιώσεις:</p><ol class="mb-0 mt-2 list-decimal space-y-2 pl-5">${tips.map(t => `<li>${esc(t)}</li>`).join('')}</ol>` : '<p class="mb-0 mt-3">Συγχαρητήρια! Έχεις καλύψει και τα 10 σημεία.</p>'}`;
-    auditCopy.disabled = false;
-  };
-  auditBox.addEventListener('click', e => {
-    const btn = e.target.closest('[data-audit-index]');
-    if (!btn) return;
-    const i = Number(btn.dataset.auditIndex);
-    auditAnswers[i] = btn.dataset.auditValue === 'yes';
-    auditBox.querySelectorAll(`[data-audit-index="${i}"]`).forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-    updateAudit();
-  });
-  const unlockKey = 'solvito-checklist-follow-v2';
-  const unlock = focus => {
-    showHooks(HOOKS.length);
-    renderAudit();
-    $('gate').hidden = $('hook-lock').hidden = true;
-    $('unlocked').hidden = false;
-    if (CONFIG.guideUrl) { $('guide-link').href = CONFIG.guideUrl; $('guide-link').hidden = false; }
-    try { localStorage.setItem(unlockKey, '1'); } catch {}
-    if (focus) $('unlocked').focus({ preventScroll: true });
-  };
-  try { if (localStorage.getItem(unlockKey)) unlock(false); } catch {}
-  // Το Instagram δεν δίνει σελίδες τη δυνατότητα να επιβεβαιώσει follow· ξεκλειδώνουμε όταν ο επισκέπτης επιστρέψει από το Instagram.
-  const resumeUnlock = () => {
-    if (document.visibilityState !== 'visible') return;
-    try {
-      if (sessionStorage.getItem('solvito-follow-pending') === '1') {
-        sessionStorage.removeItem('solvito-follow-pending');
-        unlock(true);
-      }
-    } catch {}
-  };
-  document.querySelectorAll('a[data-link="instagram"]').forEach(a => a.addEventListener('click', () => {
-    try { sessionStorage.setItem('solvito-follow-pending', '1'); } catch {}
-  }));
-  document.addEventListener('visibilitychange', resumeUnlock);
-  window.addEventListener('focus', resumeUnlock);
-
   /* ---------- Follow button joins the dock once the hero button is gone ---------- */
   if ('IntersectionObserver' in window) {
     const heroSeen = new IntersectionObserver(([e]) => $('dock-follow').classList.toggle('on', !e.isIntersecting && e.boundingClientRect.top < 0));
