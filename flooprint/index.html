@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flooprint</title>
+<meta name="claude:search" content="Ιστοσελίδα του flooprint για συλλεκτικά και δώρα με 3D εκτύπωση. Ο επισκέπτης βλέπει τα προϊόντα με φωτογραφίες, φιλτράρει ανά κατηγορία και συνθέτει έτοιμο μήνυμα για DM στο Instagram. Καθαρό, ανοιχτόχρωμο στιλ με λευκές κάρτες και μπλε κουμπιά. Landing page, product catalogue, quote generator, 3D printing studio.">
+<meta name="description" content="Φιγούρες, μπρελόκ, σελιδοδείκτες και διακοσμητικά με 3D εκτύπωση από το Ηράκλειο Κρήτης. Αποστολή με BOX NOW σε Ελλάδα και Κύπρο.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Η Plus Jakarta Sans δεν έχει ελληνικά: οι ελληνικοί χαρακτήρες των τίτλων αποδίδονται με Manrope. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap">
+<style>
+/* ---------- Design tokens ---------- */
+:root{
+  color-scheme:light;
+  --bg:#FAFAFA; --card:#FFFFFF; --muted:#F4F4F5; --line:#EAEAEA; --field:#8E8E96;
+  --ink:#18181B; --soft:#52525B; --accent:#2563EB; --accent-dark:#1D4ED8; --tint:#EFF4FF; --ok:#15803D;
+  --shadow:0 4px 20px rgba(0,0,0,.03); --lift:0 14px 34px rgba(0,0,0,.08);
+  --radius:16px; --pill:9999px;
+  --head:'Plus Jakarta Sans','Manrope',system-ui,sans-serif;
+  --body:'Inter',system-ui,sans-serif;
+}
+
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}
+ol,ul{list-style:none}
+h1,h2,h3{font-family:var(--head);font-weight:800;letter-spacing:-.03em;line-height:1.12;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{letter-spacing:-.015em;line-height:1.35}
+p{color:var(--soft);text-wrap:pretty}
+a{color:inherit}
+img{display:block;width:100%;height:100%;object-fit:cover}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+.section{padding-block:clamp(64px,9vw,120px)}
+.lead{font-size:18px;margin-top:14px;max-width:56ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 26px;border:1px solid transparent;border-radius:var(--pill);font:600 16px/1.3 var(--body);text-align:center;text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-dark)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:var(--accent)}
+.btn-outline{background:transparent;border-color:#C9C9CF;color:var(--ink)}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---------- Navbar ---------- */
+.nav{position:sticky;top:0;z-index:10;background:rgba(250,250,250,.78);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid rgba(24,24,27,.07)}
+.nav .wrap{display:flex;align-items:center;gap:10px;min-height:68px}
+.logo{font:800 24px/1 var(--head);letter-spacing:-.055em;text-decoration:none}
+.nav .logo{margin-right:auto;padding:10px 0}
+.nav .btn{min-height:44px;padding:8px 20px;font-size:15px}
+.links{display:none;position:absolute;inset:100% 0 auto;flex-direction:column;padding:8px 20px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
+.links.open{display:flex}
+.links a{padding:13px 0;font-weight:500;text-decoration:none;transition:color .2s}
+.links a:hover{color:var(--accent)}
+.burger{width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:var(--ink);cursor:pointer}
+.burger svg{display:block;margin:auto}
+
+/* ---------- Hero ---------- */
+.hero{padding-block:clamp(36px,5vw,72px) clamp(16px,2vw,32px)}
+.hero .wrap{display:grid;gap:44px;align-items:center}
+.badge{display:inline-block;padding:7px 14px;border-radius:var(--pill);background:var(--tint);color:var(--accent-dark);font-size:14px;font-weight:500}
+.hero h1{font-size:clamp(38px,5.1vw,62px);line-height:1.06;margin-top:22px}
+.hero p{font-size:clamp(17px,1.5vw,19px);margin-top:20px;max-width:46ch}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.bento{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,clamp(118px,13.4vw,176px));gap:14px;grid-template-areas:"dragon tree" "dragon fairy" "keys fairy"}
+.tile{overflow:hidden;border-radius:var(--radius);background:var(--muted)}
+.tile img,.product .photo img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.tile:hover img,.product:hover .photo img{transform:scale(1.05)}
+
+/* ---------- Products ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 32px}
+.filters button{min-height:44px;padding:8px 18px;border:1px solid #DCDCE0;border-radius:var(--pill);background:var(--card);color:var(--soft);font:500 15px var(--body);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.filters button:hover{border-color:var(--accent);color:var(--accent)}
+.filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.product{display:flex;flex-direction:column;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.product:hover{transform:translateY(-4px);box-shadow:var(--lift)}
+.photo{aspect-ratio:1;overflow:hidden;background:var(--muted)}
+.info{display:flex;flex-direction:column;align-items:flex-start;flex:1;padding:12px 12px 6px}
+.tag{padding:3px 10px;border-radius:var(--pill);background:var(--muted);color:var(--soft);font-size:13px;font-weight:500}
+.info h3{max-width:100%;font-size:15px;font-weight:700;margin:10px 0 4px;overflow-wrap:break-word;hyphens:auto}
+.ask{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:auto;color:var(--accent);font-size:15px;font-weight:600;text-decoration:none}
+.ask svg{transition:transform .2s}
+.ask:hover{color:var(--accent-dark)}
+.ask:hover svg{transform:translateX(3px)}
+.more{display:flex;justify-content:center;margin-top:36px}
+
+/* ---------- Custom orders ---------- */
+.custom{display:grid;overflow:hidden;background:var(--muted);border-radius:var(--radius)}
+.custom .text{padding:clamp(28px,5vw,72px)}
+.custom .btn{margin-top:28px}
+.custom .pic{height:240px;overflow:hidden}
+
+/* ---------- Process ---------- */
+.steps{display:grid;gap:36px;margin-top:48px}
+.steps li{position:relative;padding-left:76px}
+.steps li:not(:last-child)::before{content:"";position:absolute;left:27px;top:56px;bottom:-36px;width:1px;background:#D4D4D8}
+.icon{position:absolute;left:0;top:0;display:grid;place-items:center;width:56px;height:56px;border:1px solid var(--line);border-radius:50%;background:var(--card);box-shadow:var(--shadow);color:var(--accent)}
+.steps h3{font-size:20px;font-weight:700;margin-bottom:8px}
+
+/* ---------- Quote generator ---------- */
+.quote{display:grid;margin-top:36px;overflow:hidden;transition:box-shadow .4s}
+.quote.flash{box-shadow:0 0 0 3px var(--accent)}
+.quote form{display:grid;gap:20px;align-content:start;padding:clamp(22px,4vw,44px)}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
+input,select,textarea{display:block;width:100%;min-height:50px;padding:12px 16px;border:1px solid var(--field);border-radius:12px;background-color:#fff;color:var(--ink);font:400 16px/1.5 var(--body);transition:border-color .2s}
+textarea{min-height:128px;resize:vertical}
+select{appearance:none;-webkit-appearance:none;padding-right:44px;cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2352525B' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 16px center}
+input:hover,select:hover,textarea:hover{border-color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(37,99,235,.22);outline-offset:0;border-color:var(--accent)}
+::placeholder{color:#6B6B75;opacity:1}
+.preview{display:flex;flex-direction:column;justify-content:center;padding:clamp(22px,4vw,44px);background:var(--muted)}
+.dm{overflow:hidden;border-radius:24px}
+.dm header{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.avatar{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;font:800 20px/1 var(--head)}
+.dm header b{display:block;font-weight:600;line-height:1.3}
+.dm header small{color:var(--soft);font-size:14px}
+.thread{display:flex;flex-direction:column;align-items:flex-end;min-height:230px;padding:22px 16px}
+.bubble{max-width:90%;padding:13px 17px;border-radius:22px 22px 6px 22px;background:var(--accent);color:#fff;font-size:15px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.bubble::selection{background:#fff;color:var(--ink)}
+.send{display:grid;gap:10px;margin-top:18px}
+.btn.done,.btn.done:hover{background:var(--ok);color:#fff}
+.hint{margin-top:14px;font-size:14px;text-align:center}
+
+/* ---------- Footer ---------- */
+footer{border-top:1px solid var(--line);background:var(--card);padding-block:48px}
+footer .wrap{display:grid;gap:28px}
+footer p{font-size:15px}
+footer strong{color:var(--ink);font-weight:600}
+footer .logo{display:block;margin-bottom:8px}
+footer a.ig{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:4px;text-decoration-color:#C9C9CF}
+footer a.ig:hover{color:var(--accent)}
+
+/* Σε δύο στήλες δείχνουμε 8 αντί για 9, ώστε να μη μένει μισή σειρά */
+@media(max-width:699px){.products.short li:nth-child(9){display:none}}
+
+/* ---------- Larger screens ---------- */
+@media(min-width:700px){
+  .products{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  .info{padding:18px 20px 10px}
+  .info h3{font-size:18px}
+  .custom{grid-template-columns:1.25fr 1fr}
+  .custom .pic{height:auto;position:relative}
+  .custom .pic img{position:absolute;inset:0}
+  .steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+  .steps li{padding:80px 0 0}
+  .steps li:not(:last-child)::before{left:72px;right:-24px;top:28px;bottom:auto;width:auto;height:1px}
+  footer .wrap{grid-template-columns:1.2fr 1.5fr auto}
+}
+@media(min-width:860px){
+  .burger{display:none}
+  .links{display:flex;position:static;flex-direction:row;gap:30px;padding:0;margin-right:22px;background:none;border:0}
+  .links a{font-size:15px}
+  .hero .wrap{grid-template-columns:1fr 1.05fr;gap:clamp(32px,5vw,72px)}
+  .quote{grid-template-columns:1.1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .tile:hover img,.product:hover,.product:hover .photo img{transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <nav class="wrap" aria-label="Κύριο μενού">
+    <a class="logo" href="#top">flooprint</a>
+    <div class="links" id="links">
+      <a href="#proionta">Προϊόντα</a>
+      <a href="#prosopika">Προσωποποιημένα</a>
+      <a href="#diadikasia">Διαδικασία</a>
+    </div>
+    <a class="btn btn-dark" href="#paraggelia">Ζητήστε τιμή</a>
+    <button class="burger" id="burger" type="button" aria-label="Μενού" aria-expanded="false" aria-controls="links">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 7.5h16M3 14.5h16"/></svg>
+    </button>
+  </nav>
+</div>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="badge">3D Εκτύπωση • Ηράκλειο Κρήτης</span>
+      <h1>Συλλεκτικά και δώρα με 3D εκτύπωση</h1>
+      <p>Φιγούρες, μπρελόκ, σελιδοδείκτες και διακοσμητικά υψηλής λεπτομέρειας. Αποστολή σε όλη την Ελλάδα και την Κύπρο.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#proionta">Δείτε τα προϊόντα</a>
+        <a class="btn btn-outline" href="#paraggelia">Ζητήστε τιμή</a>
+      </div>
+    </div>
+    <div class="bento">
+      <div class="tile" style="grid-area:dragon"><img src="img/p511.jpg" alt="Φιγούρα μωβ δράκου" style="object-position:50% 20%"></div>
+      <div class="tile" style="grid-area:tree"><img src="img/p313.jpg" alt="Φωτιζόμενο χριστουγεννιάτικο δέντρο" style="object-position:50% 72%"></div>
+      <div class="tile" style="grid-area:fairy"><img src="img/p123.jpg" alt="Σελιδοδείκτες με νεράιδες" style="object-position:50% 60%"></div>
+      <div class="tile" style="grid-area:keys"><img src="img/p121.jpg" alt="Μπρελόκ με λογότυπο επιχείρησης" style="object-position:50% 74%"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="section" id="proionta">
+    <div class="wrap">
+      <h2>Προϊόντα</h2>
+      <div class="filters" id="filters" role="group" aria-label="Κατηγορίες"></div>
+      <ul class="products" id="products"></ul>
+      <div class="more"><button class="btn btn-outline" id="more" type="button">Εμφάνιση όλων των προϊόντων</button></div>
+    </div>
+  </section>
+
+  <section id="prosopika">
+    <div class="wrap custom">
+      <div class="text">
+        <h2>Προσωποποιημένα κομμάτια</h2>
+        <p class="lead">Μπρελόκ με το λογότυπο της επιχείρησής σας ή ένα κομμάτι στα χρώματα που θέλετε. Περιγράψτε την ιδέα σας και στείλτε μαζί το λογότυπο ή μια φωτογραφία.</p>
+        <a class="btn btn-primary" id="customCta" href="#paraggelia">Περιγράψτε την ιδέα σας</a>
+      </div>
+      <div class="pic"><img src="img/p512.jpg" alt="Κύλινδροι με κωδικό σε πέντε χρώματα" loading="lazy" style="object-position:50% 58%"></div>
+    </div>
+  </section>
+
+  <section class="section" id="diadikasia">
+    <div class="wrap">
+      <h2>Από το μήνυμα στην παραλαβή</h2>
+      <ol class="steps">
+        <li>
+          <span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-11 6.6L4 20l1.9-4.6A7.5 7.5 0 1 1 20 11.5Z"/></svg></span>
+          <h3>01. Επικοινωνία</h3>
+          <p>Στέλνετε μήνυμα στο Instagram @flooprint με το κομμάτι ή την ιδέα που σας ενδιαφέρει.</p>
+        </li>
+        <li>
+          <span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4h16v16M2.5 20h19M4 7.5h16M10 7.5v2.2l2 2.3 2-2.3V7.5M8.5 20v-4.5h7V20"/></svg></span>
+          <h3>02. Συμφωνία και εκτύπωση</h3>
+          <p>Συμφωνούμε σχέδιο, μέγεθος και τιμή. Μετά ξεκινά η εκτύπωση.</p>
+        </li>
+        <li>
+          <span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 4.3v9.4L12 21l-8-4.3V7.3L12 3ZM4 7.3l8 4.4 8-4.4M12 11.7V21M8 5.2l8 4.3"/></svg></span>
+          <h3>03. Παραλαβή</h3>
+          <p>Αποστολή μέσω BOX NOW σε Ελλάδα και Κύπρο, στο locker που σας εξυπηρετεί.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="paraggelia" style="padding-bottom:clamp(64px,9vw,120px)">
+    <div class="wrap">
+      <h2>Ζητήστε τιμή</h2>
+      <p class="lead">Συμπληρώστε τα στοιχεία και στείλτε το έτοιμο μήνυμα στο Instagram.</p>
+      <div class="card quote" id="quote">
+        <form id="form">
+          <div>
+            <label for="item">Είδος</label>
+            <select id="item">
+              <option>Φιγούρα</option>
+              <option>Μπρελόκ</option>
+              <option>Σελιδοδείκτης</option>
+              <option>Διακοσμητικό</option>
+              <option>Προσωποποιημένο/Άλλο</option>
+            </select>
+          </div>
+          <div>
+            <label for="theme">Θέμα</label>
+            <input id="theme" type="text" maxlength="80" autocomplete="off" placeholder="π.χ. gaming, anime, λογότυπο">
+          </div>
+          <div>
+            <label for="details">Περιγραφή</label>
+            <textarea id="details" maxlength="500" placeholder="Σχέδιο, μέγεθος, χρώματα, ποσότητα"></textarea>
+          </div>
+          <div>
+            <label for="city">Πόλη παραλαβής</label>
+            <input id="city" type="text" maxlength="60" autocomplete="address-level2" placeholder="π.χ. Λάρισα">
+          </div>
+        </form>
+        <div class="preview">
+          <div class="card dm">
+            <header>
+              <span class="avatar" aria-hidden="true">f</span>
+              <div><b>flooprint</b><small>Προεπισκόπηση μηνύματος</small></div>
+            </header>
+            <div class="thread"><div class="bubble" id="message"></div></div>
+          </div>
+          <div class="send">
+            <button class="btn btn-primary" id="copy" type="button">Αντιγραφή μηνύματος</button>
+            <a class="btn btn-outline" href="https://ig.me/m/flooprint" target="_blank" rel="noopener">Άνοιγμα DM στο Instagram</a>
+          </div>
+          <p class="hint" id="status" role="status">Αντιγράψτε το μήνυμα, ανοίξτε το DM και κάντε επικόλληση.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><span class="logo">flooprint</span><p>3D printed συλλεκτικά</p></div>
+    <div><p><strong>Έδρα:</strong> Ηράκλειο, Κρήτη</p><p><strong>Αποστολές:</strong> BOX NOW, Ελλάδα και Κύπρος</p></div>
+    <div><p>Instagram</p><a class="ig" href="https://www.instagram.com/flooprint" target="_blank" rel="noopener">@flooprint</a></div>
+  </div>
+</footer>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+
+  /* ---------- Προϊόντα: [αρχείο, κατηγορία, τίτλος, κάδρο εικόνας (προαιρετικό)] ---------- */
+  const PRODUCTS = [
+    ['p511', 'fig',  'Φιγούρα μωβ δράκου', '0%'],
+    ['p121', 'key',  'Μπρελόκ με το λογότυπο «Ξύλινες Κατασκευές»', '65%'],
+    ['p123', 'book', 'Σελιδοδείκτες με νεράιδες', '55%'],
+    ['p512', 'deco', 'Κύλινδροι με κωδικό σε πέντε χρώματα', '75%'],
+    ['p313', 'deco', 'Φωτιζόμενο χριστουγεννιάτικο δέντρο', '40%'],
+    ['p411', 'deco', 'Βάση για ακουστικά και χειριστήριο', '100%'],
+    ['p513', 'fig',  'Καπέλο μάγου'],
+    ['p322', 'book', 'Σελιδοδείκτες με φούντα'],
+    ['p522', 'deco', 'Κίτρινος κουμπαράς'],
+    ['p311', 'deco', 'Μολυβοθήκη'],
+    ['p113', 'fig',  'Μπλε φιγούρα', '30%'],
+    ['p523', 'deco', 'Pixel φάντασμα', '20%'],
+    ['p112', 'fig',  'Φιγούρα με ψάθινο καπέλο', '0%'],
+    ['p221', 'fig',  'Δρακάκι με φλόγα', '100%'],
+    ['p413', 'deco', 'Χριστουγεννιάτικα κιτ, 25€ το κιτ'],
+    ['p122', 'deco', 'Διακοσμητικό σετ για gaming δωμάτιο'],
+    ['p211', 'key',  'Μπρελόκ καπέλο', '30%'],
+    ['p222', 'fig',  'Φιγούρα που κοιμάται', '100%'],
+    ['p521', 'key',  'Μπρελόκ υπερήρωας'],
+    ['p223', 'fig',  'Λευκό φτερωτό πλάσμα', '100%'],
+    ['p312', 'book', 'Σελιδοδείκτες σε μπλε', '0%'],
+    ['p423', 'deco', 'Βάση χειριστηρίου', '100%'],
+    ['p212', 'key',  'Μπρελόκ αρκουδάκι', '20%'],
+    ['p611', 'fig',  'Κόκορας'],
+    ['p111', 'deco', 'Ανάγλυφο κάδρο', '0%'],
+    ['p622', 'key',  'Μπρελόκ σκυλάκι με καρδιά', '40%'],
+    ['p623', 'fig',  'Εξωγήινος', '20%'],
+    ['p422', 'deco', 'Σουβέρ με βάση'],
+    ['p323', 'key',  'Μπρελόκ τιγράκι', '0%'],
+    ['p213', 'deco', 'Στρογγυλά σχέδια'],
+    ['p621', 'fig',  'Μπλε φιγούρα σε βάση', '0%'],
+    ['p421', 'deco', 'Κάδρο με κορνίζα'],
+    ['p612', 'key',  'Μπρελόκ σκυλάκι', '0%'],
+    ['p321', 'deco', 'Διακοσμητικός δίσκος', '75%']
+  ];
+  const CATEGORIES = { all: 'Όλα', fig: 'Φιγούρες', key: 'Μπρελόκ', book: 'Σελιδοδείκτες', deco: 'Διακοσμητικά' };
+  const KIND = { fig: 'Φιγούρα', key: 'Μπρελόκ', book: 'Σελιδοδείκτης', deco: 'Διακοσμητικό' };
+  const FIRST = 9; // πόσα προϊόντα φαίνονται πριν το «Εμφάνιση όλων»
+
+  $('filters').innerHTML = Object.entries(CATEGORIES)
+    .map(([key, name]) => `<button type="button" data-cat="${key}">${name}</button>`).join('');
+
+  $('products').innerHTML = PRODUCTS.map(([file, cat, name, pos = '50%'], i) => `
+    <li class="card product" data-cat="${cat}">
+      <div class="photo"><img src="img/${file}.jpg" alt="${name}" loading="lazy" style="object-position:50% ${pos}"></div>
+      <div class="info">
+        <span class="tag">${KIND[cat]}</span>
+        <h3>${name}</h3>
+        <a class="ask" href="#paraggelia" data-i="${i}" aria-label="Ζητήστε τιμή: ${name}">Ζητήστε τιμή
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </div>
+    </li>`).join('');
+
+  /* ---------- Φίλτρα ---------- */
+  let category = 'all', expanded = false;
+  const filter = () => {
+    [...$('products').children].forEach((el, i) => {
+      el.hidden = category === 'all' ? !expanded && i >= FIRST : el.dataset.cat !== category;
+    });
+    for (const b of $('filters').children) b.setAttribute('aria-pressed', b.dataset.cat === category);
+    const short = category === 'all' && !expanded;
+    $('products').classList.toggle('short', short);
+    $('more').hidden = !short;
+  };
+  $('filters').addEventListener('click', e => {
+    const key = e.target.dataset.cat;
+    if (key) { category = key; filter(); }
+  });
+  $('more').addEventListener('click', () => { expanded = true; filter(); });
+
+  /* ---------- Μήνυμα Instagram ---------- */
+  const FIELDS = ['item', 'theme', 'details', 'city'];
+  const state = () => Object.fromEntries(FIELDS.map(id => [id, $(id).value]));
+  const render = () => {
+    const v = id => $(id).value.trim();
+    $('message').textContent = [
+      'Γεια σας! Ενδιαφέρομαι για παραγγελία.',
+      'Είδος: ' + v('item'),
+      v('theme') && 'Θέμα: ' + v('theme'),
+      v('details') && 'Περιγραφή: ' + v('details'),
+      v('city') && 'Παραλαβή με BOX NOW: ' + v('city'),
+      'Μπορείτε να μου πείτε τιμή και χρόνο;'
+    ].filter(Boolean).join('\n');
+  };
+  const update = () => { render(); window.claude?.hot?.snapshot?.(state); };
+  $('form').addEventListener('input', update);
+  $('form').addEventListener('submit', e => e.preventDefault());
+
+  const flash = () => {
+    $('quote').classList.add('flash');
+    setTimeout(() => $('quote').classList.remove('flash'), 1600);
+  };
+
+  // Το «Ζητήστε τιμή» μιας κάρτας συμπληρώνει τη φόρμα· η μετάβαση γίνεται από το ίδιο το link.
+  let autoLine = '';
+  $('products').addEventListener('click', e => {
+    const link = e.target.closest('.ask');
+    if (!link) return;
+    const [, cat, name] = PRODUCTS[link.dataset.i];
+    const line = 'Ενδιαφέρομαι για: ' + name, old = $('details').value.trim();
+    $('item').value = KIND[cat];
+    // Αντικαθιστά το προηγούμενο προϊόν, χωρίς να σβήνει όσα έγραψε ο επισκέπτης.
+    $('details').value = autoLine && old.includes(autoLine) ? old.replace(autoLine, () => line) : old ? line + '\n' + old : line;
+    autoLine = line;
+    update(); flash();
+  });
+  $('customCta').addEventListener('click', () => {
+    $('item').value = 'Προσωποποιημένο/Άλλο';
+    update(); flash();
+  });
+
+  /* ---------- Αντιγραφή ---------- */
+  let timer;
+  $('copy').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText($('message').textContent);
+      $('copy').textContent = 'Αντιγράφηκε!';
+      $('copy').classList.add('done');
+      $('status').textContent = 'Το μήνυμα αντιγράφηκε. Ανοίξτε το DM και κάντε επικόλληση.';
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        $('copy').textContent = 'Αντιγραφή μηνύματος';
+        $('copy').classList.remove('done');
+      }, 2500);
+    } catch {
+      getSelection().selectAllChildren($('message'));
+      $('status').textContent = 'Το κείμενο επιλέχθηκε. Κάντε αντιγραφή από το μενού της συσκευής σας.';
+    }
+  });
+
+  /* ---------- Μενού κινητού ---------- */
+  const menu = open => {
+    $('links').classList.toggle('open', open);
+    $('burger').setAttribute('aria-expanded', open);
+  };
+  $('burger').addEventListener('click', () => menu(!$('links').classList.contains('open')));
+  $('links').addEventListener('click', () => menu(false));
+  addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); });
+
+  /* ---------- Εκκίνηση (σε claude.ai, επαναφέρει ό,τι είχε γραφτεί στη φόρμα) ---------- */
+  const start = saved => {
+    for (const id of FIELDS) if (saved?.[id]) $(id).value = saved[id];
+    render();
+  };
+  filter();
+  render();
+  const hot = window.claude?.hot;
+  hot?.ready ? hot.ready(start) : start(hot?.data);
+}
+</script>
+</body>
+</html>
