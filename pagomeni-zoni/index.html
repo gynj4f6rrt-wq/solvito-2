@@ -1,0 +1,1032 @@
+Warning: truncated output (original token count: 45881)
+Total output lines: 1125
+
+<!DOCTYPE html>
+<html lang="el"><head><meta charset="utf-8">
+<title>Παγωμένη Ζώνη</title>
+<meta name="claude:search" content="Παγωμένη Ζώνη: a real-time multiplayer 3D first-person shooter (FPS) in Greek, set in a snowy arctic base. Players create or join a room with a 4-digit code or use quick match, then fight a deathmatch with live scoreboard and kill feed. It also has solo missions, a gun shop, auto aim, grenades, minimap and touch controls.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;900&family=Sofia+Sans+Semi+Condensed:wght@500;700;800&display=swap">
+<style>
+/* Παγωμένη Ζώνη - παγωμένο γυαλί και πορτοκαλί αποστολής */
+:root{--hot:#ff6a24;--hot2:#ff8d3f;--ice:#cfe9f7;--ink:#08131c;--txt:#f4faff;--red:#ff4434;
+--glass:linear-gradient(135deg,rgba(190,222,242,.20),rgba(60,92,118,.16) 45%,rgba(16,34,50,.34));--edge:rgba(222,242,255,.34);
+--t:"Sofia Sans Extra Condensed","Roboto Condensed","Arial Narrow",sans-serif;--b:"Sofia Sans Semi Condensed","Roboto Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:#9fb8c9;color:var(--txt);color-scheme:dark;font:500 17px/1.3 var(--b);overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+[hidden]{display:none!important}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;touch-action:none}
+button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.scr{position:fixed;inset:0;display:none}.scr.on{display:block}
+.glass{background:var(--glass),rgba(14,30,44,.34);border:1px solid var(--edge);border-radius:14px;backdrop-filter:blur(14px) saturate(1.35);-webkit-backdrop-filter:blur(14px) saturate(1.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 10px 30px rgba(4,14,24,.28);text-shadow:0 1px 2px rgba(0,12,24,.45)}
+.btn{min-height:44px;padding:8px 18px;border-radius:12px;background:var(--glass),rgba(14,30,44,.44);border:1px solid var(--edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.25);font-weight:700;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:background-color .15s,transform .1s}
+.btn:hover{background-color:rgba(120,170,200,.45)}.btn:active{transform:scale(.97)}
+.btn.big{background:linear-gradient(180deg,var(--hot2),#f2500c);border-color:#ffc49a;color:#1c0800;font:900 27px/1.1 var(--t);padding:10px 30px;min-height:54px;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 8px 26px rgba(255,98,24,.35)}
+.btn.big.alt{background:linear-gradient(180deg,#f3fbff,#b9d9ea);border-color:#fff;color:var(--ink);box-shadow:inset 0 1px 0 #fff,0 8px 26px rgba(10,40,60,.3)}
+.btn:disabled{filter:grayscale(.85);opacity:.6;cursor:default}
+.coin{display:inline-flex;align-items:center;gap:7px;font:900 24px/1 var(--t)}
+.coin:before{content:"";width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c9,#f6bb3b 45%,#b6740a);box-shadow:0 0 0 2px rgba(80,45,0,.5)}
+.top{position:absolute;inset:10px 10px auto;display:flex;justify-content:space-between;align-items:center;padding:6px 14px;gap:12px;min-height:56px;font-weight:700}
+
+/* μενού */
+#menu:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,20,32,.62),transparent 56%)}
+.hero{position:absolute;left:4vw;top:50%;transform:translateY(-52%);max-width:min(520px,92vw)}
+.hero h1{margin:0;font:900 clamp(56px,11.5vmin,124px)/.82 var(--t);text-shadow:0 6px 30px rgba(0,20,40,.5)}
+.hero p{margin:14px 0 18px;font-size:19px;max-width:360px;text-shadow:0 1px 6px #021}
+.cta{display:flex;gap:10px;flex-wrap:wrap}.bot{position:absolute;left:4vw;right:10px;bottom:14px;display:flex;gap:8px;flex-wrap:wrap}
+
+/* λόμπι */
+#lobby:before{content:"";position:absolute;inset:0;background:rgba(6,20,32,.38)}
+.mid{position:absolute;inset:74px 10px 10px;display:grid;place-items:center;overflow:auto;touch-action:pan-y}
+.card{width:min(430px,100%);padding:20px;display:grid;gap:10px}
+.card h2,#box h2{margin:0 0 4px;font:900 40px/1 var(--t)}
+.card label,.lab{font-weight:700;font-size:15px;margin-bottom:-4px}
+input{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--edge);background:rgba(6,20,32,.5);padding:6px 14px;font-size:19px;font-weight:700;user-select:text;-webkit-user-select:text}
+#jf{display:grid;grid-template-columns:118px 1fr;gap:8px}#code{font:900 30px/1 var(--t);text-align:center;letter-spacing:.14em;padding:4px}#code::placeholder{color:rgba(255,255,255,.35)}
+#lmsg,#rmsg{margin:0;min-height:22px;font-size:16px}#lmsg.err{color:#ffc3b6;font-weight:700}
+#rcode{font:900 92px/.9 var(--t);letter-spacing:.1em;user-select:text;-webkit-user-select:text}
+#plist{list-style:none;margin:0;padding:0;display:grid;gap:5px;max-height:34vh;overflow:auto}
+#plist li{display:flex;gap:10px;align-items:center;padding:7px 12px;border-radius:10px;background:rgba(8,24,38,.42);font-weight:700}#plist li:before{content:"";width:10px;height:10px;border-radius:3px;background:var(--pc)}#plist small{margin-left:auto;font-size:14px;color:var(--ice)}
+.r{display:flex;gap:8px;flex-wrap:wrap}
+
+/* κατάστημα */
+#stat{position:absolute;right:10px;top:76px;width:min(262px,40vw);padding:14px}
+#stat h2{margin:0 0 8px;font:900 32px/1 var(--t)}
+.bar{display:grid;grid-template-columns:88px 1fr;align-items:center;gap:8px;font-size:15px;line-height:1.45}.bar i{height:5px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden}.bar b{display:block;height:100%;background:linear-gradient(90deg,var(--ice),#fff)}
+#price{display:flex;margin:9px 0;min-height:26px;font-weight:700}#buy{width:100%;font-size:23px;min-height:46px;padding:6px}
+#tabs{position:absolute;left:10px;bottom:128px;display:flex;gap:6px}#tabs button{min-height:44px;padding:4px 16px;font-weight:700}#tabs .sel{background:#eef8fd;color:var(--ink);text-shadow:none}
+#row{position:absolute;left:10px;right:10px;bottom:10px;display:flex;gap:6px;overflow-x:auto;padding:8px;touch-action:pan-x}
+#row button{display:flex;align-items:flex-start;flex:1 0 122px;height:92px;position:relative;text-align:left;padding:7px 9px;border:1px solid transparent;border-radius:10px;background:rgba(8,24,38,.38);font-size:15px;line-height:1;font-weight:700;touch-action:pan-x}
+#row .sel{border-color:#fff;background:rgba(190,225,245,.26)}#row img{position:absolute;inset:19px 4px 17px;width:calc(100% - 8px);height:54px;object-fit:contain;pointer-events:none}#row span{position:absolute;left:9px;bottom:7px;font-size:14px;color:var(--ice)}
+
+/* μάχη */
+#hud{pointer-events:none}#hud button{pointer-events:auto}
+#tl{position:absolute;left:10px;top:10px;width:clamp(96px,16vw,160px)}#map{display:block;width:100%;aspect-ratio:1;border-radius:14px;border:1px solid var(--edge);background:rgba(10,26,38,.4);box-shadow:0 10px 30px rgba(4,14,24,.3)}
+#feed{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px;justify-items:start;width:max-content;max-width:54vw}
+#feed li{display:flex;gap:7px;align-items:center;padding:3px 10px;border-radius:8px;background:rgba(8,22,34,.58);font-size:15px;font-weight:700;animation:fd .2s}#feed li.me{background:rgba(255,98,32,.72)}#feed img{width:44px;height:19px;object-fit:contain}#feed small{font-size:13px;color:#ffd9c4}@keyframes fd{from{opacity:0;transform:translateX(-14px)}}
+#score{position:absolute;left:50%;top:10px;transform:translateX(-50%);display:flex;gap:14px;align-items:center;padding:5px 16px;max-width:44vw;white-space:nowrap}#clock{font:900 27px/1 var(--t);font-variant-numeric:tabular-nums}#lead{font-size:15px;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+#tr{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;align-items:flex-end;gap:5px}.rw{display:flex;gap:6px}
+#pz{width:44px;height:44px;border-radius:12px}#pz svg{width:24px;stroke:#fff;stroke-width:3;display:block;margin:auto}
+#kills{display:flex;align-items:center;gap:8px;padding:0 14px;font:900 25px/1 var(--t);font-variant-numeric:tabular-nums}#kills:before{content:"";width:10px;height:10px;background:var(--red);border-radius:3px;transform:rotate(45deg);box-shadow:0 0 10px var(--red)}
+.chk{padding:0 8px 0 11px;min-height:32px;border-radius:10px;font-size:15px;font-weight:700;display:flex;align-items:center;gap:9px}
+.chk:after{content:"";width:28px;height:16px;border-radius:8px;background:radial-gradient(circle at 8px 50%,#fff 5px,transparent 5.6px),rgba(255,255,255,.2)}.chk[aria-pressed=true]:after{background:radial-gradient(circle at 20px 50%,#fff 5px,transparent 5.6px),var(--hot)}
+#cross{position:absolute;left:50%;top:50%;width:0;height:0;--g:9px}#cross i{position:absolute;background:#fff;box-shadow:0 0 3px rgba(0,0,0,.8);width:2px;height:9px;left:-1px;top:calc(-9px - var(--g))}#cross i:nth-child(2){top:var(--g)}#cross i:nth-child(3),#cross i:nth-child(4){width:9px;height:2px;top:-1px;left:var(--g)}#cross i:nth-child(4){left:calc(-9px - var(--g))}
+#cross:after{content:"";position:absolute;left:-1.5px;top:-1.5px;width:3px;height:3px;border-radius:50%;background:#fff}#cross.en i,#cross.en:after{background:var(--red)}#cross.ads i{opacity:0}#cross.ads:after{background:var(--red);box-shadow:0 0 6px var(--red)}
+#hit{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;opacity:0;background:linear-gradient(45deg,transparent 47%,#fff 47% 53%,transparent 53%),linear-gradient(-45deg,transparent 47%,#fff 47% 53%,transparent 53%);-webkit-mask:radial-gradient(circle,transparent 9px,#000 10px 22px,transparent 23px);mask:radial-gradient(circle,transparent 9px,#000 10px 22px,transparent 23px)}#hit.h{filter:drop-shadow(0 0 4px var(--hot)) hue-rotate(0) sepia(1) saturate(9)}
+#medal{position:absolute;left:50%;top:17%;transform:translateX(-50%);text-align:center;opacity:0;font:900 30px/1.1 var(--t);text-shadow:0 2px 10px rgba(0,16,30,.8)}#medal svg{width:54px;height:54px;display:block;margin:0 auto 4px;filter:drop-shadow(0 0 14px rgba(255,98,32,.8))}
+#medal.go{animation:md 1.3s}@keyframes md{0%{opacity:0;transform:translateX(-50%) scale(1.8)}14%,75%{opacity:1;transform:translateX(-50%)}100%{opacity:0;transform:translate(-50%,-14px)}}
+#dmg{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse,transparent 45%,rgba(200,20,10,.75))}#frost{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse,transparent 50%,rgba(222,242,255,.75) 110%)}
+#dir{position:absolute;left:50%;top:50%;width:0;height:0;opacity:0}#dir:after{content:"";position:absolute;left:-44px;top:-132px;width:88px;height:26px;border-top:6px solid var(--red);border-radius:50%;filter:drop-shadow(0 0 6px var(--red))}
+#scope{position:absolute;inset:0;display:none;background:radial-gradient(circle at center,transparent 0 37vmin,rgba(4,10,16,.96) 38vmin)}#scope:before,#scope:after{content:"";position:absolute;background:rgba(8,14,20,.9)}#scope:before{left:50%;top:0;bottom:0;width:2px;margin-left:-1px}#scope:after{top:50%;left:0;right:0;height:2px;margin-top:-1px}
+#tags{position:absolute;inset:0;overflow:hidden}.tag{position:absolute;left:0;top:0;width:96px;margin-left:-48px;text-align:center;font-size:15px;font-weight:800;line-height:1.1;text-shadow:0 1px 3px #001,0 0 6px #001;will-change:transform}.tag i{display:block;height:5px;margin:2px 14px 0;border-radius:3px;background:rgba(0,14,26,.65);overflow:hidden}.tag b{display:block;height:100%;background:var(--ice)}.tag.low b{background:var(--red)}
+#guns{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:min(370px,44vw)}#slots{display:flex;gap:5px}#slots button{flex:1;height:58px;position:relative;border-radius:12px;opacity:.82}
+#slots .sel{flex:1.5;opacity:1;border-color:#fff;box-shadow:inset 0 -3px 0 var(--hot),inset 0 1px 0 rgba(255,255,255,.4),0 10px 30px rgba(4,14,24,.28)}#slots img{width:94%;height:36px;object-fit:contain;display:block;margin:auto;pointer-events:none}#slots span{position:absolute;left:9px;bottom:5px;font:900 18px/1 var(--t);white-space:nowrap;font-variant-numeric:tabular-nums}
+#hp{height:12px;margin-top:6px;position:relative;border-radius:6px;background:rgba(6,20,32,.6);border:1px solid var(--edge);overflow:hidden}#hp i{display:block;height:100%;background:linear-gradient(90deg,#9fd8f3,#fff);transition:width .15s}#hp.mid i{background:#ffc163}#hp.low i{background:var(--red)}#hp span{display:none}
+.act{position:absolute;width:54px;height:54px;border-radius:50%}.act svg{width:56%;height:56%;display:block;margin:auto;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.act.down,.act.act-on{background:var(--hot)}
+.act kbd{position:absolute;right:-7px;top:-7px;font:800 13px/18px var(--b);min-width:20px;text-align:center;background:#eef8fd;color:var(--ink);padding:0 5px;border-radius:6px;text-shadow:none}.act em{position:absolute;left:-4px;bottom:-4px;font:900 15px/21px var(--t);background:var(--hot);color:#1c0800;text-shadow:none;width:21px;border-radius:50%}
+#fire{right:22px;bottom:22px;width:88px;height:88px;background:linear-gradient(135deg,rgba(255,150,80,.55),rgba(255,90,20,.35)),rgba(14,30,44,.3)}#aim{right:124px;bottom:92px}#cr{right:20px;bottom:124px}#gr{right:186px;bottom:92px}#rl{right:128px;bottom:24px}#fire2{left:22px;bottom:166px}
+#joy{position:absolute;left:22px;bottom:22px;width:126px;height:126px;border-radius:50%;background:radial-gradient(circle,rgba(10,30,46,.22),rgba(10,30,46,.46));border:2px solid rgba(235,247,255,.6)}#joy i{position:absolute;left:36px;top:36px;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 40% 30%,rgba(255,255,255,.85),rgba(190,225,245,.45))}
+body:not(.touch) #joy,body:not(.touch) #fire2,body:not(.touch) #fire,body.touch kbd{display:none}
+body:not(.touch) #gr{right:20px;bottom:22px}body:not(.touch) #cr{right:88px;bottom:22px}body:not(.touch) #aim{right:20px;bottom:92px}body:not(.touch) #rl{right:88px;bottom:92px}
+#msg{position:absolute;left:50%;top:64%;transform:translateX(-50%);text-align:center;font-size:19px;font-weight:800;text-shadow:0 1px 3px #012,0 0 8px #012;width:max-content;max-width:88vw}
+#board{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(460px,92vw);padding:14px 18px}
+table{width:100%;border-collapse:collapse;font-weight:700;font-variant-numeric:tabular-nums}th{text-align:right;font-size:14px;color:var(--ice);font-weight:700}td{padding:5px 0;text-align:right;border-top:1px solid rgba(255,255,255,.14)}th:first-child,td:first-child{text-align:left}tr.me td{color:#ffb487}
+
+/* διάλογοι */
+#dlg{background:rgba(6,20,32,.45)}#dlg.on{display:grid;place-items:center}
+#box{width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 20px);overflow:auto;padding:20px 22px;touch-action:pan-y}
+#box dl{display:grid;grid-template-columns:1fr auto;gap:3px 20px;margin:0 0 16px;font-size:18px}#box dd{margin:0;font-weight:800;text-align:right}#box table{margin:0 0 16px}#box p{margin:0 0 14px}#box .big{font-size:24px;min-height:46px;padding:8px 24px}
+@media(max-width:620px) and (orientation:portrait){#guns{bottom:236px;width:66vw}#msg{top:55%}#score{top:112px;max-width:70vw}.hero{top:44%}#tr{top:10px}}
+@media(max-width:800px) and (orientation:landscape){#guns{width:36vw}#slots{gap:3px}#score{padding:4px 10px;gap:8px}#lead{display:none}.chk{font-size:14px;min-height:29px}}
+@media(max-height:480px){#msg{top:27%}}
+@media(max-height:400px){#tl{width:88px}#slots button{height:48px}#slots img{height:28px}.hero{top:54%}.hero h1{font-size:52px}.hero p{margin:6px 0 10px;font-size:16px}.bot{bottom:8px}.card{padding:12px 16px;gap:7px}#gate h2{display:none}.card .btn.big{min-height:46px}#rcode{font-size:54px}.top{min-height:48px;inset:6px 6px auto}.mid{inset:58px 6px 6px}#stat{top:58px;padding:8px 12px}.bar{line-height:1.2}#tabs{bottom:106px}#row button{height:80px}#row img{height:42px}#fire2{bottom:154px}#feed{font-size:13px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head><body>
+<canvas id="c"></canvas>
+
+<!-- Αρχικό μενού -->
+<section id="menu" class="scr on">
+  <header class="top glass"><span id="mis"></span><span class="coin" data-coins></span></header>
+  <div class="hero"><h1>Παγωμένη<br>Ζώνη</h1><p id="brief"></p>
+    <div class="cta"><button class="btn big" id="toLobby" disabled>Φόρτωση…</button><button class="btn big alt" id="play" disabled>Παίξε</button></div></div>
+  <nav class="bot"><button class="btn" id="toShop">Όπλα</button><button class="btn" id="toHelp">Χειρισμός</button><button class="btn" id="snd"></button><button class="btn" id="gfx"></button></nav>
+</section>
+
+<!-- Λόμπι -->
+<section id="lobby" class="scr">
+  <header class="top glass"><button class="btn" id="lback">Πίσω</button><span>Έως 8 παίκτες</span></header>
+  <div class="mid">
+    <div class="card glass" id="gate">
+      <h2>Πολλοί παίκτες</h2>
+      <label for="nick">Όνομα Παίκτη</label><input id="nick" maxlength="14" autocomplete="off" spellcheck="false">
+      <button class="btn big" id="quick">Γρήγορο Παιχνίδι</button>
+      <button class="btn" id="create">Δημιουργία Δωματίου</button>
+      <form id="jf" novalidate><input id="code" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="0000" autocomplete="off" aria-label="Κωδικός δωματίου, 4 ψηφία"><button class="btn" id="join">Είσοδος σε Δωμάτιο</button></form>
+      <p id="lmsg" role="status"></p>
+    </div>
+    <div class="card glass" id="room" hidden>
+      <span class="lab">Κωδικός δωματίου</span><output id="rcode"></output>
+      <ul id="plist"></ul>
+      <p id="rmsg"></p>
+      <div class="r"><button class="btn big" id="begin">Έναρξη</button><button class="btn" id="copy">Αντιγραφή κωδικού</button><button class="btn" id="rleave">Έξοδος</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- Κατάστημα -->
+<section id="shop" class="scr">
+  <header class="top glass"><button class="btn" id="back">Πίσω</button><span class="coin" data-coins></span></header>
+  <div id="stat" class="glass"><h2 id="gn"></h2><div id="bars"></div><span id="price"></span><button class="btn big" id="buy"></button></div>
+  <div id="tabs"><button class="glass" data-s="0">Θέση 1</button><button class="glass" data-s="1">Θέση 2</button></div>
+  <div id="row" class="glass"></div>
+</section>
+
+<!-- Οθόνη μάχης -->
+<section id="hud" class="scr">
+  <div id="scope"></div><div id="dmg"></div><div id="frost"></div><div id="dir"></div><div id="tags"></div>
+  <div id="tl"><canvas id="map" width="200" height="200"></canvas><ol id="feed"></ol></div>
+  <div id="score" class="glass" hidden><b id="clock"></b><span id="lead"></span></div>
+  <div id="tr"><div class="rw"><span id="kills" class="glass"></span><button id="pz" class="glass" aria-label="Παύση"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button></div>
+    <button class="chk glass" data-o="aim">Auto aim</button><button class="chk glass" data-o="fire">Auto fire</button><button class="chk glass" data-o="pick">Auto pickup</button></div>
+  <div id="cross"><i></i><i></i><i></i><i></i></div><div id="hit"></div>
+  <div id="medal"><svg viewBox="0 0 64 64"><path d="M32 4l24 14v28L32 60 8 46V18z" fill="rgba(255,98,32,.9)" stroke="#fff" stroke-width="2.5"/><circle cx="32" cy="32" r="11" fill="none" stroke="#fff" stroke-width="3"/><path d="M32 14v12M32 38v12M14 32h12M38 32h12" stroke="#fff" stroke-width="3"/></svg><span id="mt"></span></div>
+  <div id="msg"></div>
+  <div id="guns"><div id="slots"><button class="glass"></button><button class="glass"></button><button class="glass"></button></div><div id="hp"><i></i><span></span></div></div>
+  <div id="joy"><i></i></div>
+  <button class="act glass" id="fire2" aria-label="Πυρ"><svg viewBox="0 0 24 24"><path d="M5 19l9-9M9 21l9-9M14 10l4-5 1 7zM5 15l5-5"/></svg></button>
+  <button class="act glass" id="fire" aria-label="Πυρ"><svg viewBox="0 0 24 24"><path d="M5 19l9-9M9 21l9-9M14 10l4-5 1 7zM5 15l5-5"/></svg></button>
+  <button class="act glass" id="aim" aria-label="Σκόπευση"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v7M12 15v7M2 12h7M15 12h7"/></svg><kbd>Δεξί</kbd></button>
+  <button class="act glass" id="cr" aria-label="Σκύψιμο"><svg viewBox="0 0 24 24"><circle cx="13" cy="5" r="2.5"/><path d="M12 9l-4 5h7l-2 7M8 14l-2 6M12 10l5 2"/></svg><kbd>C</kbd></button>
+  <button class="act glass" id="gr" aria-label="Χειροβομβίδα"><svg viewBox="0 0 24 24"><ellipse cx="11" cy="15" rx="6" ry="7"/><path d="M9 8V4h5l4 5M5.5 13h11M6 18h10"/></svg><kbd>G</kbd><em id="gc"></em></button>
+  <button class="act glass" id="rl" aria-label="Γέμισμα"><svg viewBox="0 0 24 24"><path d="M19 8a8 8 0 1 0 1 6M20 3v6h-6"/></svg><kbd>R</kbd></button>
+  <div id="board" class="glass" hidden></div>
+</section>
+
+<section id="dlg" class="scr"><div id="box" class="glass"></div></section>
+
+<script>
+/* =====================================================================
+   engine.js - μικρή μηχανή WebGL2 για την «Παγωμένη Ζώνη»
+   PBR (GGX), σκιές PCF, SSAO, bloom, ACES, σωματίδια, ίχνη στο χιόνι.
+   Δεν χρειάζεται καμία εξωτερική βιβλιοθήκη.
+   ===================================================================== */
+const PI = Math.PI;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const rnd = (a, b) => a + Math.random() * (b - a);
+const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+
+/* ---------- μαθηματικά ---------- */
+class Vec3 {
+  constructor(x = 0, y = 0, z = 0) { this.x = x; this.y = y; this.z = z; }
+  set(x, y, z) { this.x = x; this.y = y; this.z = z; return this; }
+  copy(a) { return this.set(a.x, a.y, a.z); }
+  clone() { return new Vec3(this.x, this.y, this.z); }
+  add(a) { return this.addS(a, 1); }
+  sub(a) { return this.addS(a, -1); }
+  mul(s) { return this.set(this.x * s, this.y * s, this.z * s); }
+  addS(a, s) { return this.set(this.x + a.x * s, this.y + a.y * s, this.z + a.z * s); }
+  dot(a) { return this.x * a.x + this.y * a.y + this.z * a.z; }
+  cross(a) { return this.set(this.y * a.z - this.z * a.y, this.z * a.x - this.x * a.z, this.x * a.y - this.y * a.x); }
+  len() { return Math.hypot(this.x, this.y, this.z); }
+  norm() { return this.mul(1 / (this.len() || 1)); }
+  dist(a) { return Math.hypot(this.x - a.x, this.y - a.y, this.z - a.z); }
+  lerp(a, t) { return this.set(this.x + (a.x - this.x) * t, this.y + (a.y - this.y) * t, this.z + (a.z - this.z) * t); }
+  /* στροφή με τη σειρά YXZ (κάμερα) */
+  euler(rx, ry, rz = 0) { return this.apply(M4.trs(0, 0, 0, rx, ry, rz)); }
+  apply(m, w = 1) { const { x, y, z } = this; return this.set(m[0] * x + m[4] * y + m[8] * z + m[12] * w, m[1] * x + m[5] * y + m[9] * z + m[13] * w, m[2] * x + m[6] * y + m[10] * z + m[14] * w); }
+}
+const V = (x, y, z) => new Vec3(x, y, z);
+
+const M4 = {
+  id: () => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1],
+  mul(a, b) { const r = new Array(16); for (let c = 0; c < 4; c++) for (let i = 0; i < 4; i++) r[c * 4 + i] = a[i] * b[c * 4] + a[4 + i] * b[c * 4 + 1] + a[8 + i] * b[c * 4 + 2] + a[12 + i] * b[c * 4 + 3]; return r; },
+  /* T * Ry * Rx * Rz * S */
+  trs(x, y, z, rx, ry, rz, sx = 1, sy = sx, sz = sx) {
+    const a = Math.cos(rx), b = Math.sin(rx), c = Math.cos(ry), d = Math.sin(ry), e = Math.cos(rz), f = Math.sin(rz);
+    return [(c * e + d * b * f) * sx, a * f * sx, (-d * e + c * b * f) * sx, 0, (-c * f + d * b * e) * sy, a * e * sy, (d * f + c * b * e) * sy, 0, d * a * sz, -b * sz, c * a * sz, 0, x, y, z, 1];
+  },
+  inv(m) { const r = [m[0], m[4], m[8], 0, m[1], m[5], m[9], 0, m[2], m[6], m[10], 0]; for (let i = 0; i < 3; i++) r.push(-(m[i * 4] * m[12] + m[i * 4 + 1] * m[13] + m[i * 4 + 2] * m[14])); r.push(1); return r; },
+  persp(fov, asp, n, f) { const t = 1 / Math.tan(fov * PI / 360); return [t / asp, 0, 0, 0, 0, t, 0, 0, 0, 0, -(f + n) / (f - n), -1, 0, 0, -2 * f * n / (f - n), 0]; },
+  ortho(r, t, n, f) { return [1 / r, 0, 0, 0, 0, 1 / t, 0, 0, 0, 0, -2 / (f - n), 0, 0, 0, -(f + n) / (f - n), 1]; },
+  look(eye, at) { const z = eye.clone().sub(at).norm(), x = V(0, 1, 0).cross(z).norm(), y = z.clone().cross(x); return [x.x, x.y, x.z, 0, y.x, y.y, y.z, 0, z.x, z.y, z.z, 0, eye.x, eye.y, eye.z, 1]; },
+  /* άξονας y -> d */
+  alongY(p, d) { const y = d.clone().norm(), h = Math.abs(y.y) > .99 ? V(1, 0, 0) : V(0, 1, 0), x = h.cross(y).norm(), z = x.clone().cross(y); return [x.x, x.y, x.z, 0, y.x, y.y, y.z, 0, z.x, z.y, z.z, 0, p.x, p.y, p.z, 1]; }
+};
+const s2l = c => c < .04045 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4);
+const rgb = h => [s2l((h >> 16 & 255) / 255), s2l((h >> 8 & 255) / 255), s2l((h & 255) / 255)];
+
+/* ---------- γεωμετρία: {p,n,u,c,i} ---------- */
+const Geo = {
+  make: (p, n, u, i, c) => ({ p, n, u, i, c }),
+  grid(fn, a, b) { /* παραμετρική επιφάνεια */
+    const g = Geo.make([], [], [], []); for (let y = 0; y <= b; y++) for (let x = 0; x <= a; x++) { const [p, n] = fn(x / a, y / b); g.p.push(...p); g.n.push(...n); g.u.push(x / a, 1 - y / b); }
+    for (let y = 0; y < b; y++) for (let x = 0; x < a; x++) { const k = y * (a + 1) + x, d = k + a + 1; g.i.push(k, d, k + 1, d, d + 1, k + 1); } return g;
+  },
+  /* κουτί· με b > 0 οι ακμές στρογγυλεύουν, με s > 0 οι υφές μετριούνται σε μέτρα */
+  box(w, h, d, b = 0, s = 0) {
+    const g = Geo.make([], [], [], []), H = [w / 2, h / 2, d / 2]; b = Math.min(b, H[0] * .9, H[1] * .9, H[2] * .9);
+    const F = [[2, 1, 0, -1, 1], [2, 1, 0, 1, -1], [0, 2, 1, 1, 1], [0, 2, 1, 1, -1], [0, 1, 2, 1, 1], [0, 1, 2, -1, -1]];
+    F.forEach(([ua, va, na, us, ns], f) => {
+      const A = H[ua], B = H[va], us_ = b ? [-A, -A + b, A - b, A] : [-A, A], vs = b ? [-B, -B + b, B - b, B] : [-B, B], o = g.p.length / 3, vsn = f === 2 ? -1 : 1, N = us_.length;
+      for (const v of vs) for (const u of us_) {
+        const p = [0, 0, 0], n = [0, 0, 0]; p[ua] = u * us; p[va] = v * vsn; p[na] = H[na] * ns; n[na] = ns;
+        if (b) { const q = p.map((x, i) => clamp(x, -H[i] + b, H[i] - b)), e = p.map((x, i) => x - q[i]), l = Math.hypot(...e) || 1; for (let i = 0; i < 3; i++) { n[i] = e[i] / l; p[i] = q[i] + n[i] * b; } }
+        g.p.push(...p); g.n.push(...n); g.u.push(s ? (u + A) / s : (u + A) / (2 * A), s ? (v + B) / s : (v + B) / (2 * B));
+      }
+      for (let y = 0; y < N - 1; y++) for (let x = 0; x < N - 1; x++) { const k = o + y * N + x; g.i.push(k, k + 1, k + N, k + 1, k + N + 1, k + N); }
+    }); return g;
+  },
+  cyl(a, b, h, n = 12, cap = true) {
+    const sl = (b - a) / h, g = Geo.grid((u, v) => { const t = u * PI * 2, r = a + (b - a) * v, s = Math.sin(t), c = Math.cos(t), l = Math.hypot(1, sl); return [[r * s, h / 2 - v * h, r * c], [s / l, sl / l, c / l]]; }, n, 1);
+    if (cap) for (const [r, y, sg] of [[a, h / 2, 1], [b, -h / 2, -1]]) { if (!r) continue; const c = g.p.length / 3; g.p.push(0, y, 0); g.n.push(0, sg, 0); g.u.push(.5, .5); for (let x = 0; x <= n; x++) { const t = x / n * PI * 2; g.p.push(r * Math.sin(t), y, r * Math.cos(t)); g.n.push(0, sg, 0); g.u.push(.5 + Math.sin(t) / 2, .5 + Math.cos(t) / 2); } for (let x = 1; x <= n; x++) sg > 0 ? g.i.push(c + x, c + x + 1, c) : g.i.push(c + x + 1, c + x, c); }
+    return g;
+  },
+  cone: (r, h, n = 8) => Geo.cyl(0, r, h, n),
+  sph(r, sx = 1, sy = 1, sz = 1, a = 14, b = 10, v0 = 0, v1 = 1) { return Geo.grid((u, v) => { const p = u * PI * 2, t = (v0 + v * (v1 - v0)) * PI, x = -Math.cos(p) * Math.sin(t), y = Math.cos(t), z = Math.sin(p) * Math.sin(t), n = [x / sx, y / sy, z / sz], l = Math.hypot(...n); return [[x * r * sx, y * r * sy, z * r * sz], n.map(k => k / l)]; }, a, b); },
+  plane: (w, h, ru = 1, rv = 1) => Geo.make([-w / 2, -h / 2, 0, w / 2, -h / 2, 0, w / 2, h / 2, 0, -w / 2, h / 2, 0], [0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1], [0, 0, ru, 0, ru, rv, 0, rv], [0, 1, 2, 0, 2, 3]),
+  xf(g, m) { const o = Geo.make([], [], g.u, g.i, g.c), v = V(); for (let i = 0; i < g.p.length; i += 3) { v.set(g.p[i], g.p[i + 1], g.p[i + 2]).apply(m); o.p.push(v.x, v.y, v.z); v.set(g.n[i], g.n[i + 1], g.n[i + 2]).apply(m, 0).norm(); o.n.push(v.x, v.y, v.z); } return o; },
+  /* ενώνει κομμάτια [γεωμετρία, χρώμα, x,y,z, rx,ry,rz] ή [γεωμετρία, χρώμα, πίνακας] */
+  merge(parts) {
+    const o = Geo.make([], [], [], [], []); for (const [g0, col, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0] of parts) {
+      const g = Array.isArray(x) ? Geo.xf(g0, x) : (x || y || z || rx || ry || rz) ? Geo.xf(g0, M4.trs(x, y, z, rx, ry, rz)) : g0, b = o.p.length / 3, k = col == null ? null : rgb(col);
+      for (const v of g.p) o.p.push(v); for (const v of g.n) o.n.push(v); for (const v of g.u) o.u.push(v); for (const v of g.i) o.i.push(v + b);
+      if (k) for (let i = 0; i < g.p.length / 3; i++) o.c.push(...k); else if (g.c) for (const v of g.c) o.c.push(v); else for (let i = 0; i < g.p.length; i++) o.c.push(1);
+    } return o;
+  },
+  limb(a, b, r1, r2, c, n = 9) { const A = V(...a), B = V(...b), d = B.clone().sub(A); return [Geo.merge([[Geo.cyl(r2, r1, d.len(), n, false), 0xffffff], [Geo.sph(r1, 1, 1, 1, n, 6), 0xffffff, 0, -d.len() / 2, 0], [Geo.sph(r2, 1, 1, 1, n, 6), 0xffffff, 0, d.len() / 2, 0]]), c, M4.alongY(A.clone().lerp(B, .5), d)]; },
+  bounds(g) { const a = [1e9, 1e9, 1e9], b = [-1e9, -1e9, -1e9]; g.p.forEach((v, i) => { a[i % 3] = Math.min(a[i % 3], v); b[i % 3] = Math.max(b[i % 3], v); }); return { a, b, c: a.map((v, i) => (v + b[i]) / 2) }; }
+};
+
+/* ---------- σκηνή ---------- */
+class Node3 {
+  constructor(geo, mat) { this.pos = V(); this.rot = V(); this.scl = V(1, 1, 1); this.kids = []; this.show = true; this.cast = true; this.geo = geo; this.mat = mat; this.u = {}; }
+  add(...k) { this.kids.push(...k); return this; }
+  remove(k) { const i = this.kids.indexOf(k); if (i >= 0) this.kids.splice(i, 1); }
+  matrix() { const { pos: p, rot: r, scl: s } = this; return M4.trs(p.x, p.y, p.z, r.x, r.y, r.z, s.x, s.y, s.z); }
+}
+/* υλικό: color, map, nmap, ns (ένταση αναγλύφου), rough, metal, em (εκπομπή), snow (χιόνι από πάνω), kind */
+const Mat = o => ({ color: [1, 1, 1], ns: 1, rough: .85, metal: 0, em: [0, 0, 0], snow: 0, kind: 0, cut: 0, both: false, ...o });
+
+/* ---------- shaders ---------- */
+const GLSL_COMMON = `#version 300 es
+precision highp float; precision highp sampler2DShadow;
+uniform vec3 eye, sunD, sunC, skyH, skyZ, gndC, fogC; uniform float fogK, time;
+vec3 skyCol(vec3 d){ return d.y>0. ? mix(skyH,skyZ,sqrt(d.y)) : mix(skyH,gndC,min(1.,-d.y*3.)); }
+vec3 fog(vec3 c, vec3 wp){ vec3 v=wp-eye; float d=length(v); v/=d; float h=exp(-max(0.,(wp.y+eye.y)*.5)*.05);
+  float f=1.-exp(-pow(d*fogK*(.55+.45*h),1.35)); vec3 k=fogC+sunC*.10*pow(max(dot(v,sunD),0.),6.); return mix(c,k,clamp(f,0.,1.)); }
+`;
+const VS_STD = `#version 300 es
+layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) in vec2 uv; layout(location=3) in vec3 col;
+uniform mat4 M, VP, LM; out vec3 wp, wn, vc; out vec2 tc; out vec4 lp;
+void main(){ vec4 w=M*vec4(p,1.); wp=w.xyz; wn=mat3(M)*n; vc=col; tc=uv; lp=LM*vec4(wp+normalize(wn)*.045,1.); gl_Position=VP*w; }`;
+const FS_STD = GLSL_COMMON + `
+in vec3 wp, wn, vc; in vec2 tc; in vec4 lp; out vec4 o;
+uniform vec3 color, em; uniform float ns, rough, metal, snow, cut, shOn; uniform int kind;
+uniform sampler2D map, nmap, noise, trail; uniform sampler2DShadow sh;
+uniform vec4 LP[6]; uniform vec3 LC[6]; uniform int LN;
+float shadow(float nl){ if(shOn<.5) return 1.; vec3 q=lp.xyz*.5+.5; if(any(greaterThan(abs(lp.xy),vec2(.98)))||q.z>1.) return 1.;
+  float a=fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584))))*6.283, s=0., px=1.5/float(textureSize(sh,0).x); mat2 r=mat2(cos(a),sin(a),-sin(a),cos(a));
+  for(int i=0;i<8;i++){ float f=float(i)+.5, t=f*2.4; s+=texture(sh,vec3(q.xy+r*vec2(cos(t),sin(t))*sqrt(f/8.)*px*1.7,q.z-.0009)); } return s/8.; }
+float D(float a,float h){ float k=h*h*(a-1.)+1.; return a/(3.1416*k*k); }
+vec3 brdf(vec3 N,vec3 Vv,vec3 L,vec3 alb,vec3 f0,float r){ float nl=max(dot(N,L),0.); if(nl<=0.) return vec3(0.); vec3 H=normalize(L+Vv); float nv=max(dot(N,Vv),.02), a=r*r, a2=a*a, k=a*.5+.001;
+  float g=.25/((nl*(1.-k)+k)*(nv*(1.-k)+k)); vec3 F=f0+(1.-f0)*pow(1.-max(dot(H,Vv),0.),5.); return (alb*(1.-F)+D(a2,max(dot(N,H),0.))*g*F*3.1416)*nl; }
+vec3 pert(vec3 N, vec3 t, vec2 uv){ vec3 a=dFdx(wp), b=dFdy(wp); vec2 c=dFdx(uv), d=dFdy(uv); vec3 e=cross(b,N), f=cross(N,a); vec3 T=e*c.x+f*d.x, B=e*c.y+f*d.y; float m=inversesqrt(max(max(dot(T,T),dot(B,B)),1e-12)); return normalize(T*m*t.x+B*m*t.y+N*t.z); }
+void main(){
+  vec3 N=normalize(wn), Ve=normalize(eye-wp); if(!gl_FrontFacing) N=-N; vec3 N0=N; vec3 alb=color*vc; float r=rough, mt=metal, ao=1., sp=0.; vec3 e=em;
+  if(kind==1){ // χιονισμένο έδαφος με ίχνη
+    vec2 u=wp.xz; float n1=texture(noise,u*.021).r, n2=texture(noise,u*.11).g, far=smoothstep(60.,12.,length(wp-eye));
+    vec3 t=texture(nmap,u*.24).xyz*2.-1., t2=texture(nmap,u*.9+.3).xyz*2.-1.;
+    vec2 g=t.xy*.55+t2.xy*.35*far; float tr=0.; vec2 q=u/68.+.5;
+    if(all(lessThan(abs(u),vec2(33.5)))){ float s=1./2048.; tr=texture(trail,q).r; float dx=texture(trail,q+vec2(s,0.)).r-texture(trail,q-vec2(s,0.)).r, dz=texture(trail,q+vec2(0.,s)).r-texture(trail,q-vec2(0.,s)).r; g+=vec2(dx,dz)*1.5; }
+    N=normalize(N0+vec3(g.x,0.,g.y)*ns); float st=smoothstep(.80,.52,N0.y+(n2-.5)*.22);
+    vec3 sn=mix(vec3(.70,.77,.86),vec3(.86,.89,.93),n1*.6+n2*.4); alb=sn*mix(1.,.62,tr); r=mix(.82,.35,smoothstep(.62,.8,n1)*.6*(1.-tr));
+    float vs=texture(noise,vec2(u.x+u.y,wp.y*3.)*.035).r; vec3 ice=mix(vec3(.10,.24,.34),vec3(.42,.66,.78),vs); alb=mix(alb,ice,st); r=mix(r,.16,st); N=normalize(mix(N,N0+(t.xzy-vec3(0,1,0))*.5,st));
+    ao=1.-.35*tr; sp=(1.-st)*far; e+=ice*st*.05;
+  } else {
+    vec4 t=texture(map,tc); if(t.a<cut) discard; alb*=t.rgb; vec3 nm=texture(nmap,tc).xyz*2.-1.; nm.xy*=ns; N=pert(N,nm,tc);
+    if(kind==2){ e*=smoothstep(.1,.5,t.r)*1.; } // παράθυρα: φωτίζει μόνο το τζάμι
+    if(snow>0.){ float n=texture(noise,wp.xz*.33+wp.y*.21).g, n3=texture(noise,wp.xz*1.7).r; float s=smoothstep(.42,.62,N0.y*.9+(n-.5)*.55+(n3-.5)*.18+N.y*.1)*snow; float fr=smoothstep(.62,.85,texture(noise,wp.xy*.27+wp.zz*.27).r)*.28*snow;
+      s=max(s,fr*step(-.1,N0.y)); alb=mix(alb,vec3(.84,.88,.93),s); r=mix(r,.8,s); mt*=1.-s; N=normalize(mix(N,N0,s*.6)); sp=s*.5; }
+  }
+  vec3 f0=mix(vec3(.04),alb,mt), df=alb*(1.-mt); float nl=dot(N,sunD), s=nl>0.?shadow(nl):0.;
+  vec3 c=brdf(N,Ve,sunD,df,f0,r)*sunC*s;
+  if(sp>0.&&s>0.){ vec3 cell=floor(wp*55.); float h=fract(sin(dot(cell,vec3(12.98,78.23,37.72)))*43758.5); vec3 q=normalize(vec3(h,fract(h*57.),fract(h*131.))*2.-1.+N*1.2); c+=step(.985,h)*pow(max(dot(q,normalize(Ve+sunD)),0.),60.)*sunC*6.*sp*s; }
+  vec3 R=reflect(-Ve,N); float nv=max(dot(N,Ve),0.); vec3 F=f0+(max(vec3(1.-r),f0)-f0)*pow(1.-nv,5.);
+  vec3 irr=mix(gndC,mix(skyH,skyZ,.55),N.y*.5+.5); vec3 env=mix(skyCol(R),irr,r*r); float horiz=clamp(1.+R.y*1.2,.25,1.);
+  c+=(irr*df*(1.-F)+env*F*horiz*(1.-r*.35))*ao;
+  for(int i=0;i<LN;i++){ vec3 L=LP[i].xyz-wp; float d2=dot(L,L), rr=LP[i].w; float at=clamp(1.-d2*d2/(rr*rr*rr*rr),0.,1.); if(at<=0.) continue; c+=brdf(N,Ve,L*inversesqrt(d2),df,f0,max(r,.2))*LC[i]*at*at/(d2+.6); }
+  c+=e; o=vec4(fog(c,wp),1.);
+}`;
+const FS_DEPTH = `#version 300 es
+precision highp float; void main(){}`;
+const VS_FULL = `#version 300 es
+out vec2 uv; void main(){ vec2 p=vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.; uv=p*.5+.5; gl_Position=vec4(p,1.,1.); }`;
+const FS_SKY = GLSL_COMMON + `
+in vec2 uv; out vec4 o; uniform mat4 C; uniform vec2 tf; uniform sampler2D map, noise; uniform float night, expo;
+void main(){ vec2 p=(uv*2.-1.)*tf; vec3 d=normalize(mat3(C)*vec3(p,-1.)); float a=atan(d.z,d.x)/6.28318+.5, e=asin(clamp(d.y,-1.,1.))/3.14159+.5; vec2 t=vec2(a,e);
+  vec2 dx=dFdx(t), dy=dFdy(t); if(abs(dx.x)>.5) dx.x=0.; if(abs(dy.x)>.5) dy.x=0.; vec3 c=pow(textureGrad(map,t,dx,dy).rgb,vec3(2.2))*expo;
+  float s=max(dot(d,sunD),0.); c+=sunC*(pow(s,900.)*9.*(night>.5?.5:1.)+pow(s,24.)*.10+pow(s,5.)*.05);
+  if(night>.5&&d.y>.05){ float w=texture(noise,vec2(a*3.+time*.004,.2)).r+texture(noise,vec2(a*9.-time*.007,.7)).g*.4; float y=(d.y-.2-w*.34)*3.; float b=exp(-max(y,0.)*2.2)*smoothstep(-.14,.05,y); float ray=.5+.5*texture(noise,vec2(a*34.+time*.02,.5)).r; c+=b*ray*mix(vec3(.05,.95,.5),vec3(.35,.2,.9),clamp(y*.9,0.,1.))*.42*smoothstep(.05,.2,d.y); }
+  o=vec4(c,1.); }`;
+/* τετράπλευρα σωματιδίων: κέντρο, δύο άξονες, χρώμα, σχήμα */
+const VS_FX = `#version 300 es
+layout(location=0) in vec2 q; layout(location=1) in vec3 c; layout(location=2) in vec3 ax; layout(location=3) in vec3 ay; layout(location=4) in vec4 col; layout(location=5) in float sh;
+uniform mat4 VP; out vec2 uv; out vec4 k; out vec3 wp; flat out float s;
+void main(){ uv=q; k=col; s=sh; wp=c+ax*q.x+ay*q.y; gl_Position=VP*vec4(wp,1.); }`;
+const FS_FX = GLSL_COMMON + `
+in vec2 uv; in vec4 k; in vec3 wp; flat in float s; out vec4 o; uniform sampler2D noise; uniform float addi;
+void main(){ float r=length(uv), a; if(s<.5) a=pow(max(0.,1.-r),1.6); else if(s<1.5) a=pow(max(0.,1.-abs(uv.y)),2.)*smoothstep(0.,.25,1.-abs(uv.x));
+  else if(s<2.5){ float n=texture(noise,uv*.23+k.rg*3.1+wp.xz*.03).r*.65+texture(noise,uv*.6+k.a).g*.35; a=smoothstep(1.,.25,r+(n-.5)*.9)*smoothstep(1.,.8,r); }
+  else if(s<3.5){ float t=atan(uv.y,uv.x); float f=.35+.65*pow(abs(cos(t*2.5)),3.); a=pow(max(0.,1.-r/f),1.4)+pow(max(0.,1.-r*2.2),2.); }
+  else a=smoothstep(1.,.55,r)*.85; a*=k.a; if(a<.004) discard; vec3 c=k.rgb; if(addi<.5){ if(s>1.5&&s<2.5) c*=mix(skyH,skyZ,.5)*.9+sunC*.22; c=fog(c,wp); } o=vec4(c*(addi>.5?a:1.),a); }`;
+const VS_SNOW = `#version 300 es
+layout(location=0) in vec2 q; layout(location=1) in vec4 s; uniform mat4 VP; uniform vec3 eye, cr, cu; uniform float time; out vec2 uv; out float a;
+void main(){ vec3 p=s.xyz*30.; p.y-=time*(1.5+s.w*1.1); p.x+=time*.9+sin(time*.9+s.w*40.)*.6; p.z+=time*.35+cos(time*.7+s.x*30.)*.5; p=mod(p-eye+15.,30.)-15.+eye; float d=distance(p,eye); float z=.010+.017*s.w; z*=1.+d*.03; a=smoothstep(.35,1.4,d)*smoothstep(15.,10.,d); uv=q; gl_Position=VP*vec4(p+cr*q.x*z+cu*q.y*z*1.25,1.); }`;
+const FS_SNOW = `#version 300 es
+precision highp float; in vec2 uv; in float a; out vec4 o; uniform vec3 skyH, sunC; void main(){ float k=smoothstep(1.,.2,length(uv))*a*.85; o=vec4(skyH*.75+sunC*.18,k); }`;
+const FS_AO = `#version 300 es
+precision highp float; in vec2 uv; out vec4 o; uniform sampler2D dt; uniform vec2 tf, pz; uniform vec2 px;
+float lz(vec2 u){ float d=texture(dt,u).r*2.-1.; return pz.x/(d+pz.y); }
+vec3 P(vec2 u){ float z=lz(u); return vec3((u*2.-1.)*tf*z,-z); }
+void main(){ if(texture(dt,uv).r<.0201){ o=vec4(1.); return; } vec3 p=P(uv); if(-p.z>45.){ o=vec4(1.); return; } vec3 a=P(uv+vec2(px.x,0.))-p, a2=p-P(uv-vec2(px.x,0.)), b=P(uv+vec2(0.,px.y))-p, b2=p-P(uv-vec2(0.,px.y)); if(abs(a2.z)<abs(a.z)) a=a2; if(abs(b2.z)<abs(b.z)) b=b2; vec3 N=normalize(cross(a,b));
+  float R=.75, s=0., ph=fract(52.98*fract(dot(floor(gl_FragCoord.xy),vec2(.0671,.00584))))*6.283; float sr=min(R/(-p.z*tf.y*2.),.18);
+  for(int i=0;i<12;i++){ float f=(float(i)+.5)/12., t=f*6.283*3.+ph; vec2 u=uv+vec2(cos(t)*tf.y/tf.x,sin(t))*sr*f; vec3 v=P(u)-p; float d=dot(v,v); s+=max(0.,dot(v,N)-.02+p.z*.0016)/(d+.02)*step(d,R*R*1.6); } o=vec4(clamp(1.-s*.085,0.,1.)); }`;
+const FS_DOWN = `#version 300 es
+precision highp float; in vec2 uv; out vec4 o; uniform sampler2D t; uniform vec2 px; uniform float first;
+vec3 g(vec2 d){ vec3 c=texture(t,uv+d*px).rgb; if(first>.5){ c=min(c,vec3(30.)); float l=max(c.r,max(c.g,c.b)); c*=max(0.,l-1.25)/max(l,.001); } return c; }
+void main(){ o=vec4(g(vec2(0))*.25+(g(vec2(-1,-1))+g(vec2(1,-1))+g(vec2(-1,1))+g(vec2(1,1)))*.125+(g(vec2(-2,0))+g(vec2(2,0))+g(vec2(0,-2))+g(vec2(0,2)))*.0625,1.); }`;
+const FS_UP = `#version 300 es
+precision highp float; in vec2 uv; out vec4 o; uniform sampler2D t; uniform vec2 px; void main(){ vec3 c=texture(t,uv).rgb*4.; for(int i=0;i<4;i++){ vec2 d=vec2(i&1,i>>1)*2.-1.; c+=texture(t,uv+d*px).rgb*2.; c+=texture(t,uv+(i<2?vec2(d.x,0.):vec2(0.,d.x))*px*1.4).rgb; } o=vec4(c/16.,1.); }`;
+const FS_FINAL = `#version 300 es
+precision highp float; in vec2 uv; out vec4 o; uniform sampler2D t, bl, ao; uniform float expo, aoOn, hurt, time, blOn; uniform vec2 px;
+vec3 aces(vec3 x){ return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.); }
+void main(){ vec3 c=texture(t,uv).rgb; if(aoOn>.5){ float a=0.; for(int i=0;i<16;i++) a+=texture(ao,uv+(vec2(i&3,i>>2)-1.5)*px).r; c*=mix(vec3(.10,.13,.19),vec3(1.),a/16.); }
+  if(blOn>.5) c+=texture(bl,uv).rgb*.16; vec2 q=uv-.5; c*=1.-dot(q,q)*.62; c=aces(c*expo); float l=dot(c,vec3(.3,.59,.11)); c=mix(vec3(l),c,1.-hurt*.7+.10); c=mix(c,c*c*(3.-2.*c),.28); c=pow(max(c,0.),vec3(1./2.2));
+  c+=(fract(sin(dot(gl_FragCoord.xy+fract(time)*91.,vec2(12.98,78.23)))*43758.5)-.5)*.018; o=vec4(c,1.); }`;
+const FS_TRAIL = `#version 300 es
+precision highp float; in vec2 uv; in vec4 k; in vec3 wp; flat in float s; out vec4 o;
+void main(){ float a; if(s<.5){ vec2 q=uv; float w=.55+.12*q.y; a=smoothstep(1.,.72,length(vec2(q.x/w,q.y)))*(.75+.25*step(.0,sin(q.y*16.))); a*=mix(1.,.45,smoothstep(.12,.0,abs(q.y+.25))); } else if(s<1.5) a=smoothstep(1.,.6,abs(uv.y))*(.55+.45*step(0.,sin(uv.x*k.r*40.+abs(uv.y)*3.))); else a=pow(max(0.,1.-length(uv)),.7); o=vec4(a*k.a); }`;
+
+/* ---------- renderer ---------- */
+class Renderer {
+  constructor(canvas) {
+    const gl = this.gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' }); if (!gl) throw Error('Χρειάζεται WebGL2');
+    this.cv = canvas; this.hdr = !!gl.getExtension('EXT_color_buffer_float') || !!gl.getExtension('EXT_color_buffer_half_float'); gl.getExtension('OES_texture_float_linear');
+    this.aniso = gl.getExtension('EXT_texture_filter_anisotropic'); this.quality = 2; this.scale = 1; this.lights = []; this.env = {}; this.t0 = performance.now();
+    const P = (v, f) => this.program(v, f);
+    this.std = P(VS_STD, FS_STD); this.dep = P(VS_STD, FS_DEPTH); this.skyP = P(VS_FULL, FS_SKY); this.fxP = P(VS_FX, FS_FX); this.snP = P(VS_SNOW, FS_SNOW); this.aoP = P(VS_FULL, FS_AO); this.dnP = P(VS_FULL, FS_DOWN); this.upP = P(VS_FULL, FS_UP); this.fin = P(VS_FULL, FS_FINAL); this.trP = P(VS_FX, FS_TRAIL);
+    this.empty = gl.createVertexArray(); this.white = this.solid([255, 255, 255, 255]); this.flat = this.solid([128, 128, 255, 255]); this.noise = this.noiseTex();
+    this.fxBuf = gl.createBuffer(); this.fxVao = gl.createVertexArray(); this.fxData = new Float32Array(14 * 3000);
+    const quad = gl.createBuffer(); gl.bindVertexArray(this.fxVao); gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.fxBuf); gl.bufferData(gl.ARRAY_BUFFER, this.fxData.byteLength, gl.DYNAMIC_DRAW); [[1, 3, 0], [2, 3, 3], [3, 3, 6], [4, 4, 9], [5, 1, 13]].forEach(([l, n, o]) => { gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, n, gl.FLOAT, false, 56, o * 4); gl.vertexAttribDivisor(l, 1); });
+    this.snVao = gl.createVertexArray(); gl.bindVertexArray(this.snVao); gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); const sb = gl.createBuffer(), sd = new Float32Array(4 * 2600).map(() => Math.random()); gl.bindBuffer(gl.ARRAY_BUFFER, sb); gl.bufferData(gl.ARRAY_BUFFER, sd, gl.STATIC_DRAW); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 0, 0); gl.vertexAttribDivisor(1, 1); gl.bindVertexArray(null);
+    this.shadowInit(2048); this.trail = this.target(2048, 2048, gl.R8, gl.RED, gl.UNSIGNED_BYTE); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  }
+  program(v, f) {
+    const gl = this.gl, c = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw Error('shader: ' + gl.getShaderInfoLog(x)); return x; }, p = gl.createProgram();
+    gl.attachShader(p, c(gl.VERTEX_SHADER, v)); gl.attachShader(p, c(gl.FRAGMENT_SHADER, f)); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error('link: ' + gl.getProgramInfoLog(p)); const u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(p, i), k = a.name.replace('[0]', ''); u[k] = { l: gl.getUniformLocation(p, a.name), t: a.type, n: a.size }; } return { p, u };
+  }
+  use(P, vals) { this.gl.useProgram(P.p); this.cur = P; if (vals) for (const k in vals) this.set(k, vals[k]); }
+  set(k, v) { const gl = this.gl, u = this.cur.u[k]; if (!u) return; switch (u.t) { case gl.FLOAT: gl.uniform1f(u.l, v); break; case gl.FLOAT_VEC2: gl.uniform2fv(u.l, v); break; case gl.FLOAT_VEC3: gl.uniform3fv(u.l, v); break; case gl.FLOAT_VEC4: gl.uniform4fv(u.l, v); break; case gl.FLOAT_MAT4: gl.uniformMatrix4fv(u.l, false, v); break; default: gl.uniform1i(u.l, v); } }
+  bind(unit, tex, name) { const gl = this.gl; gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tex); if (name) this.set(name, unit); }
+  solid(c) { const gl = this.gl, t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(c)); return t; }
+  tex(img, { srgb = true, clampU = false } = {}) { const gl = this.gl, t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, srgb ? gl.SRGB8_ALPHA8 : gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, img); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); if (clampU) { gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); } if (this.aniso) gl.texParameterf(gl.TEXTURE_2D, this.aniso.TEXTURE_MAX_ANISOTROPY_EXT, 8); return t; }
+  noiseTex() { /* επαναλαμβανόμενος θόρυβος δύο καναλιών */
+    const N = 256, d = new Uint8ClampedArray(N * N * 4), lat = {}; const val = (s, f, x, y) => { const k = s + '_' + f; const L = lat[k] || (lat[k] = Float32Array.from({ length: f * f }, Math.random)); const fx = x * f / N, fy = y * f / N, ix = fx | 0, iy = fy | 0, a = smooth(0, 1, fx - ix), b = smooth(0, 1, fy - iy), g = (i, j) => L[(j % f) * f + i % f]; return (g(ix, iy) * (1 - a) + g(ix + 1, iy) * a) * (1 - b) + (g(ix, iy + 1) * (1 - a) + g(ix + 1, iy + 1) * a) * b; };
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const i = (y * N + x) * 4; for (let c = 0; c < 2; c++) { let v = 0, w = .5; for (const f of c ? [16, 32, 64, 128] : [6, 12, 24, 48]) { v += val(c, f, x, y) * w; w /= 2; } d[i + c] = clamp((v / .94 - .5) * 1.5 + .5, 0, 1) * 255; } d[i + 3] = 255; }
+    this.noiseData = d; return this.tex(new ImageData(d, N, N), { srgb: false });
+  }
+  target(w, h, ifmt, fmt, type) { const gl = this.gl, t = gl.createTexture(), f = gl.createFramebuffer(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, ifmt, w, h, 0, fmt, type, null); for (const [a, b] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, a, b); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); return { t, f, w, h }; }
+  drop(r) { if (r) { this.gl.deleteTexture(r.t); this.gl.deleteFramebuffer(r.f); } }
+  shadowInit(n) { const gl = this.gl; if (this.sh) this.drop(this.sh); const t = gl.createTexture(), f = gl.createFramebuffer(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.DEPTH_COMPONENT24, n, n, 0, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, null); for (const [a, b] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, a, b); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, t, 0); gl.drawBuffers([gl.NONE]); gl.readBuffer(gl.NONE); this.sh = { t, f, n }; }
+  setQuality(q) { if (q === this.quality && this.W) return; this.quality = q; this.shadowInit(q ? 2048 : 1024); this.W = 0; }
+  size(w, h) {
+    const gl = this.gl; w = Math.max(2, Math.round(w)); h = Math.max(2, Math.round(h)); if (w === this.W && h === this.H) return; this.cv.width = this.W = w; this.cv.height = this.H = h;
+    [this.hd, this.ao, ...(this.bl || [])].forEach(r => this.drop(r)); const hf = this.hdr ? [gl.RGBA16F, gl.RGBA, gl.HALF_FLOAT] : [gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE];
+    this.hd = this.target(w, h, ...hf); if (this.dt) gl.deleteTexture(this.dt); this.dt = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, this.dt); gl.texImage2D(gl.TEXTURE_2D, 0, gl.DEPTH_COMPONENT24, w, h, 0, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, null); for (const a of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, a, gl.NEAREST); for (const a of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, a, gl.CLAMP_TO_EDGE); gl.bindFramebuffer(gl.FRAMEBUFFER, this.hd.f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, this.dt, 0);
+    if (this.ms) { gl.deleteFramebuffer(this.ms.f); gl.deleteRenderbuffer(this.ms.c); gl.deleteRenderbuffer(this.ms.d); this.ms = null; }
+    if (this.quality > 0) { const n = Math.min(4, gl.getParameter(gl.MAX_SAMPLES)), m = { f: gl.createFramebuffer(), c: gl.createRenderbuffer(), d: gl.createRenderbuffer() }; gl.bindFramebuffer(gl.FRAMEBUFFER, m.f); gl.bindRenderbuffer(gl.RENDERBUFFER, m.c); gl.renderbufferStorageMultisample(gl.RENDERBUFFER, n, hf[0], w, h); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, m.c); gl.bindRenderbuffer(gl.RENDERBUFFER, m.d); gl.renderbufferStorageMultisample(gl.RENDERBUFFER, n, gl.DEPTH_COMPONENT24, w, h); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, m.d); if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE) this.ms = m; }
+    this.ao = this.quality > 1 ? this.target(w >> 1 || 1, h >> 1 || 1, gl.R8, gl.RED, gl.UNSIGNED_BYTE) : null; this.bl = []; let a = w, b = h; for (let i = 0; i < 6; i++) { a = a >> 1 || 1; b = b >> 1 || 1; if (Math.min(a, b) < 4) break; this.bl.push(this.target(a, b, ...hf)); } gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  }
+  upload(g) { const gl = this.gl, n = g.p.length / 3; g.vao = gl.createVertexArray(); gl.bindVertexArray(g.vao); [[g.p, 3], [g.n, 3], [g.u, 2], [g.c && g.c.length ? g.c : null, 3]].forEach(([a, s], i) => { if (!a) { gl.disableVertexAttribArray(i); return; } const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(a), gl.STATIC_DRAW); gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, s, gl.FLOAT, false, 0, 0); }); const ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, n > 65535 ? new Uint32Array(g.i) : new Uint16Array(g.i), gl.STATIC_DRAW); g.ty = n > 65535 ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT; g.cnt = g.i.length; gl.bindVertexArray(null); }
+  drawGeo(g) { const gl = this.gl; if (!g.vao) this.upload(g); gl.bindVertexArray(g.vao); gl.vertexAttrib3f(3, 1, 1, 1); gl.drawElements(gl.TRIANGLES, g.cnt, g.ty, 0); this.calls++; }
+  collect(root, m, out) { if (!root.show) return; const w = m ? M4.mul(m, root.matrix()) : root.matrix(); if (root.geo) out.push({ g: root.geo, t: root.mat, m: w, c: root.cast }); for (const k of root.kids) this.collect(k, w, out); }
+  mat(t) { const gl = this.gl; for (const k of ['color', 'ns', 'rough', 'metal', 'em', 'snow', 'kind', 'cut']) this.set(k, t[k]); this.bind(0, t.map || this.white, 'map'); this.bind(1, t.nmap || this.flat, 'nmap'); t.both ? gl.disable(gl.CULL_FACE) : gl.enable(gl.CULL_FACE); }
+  common(time) { const e = this.env; for (const k of ['sunD', 'sunC', 'skyH', 'skyZ', 'gndC', 'fogC', 'fogK']) this.set(k, e[k]); this.set('time', time); this.set('eye', this.eyeA); }
+  /* πατημασιές: ζωγραφίζονται μόνιμα στην υφή ιχνών */
+  stamp(list) { if (!list.length) return; const gl = this.gl; gl.bindFramebuffer(gl.FRAMEBUFFER, this.trail.f); gl.viewport(0, 0, 2048, 2048); gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.blendEquation(gl.MAX); this.use(this.trP, { VP: [1 / 34, 0, 0, 0, 0, 0, 0, 0, 0, 1 / 34, 0, 0, 0, 0, 0, 1] }); this.quads(list); gl.blendEquation(gl.FUNC_ADD); gl.bindFramebuffer(gl.FRAMEBUFFER, null); }
+  clearTrail() { const gl = this.gl; gl.bindFramebuffer(gl.FRAMEBUFFER, this.trail.f); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.bindFramebuffer(gl.FRAMEBUFFER, null); }
+  quads(list) { const gl = this.gl, d = this.fxData, n = Math.min(list.length, 3000); for (let i = 0; i < n; i++) d.set(list[i], i * 14); gl.bindVertexArray(this.fxVao); gl.bindBuffer(gl.ARRAY_BUFFER, this.fxBuf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, d, 0, n * 14); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, n); this.calls++; }
+  pass(P, dst, vals, texs) { const gl = this.gl; gl.bindFramebuffer(gl.FRAMEBUFFER, dst ? dst.f : null); gl.viewport(0, 0, dst ? dst.w : this.W, dst ? dst.h : this.H); this.use(P, vals); texs.forEach(([n, t], i) => this.bind(i, t, n)); gl.bindVertexArray(this.empty); gl.drawArrays(gl.TRIANGLES, 0, 3); }
+
+  /* f: {scene, cam:{pos,rx,ry,rz,fov}, hands, handsFov, alpha:[], add:[], decals:[], snow, hurt} */
+  render(f) {
+    const gl = this.gl, c = f.cam, asp = this.W / this.H, time = (performance.now() - this.t0) / 1000, e = this.env; this.calls = 0;
+    const C = M4.trs(c.pos.x, c.pos.y, c.pos.z, c.rx, c.ry, c.rz || 0), Vw = M4.inv(C), N = .08, Fr = 420, VP = M4.mul(M4.persp(c.fov, asp, N, Fr), Vw); this.eyeA = [c.pos.x, c.pos.y, c.pos.z]; this.VP = VP; this.C = C;
+    const list = []; this.collect(f.scene, null, list); const sun = V(...e.sunD);
+    // --- σκιές: ακολουθούν τον παίκτη, κουμπωμένες στο πλέγμα του χάρτη σκιών
+    const S = 30, fw = V(0, 0, -1).euler(0, c.ry), ctr = V(c.pos.x + fw.x * 14, 0, c.pos.z + fw.z * 14), LC = M4.look(ctr.clone().addS(sun, 70), ctr), Li = M4.inv(LC), q = S * 2 / this.sh.n; const o = V(0, 0, 0).apply(Li); Li[12] += Math.round(o.x / q) * q - o.x; Li[13] += Math.round(o.y / q) * q - o.y; const LM = M4.mul(M4.ortho(S, S, 5, 150), Li);
+    gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.depthMask(true); gl.depthRange(0, 1); gl.bindFramebuffer(gl.FRAMEBUFFER, this.sh.f); gl.viewport(0, 0, this.sh.n, this.sh.n); gl.clear(gl.DEPTH_BUFFER_BIT); this.use(this.dep, { VP: LM, LM }); gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1.6, 3);
+    for (const d of list) if (d.c) { d.t.both ? gl.disable(gl.CULL_FACE) : gl.enable(gl.CULL_FACE); this.set('M', d.m); this.drawGeo(d.g); } gl.disable(gl.POLYGON_OFFSET_FILL);
+    // --- κύριο πέρασμα
+    const dst = this.ms || this.hd; gl.bindFramebuffer(gl.FRAMEBUFFER, dst.f); gl.viewport(0, 0, this.W, this.H); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); this.use(this.std); this.common(time); this.set('VP', VP); this.set('LM', LM); this.set('shOn', 1); this.bind(2, this.sh.t, 'sh'); this.bind(3, this.noise, 'noise'); this.bind(4, this.trail.t, 'trail');
+    const L = this.lights.filter(l => l.i > .01).map(l => ({ l, s: l.i * l.r / (4 + l.p.dist(c.pos) ** 2) })).sort((a, b) => b.s - a.s).slice(0, this.quality ? 6 : 3); this.set('LN', L.length); if (L.length) { const a = [], b = []; for (const { l } of L) { a.push(l.p.x, l.p.y, l.p.z, l.r); b.push(l.c[0] * l.i, l.c[1] * l.i, l.c[2] * l.i); } this.set('LP', a); this.set('LC', b); }
+    list.sort((a, b) => (a.t.id || (a.t.id = ++Renderer.ids)) - (b.t.id || (b.t.id = ++Renderer.ids))); let lm = null; for (const d of list) { if (d.t !== lm) { this.mat(d.t); lm = d.t; } this.set('M', d.m); this.drawGeo(d.g); }
+    if (f.hands) { const hl = []; this.collect(f.hands, C, hl); gl.depthRange(0, .02); this.set('VP', M4.mul(M4.persp(f.handsFov || 58, asp, .01, 10), Vw)); for (const d of hl) { this.mat(d.t); this.set('M', d.m); this.drawGeo(d.g); } gl.depthRange(0, 1); }
+    // ουρανός
+    gl.disable(gl.CULL_FACE); gl.depthMask(false); const tf = [Math.tan(c.fov * PI / 360) * asp, Math.tan(c.fov * PI / 360)]; this.use(this.skyP, { C, tf, night: e.night ? 1 : 0, expo: e.skyE || 1 }); this.common(time); this.bind(0, e.sky, 'map'); this.bind(1, this.noise, 'noise'); gl.bindVertexArray(this.empty); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (this.ms && this.ao) { gl.bindFramebuffer(gl.READ_FRAMEBUFFER, this.ms.f); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, this.hd.f); gl.blitFramebuffer(0, 0, this.W, this.H, 0, 0, this.W, this.H, gl.DEPTH_BUFFER_BIT, gl.NEAREST); gl.bindFramebuffer(gl.FRAMEBUFFER, dst.f); }
+    // σωματίδια
+    gl.enable(gl.BLEND); this.use(this.fxP, { VP, addi: 0 }); this.common(time); this.bind(0, this.noise, 'noise'); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    if (f.decals.length) { gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(-2, -4); this.quads(f.decals); gl.disable(gl.POLYGON_OFFSET_FILL); } if (f.alpha.length) this.quads(f.alpha);
+    gl.blendFunc(gl.ONE, gl.ONE); this.set('addi', 1); if (f.add.length) this.quads(f.add);
+    if (f.snow) { gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); this.use(this.snP, { VP, cr: [C[0], C[1], C[2]], cu: [C[4], C[5], C[6]] }); this.common(time); gl.bindVertexArray(this.snVao); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, this.quality ? 2600 : 900); } gl.disable(gl.BLEND);
+    if (this.ms) { gl.bindFramebuffer(gl.READ_FRAMEBUFFER, this.ms.f); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, this.hd.f); gl.blitFramebuffer(0, 0, this.W, this.H, 0, 0, this.W, this.H, gl.COLOR_BUFFER_BIT, gl.NEAREST); }
+    // --- τελική επεξεργασία
+    gl.disable(gl.DEPTH_TEST); const w = this.W, h = this.H; if (this.ao) this.pass(this.aoP, this.ao, { tf, pz: [2 * Fr * N / (Fr - N) * -1, -(Fr + N) / (Fr - N)], px: [1 / w, 1 / h] }, [['dt', this.dt]]);
+    const B = this.bl; let src = this.hd; B.forEach((b, i) => { this.pass(this.dnP, b, { px: [1 / src.w, 1 / src.h], first: i ? 0 : 1 }, [['t', src.t]]); src = b; }); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); for (let i = B.length - 1; i > 0; i--) this.pass(this.upP, B[i - 1], { px: [1 / B[i].w, 1 / B[i].h] }, [['t', B[i].t]]); gl.disable(gl.BLEND);
+    this.pass(this.fin, null, { expo: e.expo, aoOn: this.ao ? 1 : 0, blOn: B.length ? 1 : 0, hurt: f.hurt || 0, time, px: this.ao ? [1 / this.ao.w, 1 / this.ao.h] : [0, 0] }, [['t', this.hd.t], ['bl', B.length ? B[0].t : this.white], ['ao', this.ao ? this.ao.t : this.white]]); gl.depthMask(true); gl.enable(gl.DEPTH_TEST);
+  }
+  /* εικονίδιο όπλου ως data URL */
+  icon(geo, mat, W = 256, H = 110) {
+    const gl = this.gl, r = this.target(W, H, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE), d = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, d); gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT16, W, H); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, d); gl.viewport(0, 0, W, H); gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.depthMask(true); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.cullFace(gl.BACK);
+    const b = Geo.bounds(geo), z = Math.max(b.b[2] - b.a[2], .42) * .53, E = V(b.c[0] - 2, b.c[1], b.c[2]), cam = M4.look(E, V(...b.c)); this.use(this.std, { eye: [E.x, E.y, E.z], sunD: [-.64, .64, .42], sunC: [1.6, 1.6, 1.6], skyH: [.75, .8, .85], skyZ: [.9, .95, 1], gndC: [.35, .35, .35], fogC: [0, 0, 0], fogK: 0, shOn: 0, LN: 0, VP: M4.mul(M4.ortho(z, z * H / W, .01, 5), M4.inv(cam)), LM: M4.id(), M: M4.id() }); this.bind(2, this.sh.t, 'sh'); this.bind(3, this.noise, 'noise'); this.bind(4, this.trail.t, 'trail'); this.mat(mat); this.drawGeo(geo);
+    const px = new Uint8Array(W * H * 4); gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, px); gl.bindFramebuffer(gl.FRAMEBUFFER, null); this.drop(r); gl.deleteRenderbuffer(d); const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d'), im = g.createImageData(W, H); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const a = (y * W + x) * 4, e = ((H - 1 - y) * W + (W - 1 - x)) * 4; for (let k = 0; k < 3; k++) im.data[e + k] = 255 * Math.pow(px[a + k] / 255, 1 / 2.2); im.data[e + 3] = px[a + 3]; } g.putImageData(im, 0, 0); return cv.toDataURL();
+  }
+}
+Renderer.ids = 0;
+</script>
+<script>
+/* =====================================================================
+   world.js - υφές, όπλα, στρατιώτες, χάρτης, συγκρούσεις
+   ===================================================================== */
+let R; /* Renderer, δημιουργείται στο game.js πριν το buildAssets() */
+
+/* ---------- όπλα ---------- */
+const WEAPONS = {
+  ar: { n: 'Βοριάς AR', k: 'ar', dmg: 26, rpm: 620, mag: 30, res: 240, sp: .016, rec: .011, rl: 1.9, z: 48, p: 0, c: 0x4a5340, a: 0x1d211f },
+  smg0: { n: 'Σφήκα S9', k: 'smg', dmg: 19, rpm: 850, mag: 32, res: 256, sp: .024, rec: .008, rl: 1.6, z: 54, p: 0, c: 0xd99a14, a: 0x202122 },
+  ak: { n: 'Λύκος 62', k: 'ak', dmg: 35, rpm: 540, mag: 30, res: 210, sp: .02, rec: .018, rl: 2.1, z: 48, p: 800, c: 0x2a2d30, a: 0x84431a },
+  sg: { n: 'Βροντή 12', k: 'sg', dmg: 17, rpm: 80, mag: 7, res: 56, sp: .065, rec: .05, rl: 2.4, z: 56, p: 1000, pel: 9, c: 0x33373a, a: 0x6d3415 },
+  bp: { n: 'Φλόγα X', k: 'bp', dmg: 31, rpm: 720, mag: 35, res: 245, sp: .013, rec: .01, rl: 1.8, z: 44, p: 1800, c: 0xd5d8d6, a: 0xe8520f },
+  sn: { n: 'Γεράκι 50', k: 'sn', dmg: 150, rpm: 48, mag: 5, res: 40, sp: .03, rec: .06, rl: 2.7, z: 16, p: 2400, scope: 1, c: 0x667055, a: 0x1d1f1e },
+  lmg: { n: 'Τιτάνας 100', k: 'lmg', dmg: 33, rpm: 690, mag: 100, res: 400, sp: .026, rec: .012, rl: 3.6, z: 52, p: 3500, c: 0x50564a, a: 0x191b1d },
+  pi: { n: 'Σπίθα P', k: 'pi', dmg: 30, rpm: 330, mag: 15, res: 999, sp: .014, rec: .016, rl: 1.2, z: 56, p: 0, semi: 1, c: 0x383d42, a: 0x17191b }
+};
+function gunParts({ k, c, a }) {
+  const p = [], bx = (w, h, d, col, x, y, z, rx = 0, b = .005) => p.push([Geo.box(w, h, d, b), col, x, y, z, rx]), tube = (r, L, col, y, z, x = 0, n = 14) => p.push([Geo.cyl(r, r, L, n), col, x, y, z, PI / 2]), BK = 0x131517; let muz, sy;
+  if (k === 'pi') {
+    bx(.032, .042, .2, c, 0, .03, -.06, 0, .006); bx(.029, .03, .165, a, 0, 0, -.05); bx(.032, .125, .052, a, 0, -.066, .028, .2, .01); bx(.006, .012, .01, 0xffffff, 0, .056, -.15, 0, .001); bx(.026, .012, .01, a, 0, .056, .03, 0, .002);
+    for (let i = 0; i < 6; i++) bx(.0335, .032, .0035, BK, 0, .032, .006 + i * .007, 0, 0); tube(.0085, .03, 0x0a0a0a, .03, -.165); tube(.011, .012, 0x5a5f63, .03, -.16); bx(.005, .03, .006, a, 0, -.026, -.03, .2, .001); bx(.006, .006, .05, a, 0, -.042, -.02, 0, .002); return { p, muz: -.19, sy: .064, lh: [-.01, -.1, .02] };
+  }
+  const L = { ar: .26, smg: .13, ak: .22, sg: .26, bp: .22, sn: .3, lmg: .28 }[k], bl = { ar: .18, smg: .1, ak: .2, sg: .2, bp: .15, sn: .38, lmg: .25 }[k], hz = -.17 - L / 2, bz = -.17 - L, wood = k === 'ak' || k === 'sg';
+  bx(.05, .07, .33, c, 0, .004, 0, 0, .009); bx(.046, .04, .24, a, 0, -.036, .01, 0, .007); bx(.003, .024, .075, BK, .0262, .016, -.03, 0, 0); bx(.006, .008, .05, 0x6b7074, .027, .03, -.02, 0, .002); tube(.006, .012, 0x6b7074, -.02, .09, .024, 8); tube(.006, .012, 0x6b7074, -.02, -.1, .024, 8);
+  if (wood) { bx(.048, .052, L, a, 0, -.004, hz, 0, .014); for (let i = 0; i < 3; i++) bx(.05, .007, .05, 0x2d1508, 0, .006, hz - .06 + i * .065, 0, .002); }
+  else { bx(.045, .052, L, k === 'bp' ? a : c, 0, .004, hz, 0, .011); for (let i = 0; i < Math.floor(L / .042); i++) for (const s of [-1, 1]) bx(.004, .02, .026, BK, s * .0222, .004, -.198 - i * .042, 0, .001); }
+  tube(.010, bl, 0x24282b, .014, bz - bl / 2); tube(k === 'sg' ? .013 : .016, .055, BK, .014, bz - bl); if (k !== 'sg') for (let i = 0; i < 3; i++) tube(.0172, .004, 0x3c4246, .014, bz - bl - .016 + i * .016); muz = bz - bl - .03; bx(.018, .024, .03, 0x24282b, 0, .018, bz - .03, 0, .004);
+  bx(.034, .115, .046, a, 0, -.096, .1, .38, .011); for (let i = 0; i < 4; i++) bx(.0355, .004, .04, BK, 0, -.07 - i * .018, .092 + i * .007, .38, 0); bx(.01, .005, .075, a, 0, -.082, .035, 0, .002); bx(.01, .03, .005, a, 0, -.068, -.002, 0, .002); bx(.005, .03, .006, 0x4b5054, 0, -.062, .045, .3, .001);
+  if (k !== 'sg' && k !== 'lmg') for (let i = 0; i < 4; i++) { const cur = k === 'ak' ? 1 : k === 'sn' ? .1 : .4; bx(.027, .058, .062, k === 'bp' ? a : 0x24282a, 0, -.066 - i * .038, -.075 - (i * .005 + i * i * .0055 * cur), .07 + i * .11 * cur, .004); }
+  if (k === 'lmg') { bx(.09, .12, .12, c, -.012, -.115, -.07, 0, .012); bx(.05, .006, .08, 0x2b2f2a, -.012, -.05, -.07); for (let i = 0; i < 6; i++) p.push([Geo.cyl(.005, .005, .05, 6), 0xc08a2a, -.03 - i * .004, .005 - i * .011, -.05, PI / 2]); p.push(Geo.limb([.02, -.02, -.42], [.07, -.2, -.48], .006, .006, a), Geo.limb([-.02, -.02, -.42], [-.07, -.2, -.48], .006, .006, a)); bx(.02, .05, .09, a, 0, .07, -.13, 0, .006); }
+  if (k === 'sg') { tube(.013, .4, 0x24282b, -.02, -.34); for (let i = 0; i < 8; i++) bx(.05, .044, .005, 0x3a1b0a, 0, -.006, -.22 - i * .026, 0, .002); for (let i = 0; i < 4; i++) p.push([Geo.cyl(.009, .009, .05, 8), 0xb3261c, -.03, .008, -.06 + i * .026]); }
+  if (wood) { bx(.036, .055, .2, a, 0, -.034, .27, .14, .014); bx(.038, .1, .07, a, 0, -.052, .37, 0, .012); bx(.04, .104, .012, BK, 0, -.052, .405, 0, .004); }
+  else { tube(.013, .17, 0x24282b, -.002, .24); bx(.034, .095, .09, k === 'bp' ? c : a, 0, -.032, .335, 0, .011); bx(.026, .02, .1, a, 0, .016, .31, 0, .007); bx(.036, .11, .014, BK, 0, -.034, .388, 0, .005); }
+  bx(.021, .01, .33, 0x1c1f20, 0, .045, 0, 0, .002); for (let i = 0; i < 22; i++) bx(.0235, .004, .0075, 0x101213, 0, .0515, -.155 + i * .0147, 0, 0); if (!wood && k !== 'smg') { bx(.02, .008, L - .02, 0x1c1f20, 0, .034, hz, 0, .002); for (let i = 0; i < L / .0155; i++) bx(.0225, .004, .0075, 0x101213, 0, .039, -.185 - i * .0147, 0, 0); }
+  if (k === 'sn') { tube(.017, .2, BK, .095, -.01); p.push([Geo.cyl(.027, .018, .07, 18), BK, 0, .095, -.14, -PI / 2], [Geo.cyl(.019, .024, .05, 18), BK, 0, .095, .1, -PI / 2]); tube(.024, .004, 0x2f79b8, .095, -.1752); tube(.009, .05, 0x24282b, .095, 0, .022, 10); for (const z of [-.06, .05]) bx(.024, .04, .018, 0x24282b, 0, .066, z, 0, .003); sy = .095; }
+  else if (k === 'ar' || k === 'bp' || k === 'lmg') { bx(.032, .01, .055, BK, 0, .058, 0, 0, .002); for (const s of [-1, 1]) bx(.004, .042, .042, BK, s * .0172, .083, 0, 0, .0015); bx(.0385, .004, .042, BK, 0, .1055, 0, 0, .0015); bx(.012, .008, .012, BK, .023, .07, .01, 0, .002); sy = .083; if (k !== 'lmg') bx(.028, .09, .032, a, 0, -.064, hz - .02, -.12, .01); }
+  else { bx(.005, .04, .008, BK, 0, .05, bz - .015, 0, .001); bx(.02, .012, .008, BK, 0, .03, bz - .015, 0, .002); for (const s of [-1, 1]) bx(.008, .018, .01, BK, s * .008, .061, -.12, 0, .002); bx(.003, .01, .004, 0xffffff, 0, .068, bz - .011, 0, 0); sy = .071; }
+  return { p, muz, sy, lh: [-.003, -.05, hz] };
+}
+const GUN = {}; for (const i in WEAPONS) { const g = gunParts(WEAPONS[i]); GUN[i] = { geo: Geo.merge(g.p), muz: g.muz, sy: g.sy, lh: g.lh }; }
+
+/* ---------- υφές ---------- */
+function canvas(w, h, fn) { const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d', { willReadFrequently: true }), w, h); return c; }
+function normalOf(c, k) { const w = c.width, h = c.height, s = c.getContext('2d').getImageData(0, 0, w, h).data, H = new Float32Array(w * h); for (let i = 0; i < w * h; i++) H[i] = (s[i * 4] + s[i * 4 + 1] + s[i * 4 + 2]) / 765; return canvas(w, h, g => { const im = g.createImageData(w, h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const a = H[y * w + (x + w - 1) % w] - H[y * w + (x + 1) % w], b = H[((y + 1) % h) * w + x] - H[((y + h - 1) % h) * w + x], l = Math.hypot(a * k, b * k, 1), i = (y * w + x) * 4; im.data[i] = (a * k / l * .5 + .5) * 255; im.data[i + 1] = (b * k / l * .5 + .5) * 255; im.data[i + 2] = (1 / l * .5 + .5) * 255; im.data[i + 3] = 255; } g.putImageData(im, 0, 0); }); }
+const speck = (g, w, h, n, cols, s) => { for (let i = 0; i < n; i++) { g.fillStyle = cols[i % cols.length]; g.globalAlpha = rnd(.05, .35); g.fillRect(rnd(0, w), rnd(0, h), rnd(1, s), rnd(1, s)); } g.globalAlpha = 1; };
+const blotch = (g, w, h, n, cols, r0, r1, al) => { for (let i = 0; i < n; i++) { const x = rnd(0, w), y = rnd(0, h), r = rnd(r0, r1), c = cols[i % cols.length]; for (const dx of [-w, 0, w]) for (const dy of [-h, 0, h]) { if (x + dx < -r || x + dx > w + r || y + dy < -r || y + dy > h + r) continue; const q = g.createRadialGradient(x + dx, y + dy, 0, x + dx, y + dy, r); q.addColorStop(0, c + al); q.addColorStop(1, c + '00'); g.fillStyle = q; g.fillRect(x + dx - r, y + dy - r, 2 * r, 2 * r); } } };
+const MT = {}; const TX = {};
+function buildTextures() {
+  const mk = (n, w, h, k, fn, o) => { const c = canvas(w, h, fn); TX[n] = { map: R.tex(c, o), nmap: R.tex(normalOf(c, k), { srgb: false, ...o }) }; };
+  mk('snow', 512, 512, 5, (g, w, h) => { const im = g.createImageData(w, h), nd = R.noiseData; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const a = ((y >> 1) * 256 + (x >> 1)) * 4, b = (((y * 2) & 255) * 256 + ((x * 2) & 255)) * 4, v = nd[a] * .55 + nd[a + 1] * .25 + nd[b + 1] * .2, i = (y * w + x) * 4; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } g.putImageData(im, 0, 0); });
+  mk('wall', 1024, 1024, 2.6, (g, w, h) => { g.fillStyle = '#c9c9c3'; g.fillRect(0, 0, w, h); blotch(g, w, h, 60, ['#a2a29a', '#e6e4dc', '#8d8e87'], 40, 200, '66'); speck(g, w, h, 9000, ['#fff', '#555', '#8a7f6c'], 4);
+    for (let i = 0; i < 46; i++) { const x = rnd(0, w), l = rnd(100, 620), q = g.createLinearGradient(0, 0, 0, l); q.addColorStop(0, 'rgba(74,60,44,.38)'); q.addColorStop(1, 'rgba(74,60,44,0)'); g.fillStyle = q; g.fillRect(x, 0, rnd(3, 22), l); }
+    for (let i = 0; i < 9; i++) { const x = rnd(0, w), y = rnd(0, h), r = rnd(20, 60); g.fillStyle = '#77746b'; g.beginPath(); for (let j = 0; j < 12; j++) g.lineTo(x + Math.cos(j / 12 * 6.28) * r * rnd(.5, 1.2), y + Math.sin(j / 12 * 6.28) * r * rnd(.4, .9)); g.fill(); speck(g, 1, 1, 0, ['#000'], 1); }
+    g.strokeStyle = 'rgba(40,40,36,.65)'; g.lineWidth = 1.5; for (let i = 0; i < 14; i++) { g.beginPath(); let x = rnd(0, w), y = rnd(0, h); g.moveTo(x, y); for (let j = 0; j < 9; j++) g.lineTo(x += rnd(-32, 32), y += rnd(4, 34)); g.stroke(); }
+    g.strokeStyle = '#6f6f69'; g.lineWidth = 6; for (let y = 0; y < 2; y++) for (let x = 0; x < 2; x++) g.strokeRect(x * w / 2, y * h / 2, w / 2, h / 2); g.fillStyle = '#5a5a55'; for (let y = 0; y < 2; y++) for (let x = 0; x < 2; x++) for (const [a, b] of [[40, 40], [472, 40], [40, 472], [472, 472]]) { g.beginPath(); g.arc(x * 512 + a, y * 512 + b, 7, 0, 7); g.fill(); } });
+  mk('brick', 512, 512, 3.5, (g, w, h) => { g.fillStyle = '#6f6a63'; g.fillRect(0, 0, w, h); for (let y = 0; y < 16; y++) for (let x = -1; x < 8; x++) { const v = (x * 7 + y * 13 + 99) % 5; g.fillStyle = ['#a8897a', '#8d6f61', '#b59a8b', '#94705f', '#7d6459'][v]; g.fillRect(x * 64 + (y % 2) * 32 + 3, y * 32 + 3, 58, 26); } speck(g, w, h, 5000, ['#fff', '#332a25'], 4); blotch(g, w, h, 14, ['#3e3833', '#cfc9c2'], 20, 80, '44'); });
+  mk('metal', 512, 512, 1.5, (g, w, h) => { g.fillStyle = '#dadada'; g.fillRect(0, 0, w, h); blotch(g, w, h, 20, ['#a8a8a8', '#f2f2f2'], 20, 120, '55'); blotch(g, w, h, 16, ['#7a4420', '#5b3216'], 6, 40, 'aa'); speck(g, w, h, 5000, ['#fff', '#777', '#7a4420'], 3); for (let i = 0; i < 50; i++) { g.strokeStyle = `rgba(255,255,255,${rnd(.1, .4)})`; g.beginPath(); const x = rnd(0, w), y = rnd(0, h); g.moveTo(x, y); g.lineTo(x + rnd(-40, 40), y + rnd(-40, 40)); g.stroke(); } });
+  mk('cont', 512, 512, 9, (g, w, h) => { for (let x = 0; x < w; x++) { const f = (x / 32) % 1, v = f < .3 ? 235 : f < .5 ? 235 - (f - .3) * 450 : f < .8 ? 145 : 145 + (f - .8) * 450; g.fillStyle = `rgb(${v},${v},${v})`; g.fillRect(x, 0, 1, h); } blotch(g, w, h, 24, ['#6b3d1d', '#4f2b12'], 8, 46, '99'); speck(g, w, h, 1500, ['#fff', '#6b3d1d'], 3); g.fillStyle = '#8a8a8a'; g.fillRect(0, 0, w, 12); g.fillRect(0, h - 12, w, 12); });
+  mk('wood', 256, 256, 4, (g, w, h) => { g.fillStyle = '#8d6b43'; g.fillRect(0, 0, w, h); for (let i = 0; i < 5; i++) { g.fillStyle = ['#8a6840', '#9c7a4f', '#7d5c37', '#94713f', '#86643c'][i]; g.fillRect(0, i * 52, w, 49); g.fillStyle = '#3c2812'; g.fillRect(0, i * 52 + 49, w, 3); } for (let i = 0; i < 260; i++) { g.strokeStyle = `rgba(60,38,16,${rnd(.1, .4)})`; const y = rnd(0, h), x = rnd(0, w); g.beginPath(); g.moveTo(x, y); g.lineTo(x + rnd(20, 90), y + rnd(-2, 2)); g.stroke(); } g.fillStyle = '#6a4b28'; g.fillRect(0, 0, w, 26); g.fillRect(0, h - 26, w, 26); g.fillRect(0, 0, 26, h); g.fillRect(w - 26, 0, 26, h); g.save(); g.translate(w / 2, h / 2); g.rotate(PI / 4); g.fillRect(-170, -13, 340, 26); g.restore(); g.fillStyle = '#2c2c2c'; for (const [x, y] of [[13, 13], [243, 13], [13, 243], [243, 243]]) { g.beginPath(); g.arc(x, y, 4, 0, 7); g.fill(); } });
+  const win = (lit) => (g, w, h) => { g.fillStyle = '#15181a'; g.fillRect(0, 0, w, h); for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) { const x = 16 + i * 116, y = 16 + j * 116, q = g.createLinearGradient(x, y, x + 108, y + 108); if (lit) { q.addColorStop(0, '#ffdf9c'); q.addColorStop(1, '#f5a94e'); } else { q.addColorStop(0, '#3d566a'); q.addColorStop(.5, '#1b2832'); q.addColorStop(1, '#31485a'); } g.fillStyle = q; g.fillRect(x, y, 108, 108); blotch(g, 0, 0, 0, [], 1, 2, ''); } const f = (x, y, r) => { const q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, 'rgba(225,238,248,.85)'); q.addColorStop(1, 'rgba(225,238,248,0)'); g.fillStyle = q; g.fillRect(x - r, y - r, 2 * r, 2 * r); }; if (!lit) for (const [x, y] of [[16, 124], [124, 124], [132, 240], [240, 240], [16, 240], [240, 124]]) f(x, y, rnd(30, 54)); g.fillStyle = '#4a5053'; for (const a of [0, 118, 240]) { g.fillRect(a, 0, 16, h); g.fillRect(0, a, w, 16); } };
+  mk('win', 256, 256, 3, win(false), { clampU: true }); mk('winL', 256, 256, 3, win(true), { clampU: true });
+  mk('door', 256, 512, 4, (g, w, h) => { g.fillStyle = '#3c413e'; g.fillRect(0, 0, w, h); g.fillStyle = '#6d756f'; g.fillRect(18, 18, 220, 494); g.fillStyle = '#5b635d'; for (const y of [50, 290]) g.fillRect(44, y, 168, 190); g.fillStyle = '#7d857f'; for (const y of [60, 300]) g.fillRect(54, y, 148, 170); g.fillStyle = '#d5d5ca'; g.fillRect(200, 262, 26, 12); g.fillRect(216, 246, 8, 44); blotch(g, w, h, 12, ['#6b3d1d'], 10, 50, '88'); speck(g, w, h, 1200, ['#fff', '#333'], 3); g.fillStyle = '#d9531e'; g.fillRect(44, 246, 120, 20); }, { clampU: true });
+  mk('shut', 512, 512, 8, (g, w, h) => { for (let y = 0; y < h; y++) { const f = (y / 32) % 1, v = .62 + .38 * Math.sin(f * PI); g.fillStyle = `rgb(${92 * v},${124 * v},${142 * v})`; g.fillRect(0, y, w, 1); } blotch(g, w, h, 16, ['#6b3d1d', '#dfe6ea'], 14, 70, '77'); g.fillStyle = '#c9a21c'; g.fillRect(0, h - 40, w, 40); g.fillStyle = '#1b1b1b'; for (let i = -1; i < 9; i++) { g.beginPath(); g.moveTo(i * 64, h); g.lineTo(i * 64 + 32, h); g.lineTo(i * 64 + 72, h - 40); g.lineTo(i * 64 + 40, h - 40); g.fill(); } }, { clampU: true });
+  mk('fence', 128, 128, 2, (g, w, h) => { g.clearRect(0, 0, w, h); g.strokeStyle = '#aab3b8'; g.lineWidth = 7; g.beginPath(); g.moveTo(0, 0); g.lineTo(w, h); g.moveTo(w, 0); g.lineTo(0, h); g.stroke(); });
+  mk('camo', 256, 256, 1.2, (g, w, h) => { g.fillStyle = '#dededa'; g.fillRect(0, 0, w, h); for (let i = 0; i < 90; i++) { g.fillStyle = ['#8f9189', '#ffffff', '#b5b6ad', '#6d6f68'][i % 4]; g.beginPath(); const x = rnd(0, w), y = rnd(0, h), r = rnd(8, 24); for (let j = 0; j < 9; j++) g.lineTo(x + Math.cos(j / 9 * 6.28) * r * rnd(.5, 1.3), y + Math.sin(j / 9 * 6.28) * r * rnd(.3, .8)); g.fill(); } g.globalAlpha = .18; for (let i = 0; i < h; i += 3) { g.fillStyle = i % 2 ? '#000' : '#fff'; g.fillRect(0, i, w, 1); } for (let i = 0; i < w; i += 3) { g.fillStyle = '#000'; g.fillRect(i, 0, 1, h); } g.globalAlpha = 1; });
+  mk('ice', 512, 512, 5, (g, w, h) => { g.fillStyle = '#9db8c6'; g.fillRect(0, 0, w, h); blotch(g, w, h, 40, ['#dff1fa', '#5b87a0'], 30, 140, '66'); g.strokeStyle = 'rgba(240,250,255,.7)'; for (let i = 0; i < 40; i++) { g.lineWidth = rnd(.5, 2.5); g.beginPath(); let x = rnd(0, w), y = rnd(0, h); g.moveTo(x, y); for (let j = 0; j < 5; j++) g.lineTo(x += rnd(-60, 60), y += rnd(-60, 60)); g.stroke(); } });
+  const T = TX, M = (n, o) => MT[n] = Mat(o);
+  M('ground', { kind: 1, ...T.snow, ns: 1 }); M('wall', { ...T.wall, rough: .88, snow: 1 }); M('brick', { ...T.brick, rough: .9, snow: 1 }); M('metal', { ...T.metal, rough: .48, metal: .75, snow: .9 }); M('paint', { ...T.metal, rough: .5, metal: .15, snow: 1 }); M('cont', { ...T.cont, rough: .5, metal: .35, snow: .9 }); M('wood', { ...T.wood, rough: .85, snow: 1 });
+  M('win', { ...T.win, rough: .12, metal: 0, kind: 2 }); M('winL', { ...T.winL, rough: .4, kind: 2, em: [3.2, 1.9, .75] }); M('door', { ...T.door, rough: .6, metal: .3 }); M('shut', { ...T.shut, rough: .5, metal: .4 }); M('fence', { ...T.fence, rough: .4, metal: .8, cut: .35, both: true });
+  M('ice', { ...T.ice, rough: .12, color: [.75, .92, 1], snow: .8 }); M('snow', { rough: .85, color: [.86, .9, .95], nmap: T.snow.nmap, ns: .6 }); M('icicle', { rough: .06, color: [.55, .78, .9], ns: 0 }); M('bag', { nmap: T.camo.nmap, map: T.camo.map, rough: .95, snow: .9, ns: .8 }); M('pine', { rough: .95, snow: 1.0, ns: 0 });
+  M('gun', { map: T.metal.nmap && R.white, rough: .38, metal: .55, ns: 0 }); M('hand', { nmap: T.camo.nmap, map: T.camo.map, rough: .9, ns: .5 }); M('sol', { ...T.camo, rough: .88, ns: .7 }); M('solH', { rough: .6, ns: 0 });
+  M('lamp', { rough: .5, em: [0, 0, 0] }); M('red', { em: [9, .5, .2] }); M('dome', { ...T.metal, rough: .55, snow: 1, ns: .4 });
+}
+
+/* ---------- στρατιώτες ---------- */
+const PALETTES = [[0xd5dbdc, 0x7d858a, 0x9aa3a6], [0xb2946a, 0x5c4a31, 0x8a7650], [0x7c8a5e, 0x3c4430, 0x59654a], [0x6f8fb0, 0x2b3d52, 0x48637f], [0xc9683a, 0x3b2a22, 0x7a4630], [0x8a7bb0, 0x35304a, 0x5b5180]];
+let SOLDIER;
+function buildSoldiers() {
+  const B = (w, h, d, b = .02) => Geo.box(w, h, d, b), sk = 0xb9835f, bt = 0x1f1d1b;
+  SOLDIER = PALETTES.map(([u, v, hc]) => {
+    const g = [], y = -1;
+    g.push([Geo.sph(.2, 1.02, 1.5, .7, 18, 12), u, 0, 1.22 + y, 0], [Geo.sph(.175, 1, .75, .78, 16, 10), u, 0, .96 + y, 0], [B(.37, .4, .3, .05), v, 0, 1.25 + y, 0], [B(.34, .07, .29, .02), 0x25241f, 0, .97 + y, 0], [B(.06, .06, .02, .006), 0x55595c, 0, .97 +…5881 tokens truncated… sunD: t.sunD.map(v => v / l) }; MT.winL.em = [3.4, 1.9, .7].map(v => v * t.win); MT.lamp.em = t.lamp ? [10, 8, 5.4] : [.5, .5, .45];
+}
+
+/* ---------- συγκρούσεις, ακτίνες, πλοήγηση ---------- */
+const GN = 66, GO = 33, blocked = new Uint8Array(GN * GN), dist = new Int16Array(GN * GN), queue = new Int32Array(GN * GN);
+function buildNav() { for (let i = 0; i < GN; i++) for (let j = 0; j < GN; j++) { const x = i - GO + .5, z = j - GO + .5; for (const b of solids) if (x > b.x0 - .45 && x < b.x1 + .45 && z > b.z0 - .45 && z < b.z1 + .45) { blocked[j * GN + i] = 1; break; } } }
+const cellOf = (x, z) => clamp(Math.floor(z + GO), 0, GN - 1) * GN + clamp(Math.floor(x + GO), 0, GN - 1);
+const cellX = c => c % GN - GO + .5, cellZ = c => Math.floor(c / GN) - GO + .5;
+function flow(x, z) { dist.fill(-1); let h = 0, t = 0; const s = cellOf(x, z); dist[s] = 0; queue[t++] = s; while (h < t) { const c = queue[h++]; for (const d of [1, -1, GN, -GN]) { const n = c + d; if (n < 0 || n >= GN * GN || dist[n] >= 0 || blocked[n]) continue; dist[n] = dist[c] + 1; queue[t++] = n; } } }
+function ray(o, d, max, see) {
+  let t = max, n = null; if (d.y < 0) { const q = -o.y / d.y; if (q < t) { t = q; n = [0, 1, 0]; } }
+  for (const b of solids) { if (see && b.see) continue; let a = 0, e = t, m = -1, sg = 0, ok = true; for (let i = 0; i < 3; i++) { const p = i === 0 ? o.x : i === 1 ? o.y : o.z, v = i === 0 ? d.x : i === 1 ? d.y : d.z, l = i === 0 ? b.x0 : i === 1 ? 0 : b.z0, h = i === 0 ? b.x1 : i === 1 ? b.h : b.z1; if (Math.abs(v) < 1e-7) { if (p < l || p > h) { ok = false; break; } continue; } let u = (l - p) / v, w = (h - p) / v, s = -1; if (u > w) { const q = u; u = w; w = q; s = 1; } if (u > a) { a = u; m = i; sg = s; } if (w < e) e = w; if (a > e) { ok = false; break; } } if (ok && m >= 0 && a < t) { t = a; n = [0, 0, 0]; n[m] = sg; } }
+  return { t, n };
+}
+function los(a, b) { const d = b.clone().sub(a), L = d.len(); d.mul(1 / L); return ray(a, d, L - .05, true).t >= L - .06; }
+function pushOut(p, r) { for (let k = 0; k < 2; k++) for (const b of solids) { const x = clamp(p.x, b.x0, b.x1), z = clamp(p.z, b.z0, b.z1), dx = p.x - x, dz = p.z - z, d = dx * dx + dz * dz; if (d >= r * r) continue; if (d > 1e-8) { const l = Math.sqrt(d); p.x = x + dx / l * r; p.z = z + dz / l * r; } else { const q = [p.x - b.x0, b.x1 - p.x, p.z - b.z0, b.z1 - p.z], i = q.indexOf(Math.min(...q)); if (i === 0) p.x = b.x0 - r; else if (i === 1) p.x = b.x1 + r; else if (i === 2) p.z = b.z0 - r; else p.z = b.z1 + r; } } }
+/* βολή σε στρατιώτη: σφαίρα κεφαλιού και κύλινδρος κορμού */
+function hitBody(o, d, e) {
+  const p = e.g.pos, cr = e.crouch ? .38 : 0, hx = p.x - o.x, hy = 1.68 - cr - o.y, hz = p.z - o.z, b = hx * d.x + hy * d.y + hz * d.z, q = hx * hx + hy * hy + hz * hz - b * b; if (b > 0 && q < .0324) return { t: b - Math.sqrt(.0324 - q), head: true };
+  const A = d.x * d.x + d.z * d.z, B = -hx * d.x - hz * d.z, D = B * B - A * (hx * hx + hz * hz - .1); if (D < 0) return null; const t = (-B - Math.sqrt(D)) / A, y = o.y + d.y * t; return t > 0 && y > 0 && y < 1.52 - cr ? { t } : null;
+}
+</script>
+<script>
+/* =====================================================================
+   net.js - σύνδεση παικτών σε πραγματικό χρόνο, χωρίς δικό μας server
+   Τρεις τρόποι με το ίδιο interface:
+     RoomNet   μέσα στο Claude (κανάλι «room» της σελίδας)
+     PeerNet   αυτόνομο αρχείο, WebRTC μέσω PeerJS, ο αρχηγός είναι κόμβος
+     LocalNet  καρτέλες του ίδιου browser (BroadcastChannel), για δοκιμές
+   Κάθε παίκτης στέλνει ΟΛΗ την κατάστασή του 20 φορές το δευτερόλεπτο.
+   Γεγονότα (ζημιά, θάνατος, χειροβομβίδα) ταξιδεύουν μέσα στην κατάσταση
+   με αύξοντα αριθμό, οπότε ένα χαμένο πακέτο δεν χάνει τίποτα.
+   cb: { state(id, s), leave(id), end(λόγος) }
+   ===================================================================== */
+const MAX_PLAYERS = 8;
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const newCode = () => String(1000 + Math.floor(Math.random() * 9000));
+class NetError extends Error {}
+
+class RoomNet {
+  constructor(room) { this.room = room; this.kind = 'room'; }
+  static async open() {
+    if (!(window.claude && window.claude.use)) return null; const r = await Promise.race([window.claude.use('room'), wait(15000)]); if (!r) return null; const n = new RoomNet(r);
+    n.dead = false; r.onConnection(() => {}, () => { n.dead = true; }); for (let i = 0; i < 40 && !r.connected() && !n.dead; i++) await wait(150); return r.connected() ? n : null;
+  }
+  async join(code, cb) {
+    const r = await this.room.join('fz-' + code), ids = new Set(); const self = () => r.peers().find(p => p.sameTab); for (let i = 0; i < 30 && !self(); i++) await wait(100); const me = self(); if (!me) { r.leave(); throw new NetError('Η σύνδεση άργησε. Δοκίμασε ξανά.'); }
+    const see = p => { if (p.sameTab || p.kind !== 'viewer') return; ids.add(p.peer); if (p.presence.g) cb.state(p.peer, p.presence.g); };
+    r.onPeers(c => { c.joined.forEach(see); c.updated.forEach(see); c.left.forEach(p => { ids.delete(p.peer); cb.leave(p.peer); }); }, () => cb.end('Η σύνδεση με το δωμάτιο χάθηκε.'));
+    return { id: me.peer, code, count: () => r.peers().filter(p => p.kind === 'viewer').length, send: s => r.presence({ g: s }).catch(() => {}), leave: () => { this.advert(null); r.leave().catch(() => {}); } };
+  }
+  /* ανακοινώνει ανοιχτό δωμάτιο σε όσους έχουν τη σελίδα ανοιχτή */
+  advert(a) { this.room.presence({ fz: a }).catch(() => {}); }
+  async create(cb) { for (let i = 0; i < 4; i++) { const s = await this.join(newCode(), cb); await wait(500); if (s.count() < 2) return s; s.leave(); } throw new NetError('Δεν βρέθηκε ελεύθερος κωδικός.'); }
+  async enter(code, cb) { const s = await this.join(code, cb); for (let i = 0; i < 20 && s.count() < 2; i++) await wait(120); const n = s.count(); if (n < 2) { s.leave(); throw new NetError('Δεν υπάρχει δωμάτιο με κωδικό ' + code + '.'); } if (n > MAX_PLAYERS) { s.leave(); throw new NetError('Το δωμάτιο είναι γεμάτο.'); } return s; }
+  async quick(cb) { await wait(700); const open = this.room.peers().filter(p => !p.sameTab && p.presence.fz && /^\d{4}$/.test(p.presence.fz.c) && p.presence.fz.n < MAX_PLAYERS).map(p => p.presence.fz).sort((a, b) => b.n - a.n); for (const o of open.slice(0, 3)) { try { return await this.enter(o.c, cb); } catch (e) { /* έκλεισε μόλις τώρα */ } } return { ...(await this.create(cb)), open: true, fresh: true }; }
+}
+
+class PeerNet {
+  constructor() { this.kind = 'peer'; }
+  static PFX = 'pagomeni-zoni-v1-';
+  static async open() {
+    if (!window.Peer) for (const u of ['https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js', 'https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js']) { const ok = await new Promise(r => { const s = document.createElement('script'); s.src = u; s.onload = () => r(true); s.onerror = () => r(false); document.head.append(s); }); if (ok && window.Peer) break; }
+    return window.Peer ? new PeerNet() : null;
+  }
+  peer(id) { return new Promise((ok, no) => { const p = id ? new window.Peer(id) : new window.Peer(), t = setTimeout(() => { p.destroy(); no(new NetError('Ο διακομιστής γνωριμίας δεν απαντά.')); }, 12000); p.on('open', () => { clearTimeout(t); ok(p); }); p.once('error', e => { clearTimeout(t); p.destroy(); no(e.type === 'unavailable-id' ? Object.assign(new NetError('taken'), { taken: true }) : new NetError('Δεν έγινε σύνδεση στο διαδίκτυο (' + e.type + ').')); }); }); }
+  async host(code, cb) {
+    const p = await this.peer(PeerNet.PFX + code), con = new Map(), st = {}; let own = null; p.on('error', () => {}); p.on('disconnected', () => { try { p.reconnect(); } catch (e) {} });
+    const drop = id => { const c = con.get(id); if (!c) return; con.delete(id); delete st[id]; cb.leave(id); try { c.c.close(); } catch (e) {} };
+    p.on('connection', c => c.on('open', () => { if (con.size >= MAX_PLAYERS - 1) { c.send({ full: 1 }); setTimeout(() => c.close(), 400); return; } con.set(c.peer, { c, t: Date.now() }); c.on('data', d => { const k = con.get(c.peer); if (!k || !d || !d.s) return; k.t = Date.now(); st[c.peer] = d.s; cb.state(c.peer, d.s); }); c.on('close', () => drop(c.peer)); c.on('error', () => drop(c.peer)); }));
+    const iv = setInterval(() => { const now = Date.now(); for (const [id, k] of con) if (now - k.t > 9000) drop(id); if (!own) return; const a = { ...st, [p.id]: own }; for (const { c } of con.values()) if (c.open && (!c.dataChannel || c.dataChannel.bufferedAmount < 60000)) c.send({ a }); }, 50);
+    return { id: p.id, code, count: () => con.size + 1, send: s => { own = s; }, leave: () => { clearInterval(iv); for (const { c } of con.values()) try { c.send({ bye: 1 }); } catch (e) {} setTimeout(() => p.destroy(), 250); } };
+  }
+  async enter(code, cb) {
+    const p = await this.peer(), id = PeerNet.PFX + code, ids = new Set(); let last = Date.now(), done = false; const finish = why => { if (done) return; done = true; clearInterval(iv); p.destroy(); if (why) cb.end(why); }; let iv;
+    const c = await new Promise((ok, no) => { const c = p.connect(id, { reliable: false, serialization: 'json' }), t = setTimeout(() => no(new NetError('Το δωμάτιο δεν απαντά.')), 11000); p.on('error', e => { clearTimeout(t); no(new NetError(e.type === 'peer-unavailable' ? 'Δεν υπάρχει δωμάτιο με κωδικό ' + code + '.' : 'Η σύνδεση απέτυχε (' + e.type + ').')); }); c.on('open', () => { clearTimeout(t); ok(c); }); }).catch(e => { p.destroy(); throw e; });
+    let first; const got = new Promise((ok, no) => { first = { ok, no }; setTimeout(() => no(new NetError('Το δωμάτιο δεν απαντά.')), 6000); });
+    c.on('data', d => { last = Date.now(); if (d.full) { first.no(new NetError('Το δωμάτιο είναι γεμάτο.')); finish(); return; } if (d.bye) { finish('Ο αρχηγός έκλεισε το δωμάτιο.'); return; } if (!d.a) return; first.ok(); for (const k in d.a) if (k !== p.id) { ids.add(k); cb.state(k, d.a[k]); } for (const k of ids) if (!(k in d.a)) { ids.delete(k); cb.leave(k); } }); c.on('close', () => finish('Η σύνδεση με τον αρχηγό χάθηκε.'));
+    iv = setInterval(() => { if (Date.now() - last > 9000) finish('Η σύνδεση με τον αρχηγό χάθηκε.'); }, 1000); try { await got; } catch (e) { finish(); throw e; }
+    return { id: p.id, code, count: () => ids.size + 1, send: s => { if (c.open && (!c.dataChannel || c.dataChannel.bufferedAmount < 30000)) c.send({ s }); }, leave: () => finish() };
+  }
+  advert() {}
+  async create(cb) { for (let i = 0; i < 5; i++) try { return await this.host(newCode(), cb); } catch (e) { if (!e.taken) throw e; } throw new NetError('Δεν βρέθηκε ελεύθερος κωδικός.'); }
+  async quick(cb) { let err; for (let i = 1; i <= 5; i++) { const code = '000' + i; try { return { ...(await this.host(code, cb)), fresh: true }; } catch (e) { if (!e.taken) throw e; } try { return await this.enter(code, cb); } catch (e) { err = e; } } throw err; }
+}
+
+class LocalNet {
+  constructor() { this.kind = 'local'; this.ad = null; this.lob = new BroadcastChannel('fz-lobby'); this.seen = new Map(); this.lob.onmessage = e => { if (e.data.q && this.ad) this.lob.postMessage({ ad: this.ad }); if (e.data.ad) this.seen.set(e.data.ad.c, e.data.ad); }; }
+  static async open() { return window.BroadcastChannel ? new LocalNet() : null; }
+  async join(code, cb) { const ch = new BroadcastChannel('fz-' + code), id = 'p' + Math.random().toString(36).slice(2, 10), ids = new Map(); ch.onmessage = e => { const d = e.data; if (d.bye) { ids.delete(d.id); cb.leave(d.id); } else { ids.set(d.id, Date.now()); cb.state(d.id, d.s); } }; const iv = setInterval(() => { for (const [k, t] of ids) if (Date.now() - t > 9000) { ids.delete(k); cb.leave(k); } }, 1000); const bye = () => ch.postMessage({ id, bye: 1 }); addEventListener('pagehide', bye); return { id, code, count: () => ids.size + 1, send: s => ch.postMessage({ id, s }), leave: () => { bye(); clearInterval(iv); this.ad = null; ch.close(); } }; }
+  advert(a) { this.ad = a; }
+  create(cb) { return this.join(newCode(), cb); }
+  async enter(code, cb) { const s = await this.join(code, cb); for (let i = 0; i < 15 && s.count() < 2; i++) await wait(100); if (s.count() < 2) { s.leave(); throw new NetError('Δεν υπάρχει δωμάτιο με κωδικό ' + code + '.'); } return s; }
+  async quick(cb) { this.seen.clear(); this.lob.postMessage({ q: 1 }); await wait(400); for (const a of this.seen.values()) if (a.n < MAX_PLAYERS) return this.enter(a.c, cb); return { ...(await this.create(cb)), open: true, fresh: true }; }
+}
+
+/* διαλέγει μόνο του τον τρόπο που δουλεύει εδώ */
+const Net = {
+  async open() { if (this.net && !this.net.dead) return this.net; const q = new URLSearchParams(location.search).get('net'); if (q === 'local') return this.net = await LocalNet.open(); if (window.claude && window.claude.use) return this.net = await RoomNet.open(); return this.net = await PeerNet.open(); }
+};
+</script>
+<script>
+/* =====================================================================
+   fx.js - σωματίδια, λάμψεις, τροχιές, ίχνη, ήχος
+   ===================================================================== */
+const SH = { dot: 0, beam: 1, smoke: 2, flash: 3, disc: 4 };
+const FX = {
+  parts: [], beams: [], holes: [], stamps: [], lights: [], alpha: [], add: [], t: 0,
+  clear() { this.parts.length = this.beams.length = this.holes.length = this.lights.length = 0; },
+  part(p, v, o) { if (this.parts.length > 900) this.parts.shift(); this.parts.push({ p: p.clone(), v, t: 0, L: .5, s: .1, s1: null, g: 0, drag: 2, c: [1, 1, 1], a: 1, sh: SH.dot, add: false, rot: rnd(0, 6.3), vr: rnd(-2, 2), ...o }); },
+  burst(p, n, spd, o, up = 0) { for (let i = 0; i < n; i++) { const d = V(rnd(-1, 1), rnd(-1, 1) + up, rnd(-1, 1)).norm().mul(spd * rnd(.3, 1)); this.part(p, d, { ...o, L: o.L * rnd(.6, 1.2), s: o.s * rnd(.6, 1.3) }); } },
+  light(p, c, i, r, L) { this.lights.push({ p: p.clone(), c, i, i0: i, r, t: 0, L }); },
+  tracer(a, b, c = [7, 3.6, 1.3]) { const L = a.dist(b); if (L < 1) return; const d = b.clone().sub(a).mul(1 / L); this.beams.push({ a: a.clone(), d, L, x: 0, c }); },
+  muzzle(p, big = 1) { this.part(p, V(), { L: .05, s: .26 * big, s1: .34 * big, c: [9, 5, 1.8], sh: SH.flash, add: true, vr: 0 }); this.part(p, V(0, .4, 0), { L: .5, s: .08, s1: .5 * big, c: [.8, .83, .88], a: .2, sh: SH.smoke }); this.light(p, [1, .62, .28], 16 * big, 9, .06); },
+  impact(p, n, d) {
+    const N = V(...n), snow = n[1] > .5, q = p.clone().addS(N, .03); const t = Math.abs(N.y) > .9 ? V(1, 0, 0) : V(0, 1, 0), x = t.cross(N).norm(), y = N.clone().cross(x), s = snow ? .09 : .05;
+    this.holes.push([p.x + N.x * .012, p.y + N.y * .012, p.z + N.z * .012, x.x * s, x.y * s, x.z * s, y.x * s, y.y * s, y.z * s, ...(snow ? [.32, .40, .50, .7] : [.03, .03, .035, 1]), SH.disc]); if (this.holes.length > 140) this.holes.shift();
+    for (let i = 0; i < (snow ? 9 : 6); i++) this.part(q, N.clone().mul(rnd(1.5, snow ? 5 : 3.5)).add(V(rnd(-1, 1), rnd(-1, 1), rnd(-1, 1))), { L: rnd(.3, .7), s: rnd(.012, .034), g: 11, drag: .5, c: snow ? [.95, 1, 1.05] : [.55, .54, .5], sh: SH.disc });
+    this.part(q, N.clone().mul(.9), { L: .7, s: .1, s1: snow ? .75 : .5, c: snow ? [1.05, 1.1, 1.15] : [.75, .73, .7], a: .6, sh: SH.smoke, drag: 3 }); if (!snow) for (let i = 0; i < 4; i++) this.part(q, N.clone().mul(rnd(2, 6)).add(V(rnd(-3, 3), rnd(-2, 3), rnd(-3, 3))), { L: rnd(.1, .25), s: .012, g: 9, c: [9, 4.5, 1.2], add: true, sh: SH.beam, st: 1 });
+  },
+  hit(p) { this.burst(p, 7, 2.4, { L: .35, s: .025, c: [.85, .88, .92], g: 7, sh: SH.disc }); this.part(p, V(0, .3, 0), { L: .4, s: .1, s1: .42, c: [.9, .92, .95], a: .5, sh: SH.smoke }); },
+  casing(p, d) { this.part(p, d, { L: .9, s: .013, g: 12, drag: .2, c: [1.3, .85, .3], sh: SH.beam, st: .6, vr: 20 }); },
+  boom(p) {
+    const q = p.clone(); q.y = Math.max(q.y, .3); this.light(q, [1, .55, .2], 130, 20, .5); this.part(q, V(), { L: .14, s: 1.5, s1: 3.4, c: [10, 6, 2.5], add: true, sh: SH.flash }); this.burst(q, 16, 5, { L: .5, s: .6, s1: 1.5, c: [5, 1.7, .35], add: true, sh: SH.smoke, drag: 4 }, .5);
+    this.burst(q, 16, 3.4, { L: 1.9, s: .7, s1: 2.6, c: [.24, .25, .28], a: .7, sh: SH.smoke, drag: 2.4, g: -.7 }, .6); this.burst(q, 34, 11, { L: .9, s: .05, g: 13, drag: .6, c: [1, 1.03, 1.06], sh: SH.disc }, .9); this.burst(q, 26, 13, { L: .6, s: .02, g: 9, drag: .8, c: [10, 4, 1], add: true, sh: SH.beam, st: 1 }, .5);
+    for (let i = 0; i < 14; i++) { const a = i / 14 * 6.283; this.part(V(q.x, .25, q.z), V(Math.cos(a) * 7, .5, Math.sin(a) * 7), { L: .9, s: .5, s1: 1.5, c: [1, 1.05, 1.1], a: .5, sh: SH.smoke, drag: 4 }); } this.stamps.push([q.x, 0, q.z, 1.5, 0, 0, 0, 0, 1.5, 0, 0, 0, 1, 2]);
+    this.holes.push([q.x, .015, q.z, 1.1, 0, 0, 0, 0, -1.1, .05, .05, .06, .6, SH.dot]);
+  },
+  /* φωτιά στο ελικόπτερο, καπνός, ομίχλη κοντά στο έδαφος */
+  ambient(dt, cam) {
+    this.t += dt; this.fi = (this.fi || 0) + dt; while (this.fi > .045) { this.fi -= .045; const p = V(FIRE.x + rnd(-1.5, 1.5), rnd(.6, 1.9), FIRE.z + rnd(-.8, .8)); this.part(p, V(rnd(-.2, .5), rnd(1.6, 3.2), rnd(-.3, .3)), { L: rnd(.5, .95), s: rnd(.45, .8), s1: .12, c: [4.6, 1.5, .28], a: .8, add: true, sh: SH.smoke, drag: .2 }); if (Math.random() < .4) this.part(p.add(V(0, 2, 0)), V(rnd(.5, 1.2), rnd(1.3, 2.2), rnd(-.2, .4)), { L: rnd(3, 5), s: .8, s1: 3.6, c: [.10, .105, .12], a: .5, sh: SH.smoke, drag: .1 }); if (Math.random() < .25) this.part(p, V(rnd(-.5, 1.5), rnd(2, 4), rnd(-.8, .8)), { L: rnd(.8, 1.8), s: .018, c: [9, 3, .6], add: true, drag: .3 }); }
+    this.mi = (this.mi || 0) + dt; if (this.mi > .55) { this.mi = 0; const a = rnd(0, 6.3), d = rnd(7, 20); this.part(V(cam.x + Math.cos(a) * d, rnd(.2, .7), cam.z + Math.sin(a) * d), V(rnd(.7, 1.4), .02, rnd(.1, .5)), { L: 6, s: 2.2, s1: 3.6, c: [1, 1.05, 1.1], a: .13, sh: SH.smoke, drag: 0, vr: .1, soft: 1 }); }
+  },
+  update(dt, cam) {
+    const r = V(1, 0, 0).euler(cam.rx, cam.ry), u = V(0, 1, 0).euler(cam.rx, cam.ry), E = cam.pos; this.alpha.length = this.add.length = 0; const al = [];
+    for (let i = this.parts.length - 1; i >= 0; i--) {
+      const q = this.parts[i]; q.t += dt; if (q.t >= q.L) { this.parts.splice(i, 1); continue; } const k = q.t / q.L, f = Math.exp(-q.drag * dt); q.v.mul(f); q.v.y -= q.g * dt; q.p.addS(q.v, dt); if (q.g > 0 && q.p.y < .02) { q.p.y = .02; q.v.set(q.v.x * .4, -q.v.y * .3, q.v.z * .4); } q.rot += q.vr * dt;
+      const s = q.s1 == null ? q.s : q.s + (q.s1 - q.s) * Math.sqrt(k), a = q.a * (q.soft ? Math.sin(k * PI) : q.sh === SH.smoke && !q.add ? Math.min(1, k * 8) * (1 - k) : 1 - k * k), c = Math.cos(q.rot) * s, z = Math.sin(q.rot) * s; let d;
+      if (q.st) { const l = q.v.len() || 1, D = q.v.clone().mul(1 / l), w = D.clone().cross(E.clone().sub(q.p)).norm().mul(q.s), h = q.st * Math.min(.35, .03 + l * .02); d = [q.p.x, q.p.y, q.p.z, D.x * h, D.y * h, D.z * h, w.x, w.y, w.z, ...q.c, a, q.sh]; } else d = [q.p.x, q.p.y, q.p.z, r.x * c + u.x * z, r.y * c + u.y * z, r.z * c + u.z * z, u.x * c - r.x * z, u.y * c - r.y * z, u.z * c - r.z * z, ...q.c, a, q.sh];
+      if (q.add) this.add.push(d); else al.push([q.p.dist(E), d]);
+    }
+    al.sort((a, b) => b[0] - a[0]); for (const x of al) this.alpha.push(x[1]);
+    for (let i = this.beams.length - 1; i >= 0; i--) { const b = this.beams[i]; b.x += dt * 190; if (b.x - 9 > b.L) { this.beams.splice(i, 1); continue; } const x0 = Math.max(0, b.x - 9), x1 = Math.min(b.L, b.x + 3), h = (x1 - x0) / 2; if (h <= 0) continue; const m = b.a.clone().addS(b.d, x0 + h), w = b.d.clone().cross(E.clone().sub(m)).norm().mul(.016 + m.dist(E) * .0012); this.add.push([m.x, m.y, m.z, b.d.x * h, b.d.y * h, b.d.z * h, w.x, w.y, w.z, ...b.c, 1, SH.beam]); }
+    const fl = .75 + .25 * Math.sin(this.t * 13) * Math.sin(this.t * 7.3), L = [{ p: V(FIRE.x + 1, 2.2, FIRE.z + 1.2), c: [1, .42, .12], i: 26 * fl, r: 17 }]; const lamp = R.env.lamp || 0; if (lamp) for (const l of LAMPS) L.push({ p: l.p, c: [1, .78, .48], i: lamp, r: l.r });
+    for (let i = this.lights.length - 1; i >= 0; i--) { const q = this.lights[i]; q.t += dt; if (q.t >= q.L) { this.lights.splice(i, 1); continue; } q.i = q.i0 * (1 - q.t / q.L); L.push(q); } R.lights = L;
+    if (this.stamps.length) { R.stamp(this.stamps); this.stamps.length = 0; }
+  }
+};
+
+/* ---------- ήχος: όλα παράγονται τη στιγμή που ακούγονται ---------- */
+const Snd = {
+  on: true, ac: null,
+  start() { if (this.ac) { if (this.ac.state === 'suspended') this.ac.resume(); return; } try { const a = this.ac = new (window.AudioContext || window.webkitAudioContext)(), c = a.createDynamicsCompressor(); this.out = a.createGain(); this.out.gain.value = this.on ? .6 : 0; this.out.connect(c).connect(a.destination); this.nb = a.createBuffer(1, a.sampleRate * 2, a.sampleRate); const d = this.nb.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; const w = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(), o = a.createOscillator(), og = a.createGain(); w.buffer = this.nb; w.loop = true; f.type = 'bandpass'; f.frequency.value = 480; f.Q.value = .8; g.gain.value = .045; o.frequency.value = .13; og.gain.value = 190; o.connect(og).connect(f.frequency); o.start(); w.connect(f).connect(g).connect(this.out); w.start(); } catch (e) { this.ac = null; } },
+  set(v) { this.on = v; if (this.out) this.out.gain.value = v ? .6 : 0; },
+  pan(x) { if (!x || !this.ac.createStereoPanner) return this.out; const p = this.ac.createStereoPanner(); p.pan.value = clamp(x, -1, 1); p.connect(this.out); return p; },
+  noise(v, L, f0, f1, type = 'lowpass', pan = 0, dl = 0) { if (!this.ac || v < .004) return; const a = this.ac, t = a.currentTime + dl, s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); s.buffer = this.nb; f.type = type; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + L); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + L); s.connect(f).connect(g).connect(this.pan(pan)); s.start(t, Math.random()); s.stop(t + L); },
+  tone(v, L, f0, f1, type = 'sine', dl = 0, pan = 0) { if (!this.ac || v < .004) return; const a = this.ac, t = a.currentTime + dl, o = a.createOscillator(), g = a.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + L); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + L); o.connect(g).connect(this.pan(pan)); o.start(t); o.stop(t + L); },
+  gun(k, v = 1, pan = 0) { const b = k === 'sg' || k === 'sn' ? 1.8 : 1; this.noise(.55 * v, .13 * b, k === 'smg' ? 6000 : 4200, 300, 'lowpass', pan); this.noise(.3 * v, .03, 7000, 3000, 'highpass', pan); this.tone(.55 * v, .12 * b, k === 'pi' ? 220 : 160, 42, 'triangle', 0, pan); this.noise(.16 * v, .75 * b, 1100, 110, 'lowpass', pan * .5, .04); },
+  /* ένταση και πλευρά από τη θέση της πηγής */
+  at(p, me, yaw) { const dx = p.x - me.x, dz = p.z - me.z, d = Math.hypot(dx, dz) || 1; return [clamp(1 - d / 55, .04, 1) * .75, (dx * Math.cos(yaw) - dz * Math.sin(yaw)) / d * .8]; },
+  step(v = .07, pan = 0) { this.noise(v, .12, 2600, 700, 'bandpass', pan); this.noise(v * .7, .07, 900, 300, 'lowpass', pan, .03); }
+};
+</script>
+<script>
+/* =====================================================================
+   match.js - μάχη παικτών (όλοι εναντίον όλων) πάνω από το net.js
+   Ποιος αποφασίζει τι:
+     ο σκοπευτής  αν πέτυχε       (γεγονός h)
+     το θύμα      τη ζωή του      (γεγονός d όταν πέφτει)
+     ο αρχηγός    αρχή, χρόνο, τέλος (πεδίο m)
+   Αρχηγός είναι όποιος έχει τη μικρότερη σειρά j. Αν φύγει, παίρνει τη
+   θέση του ο επόμενος. Ό,τι έρχεται από άλλους ελέγχεται στο clean().
+   ===================================================================== */
+const GOAL = 15, MATCH_SEC = 420, TEAM = ['#e9eef0', '#e0b277', '#a9c283', '#7fb4ea', '#ff8d4d', '#b9a3f0'];
+const ITEMS = [[0, 20, 'hp'], [-13, 4, 'am'], [12, -8, 'hp'], [-6.5, -10.5, 'am'], [25, 12, 'am'], [-28, -14, 'hp'], [-27.5, 24, 'sn'], [26.5, -19.5, 'lmg'], [-1, -23, 'sg'], [6.8, 4.5, 'bp']];
+const num = (v, a, b, d = 0) => typeof v === 'number' && isFinite(v) ? clamp(v, a, b) : d;
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const cleanName = s => (typeof s === 'string' ? s : '').replace(/[\p{C}]/gu, '').trim().slice(0, 14);
+
+const MP = {
+  on: false, ses: null, peers: new Map(), m: null, j: 0, seq: 0, ev: [], k: 0, d: 0, feed: [], taken: {}, lastSend: 0,
+  /* ---------- δωμάτιο ---------- */
+  cb() { return { state: (id, s) => this.recv(id, s), leave: id => this.gone(id), end: w => { if (this.ses) { this.close(); lobby(w, true); } } }; },
+  async enter(how, code) {
+    this.reset(); const net = await Net.open(); if (!net) throw new NetError(window.claude ? 'Η ζωντανή σύνδεση δεν είναι διαθέσιμη εδώ. Χρειάζεται σύνδεση με λογαριασμό που έχει πρόσβαση στη σελίδα.' : 'Δεν υπάρχει σύνδεση στο διαδίκτυο.');
+    const s = how === 'quick' ? await net.quick(this.cb()) : how === 'create' ? await net.create(this.cb()) : await net.enter(code, this.cb()); this.net = net; this.ses = s; this.open = !!s.open; this.ask = 0;
+    const first = how === 'create' || s.fresh; if (!first) for (let i = 0; i < 15 && !this.peers.size; i++) await wait(100); this.j = first ? 0 : Math.max(0, ...[...this.peers.values()].map(p => p.s.j)) + 1 + Math.random() * .9; if (first) this.m = { s: 'lobby', i: 0, g: GOAL, l: 0 };
+    this.tick = setInterval(() => this.send(), 50); this.send(); if (this.m && this.m.s === 'play') this.apply(this.m, true); else roomView();
+  },
+  reset() { this.peers.forEach(p => this.unmesh(p)); this.peers.clear(); this.m = null; this.seen = null; this.ev = []; this.k = this.d = 0; this.feed = []; this.on = false; $('feed').innerHTML = ''; },
+  close() { clearInterval(this.tick); if (this.ses) { const s = this.ses; this.ses = null; this.net.advert(null); s.leave(); } this.items && this.items.forEach(i => scene.remove(i.g)); this.items = null; this.reset(); $('tags').innerHTML = ''; },
+  isHost() { if (!this.ses) return false; for (const [id, p] of this.peers) if (p.s.j < this.j || (p.s.j === this.j && id < this.ses.id)) return false; return true; },
+  hostId() { let b = this.ses.id, j = this.j; for (const [id, p] of this.peers) if (p.s.j < j || (p.s.j === j && id < b)) { b = id; j = p.s.j; } return b; },
+  players() { return [{ id: this.ses.id, me: true, n: S.nick, k: this.k, d: this.d, c: TEAM[this.look()] }, ...[...this.peers].map(([id, p]) => ({ id, n: p.s.n, k: p.s.k, d: p.s.d, c: TEAM[p.look] }))].sort((a, b) => b.k - a.k || a.d - b.d); },
+  hash(id) { let h = 0; for (const c of String(id)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h % TEAM.length; }, look() { return this.hash(this.ses.id); },
+
+  /* ---------- αποστολή ---------- */
+  event(...e) { this.ev.push({ t: performance.now(), e: [++this.seq, ...e] }); if (this.ev.length > 26) this.ev.shift(); },
+  send() {
+    if (!this.ses) return; const now = performance.now(); this.ev = this.ev.filter(e => now - e.t < 3000); const r = v => Math.round(v * 100) / 100, a = this.on && P, host = this.isHost();
+    if (host && this.m) { if (this.m.s === 'play') { this.m.l = Math.max(0, Math.round((this.endAt - now) / 1000)); if (this.m.l <= 0 || this.players()[0].k >= this.m.g) { this.m = { ...this.m, s: 'end' }; this.apply(this.m); } } if (this.open && now - this.ask > 1000) { this.ask = now; this.net.advert({ c: this.ses.code, n: this.peers.size + 1 }); } }
+    this.ses.send({ n: S.nick, j: this.j, k: this.k, d: this.d, e: this.ev.map(e => e.e), ...(a ? { x: r(P.p.x), z: r(P.p.z), y: r(P.yaw), p: r(P.pitch), c: P.cr ? 1 : 0, w: slots[cur].i, h: Math.ceil(P.hp), a: P.dead ? 0 : 1, s: P.shots, q: P.prot > 0 ? 1 : 0 } : { a: 0 }), ...(host && this.m ? { m: this.m } : {}) });
+  },
+  clean(s) {
+    const o = { n: cleanName(s.n) || 'Παίκτης', j: num(s.j, 0, 1e6, 1e6), k: Math.floor(num(s.k, 0, 999)), d: Math.floor(num(s.d, 0, 999)), x: num(s.x, -34, 34), z: num(s.z, -34, 34), y: num(s.y, -1e4, 1e4), p: num(s.p, -1.5, 1.5), c: s.c ? 1 : 0, w: Object.hasOwn(WEAPONS, s.w) ? s.w : 'ar', h: num(s.h, 0, 100), a: s.a ? 1 : 0, s: num(s.s, 0, 1e9), q: s.q ? 1 : 0, e: Array.isArray(s.e) ? s.e.slice(0, 30).filter(e => Array.isArray(e) && typeof e[0] === 'number') : [] };
+    const m = s.m; if (m && typeof m === 'object' && ['lobby', 'play', 'end'].includes(m.s)) o.m = { s: m.s, i: num(m.i, 0, 1e9), g: num(m.g, 1, 100, GOAL), l: num(m.l, 0, 3600) }; return o;
+  },
+
+  /* ---------- λήψη ---------- */
+  recv(id, raw) {
+    if (!raw || typeof raw !== 'object') return; const s = this.clean(raw); let p = this.peers.get(id);
+    if (!p) { if (this.peers.size >= MAX_PLAYERS + 2) return; p = { id, s, buf: [], seq: Math.max(0, ...s.e.map(e => e[0])), shots: s.s, look: this.hash(id), pos: V(s.x, 0, s.z), yaw: s.y, pitch: s.p, ph: 0, al: 0 }; this.peers.set(id, p); if (this.on) this.note(s.n, 'μπήκε'); if (st === 'room') roomView(); }
+    const names = p.s.n !== s.n; p.s = s; p.buf.push({ t: performance.now(), x: s.x, z: s.z, y: s.y, p: s.p }); if (p.buf.length > 12) p.buf.shift(); if (s.m && id === (this.ses ? this.hostId() : id)) this.apply(s.m);
+    for (const e of s.e) if (e[0] > p.seq) { p.seq = e[0]; this.onEvent(p, e); } if (names && st === 'room') roomView();
+    if (this.on && s.s > p.shots) { const n = Math.min(3, s.s - p.shots); p.shots = s.s; if (p.g && s.a) for (let i = 0; i < n; i++) this.shotFx(p); } else p.shots = s.s;
+  },
+  onEvent(p, e) {
+    if (!this.on) return; const [, k, a, b, c, d, f, g] = e;
+    if (k === 'h' && a === this.ses.id && !P.dead && P.prot <= 0) hurtP(num(b, 0, 200), p.pos, { id: p.id, w: Object.hasOwn(WEAPONS, d) ? d : 'nade', head: !!c });
+    else if (k === 'd') this.killed(p.id, typeof a === 'string' ? a : '', b, !!c);
+    else if (k === 'g') { const v = [a, b, c, d, f, g].map(v => num(v, -40, 40)); addNade(V(v[0], v[1], v[2]), V(v[3], v[4], v[5]), false); }
+    else if (k === 't' && this.items && this.items[a]) this.items[a].off = performance.now() + 20000;
+  },
+  gone(id) { const p = this.peers.get(id); if (!p) return; this.peers.delete(id); this.unmesh(p); if (this.on) this.note(p.s.n, 'έφυγε'); if (this.ses && this.m && this.isHost()) this.endAt = performance.now() + (this.m.l || 0) * 1000; if (st === 'room') roomView(); if (st === 'end') endView(); },
+  unmesh(p) { if (p.g) scene.remove(p.g); p.g = null; if (p.tag) p.tag.remove(); p.tag = null; },
+
+  /* ---------- αγώνας ---------- */
+  begin() { if (!this.isHost()) return; this.endAt = performance.now() + MATCH_SEC * 1000; this.apply({ s: 'play', i: 1 + Math.floor(Math.random() * 1e8), g: GOAL, l: MATCH_SEC }); this.send(); },
+  apply(m, join) {
+    const key = m.s + m.i; this.m = m; if (!this.ses || (key === this.seen && !join)) return; this.seen = key;
+    if (m.s === 'play') { this.k = this.d = 0; this.on = true; this.feed = []; $('feed').innerHTML = ''; this.spots(); startMatch(m.i % 3); } else if (m.s === 'end' && this.on) { this.on = false; const top = this.players()[0]; const b = 60 + this.k * 15 + (top.me ? 150 : 0); S.coins += b; this.earn = b; save(); endView(); } else if (m.s === 'lobby') roomView();
+  },
+  spots() { if (this.items) this.items.forEach(i => scene.remove(i.g)); this.items = ITEMS.map(([x, z, k]) => { const g = pickMesh(k); g.pos.set(x, .4, z); scene.add(g); return { g, k, x, z, off: 0 }; }); },
+  spawnPoint() { let b = null, bs = -1; for (let i = 0; i < 40; i++) { const c = reach[Math.floor(Math.random() * reach.length)], x = cellX(c), z = cellZ(c); let s = 40; for (const p of this.peers.values()) if (p.s.a) { const d = Math.hypot(p.s.x - x, p.s.z - z); s = Math.min(s, d + (los(V(x, 1.5, z), V(p.s.x, 1.5, p.s.z)) ? 0 : 9)); } s += Math.random() * 3; if (s > bs) { bs = s; b = [x, z]; } } return b; },
+  died(by) { this.d++; this.event('d', by ? by.id : '', by ? by.w : 'nade', by && by.head ? 1 : 0); this.killed(this.ses.id, by ? by.id : '', by ? by.w : 'nade', by && by.head); },
+  name(id) { return id === this.ses.id ? S.nick : (this.peers.get(id) || { s: { n: '?' } }).s.n; },
+  killed(victim, killer, w, head) {
+    const me = this.ses.id, self = !killer || killer === victim, a = this.name(killer), b = this.name(victim), ico = Object.hasOwn(WEAPONS, w) ? `<img alt="" src="${icons[w]}">` : '<small>έκρηξη</small>';
+    this.line(self ? `${esc(b)} <small>έπεσε μόνος</small>` : `${esc(a)} ${ico}${head ? '<small>headshot</small>' : ''} ${esc(b)}`, killer === me || victim === me);
+    if (killer === me && victim !== me) { this.k++; const c = head ? 35 : 20; S.coins += c; save(); streakUp(head, w === 'nade'); hud(); }
+  },
+  note(n, t) { this.line(`${esc(n)} <small>${t}</small>`); },
+  line(h, me) { const li = document.createElement('li'); li.innerHTML = h; if (me) li.className = 'me'; const f = $('feed'); f.append(li); while (f.children.length > 5) f.firstChild.remove(); setTimeout(() => li.remove(), 6000); },
+  shotFx(p) {
+    const s = p.s, w = WEAPONS[s.w], cr = s.c ? .38 : 0, o = V(p.pos.x, 1.33 - cr, p.pos.z), d = V(0, 0, -1).euler(p.pitch, p.yaw), m = o.clone().add(V(.05, 0, -.95).euler(p.pitch, p.yaw)), e = V(p.pos.x, 1.6 - cr, p.pos.z), sp = w.sp * .6; for (let i = 0; i < (w.pel ? 4 : 1); i++) { const q = d.clone().add(V(rnd(-sp, sp), rnd(-sp, sp), rnd(-sp, sp))).norm(), r = ray(e, q, 110, true), h = e.clone().addS(q, r.t); FX.tracer(m, h, [7, 2.4, 1]); if (r.n && r.t < 60) FX.impact(h, r.n); } FX.muzzle(m, w.pel ? 1.5 : 1); p.kick = .08; Snd.gun(w.k, ...Snd.at(p.pos, P.p, P.yaw));
+  },
+
+  /* ---------- κάθε καρέ ---------- */
+  update(dt) {
+    const now = performance.now(), rt = now - 110;
+    for (const p of this.peers.values()) {
+      const s = p.s, B = p.buf; let a = B[0], b = B[B.length - 1]; for (let i = B.length - 1; i > 0; i--) if (B[i - 1].t <= rt) { a = B[i - 1]; b = B[i]; break; } const f = b.t > a.t ? clamp((rt - a.t) / (b.t - a.t), 0, 1) : 1, x = a.x + (b.x - a.x) * f, z = a.z + (b.z - a.z) * f, far = Math.hypot(b.x - a.x, b.z - a.z) > 4, nx = far ? b.x : x, nz = far ? b.z : z, sp = far ? 0 : Math.hypot(nx - p.pos.x, nz - p.pos.z) / Math.max(dt, .001);
+      const dx = nx - p.pos.x, dz = nz - p.pos.z; p.pos.set(nx, 0, nz); p.yaw = a.y + angle(b.y - a.y) * f; p.pitch = a.p + (b.p - a.p) * f; p.sp = (p.sp || 0) + (Math.min(sp, 7) - (p.sp || 0)) * Math.min(1, dt * 10); p.cz = (p.cz || 0) + (s.c - (p.cz || 0)) * (1 - Math.exp(-dt * 10));
+      if (!p.g) { p.g = soldier(p.look, s.w); scene.add(p.g); } const g = p.g, u = g.u; if (u.wk !== s.w) { u.wk = s.w; u.w.geo = GUN[s.w].geo; u.w.pos.z = s.w === 'pi' ? -.42 : -.32; }
+      if (!s.a) { p.al = Math.min(p.al + dt, 6); } else { if (p.al > 0) p.al = 0; } const fall = clamp(p.al / .45, 0, 1); g.show = p.al < 2.9 && this.on; g.pos.set(nx, fall * .14, nz); g.rot.y = p.yaw; g.rot.x = fall * fall * 1.5;
+      const fw = -(dx * Math.sin(p.yaw) + dz * Math.cos(p.yaw)), o = p.ph; p.ph += p.sp * dt * 2.1; animate(g, p.ph, clamp(p.sp / 3.4, 0, 1) * (1 - fall), p.cz, p.pitch * .8, fw < -.001 ? -1 : 1); p.kick = Math.max(0, (p.kick || 0) - dt); u.w.pos.z = (s.w === 'pi' ? -.42 : -.32) + p.kick * .5;
+      if (Math.floor(o / PI) !== Math.floor(p.ph / PI) && p.sp > 1) { const sd = Math.floor(p.ph / PI) % 2 ? 1 : -1; FX.stamps.push(footprint(nx, nz, p.yaw, sd)); const [v, pn] = Snd.at(p.pos, P.p, P.yaw); if (v > .45) Snd.step(v * .07, pn); }
+      p.ent = { g, yaw: p.yaw, crouch: !!s.c, dead: !s.a, net: p };
+    }
+    this.tags(); for (const i of this.items) { const on = now > i.off; i.g.show = on; i.g.rot.y += dt * 1.4; i.g.pos.y = .42 + Math.sin(FX.t * 2.4 + i.x) * .06; if (on) { const w = !!WEAPONS[i.k], c = w ? [1.6, .6, .18] : i.k === 'hp' ? [.3, 1.5, .7] : [.5, .95, 1.5]; FX.add.push([i.x, .03, i.z, .7, 0, 0, 0, 0, -.7, ...c, .55, SH.dot]); } if (on && !P.dead && Math.hypot(i.x - P.p.x, i.z - P.p.z) < 1.25) { if (WEAPONS[i.k] && !S.opt.pick && !key.KeyF) { say('F για ' + WEAPONS[i.k].n, .3); continue; } if (this.take(i)) { i.off = now + 20000; this.event('t', this.items.indexOf(i)); } } }
+    const L = this.players(), t = this.isHost() ? Math.max(0, (this.endAt - now) / 1000) : this.m.l; $('clock').textContent = `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`; $('lead').textContent = L.length > 1 ? `1ος: ${L[0].n} ${L[0].k}` : 'Κωδικός ' + this.ses.code; const bd = $('board'), sh = !!key.Tab || this.showB; bd.hidden = !sh; if (sh) bd.innerHTML = this.table();
+    if (L.length < 2 && !this.alone) { this.alone = 1; say('Περίμενε παίκτες. Κωδικός δωματίου: ' + this.ses.code, 6); } if (L.length > 1) this.alone = 0;
+  },
+  take(i) {
+    if (i.k === 'hp') { if (P.hp >= 100) return false; P.hp = Math.min(100, P.hp + 50); say('+50 υγεία'); } else if (i.k === 'am') { slots.forEach(s => s.res = Math.min(999, s.res + s.w.mag * 2)); P.nade = Math.min(6, P.nade + 1); say('+Πυρομαχικά, +1 χειροβομβίδα'); }
+    else { const w = WEAPONS[i.k], h = slots.findIndex(s => s.i === i.k); if (h >= 0) slots[h].res = Math.min(999, slots[h].res + w.mag * 2); else { const k = cur < 2 ? cur : 0; slots[k] = { i: i.k, w, am: w.mag, res: w.res }; cur = -1; swap(k); } say('Πήρες ' + w.n); } Snd.tone(.2, .15, 600, 1200, 'triangle'); hud(); return true;
+  },
+  tags() { /* όνομα και ζωή πάνω από κάθε παίκτη */
+    const box = $('tags'), m = R.VP, w = innerWidth, h = innerHeight; if (!m) return; for (const p of this.peers.values()) {
+      if (!p.tag) { p.tag = document.createElement('div'); p.tag.className = 'tag'; p.tag.innerHTML = '<span></span><i><b></b></i>'; box.append(p.tag); } const t = p.tag, s = p.s, y = 2.12 - (s.c ? .38 : 0), cw = m[3] * p.pos.x + m[7] * y + m[11] * p.pos.z + m[15], d = Math.hypot(p.pos.x - P.p.x, p.pos.z - P.p.z); let vis = s.a && cw > .2 && d < 60; if (vis) { const now = performance.now(); if (!p.vt || now > p.vt) { p.vt = now + 130; p.vis = los(eye, V(p.pos.x, 1.75 - (s.c ? .38 : 0), p.pos.z)); } vis = p.vis; } t.style.opacity = vis ? 1 : 0; if (!vis) continue;
+      const sx = (m[0] * p.pos.x + m[4] * y + m[8] * p.pos.z + m[12]) / cw, sy = (m[1] * p.pos.x + m[5] * y + m[9] * p.pos.z + m[13]) / cw; t.style.transform = `translate(${((sx * .5 + .5) * w).toFixed(1)}px,${((.5 - sy * .5) * h - 24).toFixed(1)}px) scale(${clamp(1.15 - d * .01, .7, 1.1).toFixed(2)})`; if (t.n !== s.n) { t.n = s.n; t.firstChild.textContent = s.n; } t.lastChild.firstChild.style.width = s.h + '%'; t.classList.toggle('low', s.h < 35);
+    }
+  },
+  table() { return '<table><tr><th>Παίκτης</th><th>Εξοντώσεις</th><th>Θάνατοι</th></tr>' + this.players().map(p => `<tr${p.me ? ' class="me"' : ''}><td>${esc(p.n)}</td><td>${p.k}</td><td>${p.d}</td></tr>`).join('') + '</table>'; }
+};
+</script>
+<script>
+/* =====================================================================
+   game.js - κατάσταση, χειρισμός, όπλα, αποστολές, οθόνες, βρόχος
+   ===================================================================== */
+const $ = i => document.getElementById(i), angle = a => Math.atan2(Math.sin(a), Math.cos(a));
+
+/* ---------- αποθήκευση ---------- */
+const KEY = 'pagomeni-zoni-1';
+let S = { coins: 500, own: ['ar', 'pi', 'smg0'], slots: ['ar', 'smg0'], mission: 1, opt: { aim: true, fire: false, pick: true }, snd: true, nick: '', gfx: 0 };
+function load(d) { if (d && d.own && d.slots) S = { ...S, ...d, opt: { ...S.opt, ...d.opt } }; if (!S.nick) S.nick = 'Παίκτης ' + Math.floor(rnd(10, 99)); }
+try { load(JSON.parse(localStorage.getItem(KEY))); } catch (e) { load(); }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ιδιωτική περιήγηση */ } };
+
+/* ---------- κατάσταση ---------- */
+let st = 'menu', P = null, slots = [], cur = 0, en = [], nades = [], picks = [], reach = [], kills = 0, target = 12, heads = 0, shots = 0, hits = 0, earn = 0, spawnT = 0, flowT = 0, time = 0, msgT = 0, streak = 0, streakT = 0, hitT = 0, hitH = false, dirT = 0, dirA = 0, shake = 0, locked = false;
+const key = {}, inp = { jx: 0, jy: 0, fire: false, ads: false }, eye = V(), dir = V(), cam = { pos: V(), rx: 0, ry: 0, rz: 0, fov: 70 }, icons = {};
+const touch = () => document.body.classList.contains('touch'), goalOf = m => Math.min(8 + m * 4, 40);
+let hero, vm, vgun, hL, hR;
+
+function newPlayer(x, z, yaw = 0) { return { p: V(x, 0, z), yaw, pitch: 0, hp: 100, cr: false, h: 1.65, nade: 4, hurt: 9, vx: 0, vz: 0, bob: 0, rx: 0, rk: 0, cd: 0, rl: 0, shots: P ? P.shots : 0, dead: 0, prot: 0, sx: 0, sy: 0, adsT: 0, draw: 1, rn: 0 }; }
+function loadout() { slots = [S.slots[0], S.slots[1], 'pi'].map(i => ({ i, w: WEAPONS[i], am: WEAPONS[i].mag, res: WEAPONS[i].res })); cur = -1; swap(0); }
+function clearField() { en.forEach(e => scene.remove(e.g)); nades.forEach(n => scene.remove(n.g)); picks.forEach(n => scene.remove(n.g)); en = []; nades = []; picks = []; FX.clear(); for (const k in key) key[k] = 0; inp.fire = inp.ads = false; inp.jx = inp.jy = 0; hero.show = false; }
+function start() { /* αποστολή για έναν */
+  MP.close(); Snd.start(); setTheme((S.mission - 1) % 3); clearField(); P = newPlayer(0, 28.5); loadout(); kills = heads = shots = hits = earn = time = streak = 0; target = goalOf(S.mission); spawnT = .2; go('play'); say(touch() ? 'Καθάρισε τη βάση!' : 'WASD κίνηση · ποντίκι στόχευση · αριστερό κλικ πυρ', 4); hud(); lock();
+}
+function startMatch(th) { Snd.start(); setTheme(th); clearField(); respawn(); go('play'); say('Πρώτος στις ' + MP.m.g + ' εξοντώσεις!', 3); heads = shots = hits = time = 0; lock(); }
+function respawn() { const [x, z] = MP.spawnPoint(); P = newPlayer(x, z, Math.atan2(x, z)); P.prot = 2; loadout(); hud(); }
+
+/* ---------- οθόνες ---------- */
+const SCR = { menu: 'menu', shop: 'shop', lobby: 'lobby', room: 'lobby' };
+function go(s) {
+  st = s; for (const i of ['menu', 'shop', 'lobby']) $(i).classList.toggle('on', SCR[s] === i); $('hud').classList.toggle('on', s === 'play' || s === 'pause'); $('dlg').classList.toggle('on', ['pause', 'win', 'lose', 'help', 'end'].includes(s)); $('score').hidden = !MP.on;
+  if (s !== 'play' && document.pointerLockElement) document.exitPointerLock(); if (['menu', 'lobby', 'room'].includes(s)) { if (s === 'menu') setTheme((S.mission - 1) % 3); hero.show = true; } if (s === 'menu') menu(); if (s === 'shop') { hero.show = false; selG = S.slots[tab]; shop(); }
+}
+function lock() { if (touch() || !$('c').requestPointerLock) return; try { const p = $('c').requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (e) { /* ο χειρισμός δουλεύει και χωρίς κλείδωμα */ } }
+function say(t, s = 1.6) { $('msg').textContent = t; msgT = s; }
+const coins = () => document.querySelectorAll('[data-coins]').forEach(e => e.textContent = S.coins);
+function menu() { coins(); $('mis').textContent = `Αποστολή ${S.mission} · ${THEMES[(S.mission - 1) % 3].n}`; $('brief').textContent = `Πολέμησε άλλους παίκτες ζωντανά ή εξόντωσε ${goalOf(S.mission)} εχθρούς στην αποστολή σου.`; $('snd').textContent = S.snd ? 'Ήχος: ναι' : 'Ήχος: όχι'; $('gfx').textContent = 'Γραφικά: ' + ['αυτόματα', 'υψηλά', 'χαμηλά'][S.gfx]; }
+
+/* λόμπι */
+function lobby(msg = '', err = false) { go('lobby'); $('gate').hidden = false; $('room').hidden = true; $('nick').value = S.nick; $('lmsg').textContent = msg; $('lmsg').className = err ? 'err' : ''; busy(false); }
+function busy(b) { for (const i of ['quick', 'create', 'join', 'code']) $(i).disabled = b; }
+let entering = 0;
+async function enterRoom(how, code) { S.nick = cleanName($('nick').value) || S.nick; $('nick').value = S.nick; save(); Snd.start(); busy(true); const t = ++entering; $('lmsg').className = ''; $('lmsg').textContent = 'Σύνδεση…'; MP.close(); try { await MP.enter(how, code); if (t !== entering) MP.close(); } catch (e) { if (t !== entering) return; MP.close(); lobby(e instanceof NetError ? e.message : 'Η σύνδεση απέτυχε. Δοκίμασε ξανά.', true); } }
+function roomView() {
+  if (!MP.ses) return; if (st !== 'room') go('room'); $('gate').hidden = true; $('room').hidden = false; $('rcode').textContent = MP.ses.code; const h = MP.hostId(), L = MP.players(), host = MP.isHost(); $('plist').innerHTML = L.map(p => `<li style="--pc:${p.c}">${esc(p.n)}<small>${[p.me && 'εσύ', p.id === h && 'αρχηγός'].filter(Boolean).join(', ')}</small></li>`).join('');
+  $('begin').hidden = !host; $('rmsg').textContent = host ? (L.length < 2 ? 'Δώσε τον κωδικό στους φίλους σου. Μπορούν να μπουν και μετά την έναρξη.' : `${L.length} παίκτες στο δωμάτιο. Ξεκίνα όποτε θέλεις.`) : 'Ο αρχηγός θα ξεκινήσει τη μάχη.';
+}
+function endView() { go('end'); const L = MP.players(), host = MP.isHost(); $('box').innerHTML = `<h2>${L[0].me ? 'Νίκησες!' : esc(L[0].n) + ' νίκησε'}</h2>${MP.table()}<p>Κέρδισες <span class="coin">${MP.earn}</span></p><div class="r">${host ? '<button class="btn big" data-a="again">Νέος γύρος</button>' : '<p>Περίμενε τον αρχηγό για νέο γύρο.</p>'}<button class="btn" data-a="menu">Έξοδος</button></div>`; }
+function pause() { if (st !== 'play') return; go('pause'); $('box').innerHTML = `<h2>Παύση</h2>${MP.on ? MP.table() + '<p>Η μάχη συνεχίζεται όσο είσαι εδώ. Κωδικός δωματίου: ' + MP.ses.code + '</p>' : ''}<div class="r"><button class="btn big" data-a="resume">Συνέχεια</button>${MP.on ? '' : '<button class="btn" data-a="start">Από την αρχή</button>'}<button class="btn" data-a="menu">${MP.on ? 'Έξοδος' : 'Μενού'}</button></div>`; }
+function help() { go('help'); $('box').innerHTML = '<h2>Χειρισμός</h2><dl><dt>Κίνηση</dt><dd>WASD ή μοχλός</dd><dt>Τρέξιμο</dt><dd>Shift ή μοχλός τέρμα</dd><dt>Στόχευση</dt><dd>Ποντίκι, βελάκια ή σύρσιμο</dd><dt>Πυρ</dt><dd>Αριστερό κλικ ή κουμπί</dd><dt>Σκόπευση</dt><dd>Δεξί κλικ ή Q</dd><dt>Γέμισμα</dt><dd>R</dd><dt>Χειροβομβίδα</dt><dd>G</dd><dt>Σκύψιμο</dt><dd>C</dd><dt>Αλλαγή όπλου</dt><dd>1, 2, 3 ή ροδέλα</dd><dt>Όπλο από το έδαφος</dt><dd>F ή Auto pickup</dd><dt>Βαθμολογία</dt><dd>Tab ή άγγιγμα στο ρολόι</dd><dt>Παύση</dt><dd>Esc ή P</dd></dl><div class="r"><button class="btn big" data-a="menu">Εντάξει</button></div>'; }
+function finish(w) {
+  P.win = 0; if (w) { const b = 150 + S.mission * 50; earn += b; S.coins += b; S.mission++; save(); } go(w ? 'win' : 'lose');
+  $('box').innerHTML = `<h2>${w ? 'Αποστολή εξετελέσθη' : 'Έπεσες στη μάχη'}</h2><dl><dt>Εξοντώσεις</dt><dd>${kills} / ${target}</dd><dt>Headshots</dt><dd>${heads}</dd><dt>Ευστοχία</dt><dd>${shots ? Math.min(100, Math.round(hits / shots * 100)) : 0}%</dd><dt>Χρόνος</dt><dd>${Math.floor(time / 60)}:${String(Math.floor(time % 60)).padStart(2, '0')}</dd><dt>Κέρδισες</dt><dd class="coin">${earn}</dd></dl><div class="r"><button class="btn big" data-a="start">${w ? 'Επόμενη' : 'Ξανά'}</button><button class="btn" data-a="shop">Όπλα</button><button class="btn" data-a="menu">Μενού</button></div>`;
+  if (w) [523, 659, 784, 1046].forEach((f, i) => Snd.tone(.2, .3, f, f, 'triangle', i * .12)); else Snd.tone(.3, .9, 300, 70, 'sawtooth');
+}
+$('box').addEventListener('click', e => { const a = e.target.closest('[data-a]'); if (!a) return; ({ start, shop: () => go('shop'), menu: () => { MP.close(); go('menu'); }, resume: () => { go('play'); lock(); }, again: () => MP.begin() })[a.dataset.a](); });
+
+/* κατάστημα */
+let tab = 0, selG = 'ar';
+function shop() {
+  coins(); const w = WEAPONS[selG], own = S.own.includes(selG), eq = S.slots[tab] === selG; $('gn').textContent = w.n;
+  $('bars').innerHTML = [['Ζημιά', w.pel ? .9 : w.dmg / 60], ['Ρυθμός', w.rpm / 900], ['Ακρίβεια', w.scope ? 1 : 1 - w.sp * 13], ['Γεμιστήρας', w.mag / 60], ['Γέμισμα', 1.25 - w.rl / 3.8]].map(([n, v]) => `<div class="bar"><span>${n}</span><i><b style="width:${clamp(v, .08, 1) * 100}%"></b></i></div>`).join('');
+  $('price').className = own ? '' : 'coin'; $('price').textContent = own ? 'Δικό σου' : w.p; $('buy').textContent = own ? (eq ? 'Επιλεγμένο' : 'Επιλογή') : S.coins >= w.p ? 'Αγορά' : 'Λείπουν ' + (w.p - S.coins); $('buy').disabled = own ? eq : S.coins < w.p; document.querySelectorAll('#tabs button').forEach((b, i) => b.classList.toggle('sel', i === tab));
+  $('row').innerHTML = Object.keys(WEAPONS).filter(i => i !== 'pi').map(i => `<button data-g="${i}" class="${i === selG ? 'sel' : ''}">${WEAPONS[i].n}<img alt="" src="${icons[i]}"><span>${S.slots.includes(i) ? 'Θέση ' + (S.slots.indexOf(i) + 1) : S.own.includes(i) ? 'Δικό σου' : WEAPONS[i].p}</span></button>`).join('');
+}
+$('row').onclick = e => { const b = e.target.closest('[data-g]'); if (b) { const x = $('row').scrollLeft; selG = b.dataset.g; shop(); $('row').scrollLeft = x; } };
+$('tabs').onclick = e => { if (e.target.dataset.s) { tab = +e.target.dataset.s; selG = S.slots[tab]; shop(); } };
+$('buy').onclick = () => { Snd.start(); if (!S.own.includes(selG)) { if (S.coins < WEAPONS[selG].p) return; S.coins -= WEAPONS[selG].p; S.own.push(selG); Snd.tone(.2, .2, 700, 1400, 'triangle'); } const o = 1 - tab; if (S.slots[o] === selG) S.slots[o] = S.slots[tab]; S.slots[tab] = selG; save(); shop(); };
+$('play').onclick = start; $('toShop').onclick = () => go('shop'); $('toHelp').onclick = help; $('back').onclick = () => go('menu'); $('pz').onclick = pause; $('toLobby').onclick = () => { Snd.start(); lobby(); };
+$('lback').onclick = $('rleave').onclick = () => { entering++; const r = st === 'room'; MP.close(); r ? lobby() : go('menu'); };
+$('quick').onclick = () => enterRoom('quick'); $('create').onclick = () => enterRoom('create'); $('jf').onsubmit = e => { e.preventDefault(); const c = $('code').value.trim(); if (/^\d{4}$/.test(c)) enterRoom('join', c); else { $('lmsg').className = 'err'; $('lmsg').textContent = 'Γράψε έναν κωδικό με 4 ψηφία.'; $('code').focus(); } };
+$('begin').onclick = () => MP.begin(); $('copy').onclick = async () => { try { await navigator.clipboard.writeText(MP.ses.code); $('rmsg').textContent = 'Ο κωδικός αντιγράφηκε.'; } catch (e) { $('rmsg').textContent = 'Ο κωδικός είναι ' + MP.ses.code + '.'; } };
+$('snd').onclick = () => { S.snd = !S.snd; Snd.start(); Snd.set(S.snd); save(); menu(); }; $('gfx').onclick = () => { S.gfx = (S.gfx + 1) % 3; save(); Gfx.init(); menu(); };
+$('score').style.pointerEvents = 'auto'; $('score').onclick = () => MP.showB = !MP.showB;
+const sb = [...$('slots').children];
+function hud() {
+  if (!P || !slots.length) return; $('kills').textContent = MP.on ? `${MP.k} / ${MP.m.g}` : `${Math.min(kills, target)} / ${target}`; $('hp').firstChild.style.width = P.hp + '%'; $('hp').className = P.hp < 30 ? 'low' : P.hp < 60 ? 'mid' : ''; $('gc').textContent = P.nade;
+  sb.forEach((b, i) => { const s = slots[i]; b.classList.toggle('sel', i === cur); if (b.dataset.i !== s.i) { b.dataset.i = s.i; b.innerHTML = `<img alt="${s.w.n}" src="${icons[s.i]}"><span></span>`; } b.lastChild.textContent = i === cur ? `${s.am} / ${s.i === 'pi' ? '∞' : s.res}` : ''; }); document.querySelectorAll('.chk').forEach(b => b.setAttribute('aria-pressed', S.opt[b.dataset.o])); $('cr').classList.toggle('act-on', P.cr);
+}
+document.querySelectorAll('.chk').forEach(b => b.onclick = () => { S.opt[b.dataset.o] = !S.opt[b.dataset.o]; save(); hud(); b.blur(); }); sb.forEach((b, i) => b.addEventListener('pointerdown', () => st === 'play' && swap(i)));
+
+/* ---------- όπλα ---------- */
+function swap(i) { if (i === cur || !slots[i] || (P && P.dead)) return; cur = i; const s = slots[i], g = GUN[s.i]; P.rl = 0; P.cd = .35; P.draw = 1; vgun.geo = g.geo; hL.pos.set(...g.lh); s.w.k === 'pi' ? hR.pos.set(.005, -.07, .04) : hR.pos.set(0, -.09, .1); inp.ads = false; hud(); Snd.tone(.1, .05, 900, 500, 'square'); }
+function reload() { const s = slots[cur]; if (P.dead || P.rl > 0 || s.am === s.w.mag || s.res <= 0) return; P.rl = s.w.rl; inp.ads = false; Snd.tone(.12, .06, 700, 300, 'square'); Snd.tone(.14, .06, 500, 900, 'square', s.w.rl * .7); }
+function muzzlePos() { const g = GUN[slots[cur].i], p = V(0, .014, g.muz).apply(vm.matrix()), k = Math.tan(cam.fov * PI / 360) / Math.tan(29 * PI / 180); p.x *= k; p.y *= k; return p.euler(cam.rx, cam.ry).add(cam.pos); }
+const foes = () => MP.on ? [...MP.peers.values()].filter(p => p.ent && p.s.a && !p.s.q).map(p => p.ent) : en.filter(e => !e.dead);
+function shoot() {
+  const s = slots[cur], w = s.w; if (P.cd > 0 || P.rl > 0 || P.dead) return; if (s.am <= 0) { reload(); if (s.res <= 0) { say('Τέλος σφαίρες: άλλαξε όπλο'); P.cd = .3; } return; }
+  s.am--; P.cd = 60 / w.rpm; shots++; P.shots++; P.prot = 0; Snd.gun(w.k); const sprd = w.sp * (inp.ads ? (w.scope ? .02 : .25) : P.cr ? .6 : 1) * (P.mv ? 1.5 : 1), mz = muzzlePos(), F = foes(), net = new Map(); let hit = false;
+  for (let i = 0; i < (w.pel || 1); i++) {
+    const d = V(rnd(-1, 1) * sprd, rnd(-1, 1) * sprd, -1).norm().euler(P.pitch + P.rx, P.yaw), r = ray(eye, d, 120, true); let be = null, bh = null; for (const e of F) { const h = hitBody(eye, d, e); if (h && h.t < r.t && (!bh || h.t < bh.t)) { bh = h; be = e; } }
+    const t = bh ? bh.t : r.t, p = eye.clone().addS(d, t); if (i < 4) FX.tracer(mz, p); if (be) { hit = true; FX.hit(p); const dm = w.dmg * (bh.head ? (w.pel ? 1.5 : 3) : 1) * (t > 35 && !w.scope ? .75 : 1); if (be.net) { const q = net.get(be) || { d: 0, h: false }; q.d += dm; q.h = q.h || !!bh.head; net.set(be, q); } else hurtE(be, dm, bh.head); } else if (r.n) FX.impact(p, r.n);
+  }
+  for (const [e, q] of net) { MP.event('h', e.net.id, Math.round(q.d), q.h ? 1 : 0, s.i); mark(q.h); }
+  if (hit) hits++; const q = inp.ads ? .6 : 1; P.rx += w.rec * q; P.pitch += w.rec * q * .5; P.yaw += rnd(-.4, .4) * w.rec * q; P.rk = 1; FX.muzzle(mz, w.pel ? 1.6 : w.scope ? 1.4 : 1); const cp = V(.16, -.1, -.42).euler(cam.rx, cam.ry).add(cam.pos); FX.casing(cp, V(rnd(1.6, 2.6), rnd(1.2, 2), rnd(-.4, .4)).euler(0, P.yaw)); if (s.am === 0) setTimeout(() => st === 'play' && slots[cur] === s && reload(), 250); en.forEach(e => e.alert = 1); hud();
+}
+function mark(head) { hitT = .16; hitH = head; Snd.tone(.14, .05, head ? 1900 : 1200, head ? 1500 : 800, 'square'); }
+function streakUp(head, nade) { if (head) heads++; streak = streakT > 0 ? streak + 1 : 1; streakT = 3.2; medal(streak >= 4 ? 'Ασταμάτητος' : streak === 3 ? 'Τριπλό' : streak === 2 ? 'Διπλό' : nade ? 'Έκρηξη' : head ? 'Headshot' : 'Εξόντωση'); Snd.tone(.2, .14, head ? 1250 : 820, head ? 1900 : 1100, 'triangle', .05); }
+function medal(t) { $('mt').textContent = t; const m = $('medal'); m.classList.remove('go'); void m.offsetWidth; m.classList.add('go'); }
+function hurtE(e, d, head, nade) {
+  if (e.dead) return; if (e.net) { MP.event('h', e.net.id, Math.round(d), 0, 'nade'); mark(false); return; } e.hp -= d; e.flinch = .18; e.alert = 1; mark(head); if (e.hp > 0) return;
+  e.dead = .001; e.fall = Math.random() < .5 ? 1 : -1; kills++; const c = head ? 35 : 20; earn += c; S.coins += c; save(); streakUp(head, nade); const r = Math.random(), k = P.hp < 50 && r < .5 ? 'hp' : r < .22 ? 'hp' : r < .55 ? 'am' : null; if (k) { const g = pickMesh(k); g.pos.copy(e.g.pos); scene.add(g); picks.push({ g, k, t: 0 }); } hud(); if (kills >= target) P.win = 1.4;
+}
+function hurtP(d, from, by) {
+  if (P.hp <= 0 || P.win || P.dead) return; P.hp = Math.max(0, P.hp - d); P.hurt = 0; shake = .25; Snd.noise(.25, .12, 700, 120); if (from) { dirA = Math.atan2(from.x - P.p.x, -(from.z - P.p.z)) + P.yaw; dirT = 1; } hud(); if (P.hp > 0) return;
+  if (MP.on) { P.dead = 3.2; inp.ads = false; MP.died(by); Snd.tone(.3, .7, 260, 60, 'sawtooth'); } else finish(false);
+}
+function pickMesh(k) { const g = new Node3(WEAPONS[k] ? GUN[k].geo : PICK[k], WEAPONS[k] ? MT.gun : MT.solH); if (WEAPONS[k]) { g.scl.set(1.35, 1.35, 1.35); g.rot.z = .12; } return g; }
+let PICK, NADE;
+function addNade(p, v, mine) { const g = new Node3(NADE, MT.gun); g.pos.copy(p); scene.add(g); nades.push({ g, v, t: 1.7, mine }); }
+function throwN() { if (P.nade <= 0 || P.nd > 0 || P.dead) return; P.nade--; P.nd = .8; const p = V(-.1, -.1, -.4).euler(cam.rx, cam.ry).add(eye), v = V(0, .28, -1).norm().mul(15).euler(P.pitch, P.yaw); addNade(p, v, true); if (MP.on) MP.event('g', ...[p.x, p.y, p.z, v.x, v.y, v.z].map(x => Math.round(x * 100) / 100)); Snd.noise(.15, .15, 2000, 500, 'bandpass'); hud(); }
+function boom(p, mine) { FX.boom(p); const [v, pn] = Snd.at(p, P.p, P.yaw); Snd.noise(1.2 * v, 1, 1800, 50, 'lowpass', pn); Snd.tone(1.1 * v, .6, 110, 26, 'sine', 0, pn); const d = P.p.dist(p); shake = Math.max(shake, .6 * clamp(1 - d / 25, 0, 1)); if (!mine) return; for (const e of foes()) { const q = e.g.pos.dist(p); if (q < 6.5 && los(V(p.x, p.y + .5, p.z), V(e.g.pos.x, 1.2, e.g.pos.z))) hurtE(e, (MP.on ? 130 : 200) * (1 - q / 8), false, true); } if (d < 4.5) hurtP(Math.round(45 * (1 - d / 5)), p, MP.on ? { id: MP.ses.id, w: 'nade' } : null); }
+
+/* ---------- εχθροί αποστολής ---------- */
+function spawn() {
+  for (let k = 0; k < 50; k++) { const c = Math.floor(rnd(0, GN * GN)); if (blocked[c] || dist[c] < 14 || (kills + en.length < 3 && dist[c] > 42)) continue; const x = cellX(c), z = cellZ(c); if (Math.hypot(x - P.p.x, z - P.p.z) < 13 || los(eye, V(x, 1.5, z))) continue; const g = soldier(Math.floor(rnd(0, 3)), Math.random() < .7 ? 'ak' : 'ar'); g.pos.set(x, 0, z); scene.add(g); en.push({ g, yaw: 0, hp: 70 + S.mission * 8, cd: rnd(.8, 1.8), burst: 0, ph: rnd(0, 6), sp: rnd(2.3, 3.2) + Math.min(S.mission * .08, .8), rng: rnd(9, 19), str: 0, sT: 0, flinch: 0, see: 0, dead: 0 }); return; }
+}
+function enemies(dt) {
+  flowT -= dt; if (flowT <= 0) { flowT = .35; flow(P.p.x, P.p.z); } const alive = en.filter(e => !e.dead).length, cap = Math.min(3 + Math.floor(S.mission / 2) + Math.floor(kills / 6), 8); spawnT -= dt; if (spawnT <= 0 && alive < cap && kills + alive < target) { spawn(); spawnT = rnd(.5, 1.6); } const ph = V(P.p.x, P.h - .15, P.p.z);
+  for (let i = en.length - 1; i >= 0; i--) {
+    const e = en[i], p = e.g.pos, u = e.g.u; if (e.dead) { e.dead += dt; const f = Math.min(1, e.dead / .45); e.g.rot.x = e.fall * f * f * 1.5; p.y = f * .14 - Math.max(0, e.dead - 5) * .4; u.lt.rot.x = .5 * f; u.rt.rot.x = -.25 * f; u.ls.rot.x = -.7 * f; u.top.rot.z = .2 * f; if (e.dead > 6.5) { scene.remove(e.g); en.splice(i, 1); } continue; }
+    const dx = P.p.x - p.x, dz = P.p.z - p.z, D = Math.hypot(dx, dz); e.lt = (e.lt || 0) - dt; if (e.lt <= 0) { e.lt = .18; const sv = e.vis; e.vis = D < 45 && los(V(p.x, 1.5, p.z), ph); if (e.vis && !sv) e.cd = Math.max(e.cd, rnd(.5, 1)); } e.see = e.vis ? 1 : Math.max(0, e.see - dt * .5); e.alert = Math.max(0, (e.alert || 0) - dt * .3); e.flinch -= dt; let vx = 0, vz = 0, want = Math.atan2(-dx, -dz);
+    if (!e.vis || D > e.rng) { const c = cellOf(p.x, p.z); let b = c, bv = dist[c] < 0 ? 9999 : dist[c]; for (const q of [1, -1, GN, -GN, GN + 1, GN - 1, -GN + 1, -GN - 1]) { const n = c + q; if (n < 0 || n >= GN * GN || dist[n] < 0 || blocked[n]) continue; if (Math.abs(q) > 1 && Math.abs(q) !== GN) { const a = q > 0 ? GN : -GN; if (blocked[c + a] || blocked[c + q - a]) continue; } if (dist[n] < bv) { bv = dist[n]; b = n; } } const tx = cellX(b) - p.x, tz = cellZ(b) - p.z, L = Math.hypot(tx, tz) || 1; vx = tx / L * e.sp; vz = tz / L * e.sp; if (!e.vis) want = Math.atan2(-vx, -vz); }
+    else { e.sT -= dt; if (e.sT <= 0) { e.sT = rnd(.7, 1.9); e.str = [-1, 0, 0, 1][Math.floor(rnd(0, 4))]; e.crouch = e.str === 0 && Math.random() < .35; } vx = -dz / D * e.str * 1.6; vz = dx / D * e.str * 1.6; }
+    if (!e.vis) e.crouch = false; if (e.flinch > 0) { vx *= .2; vz *= .2; } for (const q of en) if (q !== e && !q.dead) { const ax = p.x - q.g.pos.x, az = p.z - q.g.pos.z, a = ax * ax + az * az; if (a < 1 && a > 1e-5) { vx += ax / a * .7; vz += az / a * .7; } }
+    p.x += vx * dt; p.z += vz * dt; pushOut(p, .36); e.yaw += angle(want - e.yaw) * (1 - Math.exp(-dt * 8)); e.g.rot.y = e.yaw; const sp = Math.hypot(vx, vz), o = e.ph; e.ph += sp * dt * 2.6; e.amp = (e.amp || 0) + (Math.min(sp / 3, 1) - (e.amp || 0)) * Math.min(1, dt * 9); e.cz = (e.cz || 0) + ((e.crouch ? 1 : 0) - (e.cz || 0)) * (1 - Math.exp(-dt * 9));
+    animate(e.g, e.ph, e.amp, e.cz, (e.flinch > 0 ? .22 : 0) + (e.vis ? Math.atan2(P.h - 1.5, D) : -.08)); e.kick = Math.max(0, (e.kick || 0) - dt); u.w.pos.z = -.32 + e.kick * .5; if (Math.floor(o / PI) !== Math.floor(e.ph / PI) && sp > .8) { FX.stamps.push(footprint(p.x, p.z, e.yaw, Math.floor(e.ph / PI) % 2 ? 1 : -1)); const [v, pn] = Snd.at(p, P.p, P.yaw); if (v > .5) Snd.step(v * .06, pn); }
+    e.cd -= dt; if (e.vis && e.cd <= 0 && Math.abs(angle(want - e.yaw)) < .3) { if (e.burst <= 0) e.burst = Math.floor(rnd(3, 6)); e.burst--; e.cd = e.burst > 0 ? .13 : rnd(1, 2.1) - Math.min(S.mission * .05, .5); e.kick = .08; const m = V(p.x - Math.sin(e.yaw) * .95 + Math.cos(e.yaw) * .05, 1.33 - e.cz * .38, p.z - Math.cos(e.yaw) * .95); FX.muzzle(m); Snd.gun('ak', ...Snd.at(p, P.p, P.yaw)); const ch = clamp(.5 - D * .009 - (P.mv ? .1 : 0) - (P.cr ? .1 : 0) + S.mission * .015, .1, .6), h = Math.random() < ch, t = ph.clone(); if (!h) { t.add(V(rnd(-1, 1), rnd(-.3, .7), rnd(-1, 1))); const d = t.clone().sub(m).norm(), r = ray(m, d, 60, true); t.copy(m).addS(d, r.t); if (r.n) FX.impact(t, r.n); } FX.tracer(m, t, [7, 2.4, 1]); if (h) hurtP(Math.round(rnd(4, 7) + Math.min(S.mission * .4, 4)), p); if (st !== 'play') return; }
+  }
+}
+
+/* ---------- είσοδος ---------- */
+if (matchMedia('(pointer:coarse)').matches) document.body.classList.add('touch');
+function look(dx, dy, k) { if (!P || P.dead) return; k *= inp.ads ? cam.fov / 70 : 1; P.yaw -= dx * k; P.pitch = clamp(P.pitch - dy * k, -1.45, 1.45); P.sx += dx * k; P.sy += dy * k; }
+document.addEventListener('pointerlockchange', () => { const l = document.pointerLockElement === $('c'); if (l) locked = true; else { if (locked && st === 'play') pause(); locked = false; } });
+addEventListener('mousemove', e => { if (st === 'play' && !touch()) look(clamp(e.movementX, -200, 200), clamp(e.movementY, -200, 200), .0023); });
+addEventListener('mousedown', e => { if (st !== 'play' || touch() || e.target.closest('button,#score')) return; if (!locked) lock(); if (e.button === 0) inp.fire = inp.trig = true; if (e.button === 2) inp.ads = true; });
+addEventListener('mouseup', e => { if (touch()) return; if (e.button === 0) inp.fire = false; if (e.button === 2) inp.ads = false; }); addEventListener('contextmenu', e => e.preventDefault()); addEventListener('wheel', e => { if (st === 'play') swap((cur + (e.deltaY > 0 ? 1 : 2)) % 3); }, { passive: true });
+addEventListener('keydown', e => { if (e.target.tagName === 'INPUT') return; if (st === 'pause' && e.code === 'KeyP') { go('play'); lock(); return; } if (st !== 'play') return; if (/Arrow|Space|Tab/.test(e.code)) e.preventDefault(); if (e.repeat) return; key[e.code] = 1; const k = e.code; if (k === 'KeyR') reload(); if (k === 'KeyG') throwN(); if (k === 'KeyC' || k === 'ControlLeft') { P.cr = !P.cr; hud(); } if (k === 'KeyQ') inp.ads = !inp.ads; if (k === 'Space') inp.fire = inp.trig = true; if (/^Digit[123]$/.test(k)) swap(+k[5] - 1); if (k === 'Escape' || k === 'KeyP') pause(); });
+addEventListener('keyup', e => { key[e.code] = 0; if (e.code === 'Space') inp.fire = false; }); addEventListener('blur', () => { for (const k in key) key[k] = 0; inp.fire = false; if (st === 'play' && !locked) pause(); }); document.addEventListener('visibilitychange', () => document.hidden && pause());
+const ptr = {}, jb = $('joy'); function joy(t, e) { let x = (e.clientX - t.cx) / 50, y = (e.clientY - t.cy) / 50; const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; } inp.jx = x; inp.jy = y; jb.firstChild.style.transform = `translate(${x * 38}px,${y * 38}px)`; }
+addEventListener('pointerdown', e => { if (e.pointerType !== 'touch') return; document.body.classList.add('touch'); if (st !== 'play') return; const b = e.target.closest('button,#score'), t = { x: e.clientX, y: e.clientY }; if (b && /^fire/.test(b.id)) { t.k = 'fire'; inp.fire = inp.trig = true; b.classList.add('down'); t.b = b; } else if (b) return; else { const r = jb.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2; if (Math.hypot(t.x - cx, t.y - cy) < r.width * .95) { t.k = 'joy'; t.cx = cx; t.cy = cy; } else t.k = 'look'; } ptr[e.pointerId] = t; if (t.k === 'joy') joy(t, e); });
+addEventListener('pointermove', e => { const t = ptr[e.pointerId]; if (!t || st !== 'play') return; if (t.k === 'joy') joy(t, e); else { look(e.clientX - t.x, e.clientY - t.y, .0058); t.x = e.clientX; t.y = e.clientY; } });
+const lift = e => { const t = ptr[e.pointerId]; if (!t) return; delete ptr[e.pointerId]; if (t.k === 'joy') { inp.jx = inp.jy = 0; jb.firstChild.style.transform = ''; } if (t.k === 'fire') { t.b.classList.remove('down'); inp.fire = Object.values(ptr).some(p => p.k === 'fire'); } }; addEventListener('pointerup', lift); addEventListener('pointercancel', lift);
+const tap = (i, f) => $(i).addEventListener('pointerdown', () => { if (st === 'play') f(); }); tap('aim', () => { inp.ads = !inp.ads && !(P.rl > 0) && !P.dead; }); tap('cr', () => { P.cr = !P.cr; hud(); }); tap('gr', throwN); tap('rl', reload);
+
+/* ---------- μίνι χάρτης ---------- */
+const mc = $('map').getContext('2d');
+function minimap() {
+  const s = 3.9; mc.setTransform(1, 0, 0, 1, 0, 0); mc.clearRect(0, 0, 200, 200); mc.translate(100, 116); mc.rotate(P.yaw); mc.scale(s, s); mc.translate(-P.p.x, -P.p.z); mc.fillStyle = 'rgba(214,234,246,.34)'; mc.fillRect(-32, -32, 64, 64); for (const b of solids) { mc.fillStyle = b.h > 3 ? 'rgba(8,24,36,.82)' : 'rgba(8,24,36,.5)'; mc.fillRect(b.x0, b.z0, b.x1 - b.x0, b.z1 - b.z0); }
+  const dot = (x, z, c, r = 1.1) => { mc.fillStyle = c; mc.beginPath(); mc.arc(x, z, r, 0, 7); mc.fill(); }; for (const p of picks) dot(p.g.pos.x, p.g.pos.z, '#8ff0b4', .8); if (MP.on) { for (const i of MP.items) if (i.g.show) dot(i.x, i.z, WEAPONS[i.k] ? '#ffb27a' : '#8ff0b4', .8); for (const p of MP.peers.values()) if (p.s.a && (p.vis || p.kick > 0 || Math.hypot(p.pos.x - P.p.x, p.pos.z - P.p.z) < 9)) dot(p.pos.x, p.pos.z, '#ff4434'); } for (const e of en) if (!e.dead && (e.alert || e.see || en.length <= 2 || target - kills <= 3)) dot(e.g.pos.x, e.g.pos.z, '#ff4434');
+  mc.setTransform(1, 0, 0, 1, 100, 116); mc.fillStyle = '#fff'; mc.beginPath(); mc.moveTo(0, -11); mc.lineTo(8, 9); mc.lineTo(0, 4); mc.lineTo(-8, 9); mc.fill();
+}
+
+/* ---------- ενημέρωση παιχνιδιού ---------- */
+function update(dt, active = true) {
+  time += dt; P.prot -= dt;
+  if (P.dead) { P.dead -= dt; if (P.dead <= 0) respawn(); else if (active) say(`Επιστροφή σε ${Math.ceil(P.dead)}`, .2); }
+  const s = slots[cur], w = s.w, I = active && !P.dead ? 1 : 0; if (I) look((key.ArrowRight || 0) - (key.ArrowLeft || 0), (key.ArrowDown || 0) - (key.ArrowUp || 0), dt * 1.9);
+  let mx = ((key.KeyD || 0) - (key.KeyA || 0) + inp.jx) * I, mz = ((key.KeyS || 0) - (key.KeyW || 0) + inp.jy) * I; const l = Math.hypot(mx, mz); if (l > 1) { mx /= l; mz /= l; } const fire = inp.fire && I;
+  const run = (key.ShiftLeft || inp.jy < -.93) && mz < -.3 && !inp.ads && !P.cr && !fire, v = run ? 6.3 : inp.ads ? 2.3 : P.cr ? 2.2 : 4.3, sn = Math.sin(P.yaw), cs = Math.cos(P.yaw), k = 1 - Math.exp(-dt * 12); P.vx += ((mx * cs + mz * sn) * v - P.vx) * k; P.vz += ((mz * cs - mx * sn) * v - P.vz) * k; P.p.x += P.vx * dt; P.p.z += P.vz * dt; pushOut(P.p, .38); const sp = Math.hypot(P.vx, P.vz); P.mv = sp > 1; const o = P.bob; P.bob += sp * dt * 1.55; if (Math.floor(o / PI) !== Math.floor(P.bob / PI)) { Snd.step(run ? .1 : .065); FX.stamps.push(footprint(P.p.x, P.p.z, Math.atan2(-P.vx, -P.vz), Math.floor(P.bob / PI) % 2 ? 1 : -1)); }
+  P.h += ((P.dead ? .35 : P.cr ? 1.08 : 1.65) - P.h) * (1 - Math.exp(-dt * (P.dead ? 5 : 11))); P.cd -= dt; P.nd = (P.nd || 0) - dt; P.hurt += dt; if (!P.dead && P.hurt > 5 && P.hp < 40) { P.hp = Math.min(40, P.hp + dt * 6); hud(); } if (P.rl > 0) { P.rl -= dt; if (P.rl <= 0) { const n = Math.min(w.mag - s.am, s.res); s.am += n; if (s.i !== 'pi') s.res -= n; hud(); } } P.rx *= Math.exp(-dt * 9);
+  eye.set(P.p.x, P.h + Math.sin(P.bob * 2) * (inp.ads ? .004 : .022), P.p.z); cam.pos.copy(eye); cam.rx = P.pitch + P.rx; cam.ry = P.yaw; cam.rz = 0; dir.set(0, 0, -1).euler(cam.rx, cam.ry);
+  // στόχος κάτω ή κοντά στο σταυρόνημα
+  let best = null, ba = .16, aimed = false; if (I) { const F = foes(), wall = ray(eye, dir, 90, true).t; for (const e of F) { const h = hitBody(eye, dir, e); if (h && h.t < wall) aimed = true; const t = V(e.g.pos.x, e.crouch ? 1 : 1.38, e.g.pos.z), d = Math.acos(clamp(t.clone().sub(eye).norm().dot(dir), -1, 1)); if (d < ba && los(eye, t)) { ba = d; best = t; } }
+    if (S.opt.aim && best && (fire || (!w.pel && (inp.ads || S.opt.fire)))) { const d = best.clone().sub(eye), ty = Math.atan2(-d.x, -d.z), tp = Math.atan2(d.y, Math.hypot(d.x, d.z)), q = 1 - Math.exp(-dt * (w.scope ? 4 : 7) * (MP.on ? .6 : 1)); P.yaw += angle(ty - P.yaw) * q; P.pitch += (tp - P.pitch - P.rx) * q; }
+    if ((fire && (!w.semi || inp.trig)) || (S.opt.fire && aimed)) { shoot(); if (P.cd > 0) inp.trig = false; } } $('cross').className = (aimed ? 'en ' : '') + (inp.ads ? 'ads' : ''); $('cross').style.setProperty('--g', (7 + w.sp * 260 * (P.cr ? .6 : 1) * (P.mv ? 1.5 : 1) * (w.scope ? .5 : 1) + P.rk * 7).toFixed(1) + 'px');
+  if (MP.on) MP.update(dt); else { enemies(dt); if (st === 'lose') return; }
+  for (let i = nades.length - 1; i >= 0; i--) { const n = nades[i], p = n.g.pos; n.t -= dt; n.v.y -= 18 * dt; const L = n.v.len() * dt, d = n.v.clone().norm(), r = L > 1e-4 ? ray(p, d, L + .07, true) : { n: null }; if (r.n) { const a = r.n[0] ? 'x' : r.n[1] ? 'y' : 'z'; n.v[a] *= -.42; n.v.mul(.72); } else p.addS(n.v, dt); if (p.y < .07) p.y = .07; n.g.rot.x += dt * n.v.len(); if (n.t <= 0) { scene.remove(n.g); nades.splice(i, 1); boom(p, n.mine); if (st === 'lose') return; } }
+  for (let i = picks.length - 1; i >= 0; i--) { const q = picks[i], p = q.g.pos; q.t += dt; q.g.rot.y += dt * 1.5; p.y = .15 + Math.sin(q.t * 3) * .07; const d = Math.hypot(p.x - P.p.x, p.z - P.p.z); if (S.opt.pick && d < 5 && d > .1) { p.x += (P.p.x - p.x) * dt * 2.5; p.z += (P.p.z - p.z) * dt * 2.5; } if (d < 1.2 && q.t > .4) { if (q.k === 'hp') { P.hp = Math.min(100, P.hp + 35); say('+35 υγεία'); } else { slots.forEach(s => s.res = Math.min(999, s.res + s.w.mag * 2)); P.nade = Math.min(6, P.nade + 1); say('+Πυρομαχικά, +1 χειροβομβίδα'); } Snd.tone(.2, .15, 600, 1200, 'triangle'); scene.remove(q.g); picks.splice(i, 1); hud(); } }
+  streakT -= dt; if (P.win) { P.win -= dt; if (P.win <= 0) { finish(true); return; } }
+  msgT -= dt; if (msgT <= 0) $('msg').textContent = ''; hitT -= dt; $('hit').style.opacity = hitT > 0 ? 1 : 0; $('hit').className = hitH ? 'h' : ''; dirT -= dt; $('dir').style.opacity = clamp(dirT, 0, 1); $('dir').style.transform = `rotate(${dirA}rad)`; $('dmg').style.opacity = Math.max(clamp(.8 - P.hurt * 1.4, 0, .8), P.dead ? .7 : P.hp < 30 ? .5 + .15 * Math.sin(time * 6) : 0); $('frost').style.opacity = P.prot > 0 && MP.on ? .8 : 0;
+  // κάμερα και όπλο στο χέρι
+  shake = Math.max(0, shake - dt); cam.rx = P.pitch + P.rx + rnd(-1, 1) * shake * .03; cam.ry = P.yaw + rnd(-1, 1) * shake * .03; cam.rz = (P.dead ? .5 : 0) - (P.vx * cs - P.vz * sn) * .0022; const sc = inp.ads && w.scope && P.adsT > .85; P.adsT = clamp(P.adsT + (inp.ads ? 1 : -1) * dt * 6, 0, 1); cam.fov = 70 + (w.z - 70) * P.adsT; $('scope').style.display = sc ? 'block' : 'none'; vm.show = !sc && !P.dead;
+  P.rk *= Math.exp(-dt * 16); P.draw = Math.max(0, P.draw - dt * 3.5); P.sx *= Math.exp(-dt * 11); P.sy *= Math.exp(-dt * 11); const a = P.adsT * P.adsT * (3 - 2 * P.adsT), q = P.rl > 0 ? Math.sin(PI * clamp(1 - P.rl / w.rl, 0, 1)) : 0, gi = GUN[s.i], bb = 1 - a * .9, pi = w.k === 'pi', rn = P.rn += ((run ? 1 : 0) - P.rn) * (1 - Math.exp(-dt * 9)), br = Math.sin(time * 1.7) * .0025 * bb;
+  vm.pos.set((pi ? .16 : .2) * (1 - a) + Math.sin(P.bob) * .011 * bb * (1 + rn) - clamp(P.sx, -.1, .1) * .25 * bb, (pi ? -.15 : -.18) * (1 - a) - gi.sy * a - Math.abs(Math.cos(P.bob)) * .01 * bb - P.draw * .3 - q * .05 + br + clamp(P.sy, -.1, .1) * .2 * bb, (pi ? -.46 : -.54) + a * .14 + P.rk * .045); vm.rot.set(P.rk * .05 * bb + q * .45 - P.draw * .7 - rn * .25, .05 * (1 - a) + q * .25 + rn * .55 + clamp(P.sx, -.1, .1) * .6 * bb, -q * .55 + rn * .15 - clamp(P.sx, -.1, .1) * .8 * bb); hL.pos.set(gi.lh[0], gi.lh[1] - q * .16, gi.lh[2] + q * .14);
+}
+
+/* ---------- ποιότητα γραφικών: προσαρμόζεται στη συσκευή ---------- */
+const Gfx = {
+  LV: [[2, 1.75], [2, 1.25], [2, 1], [1, 1], [1, .8], [0, .75], [0, .55]], i: 1, ms: 16, t: 0, n: 0,
+  init() { const q = new URLSearchParams(location.search).get('lv'); this.fix = q != null ? +q : -1; this.i = this.fix >= 0 ? this.fix : S.gfx === 1 ? 0 : S.gfx === 2 ? 5 : touch() ? 3 : 1; this.lim = S.gfx === 1 ? 2 : 6; this.up = 0; this.apply(); },
+  apply() { const [q, s] = this.LV[this.i]; R.setQuality(q); R.size(innerWidth * Math.min(devicePixelRatio || 1, s > 1 ? s : 1) * Math.min(1, s), innerHeight * Math.min(devicePixelRatio || 1, s > 1 ? s : 1) * Math.min(1, s)); },
+  frame(dt) { if (this.fix >= 0 || document.hidden) return; this.t += dt; this.n++; if (this.t < 1.6) return; const ms = this.t / this.n * 1000; this.t = this.n = 0; if (ms > 24 && this.i < this.lim) { this.i++; this.up = 99; this.apply(); } else if (ms < 9 && this.i > 0 && this.up++ > 2 && this.up < 90) { this.i--; this.apply(); } }
+};
+let last = 0, tt = 0;
+function frame(now) {
+  requestAnimationFrame(frame); const raw = Math.min(.25, (now - last) / 1000), dt = Math.min(.05, raw); last = now; tt += dt; if (st === 'play' && !document.hidden) Gfx.frame(raw); let hands = null; FX.alpha.length = FX.add.length = 0;
+  if (st === 'play') update(dt); else if (st === 'pause' && MP.on) update(dt, false); const extra = FX.add.splice(0);
+  if (['menu', 'help', 'lobby', 'room', 'end'].includes(st) && !(st === 'end' && P)) { const n = innerWidth / innerHeight; cam.fov = 44; cam.pos.set(Math.sin(tt * .25) * .16, 1.25, 28.4); cam.rx = .01; cam.ry = (n < 1 ? -.3 : -.1) + Math.sin(tt * .25) * .025; cam.rz = 0; animate(hero, 0, 0, 0, Math.sin(tt * 1.5) * .012); hero.u.h.rot.y = Math.sin(tt * .6) * .3; }
+  if (st === 'shop') { const g = GUN[selG]; vgun.geo = g.geo; hL.show = hR.show = false; vm.show = true; const q = (g.bb = g.bb || Geo.bounds(g.geo)).c, a = PI / 2 + Math.sin(tt * .6) * .5, n = innerWidth / innerHeight, z = n < 1 ? 1.9 : 1.05; vm.rot.set(0, a, 0); vm.pos.set(-q[2] * Math.sin(a) - (n < 1 ? 0 : .18), -q[1] + .07, -z - q[2] * Math.cos(a)); cam.pos.set(7.5, 1.9, 26); cam.rx = -.02; cam.ry = .55 + Math.sin(tt * .1) * .08; cam.rz = 0; cam.fov = 60; } else hL.show = hR.show = true;
+  if (P && (st === 'play' || st === 'pause') || st === 'shop') hands = vm; if (st !== 'pause' || MP.on) FX.ambient(dt, cam.pos); FX.update(st === 'pause' && !MP.on ? 0 : dt, cam); FX.add.push(...extra);
+  R.render({ scene, cam, hands, alpha: FX.alpha, add: FX.add, decals: FX.holes, snow: true, hurt: P && P.dead ? 1 : 0 }); if (st === 'play') minimap();
+}
+
+/* ---------- εκκίνηση ---------- */
+function build() {
+  R = new Renderer($('c')); buildTextures(); buildSoldiers(); buildWorld(); buildNav(); flow(0, 28.5); reach = [...dist.keys()].filter(c => dist[c] >= 0 && !blocked[c]);
+  const B = (w, h, d, b) => Geo.box(w, h, d, b); PICK = { hp: Geo.merge([[B(.5, .3, .34, .03), 0xf1f4f4, 0, .15, 0], [B(.26, .02, .09, .004), 0xe02a18, 0, .3, 0], [B(.09, .02, .26, .004), 0xe02a18, 0, .3, 0], [B(.2, .05, .04, .01), 0x59646b, 0, .27, .18]]), am: Geo.merge([[B(.5, .28, .3, .02), 0x566040, 0, .14, 0], [B(.52, .05, .32, .01), 0x3a4230, 0, .28, 0], [B(.3, .09, .31, .004), 0xe8742a, 0, .13, 0], [B(.06, .06, .33, .01), 0x8c979e, .18, .24, 0]]) };
+  NADE = Geo.merge([[Geo.sph(.06, 1, 1.25, 1), 0x4b5836], [Geo.cyl(.022, .025, .05), 0x9aa3a6, 0, .09, 0], [B(.014, .09, .02, .004), 0x9aa3a6, .035, .06, 0]]);
+  hero = soldier(2, 'ar'); hero.pos.set(1.05, 0, 24.5); hero.rot.y = PI + .38; scene.add(hero);
+  const gl = 0x2c2f2c, sl = 0x7d8a72, hand = s => { const p = [[Geo.sph(.041, 1, .85, 1.25), gl], [Geo.box(.05, .02, .06, .008), 0x191b1a, s * .012, .026, 0]]; for (let i = 0; i < 4; i++) p.push(Geo.limb([s * -.006, .03, -.036 + i * .0225], [s * -.046, .012, -.036 + i * .0225], .0115, .0105, gl, 7)); p.push(Geo.limb([s * .02, .02, -.02], [s * -.02, .045, -.05], .012, .011, gl, 7), Geo.limb([0, -.005, .03], [s * .05, -.06, .17], .032, .042, gl, 12), Geo.limb([s * .047, -.057, .16], [s * .19, -.24, .56], .05, .075, sl, 14), [Geo.cyl(.049, .049, .03, 14), 0x191b1a, M4.alongY(V(s * .045, -.054, .155), V(s * .05, -.06, .14))]); return new Node3(Geo.merge(p), MT.hand); };
+  vm = new Node3(); vgun = new Node3(GUN.ar.geo, MT.gun); hL = hand(-1); hR = hand(1); vm.add(vgun, hL, hR); for (const i in WEAPONS) icons[i] = R.icon(GUN[i].geo, MT.gun);
+  Snd.on = S.snd; Gfx.init(); setTheme((S.mission - 1) % 3); addEventListener('resize', () => Gfx.apply()); menu(); for (const [i, t] of [['play', 'Παίξε'], ['toLobby', 'Πολλοί παίκτες']]) { $(i).disabled = false; $(i).textContent = t; } last = performance.now(); requestAnimationFrame(frame);
+}
+let booted = false;
+function boot(d) { if (booted) return; booted = true; if (d) load(d); setTimeout(() => { try { build(); } catch (e) { $('toLobby').textContent = 'Σφάλμα'; $('brief').textContent = 'Το παιχνίδι δεν ξεκίνησε: ' + e.message.slice(0, 160); throw e; } }, 30); }
+const hot = window.claude && window.claude.hot; if (hot && hot.snapshot) hot.snapshot(() => S); if (hot && hot.ready) { hot.ready(boot); setTimeout(boot, 2500); } else boot(hot && hot.data);
+</script>
+</body></html>
+
