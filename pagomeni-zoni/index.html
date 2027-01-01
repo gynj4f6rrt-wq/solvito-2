@@ -49,6 +49,9 @@ input{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--edge)
 #plist li{display:flex;gap:10px;align-items:center;padding:7px 12px;border-radius:10px;background:rgba(8,24,38,.42);font-weight:700}#plist li:before{content:"";width:10px;height:10px;border-radius:3px;background:var(--pc)}#plist small{margin-left:auto;font-size:14px;color:var(--ice)}
 .r{display:flex;gap:8px;flex-wrap:wrap}
 
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.two .btn{padding:8px 6px}.opts{display:flex;flex-wrap:wrap;gap:6px}.opts .btn{flex:1 1 46%;min-height:44px;padding:6px 10px;font-size:16px}.opts .btn:disabled{filter:none;opacity:.8}#rcode.solo{font-size:52px;letter-spacing:0}
+#ts{display:flex;gap:5px}#ts b{min-width:38px;padding:3px 8px;border-radius:8px;text-align:center;font:900 23px/1 var(--t);background:#2468c4}#ts b+b{background:#c4352a}.tag.mate{color:#a9d8ff}.tag.mate b{background:#5aa9ff}tr.side td{font-weight:900;border-top:0;padding-top:9px}tr.s0 td{color:#8cc6ff}tr.s1 td{color:#ff9a8c}td small{font-size:13px;color:var(--ice);font-weight:500}
+
 /* κατάστημα */
 #stat{position:absolute;right:10px;top:76px;width:min(262px,40vw);padding:14px}
 #stat h2{margin:0 0 8px;font:900 32px/1 var(--t)}
@@ -88,6 +91,7 @@ input{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--edge)
 #joy{position:absolute;left:22px;bottom:22px;width:126px;height:126px;border-radius:50%;background:radial-gradient(circle,rgba(10,30,46,.22),rgba(10,30,46,.46));border:2px solid rgba(235,247,255,.6)}#joy i{position:absolute;left:36px;top:36px;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 40% 30%,rgba(255,255,255,.85),rgba(190,225,245,.45))}
 body:not(.touch) #joy,body:not(.touch) #fire2,body:not(.touch) #fire,body.touch kbd{display:none}
 body:not(.touch) #gr{right:20px;bottom:22px}body:not(.touch) #cr{right:88px;bottom:22px}body:not(.touch) #aim{right:20px;bottom:92px}body:not(.touch) #rl{right:88px;bottom:92px}
+#use{right:250px;bottom:92px}body:not(.touch) #use{right:156px;bottom:22px}#spd{position:absolute;left:50%;top:60px;transform:translateX(-50%);text-align:center;font-size:16px;font-weight:700;text-shadow:0 1px 4px #012}#spd b{font:900 42px/1 var(--t);font-variant-numeric:tabular-nums}#spd i{display:block;height:5px;margin-top:3px;border-radius:3px;background:rgba(6,20,32,.6);overflow:hidden}#spd u{display:block;height:100%;background:var(--hot)}
 #msg{position:absolute;left:50%;top:64%;transform:translateX(-50%);text-align:center;font-size:19px;font-weight:800;text-shadow:0 1px 3px #012,0 0 8px #012;width:max-content;max-width:88vw}
 #board{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(460px,92vw);padding:14px 18px}
 table{width:100%;border-collapse:collapse;font-weight:700;font-variant-numeric:tabular-nums}th{text-align:right;font-size:14px;color:var(--ice);font-weight:700}td{padding:5px 0;text-align:right;border-top:1px solid rgba(255,255,255,.14)}th:first-child,td:first-child{text-align:left}tr.me td{color:#ffb487}
@@ -98,10 +102,10 @@ table{width:100%;border-collapse:collapse;font-weight:700;font-variant-numeric:t
 #dlg{background:rgba(6,20,32,.45)}#dlg.on{display:grid;place-items:center}
 #box{width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 20px);overflow:auto;padding:20px 22px;touch-action:pan-y}
 #box dl{display:grid;grid-template-columns:1fr auto;gap:3px 20px;margin:0 0 16px;font-size:18px}#box dd{margin:0;font-weight:800;text-align:right}#box table{margin:0 0 16px}#box p{margin:0 0 14px}#box .big{font-size:24px;min-height:46px;padding:8px 24px}
-@media(max-width:620px) and (orientation:portrait){#guns{bottom:236px;width:66vw}#msg{top:55%}#fps{bottom:322px}#score{top:112px;max-width:70vw}.hero{top:44%}#tr{top:10px}}
+@media(max-width:620px) and (orientation:portrait){#guns{bottom:236px;width:66vw}#msg{top:55%}#fps{bottom:322px}#spd{top:160px}#use{right:20px;bottom:192px}#score{top:112px;max-width:70vw}.hero{top:44%}#tr{top:10px}}
 @media(max-width:800px) and (orientation:landscape){#guns{width:36vw}#slots{gap:3px}#score{padding:4px 10px;gap:8px}#lead{display:none}.chk{font-size:14px;min-height:29px}}
-@media(max-height:480px){#msg{top:27%}#fps{bottom:82px}}
-@media(max-height:400px){#tl{width:88px}#slots button{height:48px}#slots img{height:28px}.hero{top:54%}.hero h1{font-size:52px}.hero p{margin:6px 0 10px;font-size:16px}.bot{bottom:8px}.card{padding:12px 16px;gap:7px}#gate h2{display:none}.card .btn.big{min-height:46px}#rcode{font-size:54px}.top{min-height:48px;inset:6px 6px auto}.mid{inset:58px 6px 6px}#stat{top:58px;padding:8px 12px}.bar{line-height:1.2}#tabs{bottom:106px}#row button{height:80px}#row img{height:42px}#fire2{bottom:154px}#feed{font-size:13px}}
+@media(max-height:480px){#spd{top:50px}#spd b{font-size:32px}.bot{flex-wrap:nowrap;overflow-x:auto;right:0;padding-right:10px;touch-action:pan-x}.bot .btn{flex:none;padding:6px 12px;font-size:15px;white-space:nowrap}#msg{top:27%}#fps{bottom:82px}}
+@media(max-height:400px){#tl{width:88px}#slots button{height:48px}#slots img{height:28px}.hero{top:49%}.hero h1{font-size:52px}.hero p{margin:6px 0 10px;font-size:16px}.bot{bottom:8px}.card{padding:12px 16px;gap:7px}#gate h2{display:none}.card .btn.big{min-height:46px}#rcode{font-size:54px}.top{min-height:48px;inset:6px 6px auto}.mid{inset:58px 6px 6px}#stat{top:58px;padding:8px 12px}.bar{line-height:1.2}#tabs{bottom:106px}#row button{height:80px}#row img{height:42px}#fire2{bottom:154px}#feed{font-size:13px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head><body>
@@ -123,15 +127,16 @@ table{width:100%;border-collapse:collapse;font-weight:700;font-variant-numeric:t
       <h2>Πολλοί παίκτες</h2>
       <label for="nick">Όνομα Παίκτη</label><input id="nick" maxlength="14" autocomplete="off" spellcheck="false">
       <button class="btn big" id="quick">Γρήγορο Παιχνίδι</button>
-      <button class="btn" id="create">Δημιουργία Δωματίου</button>
+      <div class="two"><button class="btn" id="create">Δημιουργία Δωματίου</button><button class="btn" id="bots">Μόνος με bots</button></div>
       <form id="jf" novalidate><input id="code" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="0000" autocomplete="off" aria-label="Κωδικός δωματίου, 4 ψηφία"><button class="btn" id="join">Είσοδος σε Δωμάτιο</button></form>
       <p id="lmsg" role="status"></p>
     </div>
     <div class="card glass" id="room" hidden>
-      <span class="lab">Κωδικός δωματίου</span><output id="rcode"></output>
+      <span class="lab" id="rlab">Κωδικός δωματίου</span><output id="rcode"></output>
       <ul id="plist"></ul>
+      <div class="opts"><button class="btn" id="rtype"></button><button class="btn" id="rmap"></button><button class="btn" id="rbots"></button><button class="btn" id="rskill"></button><button class="btn" id="rteam"></button></div>
       <p id="rmsg"></p>
-      <div class="r"><button class="btn big" id="begin">Έναρξη</button><button class="btn" id="rmap"></button><button class="btn" id="copy">Αντιγραφή κωδικού</button><button class="btn" id="rleave">Έξοδος</button></div>
+      <div class="r"><button class="btn big" id="begin">Έναρξη</button><button class="btn" id="copy">Αντιγραφή κωδικού</button><button class="btn" id="rleave">Έξοδος</button></div>
     </div>
   </div>
 </section>
@@ -148,7 +153,7 @@ table{width:100%;border-collapse:collapse;font-weight:700;font-variant-numeric:t
 <section id="hud" class="scr">
   <div id="scope"></div><div id="dmg"></div><div id="frost"></div><div id="dir"></div><div id="tags"></div>
   <div id="tl"><canvas id="map" width="200" height="200"></canvas><ol id="feed"></ol></div>
-  <div id="score" class="glass" hidden><b id="clock"></b><span id="lead"></span></div>
+  <div id="score" class="glass" hidden><b id="clock"></b><span id="ts" hidden><b></b><b></b></span><span id="lead"></span></div>
   <div id="tr"><div class="rw"><span id="kills" class="glass"></span><button id="pz" class="glass" aria-label="Παύση"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button></div>
     <button class="chk glass" data-o="aim">Auto aim</button><button class="chk glass" data-o="fire">Auto fire</button><button class="chk glass" data-o="pick">Auto pickup</button></div>
   <div id="cross"><i></i><i></i><i></i><i></i></div><div id="hit"></div>
@@ -162,6 +167,8 @@ table{width:100%;border-collapse:collapse;font-weight:700;font-variant-numeric:t
   <button class="act glass" id="cr" aria-label="Σκύψιμο"><svg viewBox="0 0 24 24"><circle cx="13" cy="5" r="2.5"/><path d="M12 9l-4 5h7l-2 7M8 14l-2 6M12 10l5 2"/></svg><kbd>C</kbd></button>
   <button class="act glass" id="gr" aria-label="Χειροβομβίδα"><svg viewBox="0 0 24 24"><ellipse cx="11" cy="15" rx="6" ry="7"/><path d="M9 8V4h5l4 5M5.5 13h11M6 18h10"/></svg><kbd>G</kbd><em id="gc"></em></button>
   <button class="act glass" id="rl" aria-label="Γέμισμα"><svg viewBox="0 0 24 24"><path d="M19 8a8 8 0 1 0 1 6M20 3v6h-6"/></svg><kbd>R</kbd></button>
+  <button class="act glass" id="use" hidden aria-label="Όχημα: μπες ή βγες"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="2"/><path d="M12 14v6.500M10.200 11L3.800 9.500M13.800 11l6.400-1.500"/></svg><kbd>F</kbd></button>
+  <div id="spd" hidden></div>
   <div id="board" class="glass" hidden></div>
 </section>
 
@@ -780,7 +787,7 @@ function buildTextures() {
 }
 
 /* ---------- στρατιώτες ---------- */
-const PALETTES = [[0xd5dbdc, 0x7d858a, 0x9aa3a6], [0xb2946a, 0x5c4a31, 0x8a7650], [0x7c8a5e, 0x3c4430, 0x59654a], [0x6f8fb0, 0x2b3d52, 0x48637f], [0xc9683a, 0x3b2a22, 0x7a4630], [0x8a7bb0, 0x35304a, 0x5b5180]];
+const PALETTES = [[0xd5dbdc, 0x7d858a, 0x9aa3a6], [0xb2946a, 0x5c4a31, 0x8a7650], [0x7c8a5e, 0x3c4430, 0x59654a], [0x6f8fb0, 0x2b3d52, 0x48637f], [0xc9683a, 0x3b2a22, 0x7a4630], [0x8a7bb0, 0x35304a, 0x5b5180], [0x4f8fe0, 0x1c3050, 0x2f5c9c], [0xd8483a, 0x40191a, 0x8c2a22]];
 let SOLDIER;
 function buildSoldiers() {
   const B = (w, h, d, b = .02) => Geo.box(w, h, d, b), sk = 0xb9835f, bt = 0x1f1d1b;
@@ -893,14 +900,17 @@ let GN = 66, GO = 33, blocked, dist, queue;
 function buildNav(size) { GN = size; GO = size / 2; blocked = new Uint8Array(GN * GN); dist = new Int16Array(GN * GN); queue = new Int32Array(GN * GN); for (const b of solids) for (let j = Math.max(0, Math.floor(b.z0 + GO - 1)); j < Math.min(GN, b.z1 + GO + 1); j++) for (let i = Math.max(0, Math.floor(b.x0 + GO - 1)); i < Math.min(GN, b.x1 + GO + 1); i++) { const x = i - GO + .5, z = j - GO + .5; if (x > b.x0 - .45 && x < b.x1 + .45 && z > b.z0 - .45 && z < b.z1 + .45) blocked[j * GN + i] = 1; } }
 const cellOf = (x, z) => clamp(Math.floor(z + GO), 0, GN - 1) * GN + clamp(Math.floor(x + GO), 0, GN - 1);
 const cellX = c => c % GN - GO + .5, cellZ = c => Math.floor(c / GN) - GO + .5;
-function flow(x, z) { dist.fill(-1); let h = 0, t = 0; const s = cellOf(x, z); dist[s] = 0; queue[t++] = s; while (h < t) { const c = queue[h++]; for (const d of [1, -1, GN, -GN]) { const n = c + d; if (n < 0 || n >= GN * GN || dist[n] >= 0 || blocked[n]) continue; dist[n] = dist[c] + 1; queue[t++] = n; } } }
+function flow(x, z) { flowInto(dist, x, z, -1); }
+/* αποστάσεις από το (x,z) προς όλα τα κελιά· σταματά όταν φτάσει στο stop */
+function flowInto(dist, x, z, stop) { dist.fill(-1); let h = 0, t = 0; const s = cellOf(x, z); dist[s] = 0; queue[t++] = s; while (h < t) { const c = queue[h++]; if (c === stop) break; for (const d of [1, -1, GN, -GN]) { const n = c + d; if (n < 0 || n >= GN * GN || dist[n] >= 0 || blocked[n]) continue; dist[n] = dist[c] + 1; queue[t++] = n; } } }
 function ray(o, d, max, see) {
   let t = max, n = null; if (d.y < 0) { const q = -o.y / d.y; if (q < t) { t = q; n = [0, 1, 0]; } }
   for (const b of solids) { if (see && b.see) continue; let a = 0, e = t, m = -1, sg = 0, ok = true; for (let i = 0; i < 3; i++) { const p = i === 0 ? o.x : i === 1 ? o.y : o.z, v = i === 0 ? d.x : i === 1 ? d.y : d.z, l = i === 0 ? b.x0 : i === 1 ? 0 : b.z0, h = i === 0 ? b.x1 : i === 1 ? b.h : b.z1; if (Math.abs(v) < 1e-7) { if (p < l || p > h) { ok = false; break; } continue; } let u = (l - p) / v, w = (h - p) / v, s = -1; if (u > w) { const q = u; u = w; w = q; s = 1; } if (u > a) { a = u; m = i; sg = s; } if (w < e) e = w; if (a > e) { ok = false; break; } } if (ok && m >= 0 && a < t) { t = a; n = [0, 0, 0]; n[m] = sg; } }
-  return { t, n };
+  const q = Veh.all.length ? Veh.ray(o, d, t) : null; if (q) return { t: q[0], n: q[1], veh: q[2] }; return { t, n };
 }
 function los(a, b) { const d = b.clone().sub(a), L = d.len(); d.mul(1 / L); return ray(a, d, L - .05, true).t >= L - .06; }
-function pushOut(p, r) { for (let k = 0; k < 2; k++) for (const b of solids) { const x = clamp(p.x, b.x0, b.x1), z = clamp(p.z, b.z0, b.z1), dx = p.x - x, dz = p.z - z, d = dx * dx + dz * dz; if (d >= r * r) continue; if (d > 1e-8) { const l = Math.sqrt(d); p.x = x + dx / l * r; p.z = z + dz / l * r; } else { const q = [p.x - b.x0, b.x1 - p.x, p.z - b.z0, b.z1 - p.z], i = q.indexOf(Math.min(...q)); if (i === 0) p.x = b.x0 - r; else if (i === 1) p.x = b.x1 + r; else if (i === 2) p.z = b.z0 - r; else p.z = b.z1 + r; } } }
+function pushOut(p, r) { pushSolid(p, r); if (Veh.all.length) Veh.push(p, r, Veh.skip); }
+function pushSolid(p, r) { for (let k = 0; k < 2; k++) for (const b of solids) { const x = clamp(p.x, b.x0, b.x1), z = clamp(p.z, b.z0, b.z1), dx = p.x - x, dz = p.z - z, d = dx * dx + dz * dz; if (d >= r * r) continue; if (d > 1e-8) { const l = Math.sqrt(d); p.x = x + dx / l * r; p.z = z + dz / l * r; } else { const q = [p.x - b.x0, b.x1 - p.x, p.z - b.z0, b.z1 - p.z], i = q.indexOf(Math.min(...q)); if (i === 0) p.x = b.x0 - r; else if (i === 1) p.x = b.x1 + r; else if (i === 2) p.z = b.z0 - r; else p.z = b.z1 + r; } } }
 /* βολή σε στρατιώτη: σφαίρα κεφαλιού και κύλινδρος κορμού */
 function hitBody(o, d, e) {
   const p = e.g.pos, cr = e.crouch ? .38 : 0, hx = p.x - o.x, hy = 1.68 - cr - o.y, hz = p.z - o.z, b = hx * d.x + hy * d.y + hz * d.z, q = hx * hx + hy * hy + hz * hz - b * b; if (b > 0 && q < .0324) return { t: b - Math.sqrt(.0324 - q), head: true };
@@ -910,8 +920,8 @@ function hitBody(o, d, e) {
 /* ---------- χάρτες ---------- */
 const BASE_ITEMS = [[0, 20, 'hp'], [-13, 4, 'am'], [12, -8, 'hp'], [-6.5, -10.5, 'am'], [25, 12, 'am'], [-28, -14, 'hp'], [-27.5, 24, 'sn'], [26.5, -19.5, 'lmg'], [-1, -23, 'sg'], [6.8, 4.5, 'bp']];
 const MAPS = {
-  city: { id: 'city', n: 'Λεωφόρος', size: 200, o: [4, 0], snow: false, build: r => buildCity(r), themes: TOWN_THEMES, items: CITY_ITEMS },
-  town: { id: 'town', n: 'Γειτονιά', size: 66, o: [0, 0], snow: false, build: r => buildTown(r), themes: TOWN_THEMES, items: TOWN_ITEMS },
+  city: { id: 'city', n: 'Λεωφόρος', size: 200, o: [4, 0], snow: false, build: r => buildCity(r), themes: TOWN_THEMES, items: CITY_ITEMS, veh: [['moto', 1.6, 22, 0], ['jeep', 6, 36, 0], ['jeep', -30, 7.5, PI / 2], ['moto', 30, -7.5, -PI / 2], ['moto', -50, -30, 0], ['jeep', 56, -25, 0], ['moto', 56, 62, 0], ['jeep', -50, 62, 0], ['moto', 22, -46, PI / 2], ['moto', -78, 46, PI / 2]] },
+  town: { id: 'town', n: 'Γειτονιά', size: 66, o: [0, 0], snow: false, build: r => buildTown(r), themes: TOWN_THEMES, items: TOWN_ITEMS, veh: [['moto', -2.5, 24, 0], ['moto', 18, -13.5, PI / 2]] },
   base: { id: 'base', n: 'Παγωμένη βάση', size: 66, o: [0, 0], snow: true, build: r => buildBase(r), themes: THEMES, items: BASE_ITEMS }
 };
 let MAP = MAPS.city, reach = [];
@@ -921,6 +931,97 @@ function useMap(id) {
   scene.kids.unshift(m.root); R.snowy = m.snow; R.clearTrail(); if (m.snow) R.stamp(m.stamps); buildNav(m.size); flow(m.o[0], 28.5 + m.o[1]); reach = [...dist.keys()].filter(c => dist[c] >= 0 && !blocked[c]); skyIdx = '';
   if (!m.fixed) { m.fixed = 1; m.items = m.items.map(([x, z, k]) => { let b = null, q = 1e9; for (const c of reach) { const d = Math.hypot(cellX(c) - x, cellZ(c) - z); if (d < q) { q = d; b = c; } } return q < .8 ? [x, z, k] : [cellX(b), cellZ(b), k]; }); }
 }
+</script>
+<script>
+/* =====================================================================
+   vehicles.js - μηχανάκι (1 θέση) και ανοιχτό τζιπ (οδηγός + συνοδηγός)
+   Κάθε όχημα το κινεί ο οδηγός του και στέλνει τη θέση του (πεδίο v).
+   Τα άδεια τα κρατά ο αρχηγός (πεδίο c), ώστε όποιος μπει αργά να τα
+   δει στη σωστή θέση. Τη ζημιά την υπολογίζει ο οδηγός ή ο αρχηγός.
+   ===================================================================== */
+const VT = {
+  jeep: { n: 'τζιπ', hw: .95, hl: 2.05, h: 1.0, r: .92, c: 1.15, max: 17, acc: 8.5, wb: 2.6, steer: .55, hp: 420, seats: [[-.42, .1], [.42, .1]], sy: -.18, wr: .42 },
+  moto: { n: 'μηχανάκι', hw: .34, hl: .95, h: .72, r: .42, c: .55, max: 19, acc: 11, wb: 1.35, steer: .5, hp: 160, seats: [[0, .18]], sy: -.1, wr: .29 }
+};
+const Veh = {
+  all: [], skip: -1, geo: null,
+  /* ---------- μοντέλα ---------- */
+  build() {
+    if (this.geo) return; const mats = { body: Mat({ rough: .32, metal: .3, ns: 0 }), dark: Mat({ rough: .85, ns: 0 }), chrome: Mat({ rough: .22, metal: .9, color: [.75, .77, .8], ns: 0 }), glass: Mat({ rough: .06, color: [.05, .07, .09], ns: 0 }), head: Mat({ rough: .1, color: [.9, .92, .95], em: [.6, .6, .55], ns: 0 }), tail: Mat({ rough: .2, color: [.5, .01, .01], em: [.5, .01, .01], ns: 0 }) }; this.mats = mats;
+    const kit = () => { const P = {}; return { P, b: (m, w, h, d, x, y, z, c, r = .03, rx = 0) => (P[m] = P[m] || []).push([Geo.box(w, h, d, r), c == null ? 0xffffff : c, x, y, z, rx]), g: (m, g, c, ...a) => (P[m] = P[m] || []).push([g, c == null ? 0xffffff : c, ...a]), l: (m, a, b, r, c) => { const q = Geo.limb(a, b, r, r, c, 8); (P[m] = P[m] || []).push(q); } }; };
+    const wheel = (r, w) => Geo.merge([[Geo.cyl(r, r, w, 24), 0x17181a, 0, 0, 0, 0, 0, PI / 2], [Geo.cyl(r * .6, r * .6, w + .02, 14), 0x9aa3a8, 0, 0, 0, 0, 0, PI / 2], [Geo.cyl(r * .18, r * .18, w + .05, 8), 0x4a5054, 0, 0, 0, 0, 0, PI / 2], ...[0, 1, 2, 3, 4].map(i => [Geo.box(w + .03, r * 1.1, .05), 0x6d757a, 0, 0, 0, i * PI / 5])]);
+    const jeep = c => { const k = kit(), D = 0x23272a; k.b('body', 1.66, .38, 3.9, 0, .66, 0, c, .09); k.b('body', 1.5, .34, 1.25, 0, .98, -1.28, c, .08); k.b('body', 1.62, .1, 1.1, 0, 1.0, -1.25, c, .04); for (const s of [-1, 1]) { k.b('body', .1, .34, 1.55, s * .8, .98, .35, c, .03); k.b('body', .34, .12, .95, s * .82, .95, -1.3, c, .04); k.b('body', .34, .12, .95, s * .82, .95, 1.35, c, .04); k.b('dark', .16, .08, 1.5, s * .92, .42, .05, D, .03); k.b('head', .2, .2, .08, s * .56, .95, -1.93, null, .05); k.b('tail', .14, .2, .06, s * .7, .82, 1.96, null, .02); k.l('dark', [s * .74, 1.05, .85], [s * .74, 1.82, .95], .035, D); k.l('dark', [s * .74, 1.82, .95], [s * .74, 1.05, 1.75], .03, D); k.l('dark', [s * .72, 1.1, -.66], [s * .68, 1.62, -.48], .025, D); k.b('dark', .46, .14, .5, s * .42, .86, .2, 0x3b322a, .05); k.b('dark', .46, .56, .13, s * .42, 1.12, .5, 0x3b322a, .05, .18); k.b('body', .12, .16, .1, s * .9, 1.2, -.62, D, .03); } k.l('dark', [-.74, 1.82, .95], [.74, 1.82, .95], .035, D); k.l('dark', [-.68, 1.62, -.48], [.68, 1.62, -.48], .022, D); k.b('body', 1.6, .34, .1, 0, .98, 1.88, c, .03); k.b('dark', 1.78, .18, .16, 0, .52, -2, D, .04); k.b('dark', 1.78, .18, .16, 0, .52, 2, D, .04); for (let i = -3; i < 4; i++) k.b('dark', .06, .24, .04, i * .11, .92, -1.93, D, .01); k.b('dark', 1.44, .18, .2, 0, 1.08, -.6, 0x1c1f21, .04); k.g('dark', Geo.cyl(.17, .17, .03, 18), 0x141618, -.42, 1.16, -.34, 1.1); k.g('dark', Geo.cyl(.4, .4, .2, 22), 0x17181a, 0, 1.02, 2.08, PI / 2); k.b('body', .5, .11, .02, 0, .52, 2.09, 0xe8e8e4, 0); k.b('body', .5, .11, .02, 0, .52, -2.09, 0xe8e8e4, 0); return { P: k.P, w: wheel(.42, .26), at: [[-.76, -1.3, 1], [.76, -1.3, 1], [-.76, 1.32, 0], [.76, 1.32, 0]] }; };
+    const moto = c => { const k = kit(), D = 0x1b1e20; k.b('body', .32, .3, .78, 0, .6, .34, c, .1); k.b('dark', .28, .12, .78, 0, .8, .26, D, .05); k.b('body', .36, .1, .5, 0, .36, -.12, c, .04); k.b('body', .4, .62, .12, 0, .66, -.44, c, .05, .25); k.b('body', .26, .2, .2, 0, 1.0, -.5, c, .07, .2); k.b('head', .17, .12, .06, 0, 1.0, -.61, null, .03); k.b('tail', .16, .08, .05, 0, .66, .75, null, .02); k.l('dark', [-.33, 1.08, -.4], [.33, 1.08, -.4], .018, D); for (const s of [-1, 1]) { k.l('chrome', [s * .09, .3, -.66], [s * .07, .8, -.5], .02, 0xffffff); k.l('dark', [s * .3, 1.08, -.4], [s * .34, 1.24, -.44], .008, D); k.b('chrome', .09, .06, .02, s * .35, 1.27, -.44, null, .01); } k.b('body', .18, .05, .4, 0, .6, -.68, c, .02, -.1); k.g('chrome', Geo.cyl(.045, .06, .5, 12), null, .17, .36, .55, PI / 2 - .15); k.b('body', .18, .12, .01, 0, .5, .86, 0xe8e8e4, 0); k.b('glass', .3, .26, .015, 0, 1.2, -.53, null, .005, .35); return { P: k.P, w: wheel(.29, .12), at: [[0, -.66, 1], [0, .66, 0]] }; };
+    this.geo = { jeep: [0x5d6b3e, 0xb5622a, 0x3f5d78].map(jeep), moto: [0xc22f28, 0xe7e9e9, 0x1f7f86, 0xe0a51f].map(moto) }; for (const a of Object.values(this.geo)) for (const q of a) q.G = Object.entries(q.P).map(([m, p]) => [Geo.merge(p), mats[m]]);
+  },
+  mesh(t, i) { const q = this.geo[t][i % this.geo[t].length], g = new Node3(), b = new Node3(); for (const [geo, m] of q.G) b.add(new Node3(geo, m)); const W = q.at.map(([x, z, f]) => { const s = new Node3(), w = new Node3(q.w, this.mats.dark); s.pos.set(x, VT[t].wr, z); s.add(w); s.front = f; s.w = w; b.add(s); return s; }); g.add(b); g.u = { b, W }; return g; },
+  /* ---------- στήσιμο για κάθε αγώνα ---------- */
+  reset() {
+    for (const v of this.all) { scene.remove(v.g); this.hush(v); } this.all = []; this.skip = -1; if (this.me) scene.remove(this.me); this.me = null; const L = MAP.veh || []; if (!L.length) return; this.build();
+    if (!MAP.vfix) MAP.vfix = L.map(([t, x, z, y]) => { let b = [x, z], q = 1e9; for (const c of reach) { const X = cellX(c), Z = cellZ(c), d = Math.hypot(X - x, Z - z); if (d >= q || d > 14) continue; const p = { x: X, z: Z }; pushSolid(p, VT[t].hl + .2); if (Math.abs(p.x - X) + Math.abs(p.z - Z) < 1e-6) { q = d; b = [X, Z]; } } return [t, ...b, y]; });
+    this.all = MAP.vfix.map(([t, x, z, y], i) => { const g = this.mesh(t, i); scene.add(g); return { i, t, T: VT[t], home: [x, z, y], x, z, y, sp: 0, st: 0, hp: VT[t].hp, g, buf: [], dead: 0, roll: 0, lean: 0, touch: 0, hitT: {} }; }); this.place(0);
+  },
+  seat(v, k) { const [sx, sz] = v.T.seats[k] || v.T.seats[0], s = Math.sin(v.y), c = Math.cos(v.y); return [v.x + sx * c + sz * s, v.z - sx * s + sz * c]; },
+  /* ποιος κάθεται πού: 'me', peer ή null */
+  who(v, k) { if (P && P.v && P.v.i === v.i && P.k === k) return 'me'; if (MP.on) for (const p of MP.peers.values()) if (p.s.v && p.s.v[0] === v.i && p.s.v[1] === k && p.s.a) return p; return null; },
+  near() { if (!P || P.v || P.dead) return null; let b = null, q = 2.7; for (const v of this.all) { if (v.dead) continue; const d = Math.hypot(v.x - P.p.x, v.z - P.p.z); if (d < q && this.freeSeat(v) >= 0) { q = d; b = v; } } return b; },
+  freeSeat(v) { const d = this.who(v, 0); if (d && d !== 'me' && MP.teams() && !MP.mate(d)) return -1; for (let k = 0; k < v.T.seats.length; k++) if (!this.who(v, k)) { if (k && !MP.teams() && d) return -1; return k; } return -1; },
+  use() { if (P.v) return this.leave(); const v = this.near(); if (!v) return false; P.k = this.freeSeat(v); P.v = v; this.skip = v.i; P.cr = false; inp.ads = false; P.rl = 0; v.touch = performance.now(); P.camY = 0; Snd.noise(.2, .12, 900, 300); if (P.k === 0) { Snd.tone(.25, .5, 60, 130, 'sawtooth'); P.yaw = v.y; P.pitch = -.12; } say(P.k === 0 ? (touch() ? 'Μοχλός: γκάζι και τιμόνι' : 'W/S γκάζι και φρένο · A/D τιμόνι · F έξοδος') : 'Συνοδηγός: μπορείς να πυροβολείς', 2.5); hud(); return true; },
+  leave() {
+    const v = P.v; if (!v) return false; P.v = null; this.skip = -1; const s = Math.sin(v.y), c = Math.cos(v.y), r = v.T.hw + .6; let b = null; for (const [a, d] of [[P.k ? r : -r, 0], [P.k ? -r : r, 0], [0, v.T.hl + .6], [0, -v.T.hl - .6]]) { const p = { x: v.x + a * c + d * s, z: v.z - a * s + d * c }, q = { ...p }; pushOut(q, .38); if (Math.hypot(q.x - p.x, q.z - p.z) < .25 && dist[cellOf(q.x, q.z)] !== undefined && !blocked[cellOf(q.x, q.z)]) { b = q; break; } } if (!b) { b = { x: v.x - r * c, z: v.z + r * s }; pushOut(b, .38); } P.p.x = b.x; P.p.z = b.z; P.vx = P.vz = 0; P.h = 1.3;
+    if (P.k === 0) { v.sp = 0; v.touch = performance.now(); if (MP.on) MP.event('V', v.i, +v.x.toFixed(2), +v.z.toFixed(2), +v.y.toFixed(2), Math.round(v.hp)); } Snd.noise(.2, .12, 900, 300); hud(); return true;
+  },
+  /* ---------- φυσική ---------- */
+  drive(v, dt, thr, str) {
+    const T = v.T, want = thr > .05 ? T.max * thr : thr < -.05 ? (v.sp > .5 ? 0 : -5 * -thr) : 0, a = thr > .05 ? (v.sp < 0 ? 20 : T.acc * (1.15 - .75 * Math.abs(v.sp) / T.max)) : thr < -.05 ? (v.sp > .5 ? 20 : 6) : 4.5; v.sp += clamp(want - v.sp, -a * dt, a * dt); const lim = T.steer / (1 + Math.abs(v.sp) * .085); v.st += (-str * lim - v.st) * (1 - Math.exp(-dt * 8)); v.y += v.sp / T.wb * Math.tan(v.st) * dt;
+    const s = Math.sin(v.y), c = Math.cos(v.y), fx = -s, fz = -c; v.x += fx * v.sp * dt; v.z += fz * v.sp * dt; let px = 0, pz = 0, tq = 0; for (const o of [-T.c, 0, T.c]) { const p = { x: v.x + fx * o, z: v.z + fz * o }, q = { ...p }; pushSolid(q, T.r); this.push(q, T.r, v.i); const dx = q.x - p.x, dz = q.z - p.z; if (Math.abs(dx) + Math.abs(dz) < 1e-6) continue; if (Math.hypot(dx, dz) > Math.hypot(px, pz)) { px = dx; pz = dz; } tq += o * (fz * dx - fx * dz); }
+    if (px || pz) { v.x += px; v.z += pz; v.y += clamp(tq * .35, -.06, .06); const L = Math.hypot(px, pz), f = -(px * fx + pz * fz) / L * Math.sign(v.sp); if (f > .25) { const hit = Math.abs(v.sp) * f; v.sp *= 1 - f * .85; if (hit > 5) { this.damage(v, (hit - 4) * 7, null); shake = Math.max(shake, .25); Snd.noise(clamp(hit / 18, .2, .8), .3, 1400, 100); const p = V(v.x + fx * T.hl * Math.sign(v.sp || 1), .7, v.z + fz * T.hl * Math.sign(v.sp || 1)); for (let i = 0; i < 9; i++) FX.part(p, V(rnd(-4, 4), rnd(1, 5), rnd(-4, 4)), { L: rnd(.15, .4), s: .014, g: 11, c: [9, 4.5, 1.2], add: true, sh: SH.beam, st: 1 }); } } else v.sp *= 1 - Math.min(.5, dt * 1.2); }
+  },
+  /* ξεσπρώχνει κύκλο από τα οχήματα */
+  push(p, r, skip) { for (const v of this.all) { if (v.i === skip || v.dead) continue; const dx = p.x - v.x, dz = p.z - v.z; if (dx * dx + dz * dz > 12) continue; const s = Math.sin(v.y), c = Math.cos(v.y), lx = dx * c - dz * s, lz = dx * s + dz * c, qx = clamp(lx, -v.T.hw, v.T.hw), qz = clamp(lz, -v.T.hl, v.T.hl); let ex = lx - qx, ez = lz - qz; const d = Math.hypot(ex, ez); if (d >= r) continue; let X, Z; if (d > 1e-5) { X = qx + ex / d * r; Z = qz + ez / d * r; } else if (v.T.hw - Math.abs(lx) < v.T.hl - Math.abs(lz)) { X = Math.sign(lx || 1) * (v.T.hw + r); Z = lz; } else { X = lx; Z = Math.sign(lz || 1) * (v.T.hl + r); } p.x = v.x + X * c + Z * s; p.z = v.z - X * s + Z * c; } },
+  /* ακτίνα πάνω σε οχήματα· επιστρέφει [απόσταση, κάθετο, δείκτη] */
+  ray(o, d, max) { let R_ = null; for (const v of this.all) { if (v.i === this.skip || v.dead) continue; const dx = o.x - v.x, dz = o.z - v.z; if (Math.abs(dx * d.z - dz * d.x) > 2.4 * Math.hypot(d.x, d.z) + .01) continue; const s = Math.sin(v.y), c = Math.cos(v.y), O = [dx * c - dz * s, o.y, dx * s + dz * c], D = [d.x * c - d.z * s, d.y, d.x * s + d.z * c], lo = [-v.T.hw, .15, -v.T.hl], hi = [v.T.hw, v.T.h, v.T.hl]; let a = 0, e = max, m = -1, sg = 0, ok = true; for (let i = 0; i < 3; i++) { if (Math.abs(D[i]) < 1e-7) { if (O[i] < lo[i] || O[i] > hi[i]) { ok = false; break; } continue; } let u = (lo[i] - O[i]) / D[i], w = (hi[i] - O[i]) / D[i], q = -1; if (u > w) { [u, w] = [w, u]; q = 1; } if (u > a) { a = u; m = i; sg = q; } if (w < e) e = w; if (a > e) { ok = false; break; } } if (ok && m >= 0) { max = a; const n = [0, 0, 0]; n[m] = sg; R_ = [a, [n[0] * c + n[2] * s, n[1], -n[0] * s + n[2] * c], v.i]; } } return R_; },
+  /* ---------- ζημιά ---------- */
+  mine(v) { const d = this.who(v, 0); return d === 'me' || (!d && (!MP.on || MP.isHost())) || (d && d.bot); },
+  shot(i, dmg) { const v = this.all[i]; if (!v || v.dead) return; if (this.mine(v)) this.damage(v, dmg, MP.on ? MP.ses.id : 'me'); else MP.event('X', i, Math.round(dmg)); },
+  damage(v, dmg, by) { if (v.dead) return; v.hp -= dmg; if (v.hp > 0) return; const id = by || (MP.on ? MP.ses.id : 'me'); if (MP.on) MP.event('B', v.i, id); this.explode(v, id); },
+  explode(v, by) {
+    if (v.dead) return; v.dead = 16; v.hp = 0; v.sp = 0; const p = V(v.x, .7, v.z); FX.boom(p); FX.boom(V(v.x + .5, 1.2, v.z)); this.hush(v); const inside = P.v === v; if (inside) this.leave(); const d = P.p.dist(p), [a, pn] = Snd.at(p, P.p, P.yaw); Snd.noise(1.3 * a, 1.3, 1500, 40, 'lowpass', pn); Snd.tone(1.2 * a, .8, 100, 24, 'sine', 0, pn); shake = Math.max(shake, .7 * clamp(1 - d / 30, 0, 1));
+    const dm = inside ? 200 : d < 6 ? Math.round(110 * (1 - d / 7)) : 0; if (dm && P.hp > 0 && !(P.prot > 0)) { const k = MP.on && by !== MP.ses.id && MP.peers.get(by); if (!(k && MP.mate(k) && !inside)) hurtP(dm, p, MP.on ? { id: by, w: 'nade' } : null); }
+    if (MP.on && MP.isHost()) { for (const b of Bots.list()) { const q = Math.hypot(b.s.x - v.x, b.s.z - v.z); if (q < 6) Bots.hit(b, 130 * (1 - q / 8), by, 'nade', false); } } else if (!MP.on) for (const e of en) { const q = e.g.pos.dist(p); if (!e.dead && q < 6) hurtE(e, 220 * (1 - q / 8), false, true); }
+  },
+  /* χτύπημα πεζών */
+  ram(v, dt) { if (Math.abs(v.sp) < 5) return; const s = Math.sin(v.y), c = Math.cos(v.y); for (const e of foes()) { const k = e.net ? e.net.id : e; const dx = e.g.pos.x - v.x, dz = e.g.pos.z - v.z, lx = dx * c - dz * s, lz = dx * s + dz * c; if (Math.abs(lx) > v.T.hw + .4 || Math.abs(lz) > v.T.hl + .6) continue; const now = performance.now(), H = v.ht || (v.ht = new Map()); if (now - (H.get(k) || 0) < 800) continue; H.set(k, now); if (e.net && e.net.s.v) continue; hurtE(e, Math.abs(v.sp) * 11, false, true, 'veh'); Snd.noise(.5, .18, 700, 90); v.sp *= .86; shake = Math.max(shake, .12); } },
+  /* ---------- δίκτυο ---------- */
+  pack() { const r = (n, k = 100) => Math.round(n * k) / k; if (!P.v) return null; const v = P.v; return P.k === 0 ? [v.i, 0, r(v.x), r(v.z), r(v.y), r(v.sp, 10), r(v.st), Math.round(v.hp)] : [v.i, P.k]; },
+  packAll() { return this.all.map(v => [Math.round(v.x * 10) / 10, Math.round(v.z * 10) / 10, Math.round(v.y * 100) / 100, Math.round(v.hp), v.dead ? Math.ceil(v.dead) : 0]); },
+  clean(a) { if (!Array.isArray(a) || !Number.isInteger(a[0]) || a[0] < 0 || a[0] > 40 || ![0, 1].includes(a[1])) return null; return a[1] === 1 ? [a[0], 1] : [a[0], 0, num(a[2], -GO, GO), num(a[3], -GO, GO), num(a[4], -1e4, 1e4), num(a[5], -30, 30), num(a[6], -1, 1), num(a[7], 0, 1000)]; },
+  recv(p) { const a = p.s.v; if (!a || !this.all[a[0]]) return; const v = this.all[a[0]]; if (a[1] !== 0) return; if (P && P.v === v && P.k === 0) { if (p.id < MP.ses.id) { this.leave(); say('Κάποιος πρόλαβε το όχημα'); } return; } v.touch = performance.now(); v.buf.push({ t: performance.now(), x: a[2], z: a[3], y: a[4], sp: a[5], st: a[6] }); if (v.buf.length > 12) v.buf.shift(); v.hp = a[7]; },
+  recvAll(L) { const now = performance.now(); L.slice(0, this.all.length).forEach((a, i) => { const v = this.all[i]; if (!Array.isArray(a) || this.who(v, 0) || now - v.touch < 2500) return; const [x, z, y, hp, dead] = [num(a[0], -GO, GO), num(a[1], -GO, GO), num(a[2], -1e4, 1e4), num(a[3], 0, 1000), num(a[4], 0, 60)]; if (!v.dead && dead) { v.dead = dead; v.hp = 0; return; } if (v.dead && !dead) v.dead = .01; if (v.dead) return; if (Math.hypot(v.x - x, v.z - z) > .4) { v.x = x; v.z = z; v.y = y; } v.hp = hp; }); },
+  event(p, k, a, b, c, d, f, host) { const v = this.all[a]; if (!v) return; if (k === 'V') { if (this.who(v, 0) === 'me') return; v.buf = []; v.x = num(b, -GO, GO); v.z = num(c, -GO, GO); v.y = num(d, -1e4, 1e4); v.hp = num(f, 0, 1000); v.sp = 0; v.touch = performance.now(); } else if (k === 'X') { if (this.mine(v)) this.damage(v, num(b, 0, 300), p.id); } else if (k === 'B') this.explode(v, typeof b === 'string' ? b : p.id); },
+  /* ---------- κάθε καρέ ---------- */
+  update(dt, I) {
+    if (!this.all.length) return; const now = performance.now();
+    if (P.v) { const v = P.v; if (P.k === 0) { const thr = ((key.KeyW || key.ArrowUp || 0) - (key.KeyS || key.ArrowDown || 0) - inp.jy) * I, str = ((key.KeyD || key.ArrowRight || 0) - (key.KeyA || key.ArrowLeft || 0) + inp.jx) * I; this.drive(v, dt, clamp(thr, -1, 1), clamp(str, -1, 1)); v.touch = now; if (!P.v) return; this.ram(v, dt); } }
+    for (const v of this.all) {
+      if (v.dead) { v.dead -= dt; if (v.dead <= 0) { v.dead = 0; [v.x, v.z, v.y] = v.home; v.hp = v.T.hp; v.sp = v.st = 0; v.buf = []; v.touch = now; } continue; } const d = this.who(v, 0);
+      if (d && d !== 'me') { const B = v.buf, rt = now - 110; if (B.length) { let a = B[0], b = B[B.length - 1]; for (let i = B.length - 1; i > 0; i--) if (B[i - 1].t <= rt) { a = B[i - 1]; b = B[i]; break; } const f = b.t > a.t ? clamp((rt - a.t) / (b.t - a.t), 0, 1) : 1; v.x = a.x + (b.x - a.x) * f; v.z = a.z + (b.z - a.z) * f; v.y = a.y + (b.y - a.y) * f; v.sp = b.sp; v.st = b.st; } } else if (!d) { v.sp = 0; v.st *= 1 - dt * 3; v.buf.length = 0; }
+      this.sound(v, d); if (d && Math.abs(v.sp) > 6 && Math.random() < dt * Math.abs(v.sp) * 1.3) { const s = Math.sin(v.y), c = Math.cos(v.y), o = (Math.random() < .5 ? -1 : 1) * v.T.hw * .8; FX.part(V(v.x + s * v.T.hl + o * c, .15, v.z + c * v.T.hl - o * s), V(rnd(-.5, .5), rnd(.2, .8), rnd(-.5, .5)), { L: rnd(.7, 1.3), s: .25, s1: 1.1, c: [.78, .72, .62], a: .22, sh: SH.smoke, drag: 1 }); }
+      if (v.hp < v.T.hp * .35 && Math.random() < dt * 9) FX.part(V(v.x - Math.sin(v.y) * v.T.hl * .7, 1.1, v.z - Math.cos(v.y) * v.T.hl * .7), V(rnd(-.3, .3), rnd(1, 2), rnd(-.3, .3)), { L: 1.5, s: .25, s1: 1.1, c: [.12, .12, .13], a: .5, sh: SH.smoke, drag: .3 });
+    }
+    this.place(dt); if (P.v) { const [x, z] = this.seat(P.v, P.k); P.p.x = x; P.p.z = z; }
+  },
+  place(dt) { for (const v of this.all) { const g = v.g, u = g.u, moto = v.t === 'moto'; g.show = !v.dead; g.pos.set(v.x, 0, v.z); g.rot.y = v.y; v.roll += v.sp * dt / v.T.wr; const L = moto ? clamp(v.st * v.sp * .11, -.5, .5) : clamp(-v.st * v.sp * .012, -.05, .05); v.lean += (L - v.lean) * Math.min(1, dt * 8); u.b.rot.z = v.lean + (moto && !this.who(v, 0) ? .13 : 0); u.b.rot.x = moto ? 0 : clamp(-v.sp * .001, -.03, .03); for (const w of u.W) { if (w.front) w.rot.y = v.st; w.w.rot.x = -v.roll; } } },
+  /* στάση σώματος πάνω στο όχημα */
+  sit(g, v, k, yaw, pitch) { const u = g.u, moto = v.t === 'moto', [x, z] = this.seat(v, k); g.pos.set(x, v.T.sy, z); g.rot.x = 0; g.rot.y = v.y; g.rot.z = moto ? v.lean : 0; u.lt.pos.y = u.rt.pos.y = .93; u.lt.rot.x = u.rt.rot.x = moto ? 1.15 : 1.45; u.lt.rot.z = moto ? -.25 : 0; u.rt.rot.z = moto ? .25 : 0; u.ls.rot.x = u.rs.rot.x = moto ? -1.2 : -1.1; u.top.pos.y = 1; u.top.rot.x = k ? pitch : moto ? -.12 : .06; u.top.rot.y = k ? angle(yaw - v.y) : 0; u.top.rot.z = 0; u.h.rot.x = 0; u.w.show = !!k; },
+  camera(dt) { /* οδηγός: κάμερα πίσω από το όχημα */
+    const v = P.v, D = v.t === 'jeep' ? 6.4 : 4.8; P.yaw += angle(v.y - P.yaw) * (1 - Math.exp(-dt * (performance.now() - (this.lookT || 0) < 1200 ? 0 : 2.6) * clamp(Math.abs(v.sp) / 5, 0, 1))); P.pitch = clamp(P.pitch, -.9, .35); const t = V(v.x, 1.45, v.z), b = V(0, .18, 1).norm().euler(P.pitch, P.yaw), r = ray(t, b, D, true), L = Math.max(1.2, r.t - .25); cam.pos.copy(t).addS(b, L); cam.pos.y = Math.max(.5, cam.pos.y); cam.rx = P.pitch - .05; cam.ry = P.yaw; cam.rz = 0; cam.fov = 66 + Math.abs(v.sp) * .75;
+    if (!this.me) { this.me = soldier(MP.on ? MP.look() : 2, 'ar'); scene.add(this.me); } this.sit(this.me, v, 0, 0, 0); },
+  lights(L) { const lamp = R.env.lamp || 0; if (!lamp) return; for (const v of this.all) if (!v.dead && this.who(v, 0)) { const s = Math.sin(v.y), c = Math.cos(v.y); L.push({ p: V(v.x - s * 6, 1.3, v.z - c * 6), c: [1, .93, .78], i: lamp * 1.7, r: 15 }); } },
+  sound(v, d) { if (!Snd.ac) return; const near = d && Math.hypot(v.x - P.p.x, v.z - P.p.z) < 45; if (!near) return this.hush(v); const a = Snd.ac; if (!v.snd) { const o = a.createOscillator(), o2 = a.createOscillator(), f = a.createBiquadFilter(), g = a.createGain(); o.type = 'sawtooth'; o2.type = 'square'; f.type = 'lowpass'; g.gain.value = 0; o.connect(f); o2.connect(f); f.connect(g).connect(Snd.out); o.start(); o2.start(); v.snd = { o, o2, f, g }; } const k = Math.abs(v.sp) / v.T.max, b = v.t === 'moto' ? 75 : 42, gear = (k * 3.2) % 1, hz = b * (1 + k * 1.3 + gear * .5), t = a.currentTime, [vol] = d === 'me' ? [.6] : Snd.at(V(v.x, 0, v.z), P.p, P.yaw); v.snd.o.frequency.setTargetAtTime(hz, t, .05); v.snd.o2.frequency.setTargetAtTime(hz * .5, t, .05); v.snd.f.frequency.setTargetAtTime(260 + k * 1100, t, .05); v.snd.g.gain.setTargetAtTime((.07 + k * .1) * vol, t, .06); },
+  hush(v) { if (!v.snd) return; const { o, o2, g } = v.snd; v.snd = null; try { const t = Snd.ac.currentTime; g.gain.setTargetAtTime(0, t, .05); o.stop(t + .3); o2.stop(t + .3); } catch (e) { /* έχει ήδη σταματήσει */ } },
+  quiet() { for (const v of this.all) this.hush(v); }
+};
 </script>
 <script>
 /* =====================================================================
@@ -946,7 +1047,7 @@ class RoomNet {
     n.dead = false; r.onConnection(() => {}, () => { n.dead = true; }); for (let i = 0; i < 40 && !r.connected() && !n.dead; i++) await wait(150); return r.connected() ? n : null;
   }
   async join(code, cb) {
-    const r = await this.room.join('fz3-' + code), ids = new Set(); const self = () => r.peers().find(p => p.sameTab); for (let i = 0; i < 30 && !self(); i++) await wait(100); const me = self(); if (!me) { r.leave(); throw new NetError('Η σύνδεση άργησε. Δοκίμασε ξανά.'); }
+    const r = await this.room.join('fz5-' + code), ids = new Set(); const self = () => r.peers().find(p => p.sameTab); for (let i = 0; i < 30 && !self(); i++) await wait(100); const me = self(); if (!me) { r.leave(); throw new NetError('Η σύνδεση άργησε. Δοκίμασε ξανά.'); }
     const see = p => { if (p.sameTab || p.kind !== 'viewer') return; ids.add(p.peer); if (p.presence.g) cb.state(p.peer, p.presence.g); };
     r.onPeers(c => { c.joined.forEach(see); c.updated.forEach(see); c.left.forEach(p => { ids.delete(p.peer); cb.leave(p.peer); }); }, () => cb.end('Η σύνδεση με το δωμάτιο χάθηκε.'));
     return { id: me.peer, code, count: () => r.peers().filter(p => p.kind === 'viewer').length, send: s => r.presence({ g: s }).catch(() => {}), leave: () => { this.advert(null); r.leave().catch(() => {}); } };
@@ -960,7 +1061,7 @@ class RoomNet {
 
 class PeerNet {
   constructor() { this.kind = 'peer'; }
-  static PFX = 'pagomeni-zoni-v3-';
+  static PFX = 'pagomeni-zoni-v5-';
   static async open() {
     if (!window.Peer) for (const u of ['https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js', 'https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js']) { const ok = await new Promise(r => { const s = document.createElement('script'); s.src = u; s.onload = () => r(true); s.onerror = () => r(false); document.head.append(s); }); if (ok && window.Peer) break; }
     return window.Peer ? new PeerNet() : null;
@@ -996,6 +1097,9 @@ class LocalNet {
   async quick(cb) { this.seen.clear(); this.lob.postMessage({ q: 1 }); await wait(400); for (const a of this.seen.values()) if (a.n < MAX_PLAYERS) return this.enter(a.c, cb); return { ...(await this.create(cb)), open: true, fresh: true }; }
 }
 
+/* μόνος με bots, χωρίς internet */
+class SoloNet { constructor() { this.kind = 'solo'; } advert() {} async create() { return { id: 'me', code: 'BOTS', count: () => 1, send() {}, leave() {} }; } }
+
 /* διαλέγει μόνο του τον τρόπο που δουλεύει εδώ */
 const Net = {
   async open() { if (this.net && !this.net.dead) return this.net; const q = new URLSearchParams(location.search).get('net'); if (q === 'local') return this.net = await LocalNet.open(); if (window.claude && window.claude.use) return this.net = await RoomNet.open(); return this.net = await PeerNet.open(); }
@@ -1014,9 +1118,9 @@ const FX = {
   light(p, c, i, r, L) { this.lights.push({ p: p.clone(), c, i, i0: i, r, t: 0, L }); },
   tracer(a, b, c = [7, 3.6, 1.3]) { const L = a.dist(b); if (L < 1) return; const d = b.clone().sub(a).mul(1 / L); this.beams.push({ a: a.clone(), d, L, x: 0, c }); },
   muzzle(p, big = 1) { this.part(p, V(), { L: .05, s: .26 * big, s1: .34 * big, c: [9, 5, 1.8], sh: SH.flash, add: true, vr: 0 }); this.part(p, V(0, .4, 0), { L: .5, s: .08, s1: .5 * big, c: [.8, .83, .88], a: .2, sh: SH.smoke }); this.light(p, [1, .62, .28], 16 * big, 9, .06); },
-  impact(p, n, d) {
+  impact(p, n, veh) {
     const N = V(...n), snow = n[1] > .5 && MAP.snow, q = p.clone().addS(N, .03); const t = Math.abs(N.y) > .9 ? V(1, 0, 0) : V(0, 1, 0), x = t.cross(N).norm(), y = N.clone().cross(x), s = snow ? .09 : .05;
-    this.holes.push([p.x + N.x * .012, p.y + N.y * .012, p.z + N.z * .012, x.x * s, x.y * s, x.z * s, y.x * s, y.y * s, y.z * s, ...(snow ? [.32, .40, .50, .7] : [.03, .03, .035, 1]), SH.disc]); if (this.holes.length > 140) this.holes.shift();
+    if (!veh) this.holes.push([p.x + N.x * .012, p.y + N.y * .012, p.z + N.z * .012, x.x * s, x.y * s, x.z * s, y.x * s, y.y * s, y.z * s, ...(snow ? [.32, .40, .50, .7] : [.03, .03, .035, 1]), SH.disc]); if (this.holes.length > 140) this.holes.shift();
     for (let i = 0; i < (snow ? 9 : 6); i++) this.part(q, N.clone().mul(rnd(1.5, snow ? 5 : 3.5)).add(V(rnd(-1, 1), rnd(-1, 1), rnd(-1, 1))), { L: rnd(.3, .7), s: rnd(.012, .034), g: 11, drag: .5, c: snow ? [.95, 1, 1.05] : [.55, .54, .5], sh: SH.disc });
     this.part(q, N.clone().mul(.9), { L: .7, s: .1, s1: snow ? .75 : .5, c: snow ? [1.05, 1.1, 1.15] : [.75, .73, .7], a: .6, sh: SH.smoke, drag: 3 }); if (!snow) for (let i = 0; i < 4; i++) this.part(q, N.clone().mul(rnd(2, 6)).add(V(rnd(-3, 3), rnd(-2, 3), rnd(-3, 3))), { L: rnd(.1, .25), s: .012, g: 9, c: [9, 4.5, 1.2], add: true, sh: SH.beam, st: 1 });
   },
@@ -1043,7 +1147,7 @@ const FX = {
     }
     al.sort((a, b) => b[0] - a[0]); for (const x of al) this.alpha.push(x[1]);
     for (let i = this.beams.length - 1; i >= 0; i--) { const b = this.beams[i]; b.x += dt * 190; if (b.x - 9 > b.L) { this.beams.splice(i, 1); continue; } const x0 = Math.max(0, b.x - 9), x1 = Math.min(b.L, b.x + 3), h = (x1 - x0) / 2; if (h <= 0) continue; const m = b.a.clone().addS(b.d, x0 + h), w = b.d.clone().cross(E.clone().sub(m)).norm().mul(.016 + m.dist(E) * .0012); this.add.push([m.x, m.y, m.z, b.d.x * h, b.d.y * h, b.d.z * h, w.x, w.y, w.z, ...b.c, 1, SH.beam]); }
-    const fl = .75 + .25 * Math.sin(this.t * 13) * Math.sin(this.t * 7.3), L = !MAP.snow ? [] : [{ p: V(FIRE.x + 1, 2.2, FIRE.z + 1.2), c: [1, .42, .12], i: 26 * fl, r: 17 }]; const lamp = R.env.lamp || 0; if (lamp) for (const l of LAMPS) L.push({ p: l.p, c: [1, .78, .48], i: lamp, r: l.r });
+    const fl = .75 + .25 * Math.sin(this.t * 13) * Math.sin(this.t * 7.3), L = !MAP.snow ? [] : [{ p: V(FIRE.x + 1, 2.2, FIRE.z + 1.2), c: [1, .42, .12], i: 26 * fl, r: 17 }]; const lamp = R.env.lamp || 0; if (lamp) for (const l of LAMPS) L.push({ p: l.p, c: [1, .78, .48], i: lamp, r: l.r }); Veh.lights(L);
     for (let i = this.lights.length - 1; i >= 0; i--) { const q = this.lights[i]; q.t += dt; if (q.t >= q.L) { this.lights.splice(i, 1); continue; } q.i = q.i0 * (1 - q.t / q.L); L.push(q); } R.lights = L;
     if (this.stamps.length) { if (MAP.snow) R.stamp(this.stamps); this.stamps.length = 0; }
   }
@@ -1073,72 +1177,81 @@ const Snd = {
    Αρχηγός είναι όποιος έχει τη μικρότερη σειρά j. Αν φύγει, παίρνει τη
    θέση του ο επόμενος. Ό,τι έρχεται από άλλους ελέγχεται στο clean().
    ===================================================================== */
-const GOAL = 15, MATCH_SEC = 420, TEAM = ['#e9eef0', '#e0b277', '#a9c283', '#7fb4ea', '#ff8d4d', '#b9a3f0'];
+const GOAL = 15, MATCH_SEC = 420, TEAM = ['#e9eef0', '#e0b277', '#a9c283', '#7fb4ea', '#ff8d4d', '#b9a3f0', '#5aa9ff', '#ff6152'], SIDE = ['Μπλε', 'Κόκκινοι'], SIDE_A = ['Μπλε', 'Κόκκινους'], GOAL_T = 75, GOAL_B = 25;
 const num = (v, a, b, d = 0) => typeof v === 'number' && isFinite(v) ? clamp(v, a, b) : d;
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const cleanName = s => (typeof s === 'string' ? s : '').replace(/[\p{C}]/gu, '').trim().slice(0, 14);
 
 const MP = {
-  on: false, ses: null, peers: new Map(), m: null, j: 0, seq: 0, ev: [], k: 0, d: 0, feed: [], taken: {}, lastSend: 0,
+  on: false, g: 0, ses: null, peers: new Map(), m: null, j: 0, seq: 0, ev: [], k: 0, d: 0, feed: [], taken: {}, lastSend: 0,
   /* ---------- δωμάτιο ---------- */
   cb() { return { state: (id, s) => this.recv(id, s), leave: id => this.gone(id), end: w => { if (this.ses) { this.close(); lobby(w, true); } } }; },
   async enter(how, code) {
-    this.reset(); const net = await Net.open(); if (!net) throw new NetError(window.claude ? 'Η ζωντανή σύνδεση δεν είναι διαθέσιμη εδώ. Χρειάζεται σύνδεση με λογαριασμό που έχει πρόσβαση στη σελίδα.' : 'Δεν υπάρχει σύνδεση στο διαδίκτυο.');
-    const s = how === 'quick' ? await net.quick(this.cb()) : how === 'create' ? await net.create(this.cb()) : await net.enter(code, this.cb()); this.net = net; this.ses = s; this.open = !!s.open; this.ask = 0;
-    const first = how === 'create' || s.fresh; if (!first) for (let i = 0; i < 15 && !this.peers.size; i++) await wait(100); this.j = first ? 0 : Math.max(0, ...[...this.peers.values()].map(p => p.s.j)) + 1 + Math.random() * .9; if (first) this.m = { s: 'lobby', i: 0, g: GOAL, l: 0, p: S.map };
+    this.reset(); const net = how === 'solo' ? new SoloNet() : await Net.open(); if (!net) throw new NetError(window.claude ? 'Η ζωντανή σύνδεση δεν είναι διαθέσιμη εδώ. Χρειάζεται σύνδεση με λογαριασμό που έχει πρόσβαση στη σελίδα.' : 'Δεν υπάρχει σύνδεση στο διαδίκτυο.');
+    const s = how === 'quick' ? await net.quick(this.cb()) : how === 'create' || how === 'solo' ? await net.create(this.cb()) : await net.enter(code, this.cb()); this.net = net; this.ses = s; this.open = !!s.open; this.ask = 0;
+    const first = how === 'create' || how === 'solo' || s.fresh; if (!first) for (let i = 0; i < 15 && !this.peers.size; i++) await wait(100); this.j = first ? 0 : Math.max(0, ...[...this.peers.values()].map(p => p.s.j)) + 1 + Math.random() * .9; if (first) this.m = { s: 'lobby', i: 0, g: GOAL, l: 0, p: S.map, t: S.mt, b: S.mb, sk: S.msk, sc: [0, 0] }; { const T = [0, 0]; for (const p of this.peers.values()) if (!p.bot) T[p.s.g]++; this.g = T[0] > T[1] ? 1 : 0; }
     this.tick = setInterval(() => this.send(), 50); this.send(); if (this.m && this.m.s === 'play') this.apply(this.m, true); else roomView();
   },
   reset() { this.peers.forEach(p => this.unmesh(p)); this.peers.clear(); this.m = null; this.seen = null; this.ev = []; this.k = this.d = 0; this.feed = []; this.on = false; $('feed').innerHTML = ''; },
   close() { clearInterval(this.tick); if (this.ses) { const s = this.ses; this.ses = null; this.net.advert(null); s.leave(); } this.items && this.items.forEach(i => scene.remove(i.g)); this.items = null; this.reset(); $('tags').innerHTML = ''; },
-  isHost() { if (!this.ses) return false; for (const [id, p] of this.peers) if (p.s.j < this.j || (p.s.j === this.j && id < this.ses.id)) return false; return true; },
-  hostId() { let b = this.ses.id, j = this.j; for (const [id, p] of this.peers) if (p.s.j < j || (p.s.j === j && id < b)) { b = id; j = p.s.j; } return b; },
-  players() { return [{ id: this.ses.id, me: true, n: S.nick, k: this.k, d: this.d, c: TEAM[this.look()] }, ...[...this.peers].map(([id, p]) => ({ id, n: p.s.n, k: p.s.k, d: p.s.d, c: TEAM[p.look] }))].sort((a, b) => b.k - a.k || a.d - b.d); },
-  hash(id) { let h = 0; for (const c of String(id)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h % TEAM.length; }, look() { return this.hash(this.ses.id); },
+  humans() { let n = 1; for (const p of this.peers.values()) if (!p.bot) n++; return n; },
+  isHost() { if (!this.ses) return false; for (const [id, p] of this.peers) if (!p.bot && (p.s.j < this.j || (p.s.j === this.j && id < this.ses.id))) return false; return true; },
+  hostId() { let b = this.ses.id, j = this.j; for (const [id, p] of this.peers) if (!p.bot && (p.s.j < j || (p.s.j === j && id < b))) { b = id; j = p.s.j; } return b; },
+  players() { return [{ id: this.ses.id, me: true, n: S.nick, k: this.k, d: this.d, g: this.g, c: TEAM[this.look()] }, ...[...this.peers].map(([id, p]) => ({ id, n: p.s.n, k: p.s.k, d: p.s.d, g: p.s.g, bot: p.bot, c: TEAM[this.lookOf(p)] }))].sort((a, b) => b.k - a.k || a.d - b.d); },
+  hash(id) { let h = 0; for (const c of String(id)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h % 6; }, look() { return this.teams() ? 6 + this.g : this.hash(this.ses.id); }, lookOf(p) { return this.teams() ? 6 + p.s.g : p.look; }, teams() { return !!(this.m && this.m.t); },
+  over() { return this.teams() ? Math.max(...this.m.sc) >= this.m.g : this.players()[0].k >= this.m.g; }, mate(p) { return this.teams() && p.s.g === this.g; },
 
   /* ---------- αποστολή ---------- */
-  event(...e) { this.ev.push({ t: performance.now(), e: [++this.seq, ...e] }); if (this.ev.length > 26) this.ev.shift(); },
+  event(...e) { if (e[0] === 'h' && this.isHost()) { const b = this.peers.get(e[1]); if (b && b.bot) { Bots.hit(b, e[2], this.ses.id, e[4], !!e[3]); return; } } this.ev.push({ t: performance.now(), e: [++this.seq, ...e] }); if (this.ev.length > 26) this.ev.shift(); },
   send() {
-    if (!this.ses) return; const now = performance.now(); this.ev = this.ev.filter(e => now - e.t < 3000); const r = v => Math.round(v * 100) / 100, a = this.on && P, host = this.isHost();
-    if (host && this.m) { if (this.m.s === 'play') { this.m.l = Math.max(0, Math.round((this.endAt - now) / 1000)); if (this.m.l <= 0 || this.players()[0].k >= this.m.g) { this.m = { ...this.m, s: 'end' }; this.apply(this.m); } } if (this.open && now - this.ask > 1000) { this.ask = now; this.net.advert({ c: this.ses.code, n: this.peers.size + 1 }); } }
-    this.ses.send({ n: S.nick, j: this.j, k: this.k, d: this.d, e: this.ev.map(e => e.e), ...(a ? { x: r(P.p.x), z: r(P.p.z), y: r(P.yaw), p: r(P.pitch), c: P.cr ? 1 : 0, w: slots[cur].i, h: Math.ceil(P.hp), a: P.dead ? 0 : 1, s: P.shots, q: P.prot > 0 ? 1 : 0 } : { a: 0 }), ...(host && this.m ? { m: this.m } : {}) });
+    if (!this.ses) return; const now = performance.now(); this.ev = this.ev.filter(e => now - e.t < 3000); const r = v => Math.round(v * 100) / 100, a = this.on && P, host = this.isHost(), el = Math.min(1, (now - (this.lt || now)) / 1000); this.lt = now; if (host && a && this.m.s === 'play') Bots.tick(el);
+    if (host && this.m) { if (this.m.s === 'play') { this.m.l = Math.max(0, Math.round((this.endAt - now) / 1000)); if (this.m.l <= 0 || this.over()) { this.m = { ...this.m, s: 'end' }; this.apply(this.m); } } if (this.open && now - this.ask > 1000) { this.ask = now; this.net.advert({ c: this.ses.code, n: this.humans() }); } }
+    this.ses.send({ n: S.nick, j: this.j, g: this.g, k: this.k, d: this.d, e: this.ev.map(e => e.e), ...(a ? { x: r(P.p.x), z: r(P.p.z), y: r(P.yaw), p: r(P.pitch), c: P.cr || P.v ? 1 : 0, w: slots[cur].i, h: Math.ceil(P.hp), a: P.dead ? 0 : 1, s: P.shots, q: P.prot > 0 ? 1 : 0 } : { a: 0 }), ...(host && this.m ? { m: this.m } : {}), ...(host && a ? { b: Bots.pack(), c_: Veh.packAll() } : {}), ...(a && P.v && !P.dead ? { v: Veh.pack() } : {}) });
   },
   clean(s) {
-    const o = { n: cleanName(s.n) || 'Παίκτης', j: num(s.j, 0, 1e6, 1e6), k: Math.floor(num(s.k, 0, 999)), d: Math.floor(num(s.d, 0, 999)), x: num(s.x, -GO, GO), z: num(s.z, -GO, GO), y: num(s.y, -1e4, 1e4), p: num(s.p, -1.5, 1.5), c: s.c ? 1 : 0, w: Object.hasOwn(WEAPONS, s.w) ? s.w : 'ar', h: num(s.h, 0, 100), a: s.a ? 1 : 0, s: num(s.s, 0, 1e9), q: s.q ? 1 : 0, e: Array.isArray(s.e) ? s.e.slice(0, 30).filter(e => Array.isArray(e) && typeof e[0] === 'number') : [] };
-    const m = s.m; if (m && typeof m === 'object' && ['lobby', 'play', 'end'].includes(m.s)) o.m = { s: m.s, i: num(m.i, 0, 1e9), g: num(m.g, 1, 100, GOAL), l: num(m.l, 0, 3600), p: typeof m.p === 'string' && Object.hasOwn(MAPS, m.p) ? m.p : 'town' }; return o;
+    const o = { n: cleanName(s.n) || 'Παίκτης', j: num(s.j, 0, 1e6, 1e6), k: Math.floor(num(s.k, 0, 999)), d: Math.floor(num(s.d, 0, 999)), x: num(s.x, -GO, GO), z: num(s.z, -GO, GO), y: num(s.y, -1e4, 1e4), p: num(s.p, -1.5, 1.5), c: s.c ? 1 : 0, g: s.g === 1 ? 1 : 0, w: Object.hasOwn(WEAPONS, s.w) ? s.w : 'ar', h: num(s.h, 0, 100), a: s.a ? 1 : 0, s: num(s.s, 0, 1e9), q: s.q ? 1 : 0, e: Array.isArray(s.e) ? s.e.slice(0, 30).filter(e => Array.isArray(e) && typeof e[0] === 'number') : [] };
+    const m = s.m; if (m && typeof m === 'object' && ['lobby', 'play', 'end'].includes(m.s)) o.m = { t: m.t ? 1 : 0, b: [0, 4, 6, 8].includes(m.b) ? m.b : 0, sk: [0, 1, 2].includes(m.sk) ? m.sk : 1, sc: Array.isArray(m.sc) ? [num(m.sc[0], 0, 999), num(m.sc[1], 0, 999)] : [0, 0], s: m.s, i: num(m.i, 0, 1e9), g: num(m.g, 1, 100, GOAL), l: num(m.l, 0, 3600), p: typeof m.p === 'string' && Object.hasOwn(MAPS, m.p) ? m.p : 'town' }; if (Array.isArray(s.b)) o.b = s.b.slice(0, MAX_PLAYERS).filter(b => Array.isArray(b) && /^bot\d$/.test(b[0])); if (Array.isArray(s.c_)) o.c_ = s.c_; o.v = Veh.clean(s.v); return o;
   },
 
   /* ---------- λήψη ---------- */
   recv(id, raw) {
-    if (!raw || typeof raw !== 'object') return; const s = this.clean(raw); let p = this.peers.get(id);
-    if (!p) { if (this.peers.size >= MAX_PLAYERS + 2) return; p = { id, s, buf: [], seq: Math.max(0, ...s.e.map(e => e[0])), shots: s.s, look: this.hash(id), pos: V(s.x, 0, s.z), yaw: s.y, pitch: s.p, ph: 0, al: 0 }; this.peers.set(id, p); if (this.on) this.note(s.n, 'μπήκε'); if (st === 'room') roomView(); }
-    const names = p.s.n !== s.n; p.s = s; p.buf.push({ t: performance.now(), x: s.x, z: s.z, y: s.y, p: s.p }); if (p.buf.length > 12) p.buf.shift(); if (s.m && id === (this.ses ? this.hostId() : id)) this.apply(s.m);
-    for (const e of s.e) if (e[0] > p.seq) { p.seq = e[0]; this.onEvent(p, e); } if (names && st === 'room') roomView();
+    if (!raw || typeof raw !== 'object' || /^bot/.test(id)) return; const s = this.clean(raw); let p = this.peers.get(id);
+    if (!p) { if (this.humans() >= MAX_PLAYERS + 2) return; p = this.addPeer(id, s); if (this.on) this.note(s.n, 'μπήκε'); if (st === 'room') roomView(); }
+    const names = p.s.n !== s.n || p.s.g !== s.g; p.s = s; const H = id === (this.ses ? this.hostId() : id); if (s.m && H) this.apply(s.m); if (s.b && H && this.on) Bots.unpack(s.b); if (this.on) { Veh.recv(p); if (s.c_ && H) Veh.recvAll(s.c_); }
+    for (const e of s.e) if (e[0] > p.seq) { p.seq = e[0]; this.onEvent(p, e, H); } if (names && st === 'room') roomView(); this.ingest(p, s);
+  },
+  addPeer(id, s) { const p = { id, s, buf: [], seq: Math.max(0, ...s.e.map(e => e[0])), shots: s.s, look: this.hash(id), pos: V(s.x, 0, s.z), yaw: s.y, pitch: s.p, ph: 0, al: 0 }; this.peers.set(id, p); return p; },
+  ingest(p, s) {
+    p.buf.push({ t: performance.now(), x: s.x, z: s.z, y: s.y, p: s.p }); if (p.buf.length > 12) p.buf.shift();
     if (this.on && s.s > p.shots) { const n = Math.min(3, s.s - p.shots); p.shots = s.s; if (p.g && s.a) for (let i = 0; i < n; i++) this.shotFx(p); } else p.shots = s.s;
   },
-  onEvent(p, e) {
-    if (!this.on) return; const [, k, a, b, c, d, f, g] = e;
-    if (k === 'h' && a === this.ses.id && !P.dead && P.prot <= 0) hurtP(num(b, 0, 200), p.pos, { id: p.id, w: Object.hasOwn(WEAPONS, d) ? d : 'nade', head: !!c });
+  onEvent(p, e, host) {
+    if (!this.on) return; const [, k, a, b, c, d, f, g] = e, from = k === 'h' && host && this.peers.get(f) || p, W = d === 'veh' || Object.hasOwn(WEAPONS, d) ? d : 'nade'; if (k === 'V' || k === 'X' || k === 'B') { Veh.event(p, k, a, b, c, d, f); return; }
+    if (k === 'h' && a === this.ses.id) { if (!P.dead && P.prot <= 0 && !this.mate(from)) hurtP(num(b, 0, 200), from.pos, { id: from.id, w: W, head: !!c }); }
+    else if (k === 'h') { const t = this.peers.get(a); if (t && t.bot && this.isHost()) Bots.hit(t, num(b, 0, 200), p.id, W, !!c); }
+    else if (k === 'D' && host) this.killed(String(a), typeof b === 'string' ? b : '', c, !!d);
     else if (k === 'd') this.killed(p.id, typeof a === 'string' ? a : '', b, !!c);
     else if (k === 'g') { const v = [a, b, c, d, f, g].map(v => num(v, -120, 120)); addNade(V(v[0], v[1], v[2]), V(v[3], v[4], v[5]), false); }
     else if (k === 't' && this.items && this.items[a]) this.items[a].off = performance.now() + 20000;
   },
-  gone(id) { const p = this.peers.get(id); if (!p) return; this.peers.delete(id); this.unmesh(p); if (this.on) this.note(p.s.n, 'έφυγε'); if (this.ses && this.m && this.isHost()) this.endAt = performance.now() + (this.m.l || 0) * 1000; if (st === 'room') roomView(); if (st === 'end') endView(); },
+  gone(id, quiet) { const p = this.peers.get(id); if (!p) return; const was = this.isHost(); this.peers.delete(id); this.unmesh(p); if (this.on && !quiet) this.note(p.s.n, 'έφυγε'); if (this.ses && this.m && !was && this.isHost()) this.endAt = performance.now() + (this.m.l || 0) * 1000; if (st === 'room') roomView(); if (st === 'end') endView(); },
   unmesh(p) { if (p.g) scene.remove(p.g); p.g = null; if (p.tag) p.tag.remove(); p.tag = null; },
 
   /* ---------- αγώνας ---------- */
-  begin() { if (!this.isHost()) return; this.endAt = performance.now() + MATCH_SEC * 1000; this.apply({ s: 'play', i: 1 + Math.floor(Math.random() * 1e8), g: GOAL, l: MATCH_SEC, p: this.m && this.m.p || S.map }); this.send(); },
+  begin() { if (!this.isHost()) return; this.endAt = performance.now() + MATCH_SEC * 1000; this.apply({ ...this.m, s: 'play', i: 1 + Math.floor(Math.random() * 1e8), g: this.m.t ? GOAL_T : this.m.b ? GOAL_B : GOAL, l: MATCH_SEC, sc: [0, 0] }); this.send(); },
   apply(m, join) {
-    const key = m.s + m.i + m.p; this.m = m; if (!this.ses || (key === this.seen && !join)) return; this.seen = key;
-    if (m.s === 'play') { this.k = this.d = 0; this.on = true; this.feed = []; $('feed').innerHTML = ''; useMap(m.p); this.spots(); startMatch(m.i % 3); } else if (m.s === 'end' && this.on) { this.on = false; const top = this.players()[0]; const b = 60 + this.k * 15 + (top.me ? 150 : 0); S.coins += b; this.earn = b; save(); endView(); } else if (m.s === 'lobby') roomView();
+    const key = m.s + m.i + m.p + (m.s === 'lobby' ? [m.t, m.b, m.sk] : ''); this.m = m; if (!this.ses || (key === this.seen && !join)) return; this.seen = key;
+    if (m.s === 'play') { this.k = this.d = 0; for (const p of [...this.peers.values()]) if (p.bot) { this.peers.delete(p.id); this.unmesh(p); } this.on = true; this.feed = []; $('feed').innerHTML = ''; useMap(m.p); this.spots(); startMatch(m.i % 3); } else if (m.s === 'end' && this.on) { this.on = false; const win = this.teams() ? m.sc[this.g] > m.sc[1 - this.g] : this.players()[0].me; const b = 60 + this.k * 15 + (win ? 150 : 0); S.coins += b; this.earn = b; save(); endView(); } else if (m.s === 'lobby') roomView();
   },
   spots() { if (this.items) this.items.forEach(i => scene.remove(i.g)); this.items = MAP.items.map(([x, z, k]) => { const g = pickMesh(k); g.pos.set(x, .4, z); scene.add(g); return { g, k, x, z, off: 0 }; }); },
-  spawnPoint() { let b = null, bs = -1; for (let i = 0; i < 40; i++) { const c = reach[Math.floor(Math.random() * reach.length)], x = cellX(c), z = cellZ(c); let s = 40; const big = MAP.size > 100; for (const p of this.peers.values()) if (p.s.a) { const d = Math.hypot(p.s.x - x, p.s.z - z); s = Math.min(s, big && d > 55 ? 95 - d : d + (d < 60 && los(V(x, 1.5, z), V(p.s.x, 1.5, p.s.z)) ? 0 : 9)); } s += Math.random() * 3; if (s > bs) { bs = s; b = [x, z]; } } return b; },
+  spawnPoint(g = this.g, self) { let b = null, bs = -1e9; for (let i = 0; i < 40; i++) { const c = reach[Math.floor(Math.random() * reach.length)], x = cellX(c), z = cellZ(c); const big = MAP.size > 100; let s = big ? 1e9 : 40; const all = self && !P.dead ? [{ id: 'me', s: { a: 1, x: P.p.x, z: P.p.z, g: this.g } }, ...this.peers.values()] : [...this.peers.values()]; for (const p of all) if (p.s.a && p.id !== self && !(this.teams() && p.s.g === g)) { const d = Math.hypot(p.s.x - x, p.s.z - z); s = Math.min(s, d + (d < 60 && los(V(x, 1.5, z), V(p.s.x, 1.5, p.s.z)) ? 0 : 9)); } if (big) s = -Math.abs(s - 46); s += Math.random() * 3; if (s > bs) { bs = s; b = [x, z]; } } return b; },
   died(by) { this.d++; this.event('d', by ? by.id : '', by ? by.w : 'nade', by && by.head ? 1 : 0); this.killed(this.ses.id, by ? by.id : '', by ? by.w : 'nade', by && by.head); },
   name(id) { return id === this.ses.id ? S.nick : (this.peers.get(id) || { s: { n: '?' } }).s.n; },
-  killed(victim, killer, w, head) {
-    const me = this.ses.id, self = !killer || killer === victim, a = this.name(killer), b = this.name(victim), ico = Object.hasOwn(WEAPONS, w) ? `<img alt="" src="${icons[w]}">` : '<small>έκρηξη</small>';
+  killed(victim, killer, w, head) { if (typeof w !== 'string') w = 'nade';
+    const me = this.ses.id, self = !killer || killer === victim, a = this.name(killer), b = this.name(victim), ico = Object.hasOwn(WEAPONS, w) ? `<img alt="" src="${icons[w]}">` : w === 'veh' ? '<small>όχημα</small>' : '<small>έκρηξη</small>';
     this.line(self ? `${esc(b)} <small>έπεσε μόνος</small>` : `${esc(a)} ${ico}${head ? '<small>headshot</small>' : ''} ${esc(b)}`, killer === me || victim === me);
-    if (killer === me && victim !== me) { this.k++; const c = head ? 35 : 20; S.coins += c; save(); streakUp(head, w === 'nade'); hud(); }
+    if (!self && this.isHost()) { const kp = this.peers.get(killer), g = killer === me ? this.g : kp ? kp.s.g : -1; if (kp && kp.bot) kp.s.k++; if (this.teams() && g >= 0) this.m.sc = this.m.sc.map((v, i) => v + (i === g)); }
+    if (killer === me && victim !== me) { this.k++; const c = head ? 35 : 20; S.coins += c; save(); streakUp(head, w === 'nade', w === 'veh'); hud(); }
   },
   note(n, t) { this.line(`${esc(n)} <small>${t}</small>`); },
   line(h, me) { const li = document.createElement('li'); li.innerHTML = h; if (me) li.className = 'me'; const f = $('feed'); f.append(li); while (f.children.length > 5) f.firstChild.remove(); setTimeout(() => li.remove(), 6000); },
@@ -1150,17 +1263,17 @@ const MP = {
   update(dt) {
     const now = performance.now(), rt = now - 110;
     for (const p of this.peers.values()) {
-      const s = p.s, B = p.buf; let a = B[0], b = B[B.length - 1]; for (let i = B.length - 1; i > 0; i--) if (B[i - 1].t <= rt) { a = B[i - 1]; b = B[i]; break; } const f = b.t > a.t ? clamp((rt - a.t) / (b.t - a.t), 0, 1) : 1, x = a.x + (b.x - a.x) * f, z = a.z + (b.z - a.z) * f, far = Math.hypot(b.x - a.x, b.z - a.z) > 4, nx = far ? b.x : x, nz = far ? b.z : z, sp = far ? 0 : Math.hypot(nx - p.pos.x, nz - p.pos.z) / Math.max(dt, .001);
+      const s = p.s, B = p.buf; if (!B.length) continue; let a = B[0], b = B[B.length - 1]; for (let i = B.length - 1; i > 0; i--) if (B[i - 1].t <= rt) { a = B[i - 1]; b = B[i]; break; } const f = b.t > a.t ? clamp((rt - a.t) / (b.t - a.t), 0, 1) : 1, x = a.x + (b.x - a.x) * f, z = a.z + (b.z - a.z) * f, far = Math.hypot(b.x - a.x, b.z - a.z) > 4, nx = far ? b.x : x, nz = far ? b.z : z, sp = far ? 0 : Math.hypot(nx - p.pos.x, nz - p.pos.z) / Math.max(dt, .001);
       const dx = nx - p.pos.x, dz = nz - p.pos.z; p.pos.set(nx, 0, nz); p.yaw = a.y + angle(b.y - a.y) * f; p.pitch = a.p + (b.p - a.p) * f; p.sp = (p.sp || 0) + (Math.min(sp, 7) - (p.sp || 0)) * Math.min(1, dt * 10); p.cz = (p.cz || 0) + (s.c - (p.cz || 0)) * (1 - Math.exp(-dt * 10));
-      if (!p.g) { p.g = soldier(p.look, s.w); scene.add(p.g); } const g = p.g, u = g.u; if (u.wk !== s.w) { u.wk = s.w; u.w.geo = GUN[s.w].geo; u.w.pos.z = s.w === 'pi' ? -.42 : -.32; }
+      const lk = this.lookOf(p); if (p.g && p.lk !== lk) { scene.remove(p.g); p.g = null; } if (!p.g) { p.lk = lk; p.g = soldier(lk, s.w); scene.add(p.g); } const g = p.g, u = g.u; if (u.wk !== s.w) { u.wk = s.w; u.w.geo = GUN[s.w].geo; u.w.pos.z = s.w === 'pi' ? -.42 : -.32; }
       if (!s.a) { p.al = Math.min(p.al + dt, 6); } else { if (p.al > 0) p.al = 0; } const fall = clamp(p.al / .45, 0, 1); g.show = p.al < 2.9 && this.on; g.pos.set(nx, fall * .14, nz); g.rot.y = p.yaw; g.rot.x = fall * fall * 1.5;
-      const fw = -(dx * Math.sin(p.yaw) + dz * Math.cos(p.yaw)), o = p.ph; p.ph += p.sp * dt * 2.1; animate(g, p.ph, clamp(p.sp / 3.4, 0, 1) * (1 - fall), p.cz, p.pitch * .8, fw < -.001 ? -1 : 1); p.kick = Math.max(0, (p.kick || 0) - dt); u.w.pos.z = (s.w === 'pi' ? -.42 : -.32) + p.kick * .5;
+      const fw = -(dx * Math.sin(p.yaw) + dz * Math.cos(p.yaw)), o = p.ph; p.ph += p.sp * dt * 2.1; animate(g, p.ph, clamp(p.sp / 3.4, 0, 1) * (1 - fall), p.cz, p.pitch * .8, fw < -.001 ? -1 : 1); p.kick = Math.max(0, (p.kick || 0) - dt); u.w.pos.z = (s.w === 'pi' ? -.42 : -.32) + p.kick * .5; const ride = s.v && s.a && Veh.all[s.v[0]]; if (ride) { Veh.sit(g, ride, s.v[1], p.yaw, p.pitch); p.pos.set(g.pos.x, 0, g.pos.z); p.sp = 0; } else if (p.rode) { g.rot.z = 0; u.lt.rot.z = u.rt.rot.z = 0; u.w.show = true; } p.rode = !!ride;
       if (Math.floor(o / PI) !== Math.floor(p.ph / PI) && p.sp > 1) { const sd = Math.floor(p.ph / PI) % 2 ? 1 : -1; FX.stamps.push(footprint(nx, nz, p.yaw, sd)); const [v, pn] = Snd.at(p.pos, P.p, P.yaw); if (v > .45) Snd.step(v * .07, pn); }
-      p.ent = { g, yaw: p.yaw, crouch: !!s.c, dead: !s.a, net: p };
+      p.ent = { g, yaw: p.yaw, crouch: !!s.c, ride: !!ride, dead: !s.a, net: p };
     }
-    this.tags(); for (const i of this.items) { const on = now > i.off; i.g.show = on; i.g.rot.y += dt * 1.4; i.g.pos.y = .42 + Math.sin(FX.t * 2.4 + i.x) * .06; if (on) { const w = !!WEAPONS[i.k], c = w ? [1.6, .6, .18] : i.k === 'hp' ? [.3, 1.5, .7] : [.5, .95, 1.5]; FX.add.push([i.x, .03, i.z, .7, 0, 0, 0, 0, -.7, ...c, .55, SH.dot]); } if (on && !P.dead && Math.hypot(i.x - P.p.x, i.z - P.p.z) < 1.25) { if (WEAPONS[i.k] && !S.opt.pick && !key.KeyF) { say('F για ' + WEAPONS[i.k].n, .3); continue; } if (this.take(i)) { i.off = now + 20000; this.event('t', this.items.indexOf(i)); } } }
-    const L = this.players(), t = this.isHost() ? Math.max(0, (this.endAt - now) / 1000) : this.m.l; $('clock').textContent = `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`; $('lead').textContent = L.length > 1 ? `1ος: ${L[0].n} ${L[0].k}` : 'Κωδικός ' + this.ses.code; const bd = $('board'), sh = !!key.Tab || this.showB; bd.hidden = !sh; if (sh) bd.innerHTML = this.table();
-    if (L.length < 2 && !this.alone) { this.alone = 1; say('Περίμενε παίκτες. Κωδικός δωματίου: ' + this.ses.code, 6); } if (L.length > 1) this.alone = 0;
+    this.tags(); for (const i of this.items) { const on = now > i.off; i.g.show = on; i.g.rot.y += dt * 1.4; i.g.pos.y = .42 + Math.sin(FX.t * 2.4 + i.x) * .06; if (on) { const w = !!WEAPONS[i.k], c = w ? [1.6, .6, .18] : i.k === 'hp' ? [.3, 1.5, .7] : [.5, .95, 1.5]; FX.add.push([i.x, .03, i.z, .7, 0, 0, 0, 0, -.7, ...c, .55, SH.dot]); } if (on && !P.dead && !P.v && Math.hypot(i.x - P.p.x, i.z - P.p.z) < 1.25) { if (WEAPONS[i.k] && !S.opt.pick && !key.KeyF) { say('F για ' + WEAPONS[i.k].n, .3); continue; } if (this.take(i)) { i.off = now + 20000; this.event('t', this.items.indexOf(i)); } } }
+    const L = this.players(), t = this.isHost() ? Math.max(0, (this.endAt - now) / 1000) : this.m.l; $('clock').textContent = `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`; $('lead').textContent = this.teams() ? '' : L.length > 1 ? `1ος: ${L[0].n} ${L[0].k}` : this.net.kind === 'solo' ? '' : 'Κωδικός ' + this.ses.code; $('ts').hidden = !this.teams(); if (this.teams()) { $('ts').children[0].textContent = this.m.sc[0]; $('ts').children[1].textContent = this.m.sc[1]; } const bd = $('board'), sh = !!key.Tab || this.showB; bd.hidden = !sh; if (sh) bd.innerHTML = this.table();
+    if (L.length < 2 && !this.m.b && !this.alone) { this.alone = 1; say('Περίμενε παίκτες. Κωδικός δωματίου: ' + this.ses.code, 6); } if (L.length > 1) this.alone = 0;
   },
   take(i) {
     if (i.k === 'hp') { if (P.hp >= 100) return false; P.hp = Math.min(100, P.hp + 50); say('+50 υγεία'); } else if (i.k === 'am') { slots.forEach(s => s.res = Math.min(999, s.res + s.w.mag * 2)); P.nade = Math.min(6, P.nade + 1); say('+Πυρομαχικά, +1 χειροβομβίδα'); }
@@ -1168,11 +1281,62 @@ const MP = {
   },
   tags() { /* όνομα και ζωή πάνω από κάθε παίκτη */
     const box = $('tags'), m = R.VP, w = innerWidth, h = innerHeight; if (!m) return; for (const p of this.peers.values()) {
-      if (!p.tag) { p.tag = document.createElement('div'); p.tag.className = 'tag'; p.tag.innerHTML = '<span></span><i><b></b></i>'; box.append(p.tag); } const t = p.tag, s = p.s, y = 2.12 - (s.c ? .38 : 0), cw = m[3] * p.pos.x + m[7] * y + m[11] * p.pos.z + m[15], d = Math.hypot(p.pos.x - P.p.x, p.pos.z - P.p.z); let vis = s.a && cw > .2 && d < 60; if (vis) { const now = performance.now(); if (!p.vt || now > p.vt) { p.vt = now + 130; p.vis = los(eye, V(p.pos.x, 1.75 - (s.c ? .38 : 0), p.pos.z)); } vis = p.vis; } t.style.opacity = vis ? 1 : 0; if (!vis) continue;
-      const sx = (m[0] * p.pos.x + m[4] * y + m[8] * p.pos.z + m[12]) / cw, sy = (m[1] * p.pos.x + m[5] * y + m[9] * p.pos.z + m[13]) / cw; t.style.transform = `translate(${((sx * .5 + .5) * w).toFixed(1)}px,${((.5 - sy * .5) * h - 24).toFixed(1)}px) scale(${clamp(1.15 - d * .01, .7, 1.1).toFixed(2)})`; if (t.n !== s.n) { t.n = s.n; t.firstChild.textContent = s.n; } t.lastChild.firstChild.style.width = s.h + '%'; t.classList.toggle('low', s.h < 35);
+      if (!p.tag) { p.tag = document.createElement('div'); p.tag.className = 'tag'; p.tag.innerHTML = '<span></span><i><b></b></i>'; box.append(p.tag); } const t = p.tag, s = p.s, y = 2.12 - (s.c ? .38 : 0), cw = m[3] * p.pos.x + m[7] * y + m[11] * p.pos.z + m[15], d = Math.hypot(p.pos.x - P.p.x, p.pos.z - P.p.z); const mate = this.mate(p); let vis = s.a && cw > .2 && (mate || d < 60); if (vis && !mate) { const now = performance.now(); if (!p.vt || now > p.vt) { p.vt = now + 130; p.vis = los(eye, V(p.pos.x, 1.75 - (s.c ? .38 : 0), p.pos.z)); } vis = p.vis; } t.style.opacity = vis ? 1 : 0; if (!vis) continue;
+      const sx = (m[0] * p.pos.x + m[4] * y + m[8] * p.pos.z + m[12]) / cw, sy = (m[1] * p.pos.x + m[5] * y + m[9] * p.pos.z + m[13]) / cw; t.style.transform = `translate(${((sx * .5 + .5) * w).toFixed(1)}px,${((.5 - sy * .5) * h - 24).toFixed(1)}px) scale(${clamp(1.15 - d * .01, .7, 1.1).toFixed(2)})`; if (t.n !== s.n) { t.n = s.n; t.firstChild.textContent = s.n; } t.lastChild.firstChild.style.width = s.h + '%'; t.classList.toggle('low', s.h < 35); t.classList.toggle('mate', mate);
     }
   },
-  table() { return '<table><tr><th>Παίκτης</th><th>Εξοντώσεις</th><th>Θάνατοι</th></tr>' + this.players().map(p => `<tr${p.me ? ' class="me"' : ''}><td>${esc(p.n)}</td><td>${p.k}</td><td>${p.d}</td></tr>`).join('') + '</table>'; }
+  table() {
+    const row = p => `<tr${p.me ? ' class="me"' : ''}><td>${esc(p.n)}${p.bot ? ' <small>bot</small>' : ''}</td><td>${p.k}</td><td>${p.d}</td></tr>`, head = '<tr><th>Παίκτης</th><th>Εξοντώσεις</th><th>Θάνατοι</th></tr>', L = this.players(); if (!this.teams()) return `<table>${head}${L.map(row).join('')}</table>`;
+    return `<table>${head}${[0, 1].map(g => `<tr class="side s${g}"><td>${SIDE[g]}</td><td>${this.m.sc[g]}</td><td></td></tr>` + L.filter(p => p.g === g).map(row).join('')).join('')}</table>`;
+  }
+};
+</script>
+<script>
+/* =====================================================================
+   bots.js - bots για τη μάχη παικτών
+   Τα κινεί μόνο ο αρχηγός και τα στέλνει μέσα στην κατάστασή του (πεδίο b).
+   Στους υπόλοιπους φαίνονται σαν κανονικοί παίκτες. Αν φύγει ο αρχηγός,
+   ο επόμενος συνεχίζει τα ίδια bots από εκεί που ήταν.
+   ===================================================================== */
+const BOT_NAMES = ['Μανούσος', 'Σήφης', 'Λευτέρης', 'Στρατής', 'Μιχάλης', 'Γιώργης', 'Νικολής', 'Κωστής'];
+const SKILL = [{ n: 'Εύκολα', acc: .2, react: [.9, 1.5], dmg: 8, turn: 5 }, { n: 'Κανονικά', acc: .33, react: [.5, .95], dmg: 11, turn: 7.5 }, { n: 'Δύσκολα', acc: .5, react: [.25, .5], dmg: 14, turn: 11 }];
+const Bots = {
+  list: () => [...MP.peers.values()].filter(p => p.bot),
+  /* όλοι όσοι πολεμούν, με κοινή μορφή */
+  fighters() { const a = [{ id: MP.ses.id, x: P.p.x, z: P.p.z, g: MP.g, al: !P.dead, q: P.prot > 0, c: P.cr || !!P.v, v: !!P.v }]; for (const p of MP.peers.values()) a.push({ id: p.id, x: p.s.x, z: p.s.z, g: p.s.g, al: !!p.s.a, q: !!p.s.q, c: !!p.s.c, v: !!p.s.v, p }); return a; },
+  /* συμπληρώνει ως το όριο που διάλεξε ο αρχηγός και ισορροπεί τις ομάδες */
+  balance() {
+    const hum = MP.humans(), want = clamp(MP.m.b - hum, 0, MAX_PLAYERS - 1), B = this.list(), T = [0, 0]; T[MP.g]++; for (const p of MP.peers.values()) T[p.s.g]++;
+    if (B.length > want) { const big = T[0] > T[1] ? 0 : 1, v = B.find(p => p.s.g === big) || B[0]; MP.gone(v.id, true); }
+    else if (B.length < want) { let i = 0; while (MP.peers.has('bot' + i)) i++; const g = T[0] > T[1] ? 1 : 0, id = 'bot' + i, p = MP.addPeer(id, MP.clean({ n: BOT_NAMES[i % 8], j: 1e6, k: 0, d: 0, g, w: ['ar', 'ak', 'smg0'][i % 3], h: 100, a: 0 })); p.bot = true; this.spawn(p); }
+    else if (MP.m.t && Math.abs(T[0] - T[1]) > 1) { const big = T[0] > T[1] ? 0 : 1, v = B.find(p => p.s.g === big); if (v) { v.s.g = 1 - big; this.spawn(v); } }
+  },
+  spawn(p) { const [x, z] = MP.spawnPoint(p.s.g, p.id); p.ai = { x, z, yaw: Math.atan2(x, z), pitch: 0, vx: 0, vz: 0, f: null, ft: 0, st: 0, str: 0, cd: 1, burst: 0, am: 30, see: false, sl: 0, dead: 0, q: 1.6, tid: null, stuck: 0 }; Object.assign(p.s, { x, z, h: 100, a: 1, c: 0, q: 1 }); p.buf = [{ t: performance.now(), x, z, y: p.ai.yaw, p: 0 }]; },
+  adopt(p) { const s = p.s; p.ai = { x: s.x, z: s.z, yaw: s.y, pitch: s.p, vx: 0, vz: 0, f: null, ft: 0, st: 0, str: 0, cd: 1, burst: 0, am: 30, see: false, sl: 0, dead: s.a ? 0 : 2, q: 0, tid: null, stuck: 0 }; },
+  hit(p, dmg, by, w, head) { const s = p.s; if (!s.a || p.ai && p.ai.q > 0) return; const k = MP.peers.get(by), g = by === MP.ses.id ? MP.g : k ? k.s.g : -1; if (MP.m.t && g === s.g && by !== p.id) return; s.h = Math.max(0, s.h - dmg); if (p.ai) { p.ai.tid = by; p.ai.ft = 0; } if (s.h > 0) return; s.a = 0; s.d++; if (p.ai) p.ai.dead = 3.2; MP.event('D', p.id, by, w, head ? 1 : 0); MP.killed(p.id, by, w, head); },
+  path(a, x, z) { if (!a.f || a.f.length !== dist.length) a.f = new Int16Array(dist.length); flowInto(a.f, x, z, cellOf(a.x, a.z)); },
+  tick(dt) {
+    dt = Math.min(dt, .2); this.bt = (this.bt || 0) - dt; if (this.bt <= 0) { this.bt = .4; this.balance(); } const F = this.fighters(), K = SKILL[MP.m.sk], now = performance.now();
+    for (const p of this.list()) {
+      if (!p.ai) this.adopt(p); const a = p.ai, s = p.s, w = WEAPONS[s.w]; if (a.dead > 0 || !s.a) { a.dead -= dt; if (a.dead <= 0) this.spawn(p); continue; } a.q -= dt; a.ft -= dt; a.sl -= dt; a.cd -= dt;
+      // στόχος: όποιος φαίνεται, αλλιώς ο πιο κοντινός
+      const en = F.filter(f => f.id !== p.id && f.al && !f.q && !(MP.m.t && f.g === s.g)).map(f => ({ ...f, D: Math.hypot(f.x - a.x, f.z - a.z) })).sort((u, v) => u.D - v.D);
+      if (a.sl <= 0) { a.sl = .2 + Math.random() * .08; const o = V(a.x, 1.55, a.z), was = a.see, vis = en.slice(0, 4).find(f => f.D < 55 && los(o, V(f.x, f.v ? 1.25 : f.c ? 1 : 1.4, f.z))); a.see = !!vis; if (vis) { if (!was || a.tid !== vis.id) a.cd = Math.max(a.cd, rnd(...K.react)); a.tid = vis.id; } }
+      let T = en.find(f => f.id === a.tid); if (!T || (!a.see && a.ft <= 0)) { T = en[0]; if (T) a.tid = T.id; } const see = a.see && T; let vx = 0, vz = 0, want = a.yaw;
+      let goal = T; if (s.h < 40 && !see) { const it = MP.items.filter(i => i.k === 'hp' && now > i.off).sort((u, v) => Math.hypot(u.x - a.x, u.z - a.z) - Math.hypot(v.x - a.x, v.z - a.z))[0]; if (it) goal = it; }
+      for (const i of MP.items) if (i.k === 'hp' && s.h < 100 && now > i.off && Math.hypot(i.x - a.x, i.z - a.z) < 1.4) { s.h = Math.min(100, s.h + 50); i.off = now + 20000; MP.event('t', MP.items.indexOf(i)); }
+      const rng = s.w === 'smg0' ? 13 : 22; if (see && T.D < rng) { a.st -= dt; if (a.st <= 0) { a.st = rnd(.5, 1.5); a.str = [-1, -1, 0, 1, 1][Math.floor(rnd(0, 5))]; s.c = a.str === 0 && Math.random() < .5 ? 1 : 0; } const dx = (T.x - a.x) / T.D, dz = (T.z - a.z) / T.D, adv = T.D > rng * .6 ? .5 : T.D < 5 ? -.6 : 0; vx = (-dz * a.str + dx * adv) * 2.8; vz = (dx * a.str + dz * adv) * 2.8; }
+      else if (goal) { s.c = 0; if (a.ft <= 0) { a.ft = rnd(.8, 1.3); this.path(a, goal.x, goal.z); } const c = cellOf(a.x, a.z), f = a.f; if (f) { let b = c, bv = f[c] < 0 ? 9999 : f[c]; for (const q of [1, -1, GN, -GN, GN + 1, GN - 1, -GN + 1, -GN - 1]) { const n = c + q; if (n < 0 || n >= GN * GN || f[n] < 0 || blocked[n]) continue; if (Math.abs(q) > 1 && Math.abs(q) !== GN) { const e = q > 0 ? GN : -GN; if (blocked[c + e] || blocked[c + q - e]) continue; } if (f[n] < bv) { bv = f[n]; b = n; } } const tx = cellX(b) - a.x, tz = cellZ(b) - a.z, l = Math.hypot(tx, tz) || 1; vx = tx / l * 4.9; vz = tz / l * 4.9; want = Math.atan2(-vx, -vz); } }
+      for (const q of F) if (q.id !== p.id && q.al) { const ax = a.x - q.x, az = a.z - q.z, d = ax * ax + az * az; if (d < 1.2 && d > 1e-5) { vx += ax / d * .8; vz += az / d * .8; } } const ease = 1 - Math.exp(-dt * 9); a.vx += (vx - a.vx) * ease; a.vz += (vz - a.vz) * ease;
+      const q = { x: a.x + a.vx * dt, z: a.z + a.vz * dt }; pushOut(q, .38); if (!see && Math.hypot(q.x - a.x, q.z - a.z) < .25 * dt) { a.stuck += dt; if (a.stuck > 1) { a.stuck = 0; const c = reach.find(c => Math.hypot(cellX(c) - q.x, cellZ(c) - q.z) < 1.5); if (c != null) { q.x = cellX(c); q.z = cellZ(c); } } } else a.stuck = 0; a.x = q.x; a.z = q.z; F.find(f => f.id === p.id).x = a.x; F.find(f => f.id === p.id).z = a.z;
+      let pw = 0; if (see) { want = Math.atan2(-(T.x - a.x), -(T.z - a.z)); pw = Math.atan2((T.c ? 1 : 1.35) - (s.c ? 1.2 : 1.55), T.D); } a.yaw += angle(want - a.yaw) * (1 - Math.exp(-dt * K.turn)); a.pitch += (pw - a.pitch) * (1 - Math.exp(-dt * 8));
+      // πυρ
+      if (see && a.cd <= 0 && Math.abs(angle(want - a.yaw)) < .16) { if (a.am <= 0) { a.am = w.mag; a.cd = w.rl; } else { if (a.burst <= 0) a.burst = Math.floor(rnd(3, 7)); a.burst--; a.am--; a.cd = a.burst > 0 ? 60 / w.rpm * 1.25 : rnd(.35, .9); a.q = 0; s.s++; const ch = clamp(K.acc * 1.25 - T.D * .006 - (T.c ? .06 : 0), .05, .75); if (Math.random() < ch) { const head = Math.random() < .07, dm = Math.round(K.dmg * rnd(.8, 1.2) * (head ? 2.2 : 1)); if (T.p && T.p.bot) this.hit(T.p, dm * 1.3, p.id, s.w, head); else if (T.id === MP.ses.id) { if (!P.dead && P.prot <= 0) hurtP(dm, V(a.x, 0, a.z), { id: p.id, w: s.w, head }); } else MP.event('h', T.id, dm, head ? 1 : 0, s.w, p.id); } } }
+      Object.assign(s, { x: a.x, z: a.z, y: a.yaw, p: a.pitch, q: a.q > 0 ? 1 : 0 }); MP.ingest(p, s);
+    }
+  },
+  pack() { const r = v => Math.round(v * 100) / 100; return this.list().map(p => { const s = p.s; return [p.id, s.n, r(s.x), r(s.z), r(s.y), r(s.p), s.c, s.w, Math.ceil(s.h), s.a, s.s, s.k, s.d, s.g, s.q]; }); },
+  unpack(L) { const ids = new Set(); for (const b of L) { const id = b[0], s = MP.clean({ n: b[1], j: 1e6, x: b[2], z: b[3], y: b[4], p: b[5], c: b[6], w: b[7], h: b[8], a: b[9], s: b[10], k: b[11], d: b[12], g: b[13], q: b[14] }); ids.add(id); let p = MP.peers.get(id); if (!p) { p = MP.addPeer(id, s); p.bot = true; p.shots = s.s; } p.ai = null; p.s = s; MP.ingest(p, s); } for (const p of this.list()) if (!ids.has(p.id)) MP.gone(p.id, true); }
 };
 </script>
 <script>
@@ -1183,7 +1347,7 @@ const $ = i => document.getElementById(i), angle = a => Math.atan2(Math.sin(a), 
 
 /* ---------- αποθήκευση ---------- */
 const KEY = 'pagomeni-zoni-1';
-let S = { coins: 500, own: ['ar', 'pi', 'smg0'], slots: ['ar', 'smg0'], mission: 1, opt: { aim: true, fire: false, pick: true }, snd: true, nick: '', gfx: 0, res: 0, sharp: 1, fps: 0, map: 'city', v: 3 };
+let S = { coins: 500, own: ['ar', 'pi', 'smg0'], slots: ['ar', 'smg0'], mission: 1, opt: { aim: true, fire: false, pick: true }, snd: true, nick: '', gfx: 0, res: 0, sharp: 1, fps: 0, mt: 1, mb: 8, msk: 1, map: 'city', v: 3 };
 function load(d) { if (d && d.own && d.slots) { S = { ...S, ...d, opt: { ...S.opt, ...d.opt }, v: 3 }; if (d.v !== 3) S.map = 'city'; } if (!S.nick) S.nick = 'Παίκτης ' + Math.floor(rnd(10, 99)); }
 try { load(JSON.parse(localStorage.getItem(KEY))); } catch (e) { load(); }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ιδιωτική περιήγηση */ } };
@@ -1198,15 +1362,15 @@ function newPlayer(x, z, yaw = 0) { return { p: V(x, 0, z), yaw, pitch: 0, hp: 1
 function loadout() { slots = [S.slots[0], S.slots[1], 'pi'].map(i => ({ i, w: WEAPONS[i], am: WEAPONS[i].mag, res: WEAPONS[i].res })); cur = -1; swap(0); }
 function clearField() { en.forEach(e => scene.remove(e.g)); nades.forEach(n => scene.remove(n.g)); picks.forEach(n => scene.remove(n.g)); en = []; nades = []; picks = []; FX.clear(); for (const k in key) key[k] = 0; inp.fire = inp.ads = false; inp.jx = inp.jy = 0; hero.show = false; }
 function start() { /* αποστολή για έναν */
-  MP.close(); Snd.start(); useMap(S.map); setTheme((S.mission - 1) % 3); clearField(); P = newPlayer(MAP.o[0], 28.5 + MAP.o[1]); loadout(); kills = heads = shots = hits = earn = time = streak = 0; target = goalOf(S.mission); spawnT = .2; go('play'); say(touch() ? 'Καθάρισε την περιοχή!' : 'WASD κίνηση · ποντίκι στόχευση · αριστερό κλικ πυρ', 4); hud(); lock();
+  MP.close(); Snd.start(); useMap(S.map); setTheme((S.mission - 1) % 3); clearField(); P = newPlayer(MAP.o[0], 28.5 + MAP.o[1]); Veh.reset(); loadout(); kills = heads = shots = hits = earn = time = streak = 0; target = goalOf(S.mission); spawnT = .2; go('play'); say(touch() ? 'Καθάρισε την περιοχή!' : 'WASD κίνηση · ποντίκι στόχευση · αριστερό κλικ πυρ', 4); hud(); lock();
 }
-function startMatch(th) { Snd.start(); setTheme(th); clearField(); respawn(); go('play'); say('Πρώτος στις ' + MP.m.g + ' εξοντώσεις!', 3); heads = shots = hits = time = 0; lock(); }
-function respawn() { const [x, z] = MP.spawnPoint(); P = newPlayer(x, z, Math.atan2(x, z)); P.prot = 2; loadout(); hud(); }
+function startMatch(th) { Snd.start(); setTheme(th); clearField(); Veh.reset(); respawn(); go('play'); say(MP.teams() ? `Είσαι με τους ${SIDE_A[MP.g]}. Πρώτη ομάδα στις ${MP.m.g} εξοντώσεις!` : 'Πρώτος στις ' + MP.m.g + ' εξοντώσεις!', 4); heads = shots = hits = time = 0; lock(); }
+function respawn() { Veh.skip = -1; const [x, z] = MP.spawnPoint(); P = newPlayer(x, z, Math.atan2(x, z)); P.prot = 2; loadout(); hud(); }
 
 /* ---------- οθόνες ---------- */
 const SCR = { menu: 'menu', shop: 'shop', lobby: 'lobby', room: 'lobby' };
 function go(s) {
-  st = s; for (const i of ['menu', 'shop', 'lobby']) $(i).classList.toggle('on', SCR[s] === i); $('hud').classList.toggle('on', s === 'play' || s === 'pause' || (s === 'gfx' && gfxFrom === 'pause')); $('fps').hidden = !S.fps; $('dlg').classList.toggle('on', ['pause', 'win', 'lose', 'help', 'end', 'gfx'].includes(s)); $('score').hidden = !MP.on;
+  st = s; if (s !== 'play' && !MP.on) Veh.quiet(); if (['menu', 'lobby', 'room', 'shop', 'help'].includes(s) && Veh.me) { scene.remove(Veh.me); Veh.me = null; } for (const i of ['menu', 'shop', 'lobby']) $(i).classList.toggle('on', SCR[s] === i); $('hud').classList.toggle('on', s === 'play' || s === 'pause' || (s === 'gfx' && gfxFrom === 'pause')); $('fps').hidden = !S.fps; $('dlg').classList.toggle('on', ['pause', 'win', 'lose', 'help', 'end', 'gfx'].includes(s)); $('score').hidden = !MP.on;
   if (s !== 'play' && document.pointerLockElement) document.exitPointerLock(); if (['menu', 'lobby', 'room'].includes(s)) { if (s === 'menu') useMap(S.map); if (s === 'menu') setTheme((S.mission - 1) % 3); hero.show = true; hero.pos.x = 1.05 + MAP.o[0]; } if (s === 'menu') menu(); if (s === 'shop') { hero.show = false; selG = S.slots[tab]; shop(); }
 }
 function lock() { if (touch() || !$('c').requestPointerLock) return; try { const p = $('c').requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (e) { /* ο χειρισμός δουλεύει και χωρίς κλείδωμα */ } }
@@ -1216,16 +1380,16 @@ function menu() { coins(); $('mis').textContent = `Αποστολή ${S.mission}
 
 /* λόμπι */
 function lobby(msg = '', err = false) { go('lobby'); $('gate').hidden = false; $('room').hidden = true; $('nick').value = S.nick; $('lmsg').textContent = msg; $('lmsg').className = err ? 'err' : ''; busy(false); }
-function busy(b) { for (const i of ['quick', 'create', 'join', 'code']) $(i).disabled = b; }
+function busy(b) { for (const i of ['quick', 'create', 'bots', 'join', 'code']) $(i).disabled = b; }
 let entering = 0;
 async function enterRoom(how, code) { S.nick = cleanName($('nick').value) || S.nick; $('nick').value = S.nick; save(); Snd.start(); busy(true); const t = ++entering; $('lmsg').className = ''; $('lmsg').textContent = 'Σύνδεση…'; MP.close(); try { await MP.enter(how, code); if (t !== entering) MP.close(); } catch (e) { if (t !== entering) return; MP.close(); lobby(e instanceof NetError ? e.message : 'Η σύνδεση απέτυχε. Δοκίμασε ξανά.', true); } }
 function roomView() {
-  if (!MP.ses) return; if (st !== 'room') go('room'); $('gate').hidden = true; $('room').hidden = false; $('rcode').textContent = MP.ses.code; const h = MP.hostId(), L = MP.players(), host = MP.isHost(); $('plist').innerHTML = L.map(p => `<li style="--pc:${p.c}">${esc(p.n)}<small>${[p.me && 'εσύ', p.id === h && 'αρχηγός'].filter(Boolean).join(', ')}</small></li>`).join('');
-  $('begin').hidden = !host; const mp = MAPS[(MP.m && MP.m.p) || S.map]; $('rmap').textContent = 'Χάρτης: ' + mp.n; $('rmap').disabled = !host; if (MAP !== mp) { useMap(mp.id); setTheme(0); } $('rmsg').textContent = host ? (L.length < 2 ? 'Δώσε τον κωδικό στους φίλους σου. Μπορούν να μπουν και μετά την έναρξη.' : `${L.length} παίκτες στο δωμάτιο. Ξεκίνα όποτε θέλεις.`) : 'Ο αρχηγός θα ξεκινήσει τη μάχη.';
+  if (!MP.ses) return; if (st !== 'room') go('room'); $('gate').hidden = true; $('room').hidden = false; const solo = MP.net.kind === 'solo', T = MP.teams(), M = MP.m || { b: 0, sk: 1 }; $('rcode').textContent = solo ? 'Με bots' : MP.ses.code; $('rcode').className = solo ? 'solo' : ''; $('rlab').hidden = $('copy').hidden = solo; const h = MP.hostId(), L = MP.players(), host = MP.isHost(); $('plist').innerHTML = L.map(p => `<li style="--pc:${p.c}">${esc(p.n)}<small>${[T && SIDE[p.g], p.me && 'εσύ', p.id === h && 'αρχηγός'].filter(Boolean).join(', ')}</small></li>`).join('');
+  $('rtype').textContent = T ? 'Ομάδες' : 'Όλοι εναντίον όλων'; $('rbots').textContent = M.b ? `Bots: έως ${M.b} συνολικά` : 'Χωρίς bots'; $('rskill').textContent = 'Bots: ' + SKILL[M.sk].n.toLowerCase(); $('rskill').hidden = !M.b; $('rteam').hidden = !T; $('rteam').textContent = 'Πήγαινε στους ' + SIDE_A[1 - MP.g]; for (const i of ['rtype', 'rbots', 'rskill']) $(i).disabled = !host; $('begin').hidden = !host; const mp = MAPS[(MP.m && MP.m.p) || S.map]; $('rmap').textContent = 'Χάρτης: ' + mp.n; $('rmap').disabled = !host; if (MAP !== mp) { useMap(mp.id); setTheme(0); } $('rmsg').textContent = solo ? 'Διάλεξε και πάτα Έναρξη. Δεν χρειάζεται internet.' : host ? (L.length < 2 ? 'Δώσε τον κωδικό στους φίλους σου. Μπορούν να μπουν και μετά την έναρξη.' : `${L.length} παίκτες στο δωμάτιο. Ξεκίνα όποτε θέλεις.`) : 'Ο αρχηγός θα ξεκινήσει τη μάχη.';
 }
-function endView() { go('end'); const L = MP.players(), host = MP.isHost(); $('box').innerHTML = `<h2>${L[0].me ? 'Νίκησες!' : esc(L[0].n) + ' νίκησε'}</h2>${MP.table()}<p>Κέρδισες <span class="coin">${MP.earn}</span></p><div class="r">${host ? '<button class="btn big" data-a="again">Νέος γύρος</button>' : '<p>Περίμενε τον αρχηγό για νέο γύρο.</p>'}<button class="btn" data-a="menu">Έξοδος</button></div>`; }
-function pause() { if (st !== 'play') return; go('pause'); $('box').innerHTML = `<h2>Παύση</h2>${MP.on ? MP.table() + '<p>Η μάχη συνεχίζεται όσο είσαι εδώ. Κωδικός δωματίου: ' + MP.ses.code + '</p>' : ''}<div class="r"><button class="btn big" data-a="resume">Συνέχεια</button>${MP.on ? '' : '<button class="btn" data-a="start">Από την αρχή</button>'}<button class="btn" data-a="gfx">Γραφικά</button><button class="btn" data-a="menu">${MP.on ? 'Έξοδος' : 'Μενού'}</button></div>`; }
-function help() { go('help'); $('box').innerHTML = '<h2>Χειρισμός</h2><dl><dt>Κίνηση</dt><dd>WASD ή μοχλός</dd><dt>Τρέξιμο</dt><dd>Shift ή μοχλός τέρμα</dd><dt>Στόχευση</dt><dd>Ποντίκι, βελάκια ή σύρσιμο</dd><dt>Πυρ</dt><dd>Αριστερό κλικ ή κουμπί</dd><dt>Σκόπευση</dt><dd>Δεξί κλικ ή Q</dd><dt>Γέμισμα</dt><dd>R</dd><dt>Χειροβομβίδα</dt><dd>G</dd><dt>Σκύψιμο</dt><dd>C</dd><dt>Αλλαγή όπλου</dt><dd>1, 2, 3 ή ροδέλα</dd><dt>Όπλο από το έδαφος</dt><dd>F ή Auto pickup</dd><dt>Βαθμολογία</dt><dd>Tab ή άγγιγμα στο ρολόι</dd><dt>Παύση</dt><dd>Esc ή P</dd></dl><div class="r"><button class="btn big" data-a="menu">Εντάξει</button></div>'; }
+function endView() { go('end'); const L = MP.players(), host = MP.isHost(), sc = MP.m.sc, T = MP.teams(); $('box').innerHTML = `<h2>${T ? (sc[0] === sc[1] ? 'Ισοπαλία' : sc[MP.g] > sc[1 - MP.g] ? 'Η ομάδα σου νίκησε!' : 'Νίκησαν οι ' + SIDE[1 - MP.g]) : L[0].me ? 'Νίκησες!' : esc(L[0].n) + ' νίκησε'}</h2>${MP.table()}<p>Κέρδισες <span class="coin">${MP.earn}</span></p><div class="r">${host ? '<button class="btn big" data-a="again">Νέος γύρος</button>' : '<p>Περίμενε τον αρχηγό για νέο γύρο.</p>'}<button class="btn" data-a="menu">Έξοδος</button></div>`; }
+function pause() { if (st !== 'play') return; go('pause'); $('box').innerHTML = `<h2>Παύση</h2>${MP.on ? MP.table() + '<p>Η μάχη συνεχίζεται όσο είσαι εδώ.' + (MP.net.kind === 'solo' ? '' : ' Κωδικός δωματίου: ' + MP.ses.code) + '</p>' : ''}<div class="r"><button class="btn big" data-a="resume">Συνέχεια</button>${MP.on ? '' : '<button class="btn" data-a="start">Από την αρχή</button>'}<button class="btn" data-a="gfx">Γραφικά</button><button class="btn" data-a="menu">${MP.on ? 'Έξοδος' : 'Μενού'}</button></div>`; }
+function help() { go('help'); $('box').innerHTML = '<h2>Χειρισμός</h2><dl><dt>Κίνηση</dt><dd>WASD ή μοχλός</dd><dt>Τρέξιμο</dt><dd>Shift ή μοχλός τέρμα</dd><dt>Στόχευση</dt><dd>Ποντίκι, βελάκια ή σύρσιμο</dd><dt>Πυρ</dt><dd>Αριστερό κλικ ή κουμπί</dd><dt>Σκόπευση</dt><dd>Δεξί κλικ ή Q</dd><dt>Γέμισμα</dt><dd>R</dd><dt>Χειροβομβίδα</dt><dd>G</dd><dt>Σκύψιμο</dt><dd>C</dd><dt>Αλλαγή όπλου</dt><dd>1, 2, 3 ή ροδέλα</dd><dt>Όπλο από το έδαφος</dt><dd>F ή Auto pickup</dd><dt>Βαθμολογία</dt><dd>Tab ή άγγιγμα στο ρολόι</dd><dt>Όχημα: μπες ή βγες</dt><dd>F ή κουμπί</dd><dt>Παύση</dt><dd>Esc ή P</dd></dl><div class="r"><button class="btn big" data-a="menu">Εντάξει</button></div>'; }
 function finish(w) {
   P.win = 0; if (w) { const b = 150 + S.mission * 50; earn += b; S.coins += b; S.mission++; save(); } go(w ? 'win' : 'lose');
   $('box').innerHTML = `<h2>${w ? 'Αποστολή εξετελέσθη' : 'Έπεσες στη μάχη'}</h2><dl><dt>Εξοντώσεις</dt><dd>${kills} / ${target}</dd><dt>Headshots</dt><dd>${heads}</dd><dt>Ευστοχία</dt><dd>${shots ? Math.min(100, Math.round(hits / shots * 100)) : 0}%</dd><dt>Χρόνος</dt><dd>${Math.floor(time / 60)}:${String(Math.floor(time % 60)).padStart(2, '0')}</dd><dt>Κέρδισες</dt><dd class="coin">${earn}</dd></dl><div class="r"><button class="btn big" data-a="start">${w ? 'Επόμενη' : 'Ξανά'}</button><button class="btn" data-a="shop">Όπλα</button><button class="btn" data-a="menu">Μενού</button></div>`;
@@ -1246,14 +1410,17 @@ $('tabs').onclick = e => { if (e.target.dataset.s) { tab = +e.target.dataset.s; 
 $('buy').onclick = () => { Snd.start(); if (!S.own.includes(selG)) { if (S.coins < WEAPONS[selG].p) return; S.coins -= WEAPONS[selG].p; S.own.push(selG); Snd.tone(.2, .2, 700, 1400, 'triangle'); } const o = 1 - tab; if (S.slots[o] === selG) S.slots[o] = S.slots[tab]; S.slots[tab] = selG; save(); shop(); };
 $('play').onclick = start; $('toShop').onclick = () => go('shop'); $('toHelp').onclick = help; $('back').onclick = () => go('menu'); $('pz').onclick = pause; $('toLobby').onclick = () => { Snd.start(); lobby(); };
 $('lback').onclick = $('rleave').onclick = () => { entering++; const r = st === 'room'; MP.close(); r ? lobby() : go('menu'); };
-$('quick').onclick = () => enterRoom('quick'); $('create').onclick = () => enterRoom('create'); $('jf').onsubmit = e => { e.preventDefault(); const c = $('code').value.trim(); if (/^\d{4}$/.test(c)) enterRoom('join', c); else { $('lmsg').className = 'err'; $('lmsg').textContent = 'Γράψε έναν κωδικό με 4 ψηφία.'; $('code').focus(); } };
+$('quick').onclick = () => enterRoom('quick'); $('create').onclick = () => enterRoom('create'); $('bots').onclick = () => { if (!S.mb) S.mb = 8; enterRoom('solo'); };
+const setM = (k, v, sk) => { if (!MP.isHost() || !MP.m) return; S[sk] = v; save(); MP.m = { ...MP.m, [k]: v }; MP.send(); roomView(); };
+$('rtype').onclick = () => setM('t', MP.m.t ? 0 : 1, 'mt'); $('rbots').onclick = () => setM('b', { 0: 4, 4: 6, 6: 8, 8: MP.net.kind === 'solo' ? 4 : 0 }[MP.m.b], 'mb'); $('rskill').onclick = () => setM('sk', (MP.m.sk + 1) % 3, 'msk'); $('rteam').onclick = () => { MP.g = 1 - MP.g; MP.send(); roomView(); };
+ $('jf').onsubmit = e => { e.preventDefault(); const c = $('code').value.trim(); if (/^\d{4}$/.test(c)) enterRoom('join', c); else { $('lmsg').className = 'err'; $('lmsg').textContent = 'Γράψε έναν κωδικό με 4 ψηφία.'; $('code').focus(); } };
 $('begin').onclick = () => MP.begin(); $('copy').onclick = async () => { try { await navigator.clipboard.writeText(MP.ses.code); $('rmsg').textContent = 'Ο κωδικός αντιγράφηκε.'; } catch (e) { $('rmsg').textContent = 'Ο κωδικός είναι ' + MP.ses.code + '.'; } };
 const other = id => { const k = Object.keys(MAPS); return k[(k.indexOf(id) + 1) % k.length]; }, later = (b, f) => { b.textContent = 'Φόρτωση χάρτη…'; setTimeout(f, 40); }; $('mapb').onclick = () => { S.map = other(S.map); save(); later($('mapb'), () => go('menu')); }; $('rmap').onclick = () => { if (!MP.isHost() || !MP.m) return; S.map = other(MP.m.p); save(); MP.m = { ...MP.m, p: S.map }; MP.send(); later($('rmap'), roomView); };
 $('snd').onclick = () => { S.snd = !S.snd; Snd.start(); Snd.set(S.snd); save(); menu(); }; $('gfx').onclick = gfxView;
 $('score').style.pointerEvents = 'auto'; $('score').onclick = () => MP.showB = !MP.showB;
 const sb = [...$('slots').children];
 function hud() {
-  if (!P || !slots.length) return; $('kills').textContent = MP.on ? `${MP.k} / ${MP.m.g}` : `${Math.min(kills, target)} / ${target}`; $('hp').firstChild.style.width = P.hp + '%'; $('hp').className = P.hp < 30 ? 'low' : P.hp < 60 ? 'mid' : ''; $('gc').textContent = P.nade;
+  if (!P || !slots.length) return; $('kills').textContent = MP.on ? MP.teams() ? MP.k : `${MP.k} / ${MP.m.g}` : `${Math.min(kills, target)} / ${target}`; $('hp').firstChild.style.width = P.hp + '%'; $('hp').className = P.hp < 30 ? 'low' : P.hp < 60 ? 'mid' : ''; $('gc').textContent = P.nade;
   sb.forEach((b, i) => { const s = slots[i]; b.classList.toggle('sel', i === cur); if (b.dataset.i !== s.i) { b.dataset.i = s.i; b.innerHTML = `<img alt="${s.w.n}" src="${icons[s.i]}"><span></span>`; } b.lastChild.textContent = i === cur ? `${s.am} / ${s.i === 'pi' ? '∞' : s.res}` : ''; }); document.querySelectorAll('.chk').forEach(b => b.setAttribute('aria-pressed', S.opt[b.dataset.o])); $('cr').classList.toggle('act-on', P.cr);
 }
 document.querySelectorAll('.chk').forEach(b => b.onclick = () => { S.opt[b.dataset.o] = !S.opt[b.dataset.o]; save(); hud(); b.blur(); }); sb.forEach((b, i) => b.addEventListener('pointerdown', () => st === 'play' && swap(i)));
@@ -1262,33 +1429,33 @@ document.querySelectorAll('.chk').forEach(b => b.onclick = () => { S.opt[b.datas
 function swap(i) { if (i === cur || !slots[i] || (P && P.dead)) return; cur = i; const s = slots[i], g = GUN[s.i]; P.rl = 0; P.cd = .35; P.draw = 1; vgun.geo = g.geo; hL.pos.set(...g.lh); s.w.k === 'pi' ? hR.pos.set(.005, -.07, .04) : hR.pos.set(0, -.09, .1); inp.ads = false; hud(); Snd.tone(.1, .05, 900, 500, 'square'); }
 function reload() { const s = slots[cur]; if (P.dead || P.rl > 0 || s.am === s.w.mag || s.res <= 0) return; P.rl = s.w.rl; inp.ads = false; Snd.tone(.12, .06, 700, 300, 'square'); Snd.tone(.14, .06, 500, 900, 'square', s.w.rl * .7); }
 function muzzlePos() { const g = GUN[slots[cur].i], p = V(0, .014, g.muz).apply(vm.matrix()), k = Math.tan(cam.fov * PI / 360) / Math.tan(29 * PI / 180); p.x *= k; p.y *= k; return p.euler(cam.rx, cam.ry).add(cam.pos); }
-const foes = () => MP.on ? [...MP.peers.values()].filter(p => p.ent && p.s.a && !p.s.q).map(p => p.ent) : en.filter(e => !e.dead);
+const foes = () => MP.on ? [...MP.peers.values()].filter(p => p.ent && p.s.a && !p.s.q && !MP.mate(p)).map(p => p.ent) : en.filter(e => !e.dead);
 function shoot() {
   const s = slots[cur], w = s.w; if (P.cd > 0 || P.rl > 0 || P.dead) return; if (s.am <= 0) { reload(); if (s.res <= 0) { say('Τέλος σφαίρες: άλλαξε όπλο'); P.cd = .3; } return; }
   s.am--; P.cd = 60 / w.rpm; shots++; P.shots++; P.prot = 0; Snd.gun(w.k); const sprd = w.sp * (inp.ads ? (w.scope ? .02 : .25) : P.cr ? .6 : 1) * (P.mv ? 1.5 : 1), mz = muzzlePos(), F = foes(), net = new Map(); let hit = false;
   for (let i = 0; i < (w.pel || 1); i++) {
     const d = V(rnd(-1, 1) * sprd, rnd(-1, 1) * sprd, -1).norm().euler(P.pitch + P.rx, P.yaw), r = ray(eye, d, 120, true); let be = null, bh = null; for (const e of F) { const h = hitBody(eye, d, e); if (h && h.t < r.t && (!bh || h.t < bh.t)) { bh = h; be = e; } }
-    const t = bh ? bh.t : r.t, p = eye.clone().addS(d, t); if (i < 4) FX.tracer(mz, p); if (be) { hit = true; FX.hit(p); const dm = w.dmg * (bh.head ? (w.pel ? 1.5 : 3) : 1) * (t > 35 && !w.scope ? .75 : 1); if (be.net) { const q = net.get(be) || { d: 0, h: false }; q.d += dm; q.h = q.h || !!bh.head; net.set(be, q); } else hurtE(be, dm, bh.head); } else if (r.n) FX.impact(p, r.n);
+    const t = bh ? bh.t : r.t, p = eye.clone().addS(d, t); if (i < 4) FX.tracer(mz, p); if (be) { hit = true; FX.hit(p); const dm = w.dmg * (bh.head ? (w.pel ? 1.5 : 3) : 1) * (t > 35 && !w.scope ? .75 : 1); if (be.net) { const q = net.get(be) || { d: 0, h: false }; q.d += dm; q.h = q.h || !!bh.head; net.set(be, q); } else hurtE(be, dm, bh.head); } else if (r.n) { FX.impact(p, r.n, r.veh != null); if (r.veh != null) Veh.shot(r.veh, w.dmg); }
   }
   for (const [e, q] of net) { MP.event('h', e.net.id, Math.round(q.d), q.h ? 1 : 0, s.i); mark(q.h); }
   if (hit) hits++; const q = inp.ads ? .6 : 1; P.rx += w.rec * q; P.pitch += w.rec * q * .5; P.yaw += rnd(-.4, .4) * w.rec * q; P.rk = 1; FX.muzzle(mz, w.pel ? 1.6 : w.scope ? 1.4 : 1); const cp = V(.16, -.1, -.42).euler(cam.rx, cam.ry).add(cam.pos); FX.casing(cp, V(rnd(1.6, 2.6), rnd(1.2, 2), rnd(-.4, .4)).euler(0, P.yaw)); if (s.am === 0) setTimeout(() => st === 'play' && slots[cur] === s && reload(), 250); en.forEach(e => e.alert = 1); hud();
 }
 function mark(head) { hitT = .16; hitH = head; Snd.tone(.14, .05, head ? 1900 : 1200, head ? 1500 : 800, 'square'); }
-function streakUp(head, nade) { if (head) heads++; streak = streakT > 0 ? streak + 1 : 1; streakT = 3.2; medal(streak >= 4 ? 'Ασταμάτητος' : streak === 3 ? 'Τριπλό' : streak === 2 ? 'Διπλό' : nade ? 'Έκρηξη' : head ? 'Headshot' : 'Εξόντωση'); Snd.tone(.2, .14, head ? 1250 : 820, head ? 1900 : 1100, 'triangle', .05); }
+function streakUp(head, nade, veh) { if (head) heads++; streak = streakT > 0 ? streak + 1 : 1; streakT = 3.2; medal(streak >= 4 ? 'Ασταμάτητος' : streak === 3 ? 'Τριπλό' : streak === 2 ? 'Διπλό' : veh ? 'Καρφωτός!' : nade ? 'Έκρηξη' : head ? 'Headshot' : 'Εξόντωση'); Snd.tone(.2, .14, head ? 1250 : 820, head ? 1900 : 1100, 'triangle', .05); }
 function medal(t) { $('mt').textContent = t; const m = $('medal'); m.classList.remove('go'); void m.offsetWidth; m.classList.add('go'); }
-function hurtE(e, d, head, nade) {
-  if (e.dead) return; if (e.net) { MP.event('h', e.net.id, Math.round(d), 0, 'nade'); mark(false); return; } e.hp -= d; e.flinch = .18; e.alert = 1; mark(head); if (e.hp > 0) return;
-  e.dead = .001; e.fall = Math.random() < .5 ? 1 : -1; kills++; const c = head ? 35 : 20; earn += c; S.coins += c; save(); streakUp(head, nade); const r = Math.random(), k = P.hp < 50 && r < .5 ? 'hp' : r < .22 ? 'hp' : r < .55 ? 'am' : null; if (k) { const g = pickMesh(k); g.pos.copy(e.g.pos); scene.add(g); picks.push({ g, k, t: 0 }); } hud(); if (kills >= target) P.win = 1.4;
+function hurtE(e, d, head, nade, w = 'nade') {
+  if (e.dead) return; if (e.net) { MP.event('h', e.net.id, Math.round(d), 0, w); mark(false); return; } e.hp -= d; e.flinch = .18; e.alert = 1; mark(head); if (e.hp > 0) return;
+  e.dead = .001; e.fall = Math.random() < .5 ? 1 : -1; kills++; const c = head ? 35 : 20; earn += c; S.coins += c; save(); streakUp(head, nade, w === 'veh'); const r = Math.random(), k = P.hp < 50 && r < .5 ? 'hp' : r < .22 ? 'hp' : r < .55 ? 'am' : null; if (k) { const g = pickMesh(k); g.pos.copy(e.g.pos); scene.add(g); picks.push({ g, k, t: 0 }); } hud(); if (kills >= target) P.win = 1.4;
 }
 function hurtP(d, from, by) {
   if (P.hp <= 0 || P.win || P.dead) return; P.hp = Math.max(0, P.hp - d); P.hurt = 0; shake = .25; Snd.noise(.25, .12, 700, 120); if (from) { dirA = Math.atan2(from.x - P.p.x, -(from.z - P.p.z)) + P.yaw; dirT = 1; } hud(); if (P.hp > 0) return;
-  if (MP.on) { P.dead = 3.2; inp.ads = false; MP.died(by); Snd.tone(.3, .7, 260, 60, 'sawtooth'); } else finish(false);
+  if (P.v) Veh.leave(); if (MP.on) { P.dead = 3.2; inp.ads = false; MP.died(by); Snd.tone(.3, .7, 260, 60, 'sawtooth'); } else finish(false);
 }
 function pickMesh(k) { const g = new Node3(WEAPONS[k] ? GUN[k].geo : PICK[k], WEAPONS[k] ? MT.gun : MT.solH); if (WEAPONS[k]) { g.scl.set(1.35, 1.35, 1.35); g.rot.z = .12; } return g; }
 let PICK, NADE;
 function addNade(p, v, mine) { const g = new Node3(NADE, MT.gun); g.pos.copy(p); scene.add(g); nades.push({ g, v, t: 1.7, mine }); }
 function throwN() { if (P.nade <= 0 || P.nd > 0 || P.dead) return; P.nade--; P.nd = .8; const p = V(-.1, -.1, -.4).euler(cam.rx, cam.ry).add(eye), v = V(0, .28, -1).norm().mul(15).euler(P.pitch, P.yaw); addNade(p, v, true); if (MP.on) MP.event('g', ...[p.x, p.y, p.z, v.x, v.y, v.z].map(x => Math.round(x * 100) / 100)); Snd.noise(.15, .15, 2000, 500, 'bandpass'); hud(); }
-function boom(p, mine) { FX.boom(p); const [v, pn] = Snd.at(p, P.p, P.yaw); Snd.noise(1.2 * v, 1, 1800, 50, 'lowpass', pn); Snd.tone(1.1 * v, .6, 110, 26, 'sine', 0, pn); const d = P.p.dist(p); shake = Math.max(shake, .6 * clamp(1 - d / 25, 0, 1)); if (!mine) return; for (const e of foes()) { const q = e.g.pos.dist(p); if (q < 6.5 && los(V(p.x, p.y + .5, p.z), V(e.g.pos.x, 1.2, e.g.pos.z))) hurtE(e, (MP.on ? 130 : 200) * (1 - q / 8), false, true); } if (d < 4.5) hurtP(Math.round(45 * (1 - d / 5)), p, MP.on ? { id: MP.ses.id, w: 'nade' } : null); }
+function boom(p, mine) { FX.boom(p); const [v, pn] = Snd.at(p, P.p, P.yaw); Snd.noise(1.2 * v, 1, 1800, 50, 'lowpass', pn); Snd.tone(1.1 * v, .6, 110, 26, 'sine', 0, pn); const d = P.p.dist(p); shake = Math.max(shake, .6 * clamp(1 - d / 25, 0, 1)); if (!mine) return; for (const v of Veh.all) { const q = Math.hypot(v.x - p.x, v.z - p.z); if (q < 6) Veh.shot(v.i, 300 * (1 - q / 8)); } for (const e of foes()) { const q = e.g.pos.dist(p); if (q < 6.5 && los(V(p.x, p.y + .5, p.z), V(e.g.pos.x, 1.2, e.g.pos.z))) hurtE(e, (MP.on ? 130 : 200) * (1 - q / 8), false, true); } if (d < 4.5) hurtP(Math.round(45 * (1 - d / 5)), p, MP.on ? { id: MP.ses.id, w: 'nade' } : null); }
 
 /* ---------- εχθροί αποστολής ---------- */
 function spawn() {
@@ -1310,25 +1477,25 @@ function enemies(dt) {
 
 /* ---------- είσοδος ---------- */
 if (matchMedia('(pointer:coarse)').matches) document.body.classList.add('touch');
-function look(dx, dy, k) { if (!P || P.dead) return; k *= inp.ads ? cam.fov / 70 : 1; P.yaw -= dx * k; P.pitch = clamp(P.pitch - dy * k, -1.45, 1.45); P.sx += dx * k; P.sy += dy * k; }
+function look(dx, dy, k) { if (!P || P.dead) return; k *= inp.ads ? cam.fov / 70 : 1; P.yaw -= dx * k; P.pitch = clamp(P.pitch - dy * k, -1.45, 1.45); P.sx += dx * k; P.sy += dy * k; Veh.lookT = performance.now(); }
 document.addEventListener('pointerlockchange', () => { const l = document.pointerLockElement === $('c'); if (l) locked = true; else { if (locked && st === 'play') pause(); locked = false; } });
 addEventListener('mousemove', e => { if (st === 'play' && !touch()) look(clamp(e.movementX, -200, 200), clamp(e.movementY, -200, 200), .0023); });
 addEventListener('mousedown', e => { if (st !== 'play' || touch() || e.target.closest('button,#score')) return; if (!locked) lock(); if (e.button === 0) inp.fire = inp.trig = true; if (e.button === 2) inp.ads = true; });
 addEventListener('mouseup', e => { if (touch()) return; if (e.button === 0) inp.fire = false; if (e.button === 2) inp.ads = false; }); addEventListener('contextmenu', e => e.preventDefault()); addEventListener('wheel', e => { if (st === 'play') swap((cur + (e.deltaY > 0 ? 1 : 2)) % 3); }, { passive: true });
-addEventListener('keydown', e => { if (e.target.tagName === 'INPUT') return; if (st === 'pause' && e.code === 'KeyP') { go('play'); lock(); return; } if (st !== 'play') return; if (/Arrow|Space|Tab/.test(e.code)) e.preventDefault(); if (e.repeat) return; key[e.code] = 1; const k = e.code; if (k === 'KeyR') reload(); if (k === 'KeyG') throwN(); if (k === 'KeyC' || k === 'ControlLeft') { P.cr = !P.cr; hud(); } if (k === 'KeyQ') inp.ads = !inp.ads; if (k === 'Space') inp.fire = inp.trig = true; if (/^Digit[123]$/.test(k)) swap(+k[5] - 1); if (k === 'Escape' || k === 'KeyP') pause(); });
+addEventListener('keydown', e => { if (e.target.tagName === 'INPUT') return; if (st === 'pause' && e.code === 'KeyP') { go('play'); lock(); return; } if (st !== 'play') return; if (/Arrow|Space|Tab/.test(e.code)) e.preventDefault(); if (e.repeat) return; key[e.code] = 1; const k = e.code; if (k === 'KeyF' && !P.dead) Veh.use(); if (k === 'KeyR') reload(); if (k === 'KeyG') throwN(); if ((k === 'KeyC' || k === 'ControlLeft') && !P.v) { P.cr = !P.cr; hud(); } if (k === 'KeyQ') inp.ads = !inp.ads; if (k === 'Space') inp.fire = inp.trig = true; if (/^Digit[123]$/.test(k)) swap(+k[5] - 1); if (k === 'Escape' || k === 'KeyP') pause(); });
 addEventListener('keyup', e => { key[e.code] = 0; if (e.code === 'Space') inp.fire = false; }); addEventListener('blur', () => { for (const k in key) key[k] = 0; inp.fire = false; if (st === 'play' && !locked) pause(); }); document.addEventListener('visibilitychange', () => document.hidden && pause());
 const ptr = {}, jb = $('joy'); function joy(t, e) { let x = (e.clientX - t.cx) / 50, y = (e.clientY - t.cy) / 50; const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; } inp.jx = x; inp.jy = y; jb.firstChild.style.transform = `translate(${x * 38}px,${y * 38}px)`; }
 addEventListener('pointerdown', e => { if (e.pointerType !== 'touch') return; document.body.classList.add('touch'); if (st !== 'play') return; const b = e.target.closest('button,#score'), t = { x: e.clientX, y: e.clientY }; if (b && /^fire/.test(b.id)) { t.k = 'fire'; inp.fire = inp.trig = true; b.classList.add('down'); t.b = b; } else if (b) return; else { const r = jb.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2; if (Math.hypot(t.x - cx, t.y - cy) < r.width * .95) { t.k = 'joy'; t.cx = cx; t.cy = cy; } else t.k = 'look'; } ptr[e.pointerId] = t; if (t.k === 'joy') joy(t, e); });
 addEventListener('pointermove', e => { const t = ptr[e.pointerId]; if (!t || st !== 'play') return; if (t.k === 'joy') joy(t, e); else { look(e.clientX - t.x, e.clientY - t.y, .0058); t.x = e.clientX; t.y = e.clientY; } });
 const lift = e => { const t = ptr[e.pointerId]; if (!t) return; delete ptr[e.pointerId]; if (t.k === 'joy') { inp.jx = inp.jy = 0; jb.firstChild.style.transform = ''; } if (t.k === 'fire') { t.b.classList.remove('down'); inp.fire = Object.values(ptr).some(p => p.k === 'fire'); } }; addEventListener('pointerup', lift); addEventListener('pointercancel', lift);
-const tap = (i, f) => $(i).addEventListener('pointerdown', () => { if (st === 'play') f(); }); tap('aim', () => { inp.ads = !inp.ads && !(P.rl > 0) && !P.dead; }); tap('cr', () => { P.cr = !P.cr; hud(); }); tap('gr', throwN); tap('rl', reload);
+const tap = (i, f) => $(i).addEventListener('pointerdown', () => { if (st === 'play') f(); }); tap('aim', () => { inp.ads = !inp.ads && !(P.rl > 0) && !P.dead; }); tap('cr', () => { P.cr = !P.cr; hud(); }); tap('gr', throwN); tap('rl', reload); tap('use', () => { if (!P.dead) Veh.use(); });
 
 /* ---------- μίνι χάρτης ---------- */
 const mc = $('map').getContext('2d');
 function minimap() {
   const s = 3.9; mc.setTransform(1, 0, 0, 1, 0, 0); mc.clearRect(0, 0, 200, 200); mc.translate(100, 116); mc.rotate(P.yaw); mc.scale(s, s); mc.translate(-P.p.x, -P.p.z); mc.fillStyle = 'rgba(214,234,246,.34)'; mc.fillRect(1 - GO, 1 - GO, GN - 2, GN - 2); for (const b of solids) { if (b.x0 - P.p.x > 42 || P.p.x - b.x1 > 42 || b.z0 - P.p.z > 42 || P.p.z - b.z1 > 42) continue; mc.fillStyle = b.h > 3 ? 'rgba(8,24,36,.82)' : 'rgba(8,24,36,.5)'; mc.fillRect(b.x0, b.z0, b.x1 - b.x0, b.z1 - b.z0); }
-  const dot = (x, z, c, r = 1.1) => { mc.fillStyle = c; mc.beginPath(); mc.arc(x, z, r, 0, 7); mc.fill(); }; for (const p of picks) dot(p.g.pos.x, p.g.pos.z, '#8ff0b4', .8); if (MP.on) { for (const i of MP.items) if (i.g.show) dot(i.x, i.z, WEAPONS[i.k] ? '#ffb27a' : '#8ff0b4', .8); for (const p of MP.peers.values()) if (p.s.a && (p.vis || p.kick > 0 || Math.hypot(p.pos.x - P.p.x, p.pos.z - P.p.z) < 9)) dot(p.pos.x, p.pos.z, '#ff4434'); } for (const e of en) if (!e.dead && (e.alert || e.see || en.length <= 2 || target - kills <= 3)) dot(e.g.pos.x, e.g.pos.z, '#ff4434');
-  if (MP.on && MAP.size > 100) for (const p of MP.peers.values()) if (p.s.a) { const dx = p.pos.x - P.p.x, dz = p.pos.z - P.p.z, d = Math.hypot(dx, dz); if (d > 21) dot(P.p.x + dx / d * 21, P.p.z + dz / d * 21, 'rgba(255,68,52,.75)', .9); }
+  const dot = (x, z, c, r = 1.1) => { mc.fillStyle = c; mc.beginPath(); mc.arc(x, z, r, 0, 7); mc.fill(); }; for (const v of Veh.all) if (!v.dead) { mc.fillStyle = '#fff'; mc.save(); mc.translate(v.x, v.z); mc.rotate(-v.y); mc.fillRect(-v.T.hw, -v.T.hl, v.T.hw * 2, v.T.hl * 2); mc.restore(); } for (const p of picks) dot(p.g.pos.x, p.g.pos.z, '#8ff0b4', .8); if (MP.on) { for (const i of MP.items) if (i.g.show) dot(i.x, i.z, WEAPONS[i.k] ? '#ffb27a' : '#8ff0b4', .8); for (const p of MP.peers.values()) if (p.s.a && MP.mate(p)) dot(p.pos.x, p.pos.z, '#7cc4ff'); else if (p.s.a && (p.vis || p.kick > 0 || Math.hypot(p.pos.x - P.p.x, p.pos.z - P.p.z) < 9)) dot(p.pos.x, p.pos.z, '#ff4434'); } for (const e of en) if (!e.dead && (e.alert || e.see || en.length <= 2 || target - kills <= 3)) dot(e.g.pos.x, e.g.pos.z, '#ff4434');
+  if (MP.on && MAP.size > 100) for (const p of MP.peers.values()) if (p.s.a) { const dx = p.pos.x - P.p.x, dz = p.pos.z - P.p.z, d = Math.hypot(dx, dz); if (d > 21) dot(P.p.x + dx / d * 21, P.p.z + dz / d * 21, MP.mate(p) ? 'rgba(124,196,255,.8)' : 'rgba(255,68,52,.75)', .9); }
   mc.setTransform(1, 0, 0, 1, 100, 116); mc.fillStyle = '#fff'; mc.beginPath(); mc.moveTo(0, -11); mc.lineTo(8, 9); mc.lineTo(0, 4); mc.lineTo(-8, 9); mc.fill();
 }
 
@@ -1336,13 +1503,13 @@ function minimap() {
 function update(dt, active = true) {
   time += dt; P.prot -= dt;
   if (P.dead) { P.dead -= dt; if (P.dead <= 0) respawn(); else if (active) say(`Επιστροφή σε ${Math.ceil(P.dead)}`, .2); }
-  const s = slots[cur], w = s.w, I = active && !P.dead ? 1 : 0; if (I) look((key.ArrowRight || 0) - (key.ArrowLeft || 0), (key.ArrowDown || 0) - (key.ArrowUp || 0), dt * 1.9);
-  let mx = ((key.KeyD || 0) - (key.KeyA || 0) + inp.jx) * I, mz = ((key.KeyS || 0) - (key.KeyW || 0) + inp.jy) * I; const l = Math.hypot(mx, mz); if (l > 1) { mx /= l; mz /= l; } const fire = inp.fire && I;
-  const run = (key.ShiftLeft || inp.jy < -.93) && mz < -.3 && !inp.ads && !P.cr && !fire, v = run ? 6.3 : inp.ads ? 2.3 : P.cr ? 2.2 : 4.3, sn = Math.sin(P.yaw), cs = Math.cos(P.yaw), k = 1 - Math.exp(-dt * 12); P.vx += ((mx * cs + mz * sn) * v - P.vx) * k; P.vz += ((mz * cs - mx * sn) * v - P.vz) * k; P.p.x += P.vx * dt; P.p.z += P.vz * dt; pushOut(P.p, .38); const sp = Math.hypot(P.vx, P.vz); P.mv = sp > 1; const o = P.bob; P.bob += sp * dt * 1.55; if (Math.floor(o / PI) !== Math.floor(P.bob / PI)) { Snd.step(run ? .1 : .065); FX.stamps.push(footprint(P.p.x, P.p.z, Math.atan2(-P.vx, -P.vz), Math.floor(P.bob / PI) % 2 ? 1 : -1)); }
-  P.h += ((P.dead ? .35 : P.cr ? 1.08 : 1.65) - P.h) * (1 - Math.exp(-dt * (P.dead ? 5 : 11))); P.cd -= dt; P.nd = (P.nd || 0) - dt; P.hurt += dt; if (!P.dead && P.hurt > 5 && P.hp < 40) { P.hp = Math.min(40, P.hp + dt * 6); hud(); } if (P.rl > 0) { P.rl -= dt; if (P.rl <= 0) { const n = Math.min(w.mag - s.am, s.res); s.am += n; if (s.i !== 'pi') s.res -= n; hud(); } } P.rx *= Math.exp(-dt * 9);
+  const s = slots[cur], w = s.w, I = active && !P.dead ? 1 : 0; Veh.update(dt, I); const drv = P.v && P.k === 0; if (I && !drv) look((key.ArrowRight || 0) - (key.ArrowLeft || 0), (key.ArrowDown || 0) - (key.ArrowUp || 0), dt * 1.9);
+  let mx = ((key.KeyD || 0) - (key.KeyA || 0) + inp.jx) * I * (P.v ? 0 : 1), mz = ((key.KeyS || 0) - (key.KeyW || 0) + inp.jy) * I * (P.v ? 0 : 1); const l = Math.hypot(mx, mz); if (l > 1) { mx /= l; mz /= l; } const fire = inp.fire && I && !drv;
+  const run = (key.ShiftLeft || inp.jy < -.93) && mz < -.3 && !inp.ads && !P.cr && !fire, v = run ? 6.3 : inp.ads ? 2.3 : P.cr ? 2.2 : 4.3, sn = Math.sin(P.yaw), cs = Math.cos(P.yaw), k = 1 - Math.exp(-dt * 12); P.vx += ((mx * cs + mz * sn) * v - P.vx) * k; P.vz += ((mz * cs - mx * sn) * v - P.vz) * k; if (P.v) P.vx = P.vz = 0; else { P.p.x += P.vx * dt; P.p.z += P.vz * dt; pushOut(P.p, .38); } const sp = Math.hypot(P.vx, P.vz); P.mv = sp > 1; const o = P.bob; P.bob += sp * dt * 1.55; if (Math.floor(o / PI) !== Math.floor(P.bob / PI)) { Snd.step(run ? .1 : .065); FX.stamps.push(footprint(P.p.x, P.p.z, Math.atan2(-P.vx, -P.vz), Math.floor(P.bob / PI) % 2 ? 1 : -1)); }
+  P.h += ((P.dead ? .35 : P.v ? 1.42 : P.cr ? 1.08 : 1.65) - P.h) * (1 - Math.exp(-dt * (P.dead ? 5 : 11))); P.cd -= dt; P.nd = (P.nd || 0) - dt; P.hurt += dt; if (!P.dead && P.hurt > 5 && P.hp < 40) { P.hp = Math.min(40, P.hp + dt * 6); hud(); } if (P.rl > 0) { P.rl -= dt; if (P.rl <= 0) { const n = Math.min(w.mag - s.am, s.res); s.am += n; if (s.i !== 'pi') s.res -= n; hud(); } } P.rx *= Math.exp(-dt * 9);
   eye.set(P.p.x, P.h + Math.sin(P.bob * 2) * (inp.ads ? .004 : .022), P.p.z); cam.pos.copy(eye); cam.rx = P.pitch + P.rx; cam.ry = P.yaw; cam.rz = 0; dir.set(0, 0, -1).euler(cam.rx, cam.ry);
   // στόχος κάτω ή κοντά στο σταυρόνημα
-  let best = null, ba = .16, aimed = false; if (I) { const F = foes(), wall = ray(eye, dir, 90, true).t; for (const e of F) { const h = hitBody(eye, dir, e); if (h && h.t < wall) aimed = true; const t = V(e.g.pos.x, e.crouch ? 1 : 1.38, e.g.pos.z), d = Math.acos(clamp(t.clone().sub(eye).norm().dot(dir), -1, 1)); if (d < ba && los(eye, t)) { ba = d; best = t; } }
+  let best = null, ba = .16, aimed = false; if (I && !drv) { const F = foes(), wall = ray(eye, dir, 90, true).t; for (const e of F) { const h = hitBody(eye, dir, e); if (h && h.t < wall) aimed = true; const t = V(e.g.pos.x, e.ride ? 1.25 : e.crouch ? 1 : 1.38, e.g.pos.z), d = Math.acos(clamp(t.clone().sub(eye).norm().dot(dir), -1, 1)); if (d < ba && los(eye, t)) { ba = d; best = t; } }
     if (S.opt.aim && best && (fire || (!w.pel && (inp.ads || S.opt.fire)))) { const d = best.clone().sub(eye), ty = Math.atan2(-d.x, -d.z), tp = Math.atan2(d.y, Math.hypot(d.x, d.z)), q = 1 - Math.exp(-dt * (w.scope ? 4 : 7) * (MP.on ? .6 : 1)); P.yaw += angle(ty - P.yaw) * q; P.pitch += (tp - P.pitch - P.rx) * q; }
     if ((fire && (!w.semi || inp.trig)) || (S.opt.fire && aimed)) { shoot(); if (P.cd > 0) inp.trig = false; } } $('cross').className = (aimed ? 'en ' : '') + (inp.ads ? 'ads' : ''); $('cross').style.setProperty('--g', (7 + w.sp * 260 * (P.cr ? .6 : 1) * (P.mv ? 1.5 : 1) * (w.scope ? .5 : 1) + P.rk * 7).toFixed(1) + 'px');
   if (MP.on) MP.update(dt); else { enemies(dt); if (st === 'lose') return; }
@@ -1351,7 +1518,8 @@ function update(dt, active = true) {
   streakT -= dt; if (P.win) { P.win -= dt; if (P.win <= 0) { finish(true); return; } }
   msgT -= dt; if (msgT <= 0) $('msg').textContent = ''; hitT -= dt; $('hit').style.opacity = hitT > 0 ? 1 : 0; $('hit').className = hitH ? 'h' : ''; dirT -= dt; $('dir').style.opacity = clamp(dirT, 0, 1); $('dir').style.transform = `rotate(${dirA}rad)`; $('dmg').style.opacity = Math.max(clamp(.8 - P.hurt * 1.4, 0, .8), P.dead ? .7 : P.hp < 30 ? .5 + .15 * Math.sin(time * 6) : 0); $('frost').style.opacity = P.prot > 0 && MP.on ? .8 : 0;
   // κάμερα και όπλο στο χέρι
-  shake = Math.max(0, shake - dt); cam.rx = P.pitch + P.rx + rnd(-1, 1) * shake * .03; cam.ry = P.yaw + rnd(-1, 1) * shake * .03; cam.rz = (P.dead ? .5 : 0) - (P.vx * cs - P.vz * sn) * .0022; const sc = inp.ads && w.scope && P.adsT > .85; P.adsT = clamp(P.adsT + (inp.ads ? 1 : -1) * dt * 6, 0, 1); cam.fov = 70 + (w.z - 70) * P.adsT; $('scope').style.display = sc ? 'block' : 'none'; vm.show = !sc && !P.dead;
+  shake = Math.max(0, shake - dt); cam.rx = P.pitch + P.rx + rnd(-1, 1) * shake * .03; cam.ry = P.yaw + rnd(-1, 1) * shake * .03; cam.rz = (P.dead ? .5 : 0) - (P.vx * cs - P.vz * sn) * .0022; const sc = inp.ads && w.scope && P.adsT > .85; P.adsT = clamp(P.adsT + (inp.ads ? 1 : -1) * dt * 6, 0, 1); cam.fov = 70 + (w.z - 70) * P.adsT; $('scope').style.display = sc ? 'block' : 'none'; vm.show = !sc && !P.dead && !drv; if (drv && P.v) Veh.camera(dt); else if (Veh.me) { scene.remove(Veh.me); Veh.me = null; }
+  const nv = Veh.near(); $('use').hidden = !(P.v || nv); $('use').classList.toggle('act-on', !!P.v); $('spd').hidden = !P.v; if (P.v) $('spd').innerHTML = `<b>${Math.round(Math.abs(P.v.sp) * 3.6)}</b> χλμ/ω<i><u style="width:${clamp(P.v.hp / P.v.T.hp, 0, 1) * 100}%"></u></i>`; else if (nv && !touch() && msgT <= 0) say('F για ' + nv.T.n, .25); $('cross').style.visibility = drv ? 'hidden' : '';
   P.rk *= Math.exp(-dt * 16); P.draw = Math.max(0, P.draw - dt * 3.5); P.sx *= Math.exp(-dt * 11); P.sy *= Math.exp(-dt * 11); const a = P.adsT * P.adsT * (3 - 2 * P.adsT), q = P.rl > 0 ? Math.sin(PI * clamp(1 - P.rl / w.rl, 0, 1)) : 0, gi = GUN[s.i], bb = 1 - a * .9, pi = w.k === 'pi', rn = P.rn += ((run ? 1 : 0) - P.rn) * (1 - Math.exp(-dt * 9)), br = Math.sin(time * 1.7) * .0025 * bb;
   vm.pos.set((pi ? .16 : .2) * (1 - a) + Math.sin(P.bob) * .011 * bb * (1 + rn) - clamp(P.sx, -.1, .1) * .25 * bb, (pi ? -.15 : -.18) * (1 - a) - gi.sy * a - Math.abs(Math.cos(P.bob)) * .01 * bb - P.draw * .3 - q * .05 + br + clamp(P.sy, -.1, .1) * .2 * bb, (pi ? -.46 : -.54) + a * .14 + P.rk * .045); vm.rot.set(P.rk * .05 * bb + q * .45 - P.draw * .7 - rn * .25, .05 * (1 - a) + q * .25 + rn * .55 + clamp(P.sx, -.1, .1) * .6 * bb, -q * .55 + rn * .15 - clamp(P.sx, -.1, .1) * .8 * bb); hL.pos.set(gi.lh[0], gi.lh[1] - q * .16, gi.lh[2] + q * .14);
 }
