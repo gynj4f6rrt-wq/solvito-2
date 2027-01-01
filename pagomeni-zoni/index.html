@@ -74,7 +74,7 @@ input{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--edge)
 .chk{padding:0 8px 0 11px;min-height:32px;border-radius:10px;font-size:15px;font-weight:700;display:flex;align-items:center;gap:9px}
 .chk:after{content:"";width:28px;height:16px;border-radius:8px;background:radial-gradient(circle at 8px 50%,#fff 5px,transparent 5.6px),rgba(255,255,255,.2)}.chk[aria-pressed=true]:after{background:radial-gradient(circle at 20px 50%,#fff 5px,transparent 5.6px),var(--hot)}
 #cross{position:absolute;left:50%;top:50%;width:0;height:0;--g:9px}#cross i{position:absolute;background:#fff;box-shadow:0 0 3px rgba(0,0,0,.8);width:2px;height:9px;left:-1px;top:calc(-9px - var(--g))}#cross i:nth-child(2){top:var(--g)}#cross i:nth-child(3),#cross i:nth-child(4){width:9px;height:2px;top:-1px;left:var(--g)}#cross i:nth-child(4){left:calc(-9px - var(--g))}
-#cross:after{content:"";position:absolute;left:-1.5px;top:-1.5px;width:3px;height:3px;border-radius:50%;background:#fff}#cross.en i,#cross.en:after{background:var(--red)}#cross.ads i{opacity:0}#cross.ads:after{background:var(--red);box-shadow:0 0 6px var(--red)}
+#cross:after{content:"";position:absolute;left:-1.5px;top:-1.5px;width:3px;height:3px;border-radius:50%;background:#fff}#cross.en i,#cross.en:after{background:var(--red)}#cross.holo:after{opacity:0}#cross.ads i{opacity:0}#cross.ads:after{background:var(--red);box-shadow:0 0 6px var(--red)}
 #hit{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;opacity:0;background:linear-gradient(45deg,transparent 47%,#fff 47% 53%,transparent 53%),linear-gradient(-45deg,transparent 47%,#fff 47% 53%,transparent 53%);-webkit-mask:radial-gradient(circle,transparent 9px,#000 10px 22px,transparent 23px);mask:radial-gradient(circle,transparent 9px,#000 10px 22px,transparent 23px)}#hit.h{filter:drop-shadow(0 0 4px var(--hot)) hue-rotate(0) sepia(1) saturate(9)}
 #medal{position:absolute;left:50%;top:17%;transform:translateX(-50%);text-align:center;opacity:0;font:900 30px/1.1 var(--t);text-shadow:0 2px 10px rgba(0,16,30,.8)}#medal svg{width:54px;height:54px;display:block;margin:0 auto 4px;filter:drop-shadow(0 0 14px rgba(255,98,32,.8))}
 #medal.go{animation:md 1.3s}@keyframes md{0%{opacity:0;transform:translateX(-50%) scale(1.8)}14%,75%{opacity:1;transform:translateX(-50%)}100%{opacity:0;transform:translate(-50%,-14px)}}
@@ -281,7 +281,7 @@ class Node3 {
   matrix() { const { pos: p, rot: r, scl: s } = this; return M4.trs(p.x, p.y, p.z, r.x, r.y, r.z, s.x, s.y, s.z); }
 }
 /* υλικό: color, map, nmap, ns (ένταση αναγλύφου), rough, metal, em (εκπομπή), snow (χιόνι από πάνω), kind */
-const Mat = o => ({ color: [1, 1, 1], ns: 1, rough: .85, metal: 0, em: [0, 0, 0], snow: 0, kind: 0, cut: 0, both: false, ...o });
+const Mat = o => ({ color: [1, 1, 1], ns: 1, rough: .85, metal: 0, em: [0, 0, 0], snow: 0, kind: 0, cut: 0, wet: 0, tile: 1, both: false, ...o });
 
 /* ---------- shaders ---------- */
 const GLSL_COMMON = `#version 300 es
@@ -293,10 +293,12 @@ vec3 fog(vec3 c, vec3 wp){ vec3 v=wp-eye; float d=length(v); v/=d; float h=exp(-
 `;
 const VS_STD = `#version 300 es
 layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) in vec2 uv; layout(location=3) in vec3 col;
-uniform mat4 M, VP, LM; out vec3 wp, wn, vc; out vec2 tc; out vec4 lp;
-void main(){ vec4 w=M*vec4(p,1.); wp=w.xyz; wn=mat3(M)*n; vc=col; tc=uv; lp=LM*vec4(wp+normalize(wn)*.045,1.); gl_Position=VP*w; }`;
+uniform mat4 M, VP, LM; out vec3 wp, wn, vc, op, on; out vec2 tc; out vec4 lp;
+void main(){ vec4 w=M*vec4(p,1.); op=p; on=n; wp=w.xyz; wn=mat3(M)*n; vc=col; tc=uv; lp=LM*vec4(wp+normalize(wn)*.045,1.); gl_Position=VP*w; }`;
 const FS_STD = GLSL_COMMON + `
-in vec3 wp, wn, vc; in vec2 tc; in vec4 lp; out vec4 o;
+in vec3 wp, wn, vc, op, on; in vec2 tc; in vec4 lp; out vec4 o; uniform mat4 M;
+uniform sampler2D omap, envM; uniform float wet, tile, envOn, envE, envK; uniform vec4 room;
+vec3 refl(vec3 d, float r){ if(envOn<.5) return skyCol(d); vec3 c=pow(textureLod(envM,vec2(atan(d.z,d.x)/6.28318+.5,asin(clamp(d.y,-1.,1.))/3.14159+.5),r*8.).rgb,vec3(2.2))*envE; return mix(c,gndC,smoothstep(.0,-.16,d.y)); }
 uniform vec3 color, em; uniform float ns, rough, metal, snow, cut, shOn, nofl; uniform int kind;
 uniform sampler2D map, nmap, noise, trail; uniform sampler2DShadow sh, sh2; uniform mat4 LM2; uniform float far2;
 uniform vec4 LP[6]; uniform vec3 LC[6]; uniform int LN;
@@ -308,6 +310,8 @@ vec3 brdf(vec3 N,vec3 Vv,vec3 L,vec3 alb,vec3 f0,float r){ float nl=max(dot(N,L)
   float g=.25/((nl*(1.-k)+k)*(nv*(1.-k)+k)); vec3 F=f0+(1.-f0)*pow(1.-max(dot(H,Vv),0.),5.); return (alb*(1.-F)+D(a2,max(dot(N,H),0.))*g*F*3.1416)*nl; }
 vec3 pert(vec3 N, vec3 t, vec2 uv){ vec3 a=dFdx(wp), b=dFdy(wp); vec2 c=dFdx(uv), d=dFdy(uv); vec3 e=cross(b,N), f=cross(N,a); vec3 T=e*c.x+f*d.x, B=e*c.y+f*d.y; float m=inversesqrt(max(max(dot(T,T),dot(B,B)),1e-12)); return normalize(T*m*t.x+B*m*t.y+N*t.z); }
 void main(){
+  if(kind==7){ // ολογραφικό στόχαστρο: μένει στον άξονα της κάννης όπου κι αν είναι το μάτι
+    vec3 d=wp-eye; vec2 a=vec2(dot(d,normalize(M[0].xyz)),dot(d,normalize(M[1].xyz)))/-dot(d,normalize(M[2].xyz)); float l=length(a), w=.0012; vec2 b=abs(a); float i=smoothstep(w,0.,abs(l-.0225))*.85+smoothstep(.0021,.0011,l)*1.5; if(l>.0225&&l<.0285) i+=smoothstep(w,0.,min(b.x,b.y))*.8; o=vec4(vec3(7.,.55,.28)*i,1.); return; }
   vec3 N=normalize(wn), Ve=normalize(eye-wp); if(!gl_FrontFacing&&!(cut>0.&&kind==0&&ns<1.01&&nofl>.5)) N=-N; vec3 N0=N; vec3 alb=color*vc; float r=rough, mt=metal, ao=1., sp=0.; vec3 e=em;
   if(kind==1){ // χιονισμένο έδαφος με ίχνη
     vec2 u=wp.xz; float n1=texture(noise,u*.021).r, n2=texture(noise,u*.11).g, far=smoothstep(60.,12.,length(wp-eye));
@@ -319,7 +323,9 @@ void main(){
     float vs=texture(noise,vec2(u.x+u.y,wp.y*3.)*.035).r; vec3 ice=mix(vec3(.10,.24,.34),vec3(.42,.66,.78),vs); alb=mix(alb,ice,st); r=mix(r,.16,st); N=normalize(mix(N,N0+(t.xzy-vec3(0,1,0))*.5,st));
     ao=1.-.35*tr; sp=(1.-st)*far; e+=ice*st*.05;
   } else {
-    vec4 t=texture(map,tc); if(t.a<cut) discard; alb*=t.rgb; vec3 nm=texture(nmap,tc).xyz*2.-1.; nm.xy*=ns; N=pert(N,nm,tc);
+    vec2 uv=tc; if(kind==6){ vec3 q=abs(on); uv=(q.x>q.y&&q.x>q.z?op.zy:q.y>q.z?op.xz:op.xy)*tile; } vec4 t=texture(map,uv); if(t.a<cut) discard; alb*=t.rgb; vec3 nm=texture(nmap,uv).xyz*2.-1.; nm.xy*=ns; N=pert(N,nm,uv); vec2 om=texture(omap,uv).rg; r*=om.r; mt*=om.g;
+    if(kind==5){ // άσφαλτος με νερά: το σχήμα βγαίνει από τη θέση στον κόσμο, οπότε δεν επαναλαμβάνεται
+      float q=texture(noise,wp.xz*.0137).r*.62+texture(noise,wp.xz*.051+.3).r*.38, dk=smoothstep(.36,.52,q)*wet, pd=smoothstep(.505,.555,q)*wet; alb*=mix(1.,.6,dk); alb=mix(alb,vec3(.014),pd*.75); r=mix(r*mix(1.,.72,dk),.05,pd); N=normalize(mix(N,N0,pd*.95)); }
     if(kind==2){ e*=smoothstep(.1,.5,t.r)*1.; } // παράθυρα: φωτίζει μόνο το τζάμι
     if(kind==3) e*=t.rgb; // ταμπέλες και βιτρίνες: φωτίζουν με το χρώμα τους
     if(snow>0.){ float n=texture(noise,wp.xz*.33+wp.y*.21).g, n3=texture(noise,wp.xz*1.7).r; float s=smoothstep(.42,.62,N0.y*.9+(n-.5)*.55+(n3-.5)*.18+N.y*.1)*snow; float fr=smoothstep(.62,.85,texture(noise,wp.xy*.27+wp.zz*.27).r)*.28*snow;
@@ -329,7 +335,7 @@ void main(){
   vec3 c=brdf(N,Ve,sunD,df,f0,r)*sunC*s;
   if(sp>0.&&s>0.){ vec3 cell=floor(wp*55.); float h=fract(sin(dot(cell,vec3(12.98,78.23,37.72)))*43758.5); vec3 q=normalize(vec3(h,fract(h*57.),fract(h*131.))*2.-1.+N*1.2); c+=step(.985,h)*pow(max(dot(q,normalize(Ve+sunD)),0.),60.)*sunC*6.*sp*s; }
   vec3 R=reflect(-Ve,N); float nv=max(dot(N,Ve),0.); vec3 F=f0+(max(vec3(1.-r),f0)-f0)*pow(1.-nv,5.);
-  vec3 irr=mix(gndC,mix(skyH,skyZ,.55),N.y*.5+.5); vec3 env=mix(skyCol(R),irr,r*r); float horiz=clamp(1.+R.y*1.2,.25,1.);
+  vec3 irr=mix(gndC,mix(skyH,skyZ,.55),N.y*.5+.5); vec3 env=mix(refl(R,r),irr,r*r); { vec2 k=smoothstep(vec2(0.),vec2(2.5),wp.xz-room.xy)*smoothstep(vec2(0.),vec2(2.5),room.zw-wp.xz); ao*=envK*(1.-.52*k.x*k.y*step(wp.y,9.3)); } float horiz=clamp(1.+R.y*1.2,.25,1.);
   c+=(irr*df*(1.-F)+env*F*horiz*(1.-r*.35))*ao;
   for(int i=0;i<LN;i++){ vec3 L=LP[i].xyz-wp; float d2=dot(L,L), rr=LP[i].w; float at=clamp(1.-d2*d2/(rr*rr*rr*rr),0.,1.); if(at<=0.) continue; c+=brdf(N,Ve,L*inversesqrt(d2),df,f0,max(r,.2))*LC[i]*at*at/(d2+.6); }
   c+=e; o=vec4(fog(c,wp),1.);
@@ -345,6 +351,17 @@ void main(){ vec2 p=(uv*2.-1.)*tf; vec3 d=normalize(mat3(C)*vec3(p,-1.)); float 
   float s=max(dot(d,sunD),0.); c+=sunC*(pow(s,900.)*9.*(night>.5?.5:1.)+pow(s,24.)*.10+pow(s,5.)*.05);
   if(night>.5&&d.y>.05){ float w=texture(noise,vec2(a*3.+time*.004,.2)).r+texture(noise,vec2(a*9.-time*.007,.7)).g*.4; float y=(d.y-.2-w*.34)*3.; float b=exp(-max(y,0.)*2.2)*smoothstep(-.14,.05,y); float ray=.5+.5*texture(noise,vec2(a*34.+time*.02,.5)).r; c+=b*ray*mix(vec3(.05,.95,.5),vec3(.35,.2,.9),clamp(y*.9,0.,1.))*.42*smoothstep(.05,.2,d.y); }
   o=vec4(c,1.); }`;
+/* ουρανός με σύννεφα, λόφους και άστρα: ζωγραφίζεται μία φορά σε πανοραμική υφή */
+const FS_SKYG = `#version 300 es
+precision highp float; in vec2 uv; out vec4 o; uniform vec3 top, mid, hor, m0, m1, sunD, lit; uniform float stars, hills;
+float h(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }
+float n(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y); }
+float fb(vec2 p){ float s=0., a=.5; for(int i=0;i<5;i++){ s+=n(p)*a; p=mat2(1.62,1.2,-1.2,1.62)*p+7.1; a*=.5; } return s; }
+void main(){ float a=(uv.x-.5)*6.28318, e=(uv.y-.5)*3.14159; vec3 d=vec3(cos(a)*cos(e),sin(e),sin(a)*cos(e)); float y=max(d.y,0.), s=max(dot(d,sunD),0.); vec3 c=mix(hor,mid,smoothstep(0.,.3,pow(y,.8))); c=mix(c,top,smoothstep(.15,.95,pow(y,.7)));
+  if(stars>.5&&d.y>.03){ vec2 g=vec2(uv.x*900.,uv.y*450.); c+=step(.9965,h(floor(g)))*smoothstep(.5,.1,length(fract(g)-.5))*h(floor(g)+3.)*.9; }
+  c+=lit*pow(s,6.)*.22; if(d.y>.01){ vec2 p=mat2(.8,.6,-.6,.8)*d.xz/(d.y+.12)*1.1; p+=vec2(n(p*1.9+3.1),n(p*1.9+11.7))*.9; float k=smoothstep(.44,.80,fb(p)); c=mix(c,mix(mix(mid,top,.35)*.9,lit*.95,pow(s,2.)*.8+.16),k*smoothstep(.01,.2,d.y)*.8); }
+  for(int i=0;i<2;i++){ float f=float(i); vec2 q=vec2(cos(a),sin(a))*(2.2+f*1.7)+f*9.; float H=hills*(.075-.03*f)*(.25+1.1*fb(q)); c=mix(c,i==0?m0:m1,smoothstep(H+.0025,H-.0025,d.y)*.85); } if(d.y<0.) c=mix(c,hor*.5,smoothstep(0.,-.1,d.y));
+  o=vec4(pow(clamp(c,0.,1.),vec3(1./2.2)),1.); }`;
 /* τετράπλευρα σωματιδίων: κέντρο, δύο άξονες, χρώμα, σχήμα */
 const VS_FX = `#version 300 es
 layout(location=0) in vec2 q; layout(location=1) in vec3 c; layout(location=2) in vec3 ax; layout(location=3) in vec3 ay; layout(location=4) in vec4 col; layout(location=5) in float sh;
@@ -355,12 +372,13 @@ in vec2 uv; in vec4 k; in vec3 wp; flat in float s; out vec4 o; uniform sampler2
 void main(){ float r=length(uv), a; if(s<.5) a=pow(max(0.,1.-r),1.6); else if(s<1.5) a=pow(max(0.,1.-abs(uv.y)),2.)*smoothstep(0.,.25,1.-abs(uv.x));
   else if(s<2.5){ float n=texture(noise,uv*.23+k.rg*3.1+wp.xz*.03).r*.65+texture(noise,uv*.6+k.a).g*.35; a=smoothstep(1.,.25,r+(n-.5)*.9)*smoothstep(1.,.8,r); }
   else if(s<3.5){ float t=atan(uv.y,uv.x); float f=.35+.65*pow(abs(cos(t*2.5)),3.); a=pow(max(0.,1.-r/f),1.4)+pow(max(0.,1.-r*2.2),2.); }
-  else a=smoothstep(1.,.55,r)*.85; a*=k.a; if(a<.004) discard; vec3 c=k.rgb; if(addi<.5){ if(s>1.5&&s<2.5) c*=mix(skyH,skyZ,.5)*.9+sunC*.22; c=fog(c,wp); } o=vec4(c*(addi>.5?a:1.),a); }`;
+  else if(s<4.5) a=smoothstep(1.,.55,r)*.85;
+  else a=smoothstep(1.,.35,abs(uv.x))*smoothstep(-1.,-.35,uv.y)*smoothstep(1.2,7.,distance(wp,eye))*(.7+.3*texture(noise,wp.xy*.05+time*.01).r); a*=k.a; if(a<.004) discard; vec3 c=k.rgb; if(addi<.5){ if(s>1.5&&s<2.5) c*=mix(skyH,skyZ,.5)*.9+sunC*.22; c=fog(c,wp); } o=vec4(c*(addi>.5?a:1.),a); }`;
 const VS_SNOW = `#version 300 es
-layout(location=0) in vec2 q; layout(location=1) in vec4 s; uniform mat4 VP; uniform vec3 eye, cr, cu; uniform float time; out vec2 uv; out float a;
-void main(){ vec3 p=s.xyz*30.; p.y-=time*(1.5+s.w*1.1); p.x+=time*.9+sin(time*.9+s.w*40.)*.6; p.z+=time*.35+cos(time*.7+s.x*30.)*.5; p=mod(p-eye+15.,30.)-15.+eye; float d=distance(p,eye); float z=.010+.017*s.w; z*=1.+d*.03; a=smoothstep(.35,1.4,d)*smoothstep(15.,10.,d); uv=q; gl_Position=VP*vec4(p+cr*q.x*z+cu*q.y*z*1.25,1.); }`;
+layout(location=0) in vec2 q; layout(location=1) in vec4 s; uniform mat4 VP; uniform vec3 eye, cr, cu, sunD; uniform float time, dust; out vec2 uv; out float a;
+void main(){ if(dust>.5){ vec3 b=vec3(30.,12.,30.), p=s.xyz*b+vec3(time*.22+sin(time*.4+s.w*40.)*.5,sin(time*.3+s.w*20.)*.4-time*.03,cos(time*.33+s.w*30.)*.5); p=mod(p-eye+b*.5,b)-b*.5+eye; float d=distance(p,eye), z=(.0028+.006*s.w*s.w)*(1.+d*.05); a=smoothstep(.4,1.5,d)*smoothstep(15.,6.,d)*(.07+.6*pow(max(dot(normalize(p-eye),sunD),0.),3.))*(.4+.6*s.x); uv=q; gl_Position=VP*vec4(p+cr*q.x*z+cu*q.y*z,1.); return; } vec3 p=s.xyz*30.; p.y-=time*(1.5+s.w*1.1); p.x+=time*.9+sin(time*.9+s.w*40.)*.6; p.z+=time*.35+cos(time*.7+s.x*30.)*.5; p=mod(p-eye+15.,30.)-15.+eye; float d=distance(p,eye); float z=.010+.017*s.w; z*=1.+d*.03; a=smoothstep(.35,1.4,d)*smoothstep(15.,10.,d); uv=q; gl_Position=VP*vec4(p+cr*q.x*z+cu*q.y*z*1.25,1.); }`;
 const FS_SNOW = `#version 300 es
-precision highp float; in vec2 uv; in float a; out vec4 o; uniform vec3 skyH, sunC; void main(){ float k=smoothstep(1.,.2,length(uv))*a*.85; o=vec4(skyH*.75+sunC*.18,k); }`;
+precision highp float; in vec2 uv; in float a; out vec4 o; uniform vec3 skyH, sunC; uniform float dust; void main(){ if(dust>.5){ o=vec4(sunC*.35*a*pow(max(0.,1.-length(uv)),1.5),1.); return; } float k=smoothstep(1.,.2,length(uv))*a*.85; o=vec4(skyH*.75+sunC*.18,k); }`;
 const FS_AO = `#version 300 es
 precision highp float; in vec2 uv; out vec4 o; uniform sampler2D dt; uniform vec2 tf, pz; uniform vec2 px;
 float lz(vec2 u){ float d=texture(dt,u).r*2.-1.; return pz.x/(d+pz.y); }
@@ -377,8 +395,8 @@ precision highp float; in vec2 uv; out vec4 o; uniform sampler2D t; uniform vec2
 const FS_FINAL = `#version 300 es
 precision highp float; in vec2 uv; out vec4 o; uniform sampler2D t, bl, ao; uniform float expo, aoOn, hurt, time, blOn, grain; uniform vec2 px;
 vec3 aces(vec3 x){ return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.); }
-void main(){ vec3 c=texture(t,uv).rgb; if(aoOn>.5){ float a=0.; for(int i=0;i<16;i++) a+=texture(ao,uv+(vec2(i&3,i>>2)-1.5)*px).r; c*=mix(vec3(.10,.13,.19),vec3(1.),a/16.); }
-  if(blOn>.5) c+=texture(bl,uv).rgb*.16; vec2 q=uv-.5; c*=1.-dot(q,q)*.62; c=aces(c*expo); float l=dot(c,vec3(.3,.59,.11)); c=mix(vec3(l),c,1.-hurt*.7+.10); c=mix(c,c*c*(3.-2.*c),.28); c=pow(max(c,0.),vec3(1./2.2));
+void main(){ vec2 cq=uv-.5; float cr=dot(cq,cq); vec3 c=vec3(texture(t,uv+cq*cr*.0045).r,texture(t,uv).g,texture(t,uv-cq*cr*.0045).b); if(aoOn>.5){ float a=0.; for(int i=0;i<16;i++) a+=texture(ao,uv+(vec2(i&3,i>>2)-1.5)*px).r; c*=mix(vec3(.10,.13,.19),vec3(1.),a/16.); }
+  if(blOn>.5) c+=texture(bl,uv).rgb*.16; vec2 q=uv-.5; c*=1.-dot(q,q)*.62; c=aces(c*expo); float l=dot(c,vec3(.3,.59,.11)); c=mix(vec3(l),c,1.-hurt*.7-.07); c=mix(c,c*c*(3.-2.*c),.28); c=pow(max(c,0.),vec3(1./2.2)); c+=mix(vec3(-.010,.002,.020),vec3(.014,.005,-.014),smoothstep(.08,.7,l)); 
   c+=(fract(sin(dot(gl_FragCoord.xy+fract(time)*91.,vec2(12.98,78.23)))*43758.5)-.5)*grain; o=vec4(c,1.); }`;
 /* Αναβάθμιση ανάλυσης κατά το AMD FidelityFX Super Resolution 1 (άδεια MIT, GPUOpen):
    EASU βρίσκει την κατεύθυνση κάθε ακμής και τεντώνει το φίλτρο πάνω της, RCAS οξύνει. */
@@ -409,7 +427,7 @@ class Renderer {
     this.cv = canvas; this.hdr = !!gl.getExtension('EXT_color_buffer_float') || !!gl.getExtension('EXT_color_buffer_half_float'); gl.getExtension('OES_texture_float_linear');
     this.aniso = gl.getExtension('EXT_texture_filter_anisotropic'); this.quality = 2; this.scale = 1; this.lights = []; this.snowy = true; this.env = {}; this.t0 = performance.now();
     const P = (v, f) => this.program(v, f);
-    this.std = P(VS_STD, FS_STD); this.dep = P(VS_STD, FS_DEPTH); this.skyP = P(VS_FULL, FS_SKY); this.fxP = P(VS_FX, FS_FX); this.snP = P(VS_SNOW, FS_SNOW); this.aoP = P(VS_FULL, FS_AO); this.dnP = P(VS_FULL, FS_DOWN); this.upP = P(VS_FULL, FS_UP); this.fin = P(VS_FULL, FS_FINAL); this.trP = P(VS_FX, FS_TRAIL); this.easu = P(VS_FULL, FS_EASU); this.rcas = P(VS_FULL, FS_RCAS); this.ssd = P(VS_FULL, FS_SSDOWN); this.sharp = .8;
+    this.std = P(VS_STD, FS_STD); this.dep = P(VS_STD, FS_DEPTH); this.skyP = P(VS_FULL, FS_SKY); this.fxP = P(VS_FX, FS_FX); this.snP = P(VS_SNOW, FS_SNOW); this.aoP = P(VS_FULL, FS_AO); this.dnP = P(VS_FULL, FS_DOWN); this.upP = P(VS_FULL, FS_UP); this.fin = P(VS_FULL, FS_FINAL); this.trP = P(VS_FX, FS_TRAIL); this.easu = P(VS_FULL, FS_EASU); this.rcas = P(VS_FULL, FS_RCAS); this.ssd = P(VS_FULL, FS_SSDOWN); this.sgP = P(VS_FULL, FS_SKYG); this.sharp = .8;
     this.empty = gl.createVertexArray(); this.white = this.solid([255, 255, 255, 255]); this.flat = this.solid([128, 128, 255, 255]); this.noise = this.noiseTex();
     this.fxBuf = gl.createBuffer(); this.fxVao = gl.createVertexArray(); this.fxData = new Float32Array(14 * 3000);
     const quad = gl.createBuffer(); gl.bindVertexArray(this.fxVao); gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
@@ -426,6 +444,8 @@ class Renderer {
   bind(unit, tex, name) { const gl = this.gl; gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tex); if (name) this.set(name, unit); }
   solid(c) { const gl = this.gl, t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(c)); return t; }
   tex(img, { srgb = true, clampU = false } = {}) { const gl = this.gl, t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, srgb ? gl.SRGB8_ALPHA8 : gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, img); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); if (clampU) { gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); } if (this.aniso) gl.texParameterf(gl.TEXTURE_2D, this.aniso.TEXTURE_MAX_ANISOTROPY_EXT, 8); return t; }
+  data(d, w, h, srgb) { const gl = this.gl, t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, srgb ? gl.SRGB8_ALPHA8 : gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, d); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); if (this.aniso) gl.texParameterf(gl.TEXTURE_2D, this.aniso.TEXTURE_MAX_ANISOTROPY_EXT, 8); return t; }
+  bakeSky(t) { const gl = this.gl, r = this.target(2048, 1024, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE), l = Math.hypot(...t.sunD), m = Math.max(...t.sunC), X = c => rgb(parseInt(c.slice(1), 16)); gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.disable(gl.CULL_FACE); this.pass(this.sgP, r, { top: X(t.sky[0]), mid: X(t.sky[1]), hor: X(t.sky[2]), m0: X(t.mt[0]), m1: X(t.mt[1]), sunD: t.sunD.map(v => v / l), lit: t.moon ? [.05, .06, .09] : t.sunC.map(v => .25 + .8 * v / m), stars: t.moon ? 1 : 0, hills: 1 }, []); gl.deleteFramebuffer(r.f); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.bindTexture(gl.TEXTURE_2D, r.t); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.generateMipmap(gl.TEXTURE_2D); gl.enable(gl.DEPTH_TEST); return r.t; }
   noiseTex() { /* επαναλαμβανόμενος θόρυβος δύο καναλιών */
     const N = 256, d = new Uint8ClampedArray(N * N * 4), lat = {}; const val = (s, f, x, y) => { const k = s + '_' + f; const L = lat[k] || (lat[k] = Float32Array.from({ length: f * f }, Math.random)); const fx = x * f / N, fy = y * f / N, ix = fx | 0, iy = fy | 0, a = smooth(0, 1, fx - ix), b = smooth(0, 1, fy - iy), g = (i, j) => L[(j % f) * f + i % f]; return (g(ix, iy) * (1 - a) + g(ix + 1, iy) * a) * (1 - b) + (g(ix, iy + 1) * (1 - a) + g(ix + 1, iy + 1) * a) * b; };
     for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const i = (y * N + x) * 4; for (let c = 0; c < 2; c++) { let v = 0, w = .5; for (const f of c ? [16, 32, 64, 128] : [6, 12, 24, 48]) { v += val(c, f, x, y) * w; w /= 2; } d[i + c] = clamp((v / .94 - .5) * 1.5 + .5, 0, 1) * 255; } d[i + 3] = 255; }
@@ -450,7 +470,7 @@ class Renderer {
   upload(g) { const gl = this.gl, n = g.p.length / 3; g.vao = gl.createVertexArray(); gl.bindVertexArray(g.vao); if (g.bs) g.static = 1; [[g.p, 3], [g.n, 3], [g.u, 2], [g.c && g.c.length ? g.c : null, 3]].forEach(([a, s], i) => { if (!a) { gl.disableVertexAttribArray(i); return; } const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(a), gl.STATIC_DRAW); gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, s, gl.FLOAT, false, 0, 0); }); const ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, n > 65535 ? new Uint32Array(g.i) : new Uint16Array(g.i), gl.STATIC_DRAW); g.ty = n > 65535 ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT; g.cnt = g.i.length; gl.bindVertexArray(null); if (g.static) g.p = g.n = g.u = g.c = g.i = null; }
   drawGeo(g) { const gl = this.gl; if (!g.vao) this.upload(g); gl.bindVertexArray(g.vao); gl.vertexAttrib3f(3, 1, 1, 1); gl.drawElements(gl.TRIANGLES, g.cnt, g.ty, 0); this.calls++; }
   collect(root, m, out) { if (!root.show) return; const w = m ? M4.mul(m, root.matrix()) : root.matrix(); if (root.geo) out.push({ g: root.geo, t: root.mat, m: w, c: root.cast, b: root.geo.bs, far: root.far }); for (const k of root.kids) this.collect(k, w, out); }
-  mat(t) { const gl = this.gl; this.set('nofl', t.nofl ? 1 : 0); for (const k of ['color', 'ns', 'rough', 'metal', 'em', 'snow', 'kind', 'cut']) this.set(k, k === 'snow' && !this.snowy ? 0 : t[k]); this.bind(0, t.map || this.white, 'map'); this.bind(1, t.nmap || this.flat, 'nmap'); t.both ? gl.disable(gl.CULL_FACE) : gl.enable(gl.CULL_FACE); }
+  mat(t) { const gl = this.gl; this.set('nofl', t.nofl ? 1 : 0); for (const k of ['color', 'ns', 'rough', 'metal', 'em', 'snow', 'kind', 'cut', 'wet', 'tile']) this.set(k, k === 'snow' && !this.snowy ? 0 : t[k]); this.bind(0, t.map || this.white, 'map'); this.bind(1, t.nmap || this.flat, 'nmap'); this.bind(6, t.omap || this.white, 'omap'); t.both ? gl.disable(gl.CULL_FACE) : gl.enable(gl.CULL_FACE); }
   common(time) { const e = this.env; for (const k of ['sunD', 'sunC', 'skyH', 'skyZ', 'gndC', 'fogC', 'fogK']) this.set(k, e[k]); this.set('time', time); this.set('eye', this.eyeA); }
   /* πατημασιές: ζωγραφίζονται μόνιμα στην υφή ιχνών */
   stamp(list) { if (!list.length) return; const gl = this.gl; gl.bindFramebuffer(gl.FRAMEBUFFER, this.trail.f); gl.viewport(0, 0, 2048, 2048); gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.blendEquation(gl.MAX); this.use(this.trP, { VP: [1 / 34, 0, 0, 0, 0, 0, 0, 0, 0, 1 / 34, 0, 0, 0, 0, 0, 1] }); this.quads(list); gl.blendEquation(gl.FUNC_ADD); gl.bindFramebuffer(gl.FRAMEBUFFER, null); }
@@ -470,10 +490,10 @@ class Renderer {
     gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.depthMask(true); gl.depthRange(0, 1); gl.bindFramebuffer(gl.FRAMEBUFFER, this.sh.f); gl.viewport(0, 0, this.sh.n, this.sh.n); gl.clear(gl.DEPTH_BUFFER_BIT); this.use(this.dep, { VP: LM, LM }); gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1.6, 3);
     for (const d of list) if (d.c && (!d.b || Math.hypot(d.b[0] - ctr.x, d.b[2] - ctr.z) < S * 2.2 + d.b[3])) { d.t.both ? gl.disable(gl.CULL_FACE) : gl.enable(gl.CULL_FACE); this.set('cut', d.t.cut); if (d.t.cut) this.bind(0, d.t.map, 'map'); this.set('M', d.m); this.drawGeo(d.g); } gl.disable(gl.POLYGON_OFFSET_FILL);
     // --- κύριο πέρασμα
-    const dst = this.ms || this.hd; gl.bindFramebuffer(gl.FRAMEBUFFER, dst.f); gl.viewport(0, 0, this.W, this.H); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); this.use(this.std); this.common(time); this.set('VP', VP); this.set('LM', LM); this.set('LM2', this.LM2 || M4.id()); this.set('far2', this.LM2 ? 1 : 0); this.bind(5, (this.sh2 || this.sh).t, 'sh2'); this.set('shOn', 1); this.bind(2, this.sh.t, 'sh'); this.bind(3, this.noise, 'noise'); this.bind(4, this.trail.t, 'trail');
+    const dst = this.ms || this.hd; gl.bindFramebuffer(gl.FRAMEBUFFER, dst.f); gl.viewport(0, 0, this.W, this.H); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); this.use(this.std); this.common(time); this.set('VP', VP); this.set('LM', LM); this.set('LM2', this.LM2 || M4.id()); this.set('far2', this.LM2 ? 1 : 0); this.bind(5, (this.sh2 || this.sh).t, 'sh2'); this.set('shOn', 1); this.bind(2, this.sh.t, 'sh'); this.bind(3, this.noise, 'noise'); this.bind(4, this.trail.t, 'trail'); this.bind(7, e.sky, 'envM'); this.set('envOn', 1); this.set('envE', e.skyE || 1); this.set('envK', 1); this.set('room', f.room || [0, 0, -9, -9]);
     const L = this.lights.filter(l => l.i > .01).map(l => ({ l, s: l.i * l.r / (4 + l.p.dist(c.pos) ** 2) })).sort((a, b) => b.s - a.s).slice(0, this.quality ? 6 : 3); this.set('LN', L.length); if (L.length) { const a = [], b = []; for (const { l } of L) { a.push(l.p.x, l.p.y, l.p.z, l.r); b.push(l.c[0] * l.i, l.c[1] * l.i, l.c[2] * l.i); } this.set('LP', a); this.set('LC', b); }
     list.sort((a, b) => (a.t.id || (a.t.id = ++Renderer.ids)) - (b.t.id || (b.t.id = ++Renderer.ids))); let lm = null; for (const d of list) { if (!d.v) continue; if (d.t !== lm) { this.mat(d.t); lm = d.t; } this.set('M', d.m); this.drawGeo(d.g); }
-    if (f.hands) { const hl = []; this.collect(f.hands, C, hl); gl.depthRange(0, .02); this.set('VP', M4.mul(M4.persp(f.handsFov || 58, asp, .01, 10), Vw)); for (const d of hl) { this.mat(d.t); this.set('M', d.m); this.drawGeo(d.g); } gl.depthRange(0, 1); }
+    if (f.hands) { const hl = []; this.collect(f.hands, C, hl); gl.depthRange(0, .02); this.set('VP', M4.mul(M4.persp(f.handsFov || 58, asp, .01, 10), Vw)); this.set('envK', 1.45); for (const d of hl) { if (d.t.glow) continue; this.mat(d.t); this.set('M', d.m); this.drawGeo(d.g); } gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.depthMask(false); for (const d of hl) if (d.t.glow) { this.mat(d.t); this.set('M', d.m); this.drawGeo(d.g); } gl.depthMask(true); gl.disable(gl.BLEND); gl.depthRange(0, 1); }
     // ουρανός
     gl.disable(gl.CULL_FACE); gl.depthMask(false); const tf = [Math.tan(c.fov * PI / 360) * asp, Math.tan(c.fov * PI / 360)]; this.use(this.skyP, { C, tf, night: e.night ? 1 : 0, expo: e.skyE || 1 }); this.common(time); this.bind(0, e.sky, 'map'); this.bind(1, this.noise, 'noise'); gl.bindVertexArray(this.empty); gl.drawArrays(gl.TRIANGLES, 0, 3);
     if (this.ms && this.ao) { gl.bindFramebuffer(gl.READ_FRAMEBUFFER, this.ms.f); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, this.hd.f); gl.blitFramebuffer(0, 0, this.W, this.H, 0, 0, this.W, this.H, gl.DEPTH_BUFFER_BIT, gl.NEAREST); gl.bindFramebuffer(gl.FRAMEBUFFER, dst.f); }
@@ -481,7 +501,7 @@ class Renderer {
     gl.enable(gl.BLEND); this.use(this.fxP, { VP, addi: 0 }); this.common(time); this.bind(0, this.noise, 'noise'); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
     if (f.decals.length) { gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(-2, -4); this.quads(f.decals); gl.disable(gl.POLYGON_OFFSET_FILL); } if (f.alpha.length) this.quads(f.alpha);
     gl.blendFunc(gl.ONE, gl.ONE); this.set('addi', 1); if (f.add.length) this.quads(f.add);
-    if (f.snow) { gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); this.use(this.snP, { VP, cr: [C[0], C[1], C[2]], cu: [C[4], C[5], C[6]] }); this.common(time); gl.bindVertexArray(this.snVao); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, this.quality ? 2600 : 900); } gl.disable(gl.BLEND);
+    if (f.snow) { gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); this.use(this.snP, { VP, dust: 0, cr: [C[0], C[1], C[2]], cu: [C[4], C[5], C[6]] }); this.common(time); gl.bindVertexArray(this.snVao); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, this.quality ? 2600 : 900); } else if (this.quality) { gl.blendFunc(gl.ONE, gl.ONE); this.use(this.snP, { VP, dust: 1, cr: [C[0], C[1], C[2]], cu: [C[4], C[5], C[6]] }); this.common(time); gl.bindVertexArray(this.snVao); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, 800); } gl.disable(gl.BLEND);
     if (this.ms) { gl.bindFramebuffer(gl.READ_FRAMEBUFFER, this.ms.f); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, this.hd.f); gl.blitFramebuffer(0, 0, this.W, this.H, 0, 0, this.W, this.H, gl.COLOR_BUFFER_BIT, gl.NEAREST); }
     // --- τελική επεξεργασία
     gl.disable(gl.DEPTH_TEST); const w = this.W, h = this.H; if (this.ao) this.pass(this.aoP, this.ao, { tf, pz: [2 * Fr * N / (Fr - N) * -1, -(Fr + N) / (Fr - N)], px: [1 / w, 1 / h] }, [['dt', this.dt]]);
@@ -493,7 +513,7 @@ class Renderer {
   /* εικονίδιο όπλου ως data URL */
   icon(geo, mat, W = 256, H = 110) {
     const gl = this.gl, r = this.target(W, H, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE), d = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, d); gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT16, W, H); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, d); gl.viewport(0, 0, W, H); gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.depthMask(true); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.cullFace(gl.BACK);
-    const b = Geo.bounds(geo), z = Math.max(b.b[2] - b.a[2], .42) * .53, E = V(b.c[0] - 2, b.c[1], b.c[2]), cam = M4.look(E, V(...b.c)); this.use(this.std, { eye: [E.x, E.y, E.z], sunD: [-.64, .64, .42], sunC: [1.6, 1.6, 1.6], skyH: [.75, .8, .85], skyZ: [.9, .95, 1], gndC: [.35, .35, .35], fogC: [0, 0, 0], fogK: 0, shOn: 0, LN: 0, VP: M4.mul(M4.ortho(z, z * H / W, .01, 5), M4.inv(cam)), LM: M4.id(), M: M4.id() }); this.bind(2, this.sh.t, 'sh'); this.bind(5, this.sh.t, 'sh2'); this.bind(3, this.noise, 'noise'); this.bind(4, this.trail.t, 'trail'); this.mat(mat); this.drawGeo(geo);
+    const b = Geo.bounds(geo), z = Math.max(b.b[2] - b.a[2], .42) * .53, E = V(b.c[0] - 2, b.c[1], b.c[2]), cam = M4.look(E, V(...b.c)); this.use(this.std, { eye: [E.x, E.y, E.z], sunD: [-.64, .64, .42], sunC: [1.6, 1.6, 1.6], skyH: [.75, .8, .85], skyZ: [.9, .95, 1], gndC: [.35, .35, .35], fogC: [0, 0, 0], fogK: 0, shOn: 0, envOn: 0, envK: 1, room: [0, 0, -9, -9], LN: 0, VP: M4.mul(M4.ortho(z, z * H / W, .01, 5), M4.inv(cam)), LM: M4.id(), M: M4.id() }); this.bind(2, this.sh.t, 'sh'); this.bind(5, this.sh.t, 'sh2'); this.bind(7, this.white, 'envM'); this.bind(3, this.noise, 'noise'); this.bind(4, this.trail.t, 'trail'); this.mat(mat); this.drawGeo(geo);
     const px = new Uint8Array(W * H * 4); gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, px); gl.bindFramebuffer(gl.FRAMEBUFFER, null); this.drop(r); gl.deleteRenderbuffer(d); const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d'), im = g.createImageData(W, H); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const a = (y * W + x) * 4, e = ((H - 1 - y) * W + (W - 1 - x)) * 4; for (let k = 0; k < 3; k++) im.data[e + k] = 255 * Math.pow(px[a + k] / 255, 1 / 2.2); im.data[e + 3] = px[a + 3]; } g.putImageData(im, 0, 0); return cv.toDataURL();
   }
 }
@@ -504,12 +524,108 @@ for (const k of ['box', 'cyl']) { const f = Geo[k], memo = new Map(); Geo[k] = (
 </script>
 <script>
 /* =====================================================================
+   look.js - υλικά PBR από κώδικα: χρώμα, ανάγλυφο, τραχύτητα και μέταλλο
+   (μπετό, σκουριά, βαμμένο μέταλλο, ατσάλι, υγρή άσφαλτος, όπλα, ύφασμα).
+   ===================================================================== */
+const LOOK = {
+  lat: new Map(), hi: true,
+  n(u, v, p, s) { const k = p * 512 + s; let L = this.lat.get(k); if (!L) { L = new Float32Array(p * p); for (let i = 0; i < L.length; i++) L[i] = Math.random(); this.lat.set(k, L); } const x = u * p, y = v * p, i = Math.floor(x), j = Math.floor(y); let a = x - i, b = y - j; a = a * a * (3 - 2 * a); b = b * b * (3 - 2 * b); const x0 = i % p, x1 = (i + 1) % p, y0 = (j % p) * p, y1 = ((j + 1) % p) * p; return (L[y0 + x0] * (1 - a) + L[y0 + x1] * a) * (1 - b) + (L[y1 + x0] * (1 - a) + L[y1 + x1] * a) * b; },
+  f(u, v, p, o, s) { let t = 0, w = .5, n = 0; for (let i = 0; i < o; i++) { t += this.n(u, v, p << i, s + i) * w; n += w; w *= .5; } return t / n; },
+  ridge(u, v, p, s) { return 1 - Math.abs(this.f(u, v, p, 3, s) * 2 - 1); },
+  /* fn(u,v) -> [r,g,b, ύψος, τραχύτητα, μέταλλο] */
+  make(S, bump, fn) {
+    const N = S * S, c = new Uint8Array(N * 4), o = new Uint8Array(N * 4), m = new Uint8Array(N * 4), H = new Float32Array(N);
+    for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) { const i = y * S + x, k = i * 4, t = fn(x / S, y / S); for (let e = 0; e < 3; e++) c[k + e] = clamp(t[e], 0, 1) * 255; H[i] = t[3]; o[k] = clamp(t[4], .03, 1) * 255; o[k + 1] = clamp(t[5], 0, 1) * 255; c[k + 3] = o[k + 3] = 255; }
+    for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) { const k = (y * S + x) * 4, a = (H[y * S + (x + S - 1) % S] - H[y * S + (x + 1) % S]) * bump, b = (H[((y + S - 1) % S) * S + x] - H[((y + 1) % S) * S + x]) * bump, l = 1 / Math.hypot(a, b, 1); m[k] = (a * l * .5 + .5) * 255; m[k + 1] = (b * l * .5 + .5) * 255; m[k + 2] = (l * .5 + .5) * 255; m[k + 3] = 255; }
+    return { map: R.data(c, S, S, true), nmap: R.data(m, S, S), omap: R.data(o, S, S), rough: 1, metal: 1, ns: 1 };
+  }
+};
+function buildLook() {
+  const q = LOOK, B = q.hi ? 1024 : 512, s = smooth, f = (...a) => q.f(...a), mx = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t], set = (n, o, x) => MT[n] = Mat({ ...(MT[n] || {}), ...o, ...x });
+  const conc = q.make(B, 3, (u, v) => { const a = f(u, v, 5, 5, 40), g = f(u, v, 64, 3, 50), fi = q.n(u, v, 300, 86), seam = Math.min(Math.abs((u * 2) % 1 - .5), Math.abs((v * 2) % 1 - .5)), e = 1 - s(0, .008, seam), pit = s(.74, .82, f(u, v, 48, 2, 60)), run = s(.55, .8, f(u, v * .125, 24, 3, 70)) * .5, cr = s(.991, .999, q.ridge(u, v, 6, 80)) * s(.45, .6, f(u, v, 3, 2, 85)); let c = mx([.58, .585, .575], [.84, .835, .815], a * .75 + fi * .25); c = mx(c, [.40, .37, .33], run); c = mx(c, [.24, .235, .23], Math.max(e * .7, cr * .9, pit * .35)); return [...c, a * .3 + g * .3 + fi * .2 - e - pit * .6 - cr * .6, .72 + g * .24 - run * .15, 0]; });
+  const paint = q.make(512, 4, (u, v) => { const a = f(u, v, 7, 5, 120), g = f(u, v, 64, 3, 130), t = a + (g - .5) * .35, chip = s(.73, .77, t), edge = s(.71, .73, t) - chip, k = .80 + g * .16; let c = mx([k, k, k], [.34, .25, .19], chip); c = mx(c, [.95, .95, .95], edge * .4); return [...c, .5 - chip * .5 + g * .1, lerpN(.34 + g * .2, .85, chip), .25]; });
+  const cont = q.make(512, 5, (u, v) => { const w = (u * 16) % 1, h = s(0, .18, w) - s(.5, .68, w), a = f(u, v, 7, 5, 300), g = f(u, v, 64, 3, 310), t = a + (g - .5) * .35, chip = s(.68, .73, t), run = s(.6, .8, f(u, v * .125, 32, 3, 320)) * .5, k = (.70 + g * .18) * (.78 + .22 * h); let c = mx([k, k, k], [.34, .24, .18], chip); c = mx(c, [.36, .29, .24], run); return [...c, h * 2.4 - chip * .4 + g * .1, lerpN(.4 + g * .2, .88, chip), .28]; });
+  const steel = q.make(512, 2, (u, v) => { const g = f(u, v * .0625, 128, 2, 140), a = f(u, v, 6, 4, 150), r = s(.56, .78, a + (g - .5) * .3), c = mx([.80, .81, .82], [.52, .36, .25], r); return [...c, g * .3 + a * .2, lerpN(.30 + g * .22 + a * .1, .88, r), lerpN(.9, .15, r)]; });
+  set('rust', q.make(B, 2.6, (u, v) => { const w = .5 + .5 * Math.sin(u * PI * 32), a = f(u, v, 6, 5, 90), g = f(u, v, 80, 2, 99), r = s(.47, .68, a + (g - .5) * .25 + (1 - w) * .05), k = s(.55, .75, f(u, v * .125, 32, 3, 110)); let c = mx([.40 + g * .05, .45 + g * .05, .47 + g * .05], mx([.25, .16, .11], [.45, .295, .195], g), r); c = mx(c, [.22, .16, .12], k * .5); return [...c, w * 3.2 + g * .25 * (1 + r * 2), lerpN(.36 + g * .18, .9, r), lerpN(.7, .12, r)]; }));
+  set('crate', q.make(512, 3, (u, v) => { const p = Math.floor(v * 5), e = 1 - s(.44, .5, Math.abs((v * 5) % 1 - .5)), g = f(u * .125 + p * .375, v, 64, 3, 160), t = q.n(p / 5, .3, 5, 170), c = mx([.36, .25, .16], [.66, .50, .33], g * .7 + t * .3); return [...c.map(x => x * (.35 + .65 * e)), g * .5 + e * 1.4, .78 + g * .15, 0]; }));
+  set('facade', q.make(512, 1.5, (u, v) => { const g = f(u, v, 12, 4, 180), a = (u * 4) % 1, b = (v * 3) % 1, w = a > .2 && a < .8 && b > .28 && b < .8, l = b > .2 && b < .28 && a > .16 && a < .84 ? 1 : 0, r = q.n(u, v, 4, 190), k = .6 + g * .25 + l * .1; return w ? [.09 + r * .12, .10 + r * .12, .12 + r * .12, 0, .12 + r * .3, .3] : [k, k * .98, k * .94, 1 + l, .85, 0]; }));
+  const asph = q.make(B, 2.4, (u, v) => { const g = f(u, v, 96, 2, 1), a = f(u, v, 6, 4, 9), fi = q.n(u, v, 400, 7), st = s(.72, .9, q.n(u, v, 230, 8)), cr = s(.988, .998, q.ridge(u, v, 9, 30) + (fi - .5) * .006) * s(.42, .6, a), k = .15 + g * .08 + a * .10 + fi * .07 + st * .13, c = mx([k, k * .985, k * .96], [.05, .05, .05], cr); return [...c, g * .25 + fi * .4 + st * .3 - cr * .7, .68 + fi * .22 - a * .18, 0]; });
+  MT.asphalt = Mat({ ...asph, kind: 5, wet: 1 });
+  set('wall', conc); set('metal', steel, { snow: .9 }); set('paint', paint); set('cont', cont, { snow: .9 }); set('steel', steel); set('conc2', conc);
+  // όπλα και χέρια: η υφή μετριέται πάνω στο ίδιο το αντικείμενο (kind 6)
+  const gm = q.make(512, 1.2, (u, v) => { const g = f(u, v, 96, 2, 200), a = f(u, v, 8, 4, 210), sc = s(.9, .96, q.n(u, v * .05, 200, 220)), k = .78 + g * .1 + a * .12; return [k + sc * .3, k + sc * .3, k + sc * .3, g * .5 - sc * .4, .36 + g * .14 + a * .2 - sc * .1, 1]; }), fab = q.make(512, 1.4, (u, v) => { const w = Math.sin(u * 402.12) * Math.sin(v * 402.12), a = f(u, v, 7, 4, 250), k = .74 + a * .3 + w * .07; return [k, k, k, w * .5 + a, .92, 0]; });
+  set('gun', gm, { metal: .72, kind: 6, tile: 7, ns: .45 }); set('hand', fab, { kind: 6, tile: 7, ns: .7 }); MT.ret = Mat({ kind: 7, glow: 1, both: true });
+}
+const lerpN = (a, b, t) => a + (b - a) * t;
+</script>
+<script>
+/* =====================================================================
+   depot.js - χάρτης «Αποθήκη»: βιομηχανική αποθήκη με βρεγμένη αυλή,
+   κοντέινερ, δεξαμενές και μεταλλική στέγη που αφήνει δέσμες φωτός.
+   ===================================================================== */
+const DEPOT_ROOM = [-16.5, -38, 16.5, 2];
+function buildDepot(root) {
+  townTextures();
+  const bx = (m, w, h, d, x, y, z, c, s = 4, b = 0, ry = 0, rx = 0, rz = 0) => put(MT[m], Geo.box(w, h, d, b, s), M4.trs(x, y, z, rx, ry, rz), c), cy = (m, r, h, x, y, z, c, n = 20, r2 = r, rx = 0, rz = 0) => put(MT[m], Geo.cyl(r, r2, h, n), M4.trs(x, y, z, rx, 0, rz), c);
+  const block = (m, x, z, w, h, d, c, s = 4, b = 0) => { bx(m, w, h, d, x, h / 2, z, c, s, b); solid(x, z, w, d, h); }, floor = (m, w, d, x, z, y, s, c) => put(MT[m], Geo.plane(w, d, w / s, d / s), at(x, y, z, 0, -PI / 2), c);
+  const CC = 0xb5b0a6, X = 16.5, Z0 = 2, Z1 = -38, H = 9, zc = -18, dz = 40;
+  floor('asphalt', 300, 300, 0, 0, 0, 5.5); floor('wall', 33, 40, 0, zc, .015, 5, 0x9a968e);
+  for (let i = 0; i < 11; i++) bx('paint', .14, .012, 2.2, -4.2, .008, 32 - i * 3, 0xd8b13a, 2); for (const s of [-1, 1]) for (let i = 0; i < 12; i++) bx('paint', .14, .012, 1.8, s * 29.5, .008, 34 - i * 6, 0xd8d4c8, 2);
+
+  // ---------- κέλυφος αποθήκης: πόρτες μπροστά, πίσω και στα πλάγια
+  for (const s of [-1, 1]) {
+    for (const [a, b] of [[2, -15.2], [-20.8, -38]]) { const l = a - b, z = (a + b) / 2; block('wall', s * X, z, .4, 3, l, CC); bx('rust', .16, 3.4, l, s * X, 4.7, z); } bx('rust', .16, 2.4, 5.6, s * X, 5.2, -18); bx('steel', .5, .3, 6, s * X, 4, -18, 0x9a9da0, 2); for (const k of [-15.2, -20.8]) bx('paint', .5, 4, .25, s * X, 2, k, 0xc79a22, 2);
+    bx('rust', .16, .9, dz, s * X, 8.6, zc); for (let z = 1; z > Z1; z -= 2.5) bx('steel', .1, 1.8, .1, s * X, 7.3, z, 0x9a9da0, 1);
+    block('wall', s * 10, Z1, 13, 3, .4, CC); block('wall', s * 11.6, Z0, 9.8, 3, .4, CC); bx('rust', 9.8, 6, .18, s * 11.6, 6, Z0); bx('steel', .5, 6.2, .6, s * 6.5, 3.1, Z0 + .1, 0x9a9da0, 2); solid(s * 6.5, Z0 + .1, .5, .6, 6.2); bx('paint', .25, 3.6, .5, s * 3.5, 1.8, Z1, 0xc79a22, 2);
+  }
+  bx('rust', 33, 5.4, .16, 0, 6.3, Z1); bx('steel', 7.4, .3, .5, 0, 3.6, Z1, 0x9a9da0, 2); bx('rust', 13.4, 2.8, .18, 0, 7.6, Z0); bx('steel', 13.6, .5, .7, 0, 6.3, Z0 + .1, 0x9a9da0, 2); cy('paint', .42, 13, 0, 6.85, Z0 + .55, 0x6d7476, 18, .42, 0, PI / 2);
+  for (let z = Z0 - 3; z > Z1; z -= 6.6) {
+    for (const s of [-1, 1]) { const x = s * 8.2; bx('steel', .34, H, .34, x, H / 2, z, 0x8f9294, 2); solid(x, z, .6, .6, H); bx('paint', .42, 1.2, .42, x, .6, z, 0xd8a722, 1); for (const k of [.18, .55, .92]) bx('paint', .43, .14, .43, x, k, z, 0x16181a, 1); bx('wall', .8, .2, .8, x, .1, z, CC, 1, .02); }
+    bx('steel', 33, .22, .22, 0, H, z, 0x8f9294, 2); bx('steel', 33, .16, .16, 0, H - 1.1, z, 0x8f9294, 2); let i = 0; for (let x = -15.5; x < X; x += 1.55) bx('steel', .07, 1.5, .07, x, H - .55, z, 0x8f9294, 1, 0, 0, 0, (i++ % 2 ? 1 : -1) * .74); bx('rust', 33.6, .1, 4.5, 0, H + .2, z - 1.9);
+  }
+  for (const z of [-6, -19, -32]) for (const x of [-4, 4]) { cy('metal', .02, 1.6, x, H - 1.9, z, 0x59646b, 6); cy('paint', .14, .28, x, H - 2.8, z, 0x2f3a36, 20, .44); cy('lamp', .3, .05, x, H - 2.95, z); LAMPS.push({ p: V(x, H - 3.2, z), r: 17 }); }
+  cy('steel', .45, 38, -13.6, 7, zc, 0x9a9da0, 22, .45, PI / 2); [0x8a2d22, 0x6d7476, 0xa07c22].forEach((c, i) => cy('paint', .07, 39, X - .45, 3.5 + i * .3, i === 0 ? zc : zc, c, 10, .07, PI / 2));
+  for (const z of [-31, -35]) { cy('paint', 1.5, 5, -13.6, 2.7, z, 0x7e8a86, 32); for (const y of [1.2, 4.2]) cy('steel', 1.56, .16, -13.6, y, z, 0x9a9da0, 32); bx('wall', 3.3, .3, 3.3, -13.6, .15, z, CC, 2); solid(-13.6, z, 2.9, 2.9, 5.2); }
+  for (const [x, z] of [[12.6, -5], [12.6, -11.5], [12.6, -25.5], [12.6, -32.5]]) { for (const a of [-1.1, 1.1]) for (const b of [-2.6, 0, 2.6]) bx('paint', .1, 5, .1, x + a, 2.5, z + b, 0x28507c, 1); for (const y of [.35, 2.1, 3.9]) { for (const b of [-2.6, 2.6]) bx('paint', 2.3, .12, .08, x, y, z + b, 0xc4621f, 1); bx('steel', 2.3, .05, 5.3, x, y + .08, z, 0x9a9da0, 2); for (let k = -1.9; k <= 2; k += 1.3) if (Math.sin(x * 3 + z * 7 + y * 11 + k * 5) > -.5) { const s = .8 + .3 * Math.abs(Math.sin(k * 9 + y)); bx(k > 0 ? 'crate' : 'paint', s, s * .9, s, x + Math.sin(k * 4) * .25, y + .11 + s * .45, z + k, [0xffffff, 0x59624a, 0x7c8084][Math.floor(Math.abs(k * 7 + y * 3)) % 3], 1.2, .02, Math.sin(k) * .1); } } solid(x, z, 2.3, 5.3, 4.8); }
+
+  // ---------- κιβώτια, εμπόδια, βαρέλια
+  const crate = (x, z, s, y = 0) => { bx('crate', s, s, s, x, y + s / 2, z, 0xffffff, 1.5, .015); for (const a of [-1, 1]) for (const b of [-1, 1]) bx('steel', .07, s + .02, .07, x + a * s / 2, y + s / 2, z + b * s / 2, 0x6b7074, 1); if (!y) solid(x, z, s, s, s); };
+  crate(-2.6, -9.2, .9, 1.4); for (const a of [[-3, -9, 1.4], [-1.5, -9.3, 1.1], [4.6, -16, 1.5], [-5.4, -22, 1.5], [-3.8, -22.2, 1.3], [1, -28, 1.5], [3.6, 11, 1.3], [-9, 14, 1.4], [6, -6, 1.4], [-11, -13, 1.5], [-11.2, -11.3, 1.2], [5, 30, 1.3], [-24, -14, 1.4], [25, 4, 1.5], [26.6, 4.2, 1.2], [-37, 12, 1.4], [37, -30, 1.4], [-9, 39, 1.4], [14, 39.6, 1.3]]) crate(...a);
+  const jersey = (x, z, v) => { const L = 2.4; bx('wall', v ? .62 : L, .3, v ? L : .62, x, .15, z, 0xd8d4ca, 2, .03); bx('wall', v ? .28 : L, .72, v ? L : .28, x, .64, z, 0xd8d4ca, 2, .03); for (const k of [-.8, 0, .8]) bx('paint', v ? .29 : .34, .2, v ? .34 : .29, x + (v ? 0 : k), .72, z + (v ? k : 0), 0xc4521d, 1); solid(x, z, v ? .6 : L, v ? L : .6, 1); };
+  for (const a of [[2.4, 17, 0], [5, 17, 0], [-7, 8, 1], [-2, -14, 0], [6.4, -24, 1], [.5, 6, 0], [-22, -18, 1], [22, -18, 1], [0, -40.4, 0], [-30, 2, 0], [-27.4, 2, 0], [31, 20, 1], [30, -12, 0], [-33, 30, 1], [20, 30, 0]]) jersey(...a);
+  for (const [x, z, c] of [[7.2, 4, 0x2c5d80], [7.9, 4.4, 0x8a2d22], [7.4, 4.8, 0x8a2d22], [-6.2, -16, 0x8a6a1f], [-6.9, -16.3, 0x2c5d80], [6, -34, 0x8a2d22], [6.7, -34.4, 0x8a6a1f], [-20, -30, 0x2c5d80], [-20.6, -30.5, 0x8a2d22], [20, -6, 0x8a6a1f], [34, 10, 0x8a2d22], [34.7, 10.3, 0x2c5d80], [-38, -6, 0x8a6a1f]]) { cy('paint', .3, .9, x, .45, z, c, 22); for (const y of [.02, .3, .6, .88]) cy('paint', .315, .035, x, y, z, c, 22); solid(x, z, .6, .6, .95); }
+  const cont = (x, z, v, c, y = 0) => { const w = v ? 2.44 : 6.06, d = v ? 6.06 : 2.44, h = 2.6; bx('cont', w - .06, h - .1, d - .06, x, y + h / 2, z, c, 2.6); for (const s of [-1, 1]) { for (const t of [.09, h - .09]) { bx('paint', v ? .14 : w, .18, v ? d : .14, x + (v ? s * (w / 2 - .05) : 0), y + t, z + (v ? 0 : s * (d / 2 - .05)), c, 2); bx('paint', v ? w : .14, .18, v ? .14 : d, x + (v ? 0 : s * (w / 2 - .05)), y + t, z + (v ? s * (d / 2 - .05) : 0), c, 2); } for (const q of [-1, 1]) bx('paint', .17, h, .17, x + s * (w / 2 - .07), y + h / 2, z + q * (d / 2 - .07), c, 2); } for (const k of [-.75, -.3, .3, .75]) cy('steel', .025, h - .3, x + (v ? k : w / 2 + .02), y + h / 2, z + (v ? d / 2 + .02 : k), 0xb9c2c7, 8); if (!y) solid(x, z, w, d, h); else solids[solids.findIndex(b => Math.abs((b.x0 + b.x1) / 2 - x) < 1.5 && Math.abs((b.z0 + b.z1) / 2 - z) < 1)].h = 5.2; };
+  const C = [0x8a3324, 0x3d5a6c, 0x566048, 0xa0641f, 0x7c8084];
+  for (const [x, z, v, c, t] of [[-11.5, 12, 1, 0, 1], [-14.1, 12, 1, 2], [-12, 21, 0, 1], [11.5, 13, 1, 2, 0], [14.1, 13, 1, 3], [12, 23, 0, 4, 1], [0, 34, 0, 0, 1], [6.6, 34, 0, 2, 3], [-6.6, 34, 0, 4], [-15.5, 33, 0, 3], [15.5, 33, 0, 1, 0], [-24, 12, 1, 3, 4], [-24, 27, 1, 1], [-35, 20, 0, 2, 0], [-26.6, -6, 1, 4], [-25, -35, 0, 0, 3], [-38.5, -35, 1, 1], [24, 14, 1, 1, 0], [34, 26, 0, 3], [25, 27, 1, 2], [36, 2, 1, 0, 2], [25.5, -8, 1, 4, 1], [38, -14, 1, 2], [25, -35, 0, 1, 4], [-38, 36, 0, 4], [38, 37, 0, 2]]) { cont(x, z, v, C[c]); if (t != null) cont(x + .05, z, v, C[t], 2.6); }
+
+  // ---------- δυτική αυλή: δεξαμενές· ανατολική: φορτηγό στη ράμπα
+  for (const [x, z] of [[-33.5, -16], [-33.5, -25.5]]) { cy('paint', 3.1, 7, x, 3.7, z, 0xb9b6ac, 40); cy('wall', 3.5, .4, x, .2, z, CC, 40); cy('paint', .2, .7, x, 7.5, z, 0xb9b6ac, 30, 3.1); for (const y of [1.6, 3.9, 6.2]) cy('steel', 3.14, .12, x, y, z, 0x8f9294, 40); for (const a of [-.25, .25]) bx('metal', .05, 7, .05, x + 3.2, 3.6, z + a, 0x59646b, 1); for (let y = .5; y < 7; y += .4) bx('metal', .04, .04, .5, x + 3.2, y, z, 0x59646b, 1); solid(x, z, 5.6, 5.6, 7); solid(x, z, 6.4, 3.6, 7); solid(x, z, 3.6, 6.4, 7); }
+  cy('paint', .16, 9.5, -30, .9, -20.75, 0xa07c22, 12, .16, PI / 2);
+  { const x = 31, z = -24; bx('paint', 2.5, 2.7, 9, x, 2.55, z, 0xd5d2c8, 3, .04); bx('steel', 2.3, .25, 9, x, 1.05, z, 0x6b7074, 2); for (const k of [-3.4, -2.3, 2.4]) for (const s of [-1, 1]) { put(MT.rubber, Geo.cyl(.5, .5, .32, 22), at(x + s * 1.05, .5, z + k, 0, 0, PI / 2)); cy('metal', .25, .34, x + s * 1.05, .5, z + k, 0x8c979e, 12, .25, 0, PI / 2); } bx('car', 2.4, 1.9, 2, x, 1.9, z + 5.9, 0xa33a22, 2, .12); put(MT.dark, Geo.box(2.2, .8, .06, .02), at(x, 2.3, z + 6.9)); bx('car', 2.4, .5, 2, x, .75, z + 5.9, 0x23282b, 2, .06); for (const s of [-1, 1]) { put(MT.rubber, Geo.cyl(.5, .5, .32, 22), at(x + s * 1.05, .5, z + 5.9, 0, 0, PI / 2)); put(MT.head, Geo.box(.4, .2, .05, .02), at(x + s * .85, .95, z + 6.93)); } solid(x, z + 1.2, 2.5, 11.4, 3.9); }
+
+  // ---------- περίφραξη, κολόνες φωτισμού, ορίζοντας
+  for (const s of [-1, 1]) for (const [z, l] of [[10.5, 9], [24, 8]]) { block('wall', s * 20, z, .4, 3.6, l, CC); for (let k = -l / 2 + .5; k < l / 2; k += 3) bx('metal', .08, 1, .08, s * 20, 4.1, z + k, 0x59646b, 1); }
+  for (const [x, z, w, d] of [[0, -43, 87, 1], [0, 43, 87, 1], [-43, 0, 1, 87], [43, 0, 1, 87]]) { block('wall', x, z, w, 4, d, CC); const v = d > w; for (let t = -40; t <= 40; t += 5) { bx('wall', v ? 1.3 : .5, 4.2, v ? .5 : 1.3, x + (v ? 0 : t), 2.1, z + (v ? t : 0), 0x9a968c, 3, .03); bx('metal', .06, 1, .06, x + (v ? 0 : t), 4.6, z + (v ? t : 0), 0x59646b, 1); } for (const y of [4.4, 4.7, 5]) bx('metal', v ? .02 : 86, .02, v ? 86 : .02, x, y, z, 0x8c979e, 1); }
+  for (const [x, z, r] of [[-8.5, 17.5, 0], [8.6, 18.5, 0], [-20.5, 2, 1], [20.5, 2, -1], [-28, -30, 0], [28, 34, 2], [-30, 33, 2], [21, -28, 0], [36, -4, 1]]) { cy('metal', .1, 7.4, x, 3.7, z, 0x6b767d, 12, .14); const d = V(0, 0, -1).euler(0, r), lx = x + d.x * .7, lz = z + d.z * .7; bx('metal', .08, .08, 1, x + d.x * .4, 7.3, z + d.z * .4, 0x6b767d, 1, 0, r); bx('paint', .6, .3, .4, lx, 7.2, lz, 0x2a2d2e, 1, .03, r, .3); put(MT.lamp, Geo.box(.5, .04, .32), M4.trs(lx, 7.03, lz, .3, r, 0)); LAMPS.push({ p: V(lx, 6.8, lz), r: 18 }); solid(x, z, .3, .3, 7); }
+  for (let i = 0; i < 44; i++) { const a = i / 44 * PI * 2, k = n => Math.abs(Math.sin(i * 12.9 + n * 78.2) * 43758.5) % 1, r = 74 + k(1) * 50, h = 8 + k(2) * 24; bx('facade', 9 + k(3) * 12, h, 9 + k(4) * 12, Math.cos(a) * r, h / 2, Math.sin(a) * r, 0x9a958c, 10, 0, k(5)); }
+  for (const [x, z, h] of [[-64, -52, 40], [-54, -62, 33], [72, -36, 44]]) { cy('wall', 1.6, h, x, h / 2, z, 0x9c8f82, 20, 2.5); for (let k = 0; k < 3; k++) cy('paint', 1.72 + k * .03, 1.6, x, h - 2 - k * 4, z, 0x9a3a2a); }
+  flush(root);
+}
+/* δέσμες φωτός από τα κενά της στέγης: [κέντρο, άξονας πλάτους, άξονας μήκους] */
+function depotShafts() { const d = V(...R.env.sunD).mul(-1), L = 9.2 / Math.max(.25, -d.y), o = []; for (let z = -4.2; z > -36; z -= 6.6) for (let x = -12; x <= 12; x += 6) { const c = V(x, 9.2, z).addS(d, L / 2); o.push([c.x, c.y, c.z, 1.6, 0, 0, -d.x * L / 2, -d.y * L / 2, -d.z * L / 2]); } return o; }
+const DEPOT_THEMES = [
+  { n: 'Απόγευμα', town: 1, gold: 1, sky: ['#5a6e84', '#98a3ac', '#cdbfab'], mt: ['#8f8b88', '#a8a097'], sunD: [-.56, .5, .52], sunC: [5.4, 3.95, 2.6], skyH: [.56, .52, .48], skyZ: [.27, .33, .42], gndC: [.20, .18, .16], fogC: [.47, .43, .385], fogK: .0105, expo: .74, lamp: 9, win: .5, skyE: 1 },
+  { n: 'Σούρουπο', town: 1, gold: 1, sky: ['#3d4c6e', '#b08374', '#ffbd7e'], mt: ['#57485c', '#7f5f62'], sunD: [-.74, .27, .5], sunC: [6.0, 2.7, 1.1], skyH: [.62, .44, .34], skyZ: [.17, .23, .46], gndC: [.24, .19, .18], fogC: [.60, .39, .27], fogK: .0115, expo: .85, lamp: 16, win: 1, skyE: .95 },
+  { n: 'Νύχτα', town: 1, sky: ['#050a18', '#0e1b36', '#2a3350'], mt: ['#0c1420', '#141d2c'], sunD: [.4, .7, -.45], sunC: [.5, .66, 1.0], skyH: [.09, .12, .20], skyZ: [.025, .045, .11], gndC: [.06, .06, .08], fogC: [.055, .075, .13], fogK: .010, expo: 1.5, lamp: 34, win: 1.3, moon: 1, skyE: .8 }];
+const DEPOT_ITEMS = [[0, 21, 'hp'], [0, -20, 'am'], [-10, -28, 'hp'], [30, 8, 'hp'], [-28, -10, 'am'], [22, -14, 'am'], [-37, 27, 'sn'], [36, -38, 'lmg'], [0, -35, 'sg'], [-21, 38, 'bp'], [37, 32, 'am']];
+</script>
+<script>
+/* =====================================================================
    town.js - χάρτης «Γειτονιά»: φανταστική κρητική πλατεία με μαγαζιά,
    φυτώριο, στάση, πιάτσα ταξί. Τα ονόματα των μαγαζιών είναι επινοημένα.
    ===================================================================== */
 function townTextures() {
-  if (MT.asphalt) return; const mk = (n, w, h, k, fn, o = {}, m = {}) => { const c = canvas(w, h, fn); MT[n] = Mat({ map: R.tex(c, o), nmap: k ? R.tex(normalOf(c, k), { srgb: false, ...o }) : null, ...m }); };
-  mk('asphalt', 1024, 1024, 2.2, (g, w, h) => { g.fillStyle = '#827f7a'; g.fillRect(0, 0, w, h); blotch(g, w, h, 46, ['#a09b91', '#736f69', '#948d80'], 50, 220, '55'); speck(g, w, h, 30000, ['#c9c4b8', '#4d4a46', '#a8a296'], 3); g.strokeStyle = 'rgba(48,45,42,.75)'; for (let i = 0; i < 5; i++) { g.lineWidth = rnd(1, 2.4); g.beginPath(); let x = rnd(0, w), y = rnd(0, h); g.moveTo(x, y); for (let j = 0; j < 14; j++) g.lineTo(x += rnd(-10, 42), y += rnd(-30, 30)); g.stroke(); } blotch(g, w, h, 7, ['#4a4642'], 14, 50, '66'); }, {}, { rough: .92 });
+  if (MT.tiles) return; const mk = (n, w, h, k, fn, o = {}, m = {}) => { const c = canvas(w, h, fn); MT[n] = Mat({ map: R.tex(c, o), nmap: k ? R.tex(normalOf(c, k), { srgb: false, ...o }) : null, ...m }); };
   mk('tiles', 512, 512, 3, (g, w, h) => { g.fillStyle = '#857f76'; g.fillRect(0, 0, w, h); for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) { g.fillStyle = ['#bdb5a8', '#b2aa9d', '#c6beb1', '#a9a194'][(x * 3 + y * 5) % 4]; g.fillRect(x * 64 + 2, y * 64 + 2, 60, 60); } speck(g, w, h, 5000, ['#fff', '#5b564e'], 3); blotch(g, w, h, 10, ['#6b655c'], 14, 60, '44'); }, {}, { rough: .85 });
   mk('plaster', 1024, 1024, 1.6, (g, w, h) => { g.fillStyle = '#efece4'; g.fillRect(0, 0, w, h); blotch(g, w, h, 40, ['#dcd7cb', '#faf8f3', '#cfc9bb'], 50, 200, '66'); speck(g, w, h, 12000, ['#fff', '#a39d90'], 3); for (let i = 0; i < 26; i++) { const x = rnd(0, w), l = rnd(80, 420), q = g.createLinearGradient(0, 0, 0, l); q.addColorStop(0, 'rgba(110,100,84,.28)'); q.addColorStop(1, 'rgba(110,100,84,0)'); g.fillStyle = q; g.fillRect(x, 0, rnd(4, 24), l); } g.strokeStyle = 'rgba(120,112,98,.5)'; for (let i = 0; i < 6; i++) { g.beginPath(); let x = rnd(0, w), y = rnd(0, h); g.moveTo(x, y); for (let j = 0; j < 8; j++) g.lineTo(x += rnd(-24, 24), y += rnd(6, 34)); g.stroke(); } }, {}, { rough: .9 });
   mk('planks', 512, 512, 3, (g, w, h) => { for (let y = 0; y < 8; y++) { let x = -rnd(0, 200); while (x < w) { const l = rnd(110, 250); g.fillStyle = ['#c99a66', '#b98552', '#d8ad7c', '#a87243', '#c08d5a'][Math.floor(rnd(0, 5))]; g.fillRect(x, y * 64, l - 3, 61); x += l; } g.fillStyle = '#4b2f17'; g.fillRect(0, y * 64 + 61, w, 3); } for (let i = 0; i < 700; i++) { g.strokeStyle = `rgba(70,40,14,${rnd(.08, .3)})`; const y = rnd(0, h), x = rnd(0, w); g.beginPath(); g.moveTo(x, y); g.lineTo(x + rnd(20, 120), y + rnd(-2, 2)); g.stroke(); } }, {}, { rough: .7 });
@@ -550,7 +666,7 @@ function buildTown(root) {
   const { fl, bx, L, sign, bush, bushes, petals, FLW, clump, pine, roof, sides, flats, table, box, taper, car, wire } = townKit();
 
   // ---------- έδαφος
-  fl(MT.asphalt, 300, 300, 0, 0, 0, 7); fl(MT.tiles, 44, 5.6, -3, 3.9, .02, 3); fl(MT.tiles, 62, 2, 0, -9.9, .02, 3); fl(MT.tiles, 62, 1.8, 0, -17.3, .02, 3); for (const [w, x, z] of [[44, -3, 6.75], [62, 0, -10.95], [62, 0, -16.35]]) bx(MT.wall, w, .1, .16, x, .04, z, 0xd8d4c8, .02, 2);
+  fl(MT.asphalt, 300, 300, 0, 0, 0, 5.5); fl(MT.tiles, 44, 5.6, -3, 3.9, .02, 3); fl(MT.tiles, 62, 2, 0, -9.9, .02, 3); fl(MT.tiles, 62, 1.8, 0, -17.3, .02, 3); for (const [w, x, z] of [[44, -3, 6.75], [62, 0, -10.95], [62, 0, -16.35]]) bx(MT.wall, w, .1, .16, x, .04, z, 0xd8d4c8, .02, 2);
   fl(MT.tiles, 22.5, 12, -18, -24, .015, 3, 0xb98a68); for (let x = -28; x < 30; x += 5) fl(MT.mark, 2.4, .14, x, -13.6, .012); for (let i = 0; i < 7; i++) fl(MT.mark, .12, 5, 4 + i * 2.8, 11.2, .012); for (let i = 0; i < 6; i++) fl(MT.mark, .5, 3.6, -4.4 + i * .95, 26 - 11.2 - 28, .013);
 
   // ---------- φυτά
@@ -607,8 +723,8 @@ function buildTown(root) {
   flush(root);
 }
 const TOWN_THEMES = [
-  { n: 'Πρωί', town: 1, sky: ['#2467b4', '#6fabe0', '#d3e4ec'], mt: ['#8a9a7a', '#a8a98a'], sunD: [.55, .62, .5], sunC: [4.6, 3.9, 3.0], skyH: [.62, .76, .92], skyZ: [.20, .42, .82], gndC: [.42, .38, .32], fogC: [.58, .70, .84], fogK: .0035, expo: .62, lamp: 0, win: .5, shop: .5, skyE: 1.05 },
-  { n: 'Σούρουπο', town: 1, sky: ['#3a5288', '#d98a72', '#ffc47c'], mt: ['#6a5a62', '#8f6f66'], sunD: [-.74, .27, .5], sunC: [5.4, 2.6, 1.15], skyH: [.74, .52, .44], skyZ: [.18, .25, .50], gndC: [.34, .28, .26], fogC: [.70, .47, .38], fogK: .0055, expo: .82, lamp: 10, win: 1, shop: 1.6, skyE: .95 },
+  { n: 'Πρωί', town: 1, sky: ['#3f74a8', '#8db4cf', '#dcdfd2'], mt: ['#8a9a7a', '#a8a98a'], sunD: [.55, .62, .5], sunC: [4.8, 3.8, 2.7], skyH: [.62, .70, .78], skyZ: [.22, .38, .62], gndC: [.42, .38, .32], fogC: [.58, .70, .84], fogK: .0045, expo: .50, lamp: 0, win: .5, shop: .5, skyE: 1.05 },
+  { n: 'Σούρουπο', town: 1, sky: ['#42567e', '#c48d78', '#ffc98a'], mt: ['#6a5a62', '#8f6f66'], sunD: [-.74, .27, .5], sunC: [5.4, 2.6, 1.15], skyH: [.74, .52, .44], skyZ: [.18, .25, .50], gndC: [.34, .28, .26], fogC: [.70, .47, .38], fogK: .0055, expo: .82, lamp: 10, win: 1, shop: 1.6, skyE: .95 },
   { n: 'Νύχτα', town: 1, sky: ['#050a18', '#0e1b36', '#2a3350'], mt: ['#0c1420', '#141d2c'], sunD: [.4, .7, -.45], sunC: [.42, .55, .85], skyH: [.09, .12, .20], skyZ: [.025, .045, .11], gndC: [.07, .07, .09], fogC: [.06, .08, .14], fogK: .007, expo: 1.5, lamp: 30, win: 1.3, shop: 1.5, moon: 1, skyE: .8 }];
 const TOWN_ITEMS = [[0, 21, 'hp'], [-7.75, -4, 'am'], [17.5, -4, 'hp'], [-22.2, -4, 'am'], [28.5, 1.4, 'am'], [-21.8, -22.5, 'hp'], [-27.5, 22, 'sn'], [30, -12, 'lmg'], [5.5, -4, 'sg'], [22.5, 19, 'bp']];
 </script>
@@ -636,7 +752,7 @@ function buildCity(root) {
   const H = 100, wall = (x, z, w, d, h = 1.1, c = 0xe9e2d2, m = MT.plaster) => { solid(x, z, w, d, h); put(m, Geo.box(w, h, d, .03, 3), at(x, h / 2, z), c); put(MT.conc, Geo.box(w + .08, .08, d + .08, .02, 2), at(x, h + .03, z), 0xdcd6c8); };
 
   // ---------- δρόμοι
-  const VX = [-50, 4, 56], HZ = [-74, -46, 46, 74]; fl(MT.asphalt, 420, 420, 0, 0, 0, 7); for (let x = -84; x < 100; x += 40) for (const s of [-1, 1]) fl(MT.conc, 40, 3, x, s * 14.4, .03, 4, 0xe8dfcf);
+  const VX = [-50, 4, 56], HZ = [-74, -46, 46, 74]; fl(MT.asphalt, 420, 420, 0, 0, 0, 5.5); for (let x = -84; x < 100; x += 40) for (const s of [-1, 1]) fl(MT.conc, 40, 3, x, s * 14.4, .03, 4, 0xe8dfcf);
   for (const s of [-1, 1]) { for (const [a, b] of [[-98, -54], [-46, 0], [8, 52], [60, 98]]) bx(MT.conc, b - a, .14, .2, (a + b) / 2, .05, s * 12.9, 0xf0e8d8, .03, 2); DET = 90; for (let x = -96; x < 98; x += 5) if (VX.every(v => Math.abs(v - x) > 6)) fl(MT.mark, 2, .13, x, s * 7, .012); DET = 0; }
   const med = [[-96, -56], [-44, -2], [10, 50], [62, 96]]; for (const [a, b] of med) { const c = (a + b) / 2, w = b - a; for (let x = a + 5; x <= b; x += 10) fl(MT.grass, Math.min(10, b - x + 5), 4.6, x, 0, .07, 3); bx(MT.conc, w, .18, .22, c, .06, 2.4, 0xefe2c6, .04, 2); bx(MT.conc, w, .18, .22, c, .06, -2.4, 0xefe2c6, .04, 2); for (const e of [a, b]) bx(MT.conc, .22, .18, 5, e, .06, 0, 0xefe2c6, .04, 2); DET = 55; for (let i = 0; i < w * 2.2; i++) put(MT.leaf, Geo.plane(.5, .32), at(rnd(a + .4, b - .4), .17, rnd(-2.1, 2.1), rnd(0, 6.3)), pick([0x6f8f45, 0x5f7f3a, 0x80964e])); DET = 0; }
   for (const x of VX) for (const s of [-1, 1]) for (let i = 0; i < 6; i++) fl(MT.mark, .5, 3, x - 3 + i * 1.2, s * 15, .035); for (const z of [-46, 46]) for (let x = -94; x < 98; x += 6) { DET = 80; fl(MT.mark, 2.2, .12, x, z, .012); DET = 0; }
@@ -728,11 +844,23 @@ const WEAPONS = {
   lmg: { n: 'Τιτάνας 100', k: 'lmg', dmg: 33, rpm: 690, mag: 100, res: 400, sp: .026, rec: .012, rl: 3.6, z: 52, p: 3500, c: 0x50564a, a: 0x191b1d },
   pi: { n: 'Σπίθα P', k: 'pi', dmg: 30, rpm: 330, mag: 15, res: 999, sp: .014, rec: .016, rl: 1.2, z: 56, p: 0, semi: 1, c: 0x383d42, a: 0x17191b }
 };
+const holo = (bx, p, y, z = 0) => { const K = 0x3f4346, D = 0x0b0c0d; bx(.027, .01, .08, K, 0, y + .007, z - .035, 0, .002); bx(.042, .013, .078, K, 0, y + .0173, z - .037, 0, .003); bx(.03, .008, .026, K, 0, y + .0258, z - .07, 0, .002); for (const s of [-1, 1]) bx(.0045, .05, .056, K, s * .0245, y + .049, z - .045, 0, .0018); bx(.0535, .0042, .056, K, 0, y + .0748, z - .045, 0, .002); p.push([Geo.cyl(.006, .006, .008, 12), 0xa4a8ab, .026, y + .017, z, 0, 0, PI / 2]); bx(.03, .006, .003, D, 0, y + .022, z + .0115, 0, .001); return y + .0518; };
 function gunParts({ k, c, a }) {
-  const p = [], bx = (w, h, d, col, x, y, z, rx = 0, b = .005) => p.push([Geo.box(w, h, d, b), col, x, y, z, rx]), tube = (r, L, col, y, z, x = 0, n = 14) => p.push([Geo.cyl(r, r, L, n), col, x, y, z, PI / 2]), BK = 0x131517; let muz, sy;
+  const p = [], bx = (w, h, d, col, x, y, z, rx = 0, b = .005) => p.push([Geo.box(w, h, d, b), col, x, y, z, rx]), tube = (r, L, col, y, z, x = 0, n = 14) => p.push([Geo.cyl(r, r, L, n), col, x, y, z, PI / 2]), BK = 0x131517; let muz, sy, ret;
   if (k === 'pi') {
     bx(.032, .042, .2, c, 0, .03, -.06, 0, .006); bx(.029, .03, .165, a, 0, 0, -.05); bx(.032, .125, .052, a, 0, -.066, .028, .2, .01); bx(.006, .012, .01, 0xffffff, 0, .056, -.15, 0, .001); bx(.026, .012, .01, a, 0, .056, .03, 0, .002);
     for (let i = 0; i < 6; i++) bx(.0335, .032, .0035, BK, 0, .032, .006 + i * .007, 0, 0); tube(.0085, .03, 0x0a0a0a, .03, -.165); tube(.011, .012, 0x5a5f63, .03, -.16); bx(.005, .03, .006, a, 0, -.026, -.03, .2, .001); bx(.006, .006, .05, a, 0, -.042, -.02, 0, .002); return { p, muz: -.19, sy: .064, lh: [-.01, -.1, .02] };
+  }
+  if (k === 'ar') { // κύριο τουφέκι: 8γωνος χειροφυλακτήρας, ολογραφικό στόχαστρο
+    const K = 0x474b4f, PO = 0x1d1e1e, ST = 0xa4a8ab, oct = (L, y, z) => p.push([Geo.cyl(.0285, .0285, L, 8), K, 0, y, z, PI / 2]);
+    bx(.046, .05, .25, K, 0, .022, -.01, 0, .007); bx(.043, .05, .2, K, 0, -.022, .015, 0, .008); bx(.036, .055, .085, K, 0, -.052, -.065, .1, .006); bx(.003, .02, .066, BK, .0232, .022, -.02, 0, .001); bx(.003, .015, .05, ST, .0238, .024, -.02, 0, .001); p.push([Geo.box(.004, .024, .076, .002), K, .0245, .007, -.02, 0, 0, -.35], [Geo.cyl(.011, .011, .03, 16), K, .022, .03, .045, PI / 2, .5]); for (const z of [-.06, .07]) p.push([Geo.cyl(.0035, .0035, .05, 10), ST, 0, -.01, z, 0, 0, PI / 2]); bx(.05, .008, .02, K, 0, -.006, .05, 0, .003); bx(.03, .01, .028, K, 0, .045, .115, 0, .003);
+    oct(.3, .022, -.29); for (let i = 0; i < 6; i++) for (const a of [0, PI / 2, PI, -PI / 4, -PI * .75]) p.push([Geo.box(.0022, .008, .03, .001), BK, Math.cos(a) * .0266, .022 + Math.sin(a) * .0266, -.175 - i * .045, 0, 0, a]);
+    bx(.0212, .009, .56, K, 0, .0515, -.155, 0, .0015); for (let i = 0; i < 55; i++) bx(.0235, .0046, .0052, K, 0, .0572, .118 - i * .0101, 0, .0008);
+    tube(.0092, .17, ST, .022, -.51); tube(.0125, .03, K, .022, -.455); tube(.0142, .075, K, .022, -.632, 0, 24); tube(.0062, .078, 0x050505, .022, -.634); for (let i = 0; i < 3; i++) bx(.031, .008, .01, BK, 0, .022, -.61 - i * .019, 0, .001);
+    bx(.03, .105, .045, PO, 0, -.092, .082, .36, .011); for (let i = 0; i < 6; i++) bx(.0308, .002, .036, BK, 0, -.07 - i * .011, .075 + i * .0042, .36, .0008); bx(.011, .003, .062, K, 0, -.075, .03, 0, .001); bx(.011, .026, .003, K, 0, -.062, 0, .1, .001); bx(.005, .024, .006, ST, 0, -.057, .032, .25, .002);
+    tube(.0145, .17, K, .016, .2, 0, 20); bx(.036, .045, .125, PO, 0, .014, .25, 0, .011); bx(.03, .085, .04, PO, 0, -.022, .302, 0, .009); bx(.028, .016, .1, PO, 0, -.034, .25, -.42, .005); bx(.036, .125, .014, BK, 0, -.016, .325, 0, .005); bx(.026, .072, .032, PO, 0, -.042, -.285, -.2, .01); bx(.032, .026, .07, PO, 0, .0735, -.375, 0, .005); tube(.007, .004, 0x050505, .0745, -.412, .008); tube(.005, .005, ST, .0745, -.412, -.008);
+    for (let i = 0; i < 5; i++) bx(.0225, .036, .058, PO, 0, -.074 - i * .03, -.064 - i * i * .0022 - i * .002, .05 + i * .055, .004); for (let i = 0; i < 4; i++) bx(.0232, .003, .044, BK, 0, -.096 - i * .027, -.064 - i * i * .0022 - i * .003, .08 + i * .05, .0008); bx(.027, .01, .064, PO, 0, -.212, -.108, .3, .003);
+    return { p, muz: -.68, sy: holo(bx, p, .057), lh: [-.003, -.036, -.285], holo: -.045, hip: [.14, -.138, -.4], az: .15 };
   }
   const L = { ar: .26, smg: .13, ak: .22, sg: .26, bp: .22, sn: .3, lmg: .28 }[k], bl = { ar: .18, smg: .1, ak: .2, sg: .2, bp: .15, sn: .38, lmg: .25 }[k], hz = -.17 - L / 2, bz = -.17 - L, wood = k === 'ak' || k === 'sg';
   bx(.05, .07, .33, c, 0, .004, 0, 0, .009); bx(.046, .04, .24, a, 0, -.036, .01, 0, .007); bx(.003, .024, .075, BK, .0262, .016, -.03, 0, 0); bx(.006, .008, .05, 0x6b7074, .027, .03, -.02, 0, .002); tube(.006, .012, 0x6b7074, -.02, .09, .024, 8); tube(.006, .012, 0x6b7074, -.02, -.1, .024, 8);
@@ -747,11 +875,12 @@ function gunParts({ k, c, a }) {
   else { tube(.013, .17, 0x24282b, -.002, .24); bx(.034, .095, .09, k === 'bp' ? c : a, 0, -.032, .335, 0, .011); bx(.026, .02, .1, a, 0, .016, .31, 0, .007); bx(.036, .11, .014, BK, 0, -.034, .388, 0, .005); }
   bx(.021, .01, .33, 0x1c1f20, 0, .045, 0, 0, .002); for (let i = 0; i < 22; i++) bx(.0235, .004, .0075, 0x101213, 0, .0515, -.155 + i * .0147, 0, 0); if (!wood && k !== 'smg') { bx(.02, .008, L - .02, 0x1c1f20, 0, .034, hz, 0, .002); for (let i = 0; i < L / .0155; i++) bx(.0225, .004, .0075, 0x101213, 0, .039, -.185 - i * .0147, 0, 0); }
   if (k === 'sn') { tube(.017, .2, BK, .095, -.01); p.push([Geo.cyl(.027, .018, .07, 18), BK, 0, .095, -.14, -PI / 2], [Geo.cyl(.019, .024, .05, 18), BK, 0, .095, .1, -PI / 2]); tube(.024, .004, 0x2f79b8, .095, -.1752); tube(.009, .05, 0x24282b, .095, 0, .022, 10); for (const z of [-.06, .05]) bx(.024, .04, .018, 0x24282b, 0, .066, z, 0, .003); sy = .095; }
-  else if (k === 'ar' || k === 'bp' || k === 'lmg') { bx(.032, .01, .055, BK, 0, .058, 0, 0, .002); for (const s of [-1, 1]) bx(.004, .042, .042, BK, s * .0172, .083, 0, 0, .0015); bx(.0385, .004, .042, BK, 0, .1055, 0, 0, .0015); bx(.012, .008, .012, BK, .023, .07, .01, 0, .002); sy = .083; if (k !== 'lmg') bx(.028, .09, .032, a, 0, -.064, hz - .02, -.12, .01); }
+  else if (k === 'bp' || k === 'lmg' || k === 'smg') { sy = holo(bx, p, .0515); ret = -.045; if (k === 'bp') bx(.028, .09, .032, a, 0, -.064, hz - .02, -.12, .01); }
+  else if (k === 'old') { bx(.032, .01, .055, BK, 0, .058, 0, 0, .002); for (const s of [-1, 1]) bx(.004, .042, .042, BK, s * .0172, .083, 0, 0, .0015); bx(.0385, .004, .042, BK, 0, .1055, 0, 0, .0015); bx(.012, .008, .012, BK, .023, .07, .01, 0, .002); sy = .083; if (k !== 'lmg') bx(.028, .09, .032, a, 0, -.064, hz - .02, -.12, .01); }
   else { bx(.005, .04, .008, BK, 0, .05, bz - .015, 0, .001); bx(.02, .012, .008, BK, 0, .03, bz - .015, 0, .002); for (const s of [-1, 1]) bx(.008, .018, .01, BK, s * .008, .061, -.12, 0, .002); bx(.003, .01, .004, 0xffffff, 0, .068, bz - .011, 0, 0); sy = .071; }
-  return { p, muz, sy, lh: [-.003, -.05, hz] };
+  return { p, muz, sy, lh: [-.003, -.05, hz], holo: ret };
 }
-const GUN = {}; for (const i in WEAPONS) { const g = gunParts(WEAPONS[i]); GUN[i] = { geo: Geo.merge(g.p), muz: g.muz, sy: g.sy, lh: g.lh }; }
+const GUN = {}; for (const i in WEAPONS) { const g = gunParts(WEAPONS[i]); GUN[i] = { geo: Geo.merge(g.p), muz: g.muz, sy: g.sy, lh: g.lh, holo: g.holo, hip: g.hip, az: g.az }; }
 
 /* ---------- υφές ---------- */
 function canvas(w, h, fn) { const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d', { willReadFrequently: true }), w, h); return c; }
@@ -783,11 +912,11 @@ function buildTextures() {
   M('win', { ...T.win, rough: .12, metal: 0, kind: 2 }); M('winL', { ...T.winL, rough: .4, kind: 2, em: [3.2, 1.9, .75] }); M('door', { ...T.door, rough: .6, metal: .3 }); M('shut', { ...T.shut, rough: .5, metal: .4 }); M('fence', { ...T.fence, rough: .4, metal: .8, cut: .35, both: true });
   M('ice', { ...T.ice, rough: .12, color: [.75, .92, 1], snow: .8 }); M('snow', { rough: .85, color: [.86, .9, .95], nmap: T.snow.nmap, ns: .6 }); M('icicle', { rough: .06, color: [.55, .78, .9], ns: 0 }); M('bag', { nmap: T.camo.nmap, map: T.camo.map, rough: .95, snow: .9, ns: .8 }); M('pine', { rough: .95, snow: 1.0, ns: 0 });
   M('gun', { map: T.metal.nmap && R.white, rough: .38, metal: .55, ns: 0 }); M('hand', { nmap: T.camo.nmap, map: T.camo.map, rough: .9, ns: .5 }); M('sol', { ...T.camo, rough: .88, ns: .7 }); M('solH', { rough: .6, ns: 0 });
-  M('lamp', { rough: .5, em: [0, 0, 0] }); M('red', { em: [9, .5, .2] }); M('dome', { ...T.metal, rough: .55, snow: 1, ns: .4 });
+  M('lamp', { rough: .5, em: [0, 0, 0] }); buildLook(); M('red', { em: [9, .5, .2] }); M('dome', { ...T.metal, rough: .55, snow: 1, ns: .4 });
 }
 
 /* ---------- στρατιώτες ---------- */
-const PALETTES = [[0xd5dbdc, 0x7d858a, 0x9aa3a6], [0xb2946a, 0x5c4a31, 0x8a7650], [0x7c8a5e, 0x3c4430, 0x59654a], [0x6f8fb0, 0x2b3d52, 0x48637f], [0xc9683a, 0x3b2a22, 0x7a4630], [0x8a7bb0, 0x35304a, 0x5b5180], [0x4f8fe0, 0x1c3050, 0x2f5c9c], [0xd8483a, 0x40191a, 0x8c2a22]];
+const PALETTES = [[0xd5dbdc, 0x7d858a, 0x9aa3a6], [0xb2946a, 0x5c4a31, 0x8a7650], [0x6b7058, 0x33382b, 0x4a5040], [0x6f8fb0, 0x2b3d52, 0x48637f], [0xc9683a, 0x3b2a22, 0x7a4630], [0x8a7bb0, 0x35304a, 0x5b5180], [0x4f8fe0, 0x1c3050, 0x2f5c9c], [0xd8483a, 0x40191a, 0x8c2a22]];
 let SOLDIER;
 function buildSoldiers() {
   const B = (w, h, d, b = .02) => Geo.box(w, h, d, b), sk = 0xb9835f, bt = 0x1f1d1b;
@@ -878,21 +1007,21 @@ function footprint(x, z, a, side, k = .9) { const s = Math.sin(a), c = Math.cos(
 
 /* ---------- ουρανός και ώρα της ημέρας ---------- */
 const THEMES = [
-  { n: 'Πρωί', sky: ['#2f6fae', '#8fbfe2', '#dfe6e6'], mt: ['#7f9db6', '#e6eef4'], sunD: [.62, .42, .5], sunC: [4.3, 3.45, 2.5], skyH: [.62, .74, .88], skyZ: [.22, .40, .70], gndC: [.42, .48, .56], fogC: [.50, .64, .80], fogK: .0062, expo: .60, lamp: 0, win: .5, skyE: 1.05 },
+  { n: 'Πρωί', sky: ['#2f6fae', '#8fbfe2', '#dfe6e6'], mt: ['#7f9db6', '#e6eef4'], sunD: [.62, .42, .5], sunC: [4.3, 3.45, 2.5], skyH: [.62, .74, .88], skyZ: [.22, .40, .70], gndC: [.42, .48, .56], fogC: [.50, .64, .80], fogK: .0062, expo: .50, lamp: 0, win: .5, skyE: 1.05 },
   { n: 'Σούρουπο', sky: ['#31477a', '#c98486', '#ffc07a'], mt: ['#6a5f85', '#f0b9a0'], sunD: [-.72, .24, .45], sunC: [5.2, 2.3, .95], skyH: [.72, .48, .44], skyZ: [.17, .22, .46], gndC: [.34, .30, .38], fogC: [.66, .43, .40], fogK: .011, expo: .82, lamp: 9, win: 1, skyE: .95 },
   { n: 'Νύχτα', sky: ['#050b1a', '#0f2340', '#23435f'], mt: ['#14263c', '#3a5b7a'], sunD: [.45, .62, -.5], sunC: [.52, .72, 1.05], skyH: [.085, .15, .23], skyZ: [.025, .055, .12], gndC: [.06, .09, .13], fogC: [.055, .105, .17], fogK: .013, expo: 1.5, lamp: 22, win: 1.3, night: 1, skyE: .8 }];
 let skyIdx = '';
 function setTheme(i) {
   if (MAP.id + i === skyIdx) return; skyIdx = MAP.id + i; const t = MAP.themes[i], l = Math.hypot(...t.sunD); if (R.env.sky) R.gl.deleteTexture(R.env.sky);
-  const sky = R.tex(canvas(2048, 1024, (g, w, h) => {
+  const sky = t.town ? R.bakeSky(t) : R.tex(canvas(2048, 1024, (g, w, h) => {
     const q = g.createLinearGradient(0, h * .05, 0, h * .51); t.sky.forEach((c, k) => q.addColorStop(k / 2, c)); g.fillStyle = q; g.fillRect(0, 0, w, h); if (t.night || t.moon) for (let k = 0; k < 1100; k++) { g.fillStyle = `rgba(255,255,255,${rnd(.15, 1)})`; const s = rnd(.6, 1.9); g.fillRect(rnd(0, w), rnd(0, h * .46), s, s); }
     for (let k = 0; k < 34; k++) { const x = rnd(0, w), y = rnd(h * .16, h * .42); for (let j = 0; j < 20; j++) { const r = rnd(12, 46), qx = x + rnd(-130, 130), py = y + rnd(-9, 9), a = t.night ? .035 : t.moon ? .05 : .16; for (const px of [qx - w, qx, qx + w]) { if (px < -r || px > w + r) continue; const z = g.createRadialGradient(px, py, 0, px, py, r); z.addColorStop(0, `rgba(255,246,238,${a})`); z.addColorStop(1, 'rgba(255,246,238,0)'); g.fillStyle = z; g.fillRect(px - r, py - r, r * 2, r * 2); } } }
-    if (t.town) for (const [H, c, sd] of [[.062, t.mt[0], 2], [.036, t.mt[1], 5]]) { g.fillStyle = c; g.globalAlpha = .9; g.beginPath(); g.moveTo(0, h * .52); for (let x = 0; x <= w; x += 4) { const u = x / w * PI * 2; g.lineTo(x, h * .5 - h * H * (.45 + .25 * Math.sin(u * sd + 1) + .18 * Math.sin(u * (sd + 5)) + .05 * Math.sin(u * 23) + .02 * Math.sin(u * 61))); } g.lineTo(w, h * .52); g.fill(); g.globalAlpha = 1; } else
+    if (0) for (const [H, c, sd] of [[.062, t.mt[0], 2], [.036, t.mt[1], 5]]) { g.fillStyle = c; g.globalAlpha = .9; g.beginPath(); g.moveTo(0, h * .52); for (let x = 0; x <= w; x += 4) { const u = x / w * PI * 2; g.lineTo(x, h * .5 - h * H * (.45 + .25 * Math.sin(u * sd + 1) + .18 * Math.sin(u * (sd + 5)) + .05 * Math.sin(u * 23) + .02 * Math.sin(u * 61))); } g.lineTo(w, h * .52); g.fill(); g.globalAlpha = 1; } else
     for (const [n, H, al, wd] of [[13, .15, .5, 190], [19, .1, .22, 130]]) for (let k = 0; k < n; k++) { const px = (k + rnd(.2, .8)) * w / n, ph = h * H * rnd(.6, 1), by = h * .505, ty = by - ph, N = 9, jag = (x1, j) => { const a = []; for (let i = 1; i <= N; i++) { const f = i / N; a.push([x1 * f + rnd(-j, j) * (i < N), ty + ph * Math.pow(f, .85) + rnd(-5, 5) * (i < N)]); } return a; }, le = jag(-wd * rnd(.8, 1.2), 8), ri = jag(wd * rnd(.8, 1.2), 8), mi = jag(rnd(-25, 45), 14);
       for (const o of [-w, 0, w]) { if (px + o < -300 || px + o > w + 300) continue; for (const [ed, c] of [[le, t.mt[1]], [ri, t.mt[0]]]) { g.fillStyle = c; g.beginPath(); g.moveTo(px + o, ty); ed.forEach(([x, y]) => g.lineTo(px + o + x, y)); mi.slice().reverse().forEach(([x, y]) => g.lineTo(px + o + x, y)); g.fill(); } for (const [ed, c, s] of [[le, t.mt[0], .5], [ri, t.mt[1], .55]]) { g.fillStyle = c; g.globalAlpha = .5; ed.slice(0, 7).forEach(([x, y], i) => { for (const f of [.3, .68]) { g.beginPath(); g.moveTo(px + o + x * f, y - 9); g.lineTo(px + o + x * (f - .13), y + 20 + i * 2); g.lineTo(px + o + x * (f + .1), y + 15); g.fill(); } }); g.globalAlpha = 1; } }
       if (k === n - 1) { const q2 = g.createLinearGradient(0, h * (.5 - H), 0, h * .505); q2.addColorStop(0, t.sky[2] + '00'); q2.addColorStop(1, t.sky[2]); g.globalAlpha = al + .25; g.fillStyle = q2; g.fillRect(0, h * (.5 - H), w, h * (H + .01)); g.globalAlpha = 1; } }
     g.fillStyle = t.sky[2]; g.fillRect(0, h * .5, w, h * .5); }), { srgb: false });
-  R.env = { ...t, sky, sunD: t.sunD.map(v => v / l) }; MT.winL.em = [3.4, 1.9, .7].map(v => v * t.win); if (MT.glass) { MT.glass.em = [2.6, 2.1, 1.5].map(v => v * (t.shop || 0)); for (const m of MT.signs) m.em = Array(3).fill(t.lamp ? .55 : 0); } R.farShadow(MAP.root, MAP.size / 2); MT.lamp.em = t.lamp ? [10, 8, 5.4] : [.5, .5, .45];
+  R.env = { ...t, sky, sunD: t.sunD.map(v => v / l) }; MT.winL.em = [3.4, 1.9, .7].map(v => v * t.win); if (MT.glass) { MT.glass.em = [2.6, 2.1, 1.5].map(v => v * (t.shop || 0)); for (const m of MT.signs || []) m.em = Array(3).fill(t.lamp ? .55 : 0); } R.farShadow(MAP.root, MAP.size / 2); MAP.sh = MAP.shafts ? MAP.shafts() : null; MT.lamp.em = t.lamp ? [10, 8, 5.4] : [.5, .5, .45];
 }
 
 /* ---------- συγκρούσεις, ακτίνες, πλοήγηση ---------- */
@@ -920,13 +1049,14 @@ function hitBody(o, d, e) {
 /* ---------- χάρτες ---------- */
 const BASE_ITEMS = [[0, 20, 'hp'], [-13, 4, 'am'], [12, -8, 'hp'], [-6.5, -10.5, 'am'], [25, 12, 'am'], [-28, -14, 'hp'], [-27.5, 24, 'sn'], [26.5, -19.5, 'lmg'], [-1, -23, 'sg'], [6.8, 4.5, 'bp']];
 const MAPS = {
+  depot: { id: 'depot', n: 'Αποθήκη', size: 88, o: [0, 0], snow: false, build: r => buildDepot(r), themes: DEPOT_THEMES, items: DEPOT_ITEMS, room: DEPOT_ROOM, shafts: depotShafts, veh: [['jeep', 29.5, 16, 0], ['moto', -3, 27, 0], ['jeep', -30, -2, PI / 2], ['moto', 20.5, -33, 0], ['moto', -21, 20, 0]] },
   city: { id: 'city', n: 'Λεωφόρος', size: 200, o: [4, 0], snow: false, build: r => buildCity(r), themes: TOWN_THEMES, items: CITY_ITEMS, veh: [['moto', 1.6, 22, 0], ['jeep', 6, 36, 0], ['jeep', -30, 7.5, PI / 2], ['moto', 30, -7.5, -PI / 2], ['moto', -50, -30, 0], ['jeep', 56, -25, 0], ['moto', 56, 62, 0], ['jeep', -50, 62, 0], ['moto', 22, -46, PI / 2], ['moto', -78, 46, PI / 2]] },
   town: { id: 'town', n: 'Γειτονιά', size: 66, o: [0, 0], snow: false, build: r => buildTown(r), themes: TOWN_THEMES, items: TOWN_ITEMS, veh: [['moto', -2.5, 24, 0], ['moto', 18, -13.5, PI / 2]] },
   base: { id: 'base', n: 'Παγωμένη βάση', size: 66, o: [0, 0], snow: true, build: r => buildBase(r), themes: THEMES, items: BASE_ITEMS }
 };
-let MAP = MAPS.city, reach = [];
+let MAP = MAPS.depot, reach = [];
 function useMap(id) {
-  const m = MAPS[id] || MAPS.city; if (MAP === m && m.root && scene.kids.includes(m.root)) return; if (MAP.root) scene.remove(MAP.root); MAP = m; solids.length = LAMPS.length = 0;
+  const m = MAPS[id] || MAPS.depot; if (MAP === m && m.root && scene.kids.includes(m.root)) return; if (MAP.root) scene.remove(MAP.root); MAP = m; solids.length = LAMPS.length = 0;
   if (m.root) { solids.push(...m.solids); LAMPS.push(...m.lamps); } else { m.root = new Node3(); m.stamps = m.build(m.root) || []; m.solids = [...solids]; m.lamps = [...LAMPS]; }
   scene.kids.unshift(m.root); R.snowy = m.snow; R.clearTrail(); if (m.snow) R.stamp(m.stamps); buildNav(m.size); flow(m.o[0], 28.5 + m.o[1]); reach = [...dist.keys()].filter(c => dist[c] >= 0 && !blocked[c]); skyIdx = '';
   if (!m.fixed) { m.fixed = 1; m.items = m.items.map(([x, z, k]) => { let b = null, q = 1e9; for (const c of reach) { const d = Math.hypot(cellX(c) - x, cellZ(c) - z); if (d < q) { q = d; b = c; } } return q < .8 ? [x, z, k] : [cellX(b), cellZ(b), k]; }); }
@@ -1047,7 +1177,7 @@ class RoomNet {
     n.dead = false; r.onConnection(() => {}, () => { n.dead = true; }); for (let i = 0; i < 40 && !r.connected() && !n.dead; i++) await wait(150); return r.connected() ? n : null;
   }
   async join(code, cb) {
-    const r = await this.room.join('fz5-' + code), ids = new Set(); const self = () => r.peers().find(p => p.sameTab); for (let i = 0; i < 30 && !self(); i++) await wait(100); const me = self(); if (!me) { r.leave(); throw new NetError('Η σύνδεση άργησε. Δοκίμασε ξανά.'); }
+    const r = await this.room.join('fz6-' + code), ids = new Set(); const self = () => r.peers().find(p => p.sameTab); for (let i = 0; i < 30 && !self(); i++) await wait(100); const me = self(); if (!me) { r.leave(); throw new NetError('Η σύνδεση άργησε. Δοκίμασε ξανά.'); }
     const see = p => { if (p.sameTab || p.kind !== 'viewer') return; ids.add(p.peer); if (p.presence.g) cb.state(p.peer, p.presence.g); };
     r.onPeers(c => { c.joined.forEach(see); c.updated.forEach(see); c.left.forEach(p => { ids.delete(p.peer); cb.leave(p.peer); }); }, () => cb.end('Η σύνδεση με το δωμάτιο χάθηκε.'));
     return { id: me.peer, code, count: () => r.peers().filter(p => p.kind === 'viewer').length, send: s => r.presence({ g: s }).catch(() => {}), leave: () => { this.advert(null); r.leave().catch(() => {}); } };
@@ -1061,7 +1191,7 @@ class RoomNet {
 
 class PeerNet {
   constructor() { this.kind = 'peer'; }
-  static PFX = 'pagomeni-zoni-v5-';
+  static PFX = 'pagomeni-zoni-v6-';
   static async open() {
     if (!window.Peer) for (const u of ['https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js', 'https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js']) { const ok = await new Promise(r => { const s = document.createElement('script'); s.src = u; s.onload = () => r(true); s.onerror = () => r(false); document.head.append(s); }); if (ok && window.Peer) break; }
     return window.Peer ? new PeerNet() : null;
@@ -1109,7 +1239,7 @@ const Net = {
 /* =====================================================================
    fx.js - σωματίδια, λάμψεις, τροχιές, ίχνη, ήχος
    ===================================================================== */
-const SH = { dot: 0, beam: 1, smoke: 2, flash: 3, disc: 4 };
+const SH = { dot: 0, beam: 1, smoke: 2, flash: 3, disc: 4, shaft: 5 };
 const FX = {
   parts: [], beams: [], holes: [], stamps: [], lights: [], alpha: [], add: [], t: 0,
   clear() { this.parts.length = this.beams.length = this.holes.length = this.lights.length = 0; },
@@ -1117,12 +1247,12 @@ const FX = {
   burst(p, n, spd, o, up = 0) { for (let i = 0; i < n; i++) { const d = V(rnd(-1, 1), rnd(-1, 1) + up, rnd(-1, 1)).norm().mul(spd * rnd(.3, 1)); this.part(p, d, { ...o, L: o.L * rnd(.6, 1.2), s: o.s * rnd(.6, 1.3) }); } },
   light(p, c, i, r, L) { this.lights.push({ p: p.clone(), c, i, i0: i, r, t: 0, L }); },
   tracer(a, b, c = [7, 3.6, 1.3]) { const L = a.dist(b); if (L < 1) return; const d = b.clone().sub(a).mul(1 / L); this.beams.push({ a: a.clone(), d, L, x: 0, c }); },
-  muzzle(p, big = 1) { this.part(p, V(), { L: .05, s: .26 * big, s1: .34 * big, c: [9, 5, 1.8], sh: SH.flash, add: true, vr: 0 }); this.part(p, V(0, .4, 0), { L: .5, s: .08, s1: .5 * big, c: [.8, .83, .88], a: .2, sh: SH.smoke }); this.light(p, [1, .62, .28], 16 * big, 9, .06); },
+  muzzle(p, big = 1) { this.part(p, V(), { L: .05, s: .26 * big, s1: .34 * big, c: [11, 6, 2.2], sh: SH.flash, add: true, vr: 0 }); this.part(p, V(), { L: .045, s: .09 * big, s1: .13 * big, c: [14, 10, 6], add: true, vr: 0 }); this.part(p, V(0, .4, 0), { L: .5, s: .08, s1: .5 * big, c: [.8, .83, .88], a: .2, sh: SH.smoke }); this.light(p, [1, .62, .28], 26 * big, 11, .07); },
   impact(p, n, veh) {
     const N = V(...n), snow = n[1] > .5 && MAP.snow, q = p.clone().addS(N, .03); const t = Math.abs(N.y) > .9 ? V(1, 0, 0) : V(0, 1, 0), x = t.cross(N).norm(), y = N.clone().cross(x), s = snow ? .09 : .05;
     if (!veh) this.holes.push([p.x + N.x * .012, p.y + N.y * .012, p.z + N.z * .012, x.x * s, x.y * s, x.z * s, y.x * s, y.y * s, y.z * s, ...(snow ? [.32, .40, .50, .7] : [.03, .03, .035, 1]), SH.disc]); if (this.holes.length > 140) this.holes.shift();
     for (let i = 0; i < (snow ? 9 : 6); i++) this.part(q, N.clone().mul(rnd(1.5, snow ? 5 : 3.5)).add(V(rnd(-1, 1), rnd(-1, 1), rnd(-1, 1))), { L: rnd(.3, .7), s: rnd(.012, .034), g: 11, drag: .5, c: snow ? [.95, 1, 1.05] : [.55, .54, .5], sh: SH.disc });
-    this.part(q, N.clone().mul(.9), { L: .7, s: .1, s1: snow ? .75 : .5, c: snow ? [1.05, 1.1, 1.15] : [.75, .73, .7], a: .6, sh: SH.smoke, drag: 3 }); if (!snow) for (let i = 0; i < 4; i++) this.part(q, N.clone().mul(rnd(2, 6)).add(V(rnd(-3, 3), rnd(-2, 3), rnd(-3, 3))), { L: rnd(.1, .25), s: .012, g: 9, c: [9, 4.5, 1.2], add: true, sh: SH.beam, st: 1 });
+    this.part(q, N.clone().mul(.9), { L: .7, s: .1, s1: snow ? .75 : .5, c: snow ? [1.05, 1.1, 1.15] : [.75, .73, .7], a: .6, sh: SH.smoke, drag: 3 }); if (!snow) for (let i = 0; i < 11; i++) this.part(q, N.clone().mul(rnd(1.5, 7)).add(V(rnd(-3, 3), rnd(-2, 3), rnd(-3, 3))), { L: rnd(.12, .5), s: .009, g: 11, c: [9, 4.5, 1.2], add: true, sh: SH.beam, st: 1 });
   },
   hit(p) { this.burst(p, 7, 2.4, { L: .35, s: .025, c: [.85, .88, .92], g: 7, sh: SH.disc }); this.part(p, V(0, .3, 0), { L: .4, s: .1, s1: .42, c: [.9, .92, .95], a: .5, sh: SH.smoke }); },
   casing(p, d) { this.part(p, d, { L: .9, s: .013, g: 12, drag: .2, c: [1.3, .85, .3], sh: SH.beam, st: .6, vr: 20 }); },
@@ -1145,6 +1275,7 @@ const FX = {
       if (q.st) { const l = q.v.len() || 1, D = q.v.clone().mul(1 / l), w = D.clone().cross(E.clone().sub(q.p)).norm().mul(q.s), h = q.st * Math.min(.35, .03 + l * .02); d = [q.p.x, q.p.y, q.p.z, D.x * h, D.y * h, D.z * h, w.x, w.y, w.z, ...q.c, a, q.sh]; } else d = [q.p.x, q.p.y, q.p.z, r.x * c + u.x * z, r.y * c + u.y * z, r.z * c + u.z * z, u.x * c - r.x * z, u.y * c - r.y * z, u.z * c - r.z * z, ...q.c, a, q.sh];
       if (q.add) this.add.push(d); else al.push([q.p.dist(E), d]);
     }
+    if (MAP.sh && R.quality) { const c = R.env.sunC.map(v => v * .02); for (const s of MAP.sh) this.add.push([...s, ...c, 1, SH.shaft]); }
     al.sort((a, b) => b[0] - a[0]); for (const x of al) this.alpha.push(x[1]);
     for (let i = this.beams.length - 1; i >= 0; i--) { const b = this.beams[i]; b.x += dt * 190; if (b.x - 9 > b.L) { this.beams.splice(i, 1); continue; } const x0 = Math.max(0, b.x - 9), x1 = Math.min(b.L, b.x + 3), h = (x1 - x0) / 2; if (h <= 0) continue; const m = b.a.clone().addS(b.d, x0 + h), w = b.d.clone().cross(E.clone().sub(m)).norm().mul(.016 + m.dist(E) * .0012); this.add.push([m.x, m.y, m.z, b.d.x * h, b.d.y * h, b.d.z * h, w.x, w.y, w.z, ...b.c, 1, SH.beam]); }
     const fl = .75 + .25 * Math.sin(this.t * 13) * Math.sin(this.t * 7.3), L = !MAP.snow ? [] : [{ p: V(FIRE.x + 1, 2.2, FIRE.z + 1.2), c: [1, .42, .12], i: 26 * fl, r: 17 }]; const lamp = R.env.lamp || 0; if (lamp) for (const l of LAMPS) L.push({ p: l.p, c: [1, .78, .48], i: lamp, r: l.r }); Veh.lights(L);
@@ -1347,8 +1478,8 @@ const $ = i => document.getElementById(i), angle = a => Math.atan2(Math.sin(a), 
 
 /* ---------- αποθήκευση ---------- */
 const KEY = 'pagomeni-zoni-1';
-let S = { coins: 500, own: ['ar', 'pi', 'smg0'], slots: ['ar', 'smg0'], mission: 1, opt: { aim: true, fire: false, pick: true }, snd: true, nick: '', gfx: 0, res: 0, sharp: 1, fps: 0, mt: 1, mb: 8, msk: 1, map: 'city', v: 3 };
-function load(d) { if (d && d.own && d.slots) { S = { ...S, ...d, opt: { ...S.opt, ...d.opt }, v: 3 }; if (d.v !== 3) S.map = 'city'; } if (!S.nick) S.nick = 'Παίκτης ' + Math.floor(rnd(10, 99)); }
+let S = { coins: 500, own: ['ar', 'pi', 'smg0'], slots: ['ar', 'smg0'], mission: 1, opt: { aim: true, fire: false, pick: true }, snd: true, nick: '', gfx: 0, res: 0, sharp: 1, fps: 0, mt: 1, mb: 8, msk: 1, map: 'depot', v: 4 };
+function load(d) { if (d && d.own && d.slots) { S = { ...S, ...d, opt: { ...S.opt, ...d.opt }, v: 4 }; if (d.v !== 4) S.map = 'depot'; } if (!S.nick) S.nick = 'Παίκτης ' + Math.floor(rnd(10, 99)); }
 try { load(JSON.parse(localStorage.getItem(KEY))); } catch (e) { load(); }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ιδιωτική περιήγηση */ } };
 
@@ -1356,7 +1487,9 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch
 let st = 'menu', P = null, slots = [], cur = 0, en = [], nades = [], picks = [], kills = 0, target = 12, heads = 0, shots = 0, hits = 0, earn = 0, spawnT = 0, flowT = 0, time = 0, msgT = 0, streak = 0, streakT = 0, hitT = 0, hitH = false, dirT = 0, dirA = 0, shake = 0, locked = false;
 const key = {}, inp = { jx: 0, jy: 0, fire: false, ads: false }, eye = V(), dir = V(), cam = { pos: V(), rx: 0, ry: 0, rz: 0, fov: 70 }, icons = {};
 const touch = () => document.body.classList.contains('touch'), goalOf = m => Math.min(8 + m * 4, 40);
-let hero, vm, vgun, hL, hR;
+let hero, vm, vgun, hL, hR, vret, HF = 58;
+/* ελατήρια: η ανάκρουση τινάζει το όπλο και το αφήνει να κάτσει */
+const spring = (k, c) => ({ x: 0, v: 0, step(dt) { const n = Math.max(1, Math.ceil(dt / .008)), h = dt / n; for (let i = 0; i < n; i++) { this.v += (-this.x * k - this.v * c) * h; this.x += this.v * h; } return this.x; } }), KZ = spring(260, 22), KP = spring(240, 19), KR = spring(200, 15), KY = spring(220, 18);
 
 function newPlayer(x, z, yaw = 0) { return { p: V(x, 0, z), yaw, pitch: 0, hp: 100, cr: false, h: 1.65, nade: 4, hurt: 9, vx: 0, vz: 0, bob: 0, rx: 0, rk: 0, cd: 0, rl: 0, shots: P ? P.shots : 0, dead: 0, prot: 0, sx: 0, sy: 0, adsT: 0, draw: 1, rn: 0 }; }
 function loadout() { slots = [S.slots[0], S.slots[1], 'pi'].map(i => ({ i, w: WEAPONS[i], am: WEAPONS[i].mag, res: WEAPONS[i].res })); cur = -1; swap(0); }
@@ -1428,7 +1561,7 @@ document.querySelectorAll('.chk').forEach(b => b.onclick = () => { S.opt[b.datas
 /* ---------- όπλα ---------- */
 function swap(i) { if (i === cur || !slots[i] || (P && P.dead)) return; cur = i; const s = slots[i], g = GUN[s.i]; P.rl = 0; P.cd = .35; P.draw = 1; vgun.geo = g.geo; hL.pos.set(...g.lh); s.w.k === 'pi' ? hR.pos.set(.005, -.07, .04) : hR.pos.set(0, -.09, .1); inp.ads = false; hud(); Snd.tone(.1, .05, 900, 500, 'square'); }
 function reload() { const s = slots[cur]; if (P.dead || P.rl > 0 || s.am === s.w.mag || s.res <= 0) return; P.rl = s.w.rl; inp.ads = false; Snd.tone(.12, .06, 700, 300, 'square'); Snd.tone(.14, .06, 500, 900, 'square', s.w.rl * .7); }
-function muzzlePos() { const g = GUN[slots[cur].i], p = V(0, .014, g.muz).apply(vm.matrix()), k = Math.tan(cam.fov * PI / 360) / Math.tan(29 * PI / 180); p.x *= k; p.y *= k; return p.euler(cam.rx, cam.ry).add(cam.pos); }
+function muzzlePos() { const g = GUN[slots[cur].i], p = V(0, g.hip ? .022 : .014, g.muz).apply(vm.matrix()), k = Math.tan(cam.fov * PI / 360) / Math.tan(HF * PI / 360); p.x *= k; p.y *= k; return p.euler(cam.rx, cam.ry).add(cam.pos); }
 const foes = () => MP.on ? [...MP.peers.values()].filter(p => p.ent && p.s.a && !p.s.q && !MP.mate(p)).map(p => p.ent) : en.filter(e => !e.dead);
 function shoot() {
   const s = slots[cur], w = s.w; if (P.cd > 0 || P.rl > 0 || P.dead) return; if (s.am <= 0) { reload(); if (s.res <= 0) { say('Τέλος σφαίρες: άλλαξε όπλο'); P.cd = .3; } return; }
@@ -1438,7 +1571,7 @@ function shoot() {
     const t = bh ? bh.t : r.t, p = eye.clone().addS(d, t); if (i < 4) FX.tracer(mz, p); if (be) { hit = true; FX.hit(p); const dm = w.dmg * (bh.head ? (w.pel ? 1.5 : 3) : 1) * (t > 35 && !w.scope ? .75 : 1); if (be.net) { const q = net.get(be) || { d: 0, h: false }; q.d += dm; q.h = q.h || !!bh.head; net.set(be, q); } else hurtE(be, dm, bh.head); } else if (r.n) { FX.impact(p, r.n, r.veh != null); if (r.veh != null) Veh.shot(r.veh, w.dmg); }
   }
   for (const [e, q] of net) { MP.event('h', e.net.id, Math.round(q.d), q.h ? 1 : 0, s.i); mark(q.h); }
-  if (hit) hits++; const q = inp.ads ? .6 : 1; P.rx += w.rec * q; P.pitch += w.rec * q * .5; P.yaw += rnd(-.4, .4) * w.rec * q; P.rk = 1; FX.muzzle(mz, w.pel ? 1.6 : w.scope ? 1.4 : 1); const cp = V(.16, -.1, -.42).euler(cam.rx, cam.ry).add(cam.pos); FX.casing(cp, V(rnd(1.6, 2.6), rnd(1.2, 2), rnd(-.4, .4)).euler(0, P.yaw)); if (s.am === 0) setTimeout(() => st === 'play' && slots[cur] === s && reload(), 250); en.forEach(e => e.alert = 1); hud();
+  if (hit) hits++; const q = inp.ads ? .6 : 1; P.rx += w.rec * q; P.pitch += w.rec * q * .5; P.yaw += rnd(-.4, .4) * w.rec * q; P.rk = 1; const kk = (inp.ads ? .55 : 1) * Math.min(2.2, .55 + w.rec * 40); KZ.v += 1.9 * kk; KP.v += 2.3 * kk; KY.v += rnd(-1, 1) * 1.1 * kk; KR.v += rnd(-1, 1) * 3.2 * kk; FX.muzzle(mz, w.pel ? 1.6 : w.scope ? 1.4 : 1); const cp = V(.16, -.1, -.42).euler(cam.rx, cam.ry).add(cam.pos); FX.casing(cp, V(rnd(1.6, 2.6), rnd(1.2, 2), rnd(-.4, .4)).euler(0, P.yaw)); if (s.am === 0) setTimeout(() => st === 'play' && slots[cur] === s && reload(), 250); en.forEach(e => e.alert = 1); hud();
 }
 function mark(head) { hitT = .16; hitH = head; Snd.tone(.14, .05, head ? 1900 : 1200, head ? 1500 : 800, 'square'); }
 function streakUp(head, nade, veh) { if (head) heads++; streak = streakT > 0 ? streak + 1 : 1; streakT = 3.2; medal(streak >= 4 ? 'Ασταμάτητος' : streak === 3 ? 'Τριπλό' : streak === 2 ? 'Διπλό' : veh ? 'Καρφωτός!' : nade ? 'Έκρηξη' : head ? 'Headshot' : 'Εξόντωση'); Snd.tone(.2, .14, head ? 1250 : 820, head ? 1900 : 1100, 'triangle', .05); }
@@ -1521,7 +1654,8 @@ function update(dt, active = true) {
   shake = Math.max(0, shake - dt); cam.rx = P.pitch + P.rx + rnd(-1, 1) * shake * .03; cam.ry = P.yaw + rnd(-1, 1) * shake * .03; cam.rz = (P.dead ? .5 : 0) - (P.vx * cs - P.vz * sn) * .0022; const sc = inp.ads && w.scope && P.adsT > .85; P.adsT = clamp(P.adsT + (inp.ads ? 1 : -1) * dt * 6, 0, 1); cam.fov = 70 + (w.z - 70) * P.adsT; $('scope').style.display = sc ? 'block' : 'none'; vm.show = !sc && !P.dead && !drv; if (drv && P.v) Veh.camera(dt); else if (Veh.me) { scene.remove(Veh.me); Veh.me = null; }
   const nv = Veh.near(); $('use').hidden = !(P.v || nv); $('use').classList.toggle('act-on', !!P.v); $('spd').hidden = !P.v; if (P.v) $('spd').innerHTML = `<b>${Math.round(Math.abs(P.v.sp) * 3.6)}</b> χλμ/ω<i><u style="width:${clamp(P.v.hp / P.v.T.hp, 0, 1) * 100}%"></u></i>`; else if (nv && !touch() && msgT <= 0) say('F για ' + nv.T.n, .25); $('cross').style.visibility = drv ? 'hidden' : '';
   P.rk *= Math.exp(-dt * 16); P.draw = Math.max(0, P.draw - dt * 3.5); P.sx *= Math.exp(-dt * 11); P.sy *= Math.exp(-dt * 11); const a = P.adsT * P.adsT * (3 - 2 * P.adsT), q = P.rl > 0 ? Math.sin(PI * clamp(1 - P.rl / w.rl, 0, 1)) : 0, gi = GUN[s.i], bb = 1 - a * .9, pi = w.k === 'pi', rn = P.rn += ((run ? 1 : 0) - P.rn) * (1 - Math.exp(-dt * 9)), br = Math.sin(time * 1.7) * .0025 * bb;
-  vm.pos.set((pi ? .16 : .2) * (1 - a) + Math.sin(P.bob) * .011 * bb * (1 + rn) - clamp(P.sx, -.1, .1) * .25 * bb, (pi ? -.15 : -.18) * (1 - a) - gi.sy * a - Math.abs(Math.cos(P.bob)) * .01 * bb - P.draw * .3 - q * .05 + br + clamp(P.sy, -.1, .1) * .2 * bb, (pi ? -.46 : -.54) + a * .14 + P.rk * .045); vm.rot.set(P.rk * .05 * bb + q * .45 - P.draw * .7 - rn * .25, .05 * (1 - a) + q * .25 + rn * .55 + clamp(P.sx, -.1, .1) * .6 * bb, -q * .55 + rn * .15 - clamp(P.sx, -.1, .1) * .8 * bb); hL.pos.set(gi.lh[0], gi.lh[1] - q * .16, gi.lh[2] + q * .14);
+  const hp = gi.hip || (pi ? [.16, -.15, -.46] : [.2, -.18, -.54]), kz = KZ.step(dt), kp = KP.step(dt), ky = KY.step(dt), kr = KR.step(dt); HF = gi.holo ? 58 - 14 * a : 58; vret.show = !!gi.holo; if (gi.holo) vret.pos.set(0, gi.sy, gi.holo); $('cross').classList.toggle('holo', !!gi.holo && a > .5);
+  vm.pos.set(hp[0] * (1 - a) + Math.sin(P.bob) * .011 * bb * (1 + rn) - clamp(P.sx, -.1, .1) * .25 * bb, hp[1] * (1 - a) - gi.sy * a - Math.abs(Math.cos(P.bob)) * .01 * bb - P.draw * .3 - q * .05 + br + clamp(P.sy, -.1, .1) * .2 * bb, hp[2] + a * (gi.az || .14) + kz * .55); vm.rot.set(kp * .3 * (1 - .72 * a) + q * .45 - P.draw * .7 - rn * .25, .05 * (1 - a) + ky * .12 * bb + q * .25 + rn * .55 + clamp(P.sx, -.1, .1) * .6 * bb, kr * .07 * (1 - .6 * a) - q * .55 + rn * .15 - clamp(P.sx, -.1, .1) * .8 * bb); hL.pos.set(gi.lh[0], gi.lh[1] - q * .16, gi.lh[2] + q * .14);
 }
 
 /* ---------- ποιότητα γραφικών: προσαρμόζεται στη συσκευή ---------- */
@@ -1549,19 +1683,19 @@ function frame(now) {
   requestAnimationFrame(frame); const raw = Math.min(.25, (now - last) / 1000), dt = Math.min(.05, raw); last = now; tt += dt; if (st === 'play' && !document.hidden) Gfx.frame(raw); let hands = null; FX.alpha.length = FX.add.length = 0;
   if (st === 'play') update(dt); else if ((st === 'pause' || st === 'gfx') && MP.on) update(dt, false); const extra = FX.add.splice(0);
   const inG = st === 'gfx' && gfxFrom === 'pause'; if ((st === 'gfx' && !inG) || ['menu', 'help', 'lobby', 'room', 'end'].includes(st) && !(st === 'end' && P)) { const n = innerWidth / innerHeight; cam.fov = 44; hero.pos.x = 1.05 + MAP.o[0]; cam.pos.set(MAP.o[0] + Math.sin(tt * .25) * .16, 1.25, 28.4); cam.rx = .01; cam.ry = (n < 1 ? -.3 : -.1) + Math.sin(tt * .25) * .025; cam.rz = 0; animate(hero, 0, 0, 0, Math.sin(tt * 1.5) * .012); hero.u.h.rot.y = Math.sin(tt * .6) * .3; }
-  if (st === 'shop') { const g = GUN[selG]; vgun.geo = g.geo; hL.show = hR.show = false; vm.show = true; const q = (g.bb = g.bb || Geo.bounds(g.geo)).c, a = PI / 2 + Math.sin(tt * .6) * .5, n = innerWidth / innerHeight, z = n < 1 ? 1.9 : 1.05; vm.rot.set(0, a, 0); vm.pos.set(-q[2] * Math.sin(a) - (n < 1 ? 0 : .18), -q[1] + .07, -z - q[2] * Math.cos(a)); cam.pos.set(MAP.size > 100 ? 5 : 7.5, 1.9, 26); cam.rx = -.02; cam.ry = .55 + Math.sin(tt * .1) * .08; cam.rz = 0; cam.fov = 60; } else hL.show = hR.show = true;
+  if (st === 'shop') { const g = GUN[selG]; vgun.geo = g.geo; hL.show = hR.show = false; vm.show = true; vret.show = false; HF = 58; const q = (g.bb = g.bb || Geo.bounds(g.geo)).c, a = PI / 2 + Math.sin(tt * .6) * .5, n = innerWidth / innerHeight, z = n < 1 ? 1.9 : 1.05; vm.rot.set(0, a, 0); vm.pos.set(-q[2] * Math.sin(a) - (n < 1 ? 0 : .18), -q[1] + .07, -z - q[2] * Math.cos(a)); cam.pos.set(MAP.size > 100 ? 5 : MAP.id === 'depot' ? 1.5 : 7.5, 1.9, 26); cam.rx = -.02; cam.ry = .55 + Math.sin(tt * .1) * .08; cam.rz = 0; cam.fov = 60; } else hL.show = hR.show = true;
   if (P && (st === 'play' || st === 'pause' || inG) || st === 'shop') hands = vm; const still = (st === 'pause' || inG) && !MP.on; if (!still) FX.ambient(dt, cam.pos); FX.update(still ? 0 : dt, cam); FX.add.push(...extra);
-  R.render({ scene, cam, hands, alpha: FX.alpha, add: FX.add, decals: FX.holes, snow: MAP.snow, hurt: P && P.dead ? 1 : 0 }); if (st === 'play') minimap();
+  R.render({ scene, cam, hands, handsFov: HF, room: MAP.room, alpha: FX.alpha, add: FX.add, decals: FX.holes, snow: MAP.snow, hurt: P && P.dead ? 1 : 0 }); if (st === 'play') minimap();
 }
 
 /* ---------- εκκίνηση ---------- */
 function build() {
-  R = new Renderer($('c')); buildTextures(); buildSoldiers(); if (!MAPS[S.map]) S.map = 'city'; useMap(S.map);
+  R = new Renderer($('c')); buildTextures(); buildSoldiers(); if (!MAPS[S.map]) S.map = 'depot'; LOOK.hi = !touch(); useMap(S.map);
   const B = (w, h, d, b) => Geo.box(w, h, d, b); PICK = { hp: Geo.merge([[B(.5, .3, .34, .03), 0xf1f4f4, 0, .15, 0], [B(.26, .02, .09, .004), 0xe02a18, 0, .3, 0], [B(.09, .02, .26, .004), 0xe02a18, 0, .3, 0], [B(.2, .05, .04, .01), 0x59646b, 0, .27, .18]]), am: Geo.merge([[B(.5, .28, .3, .02), 0x566040, 0, .14, 0], [B(.52, .05, .32, .01), 0x3a4230, 0, .28, 0], [B(.3, .09, .31, .004), 0xe8742a, 0, .13, 0], [B(.06, .06, .33, .01), 0x8c979e, .18, .24, 0]]) };
   NADE = Geo.merge([[Geo.sph(.06, 1, 1.25, 1), 0x4b5836], [Geo.cyl(.022, .025, .05), 0x9aa3a6, 0, .09, 0], [B(.014, .09, .02, .004), 0x9aa3a6, .035, .06, 0]]);
   hero = soldier(2, 'ar'); hero.pos.set(1.05, 0, 24.5); hero.rot.y = PI + .38; scene.add(hero);
-  const gl = 0x2c2f2c, sl = 0x7d8a72, hand = s => { const p = [[Geo.sph(.041, 1, .85, 1.25), gl], [Geo.box(.05, .02, .06, .008), 0x191b1a, s * .012, .026, 0]]; for (let i = 0; i < 4; i++) p.push(Geo.limb([s * -.006, .03, -.036 + i * .0225], [s * -.046, .012, -.036 + i * .0225], .0115, .0105, gl, 7)); p.push(Geo.limb([s * .02, .02, -.02], [s * -.02, .045, -.05], .012, .011, gl, 7), Geo.limb([0, -.005, .03], [s * .05, -.06, .17], .032, .042, gl, 12), Geo.limb([s * .047, -.057, .16], [s * .19, -.24, .56], .05, .075, sl, 14), [Geo.cyl(.049, .049, .03, 14), 0x191b1a, M4.alongY(V(s * .045, -.054, .155), V(s * .05, -.06, .14))]); return new Node3(Geo.merge(p), MT.hand); };
-  vm = new Node3(); vgun = new Node3(GUN.ar.geo, MT.gun); hL = hand(-1); hR = hand(1); vm.add(vgun, hL, hR); for (const i in WEAPONS) icons[i] = R.icon(GUN[i].geo, MT.gun);
+  const gl = 0x2c2f2c, sl = 0x4f5342, hand = s => { const p = [[Geo.sph(.041, 1, .85, 1.25), gl], [Geo.box(.05, .02, .06, .008), 0x191b1a, s * .012, .026, 0]]; for (let i = 0; i < 4; i++) p.push(Geo.limb([s * -.006, .03, -.036 + i * .0225], [s * -.046, .012, -.036 + i * .0225], .0115, .0105, gl, 7)); p.push(Geo.limb([s * .02, .02, -.02], [s * -.02, .045, -.05], .012, .011, gl, 7), Geo.limb([0, -.005, .03], [s * .05, -.06, .17], .032, .042, gl, 12), Geo.limb([s * .047, -.057, .16], [s * .19, -.24, .56], .05, .075, sl, 14), [Geo.cyl(.049, .049, .03, 14), 0x191b1a, M4.alongY(V(s * .045, -.054, .155), V(s * .05, -.06, .14))]); return new Node3(Geo.merge(p), MT.hand); };
+  vm = new Node3(); vgun = new Node3(GUN.ar.geo, MT.gun); hL = hand(-1); hR = hand(1); vret = new Node3(Geo.plane(.0445, .05), MT.ret); vm.add(vgun, hL, hR, vret); for (const i in WEAPONS) icons[i] = R.icon(GUN[i].geo, MT.gun);
   Snd.on = S.snd; Gfx.init(); setTheme((S.mission - 1) % 3); addEventListener('resize', () => Gfx.apply()); menu(); for (const [i, t] of [['play', 'Παίξε'], ['toLobby', 'Πολλοί παίκτες']]) { $(i).disabled = false; $(i).textContent = t; } last = performance.now(); requestAnimationFrame(frame);
 }
 let booted = false;
