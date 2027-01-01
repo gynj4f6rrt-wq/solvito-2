@@ -34,6 +34,20 @@ button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2
 .hero h1{margin:0;font:900 clamp(56px,11.5vmin,124px)/.82 var(--t);text-shadow:0 6px 30px rgba(0,20,40,.5)}
 .hero p{margin:14px 0 18px;font-size:19px;max-width:360px;text-shadow:0 1px 6px #021}
 .cta{display:flex;gap:10px;flex-wrap:wrap}.bot{position:absolute;left:4vw;right:10px;bottom:14px;display:flex;gap:8px;flex-wrap:wrap}
+#profilePanel{position:absolute;z-index:2;right:4vw;top:50%;transform:translateY(-42%);width:min(292px,29vw);padding:16px;display:grid;gap:11px}
+.profile-head,.profile-wallet{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.profile-head{font-size:11px;font-weight:900;letter-spacing:.14em;color:#d9edf8}
+.profile-mark{color:#ffbd52;font-size:13px;text-shadow:0 0 12px rgba(255,189,82,.7)}
+.profile-name{font:900 clamp(25px,3vw,34px)/1 var(--t);overflow-wrap:anywhere}
+.profile-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.profile-stat{display:grid;gap:2px;padding:8px 10px;border-radius:10px;background:rgba(5,19,30,.35);border:1px solid rgba(222,242,255,.13)}
+.profile-stat b{font:900 25px/1 var(--t);color:#fff}
+.profile-stat span,.profile-wallet>span{font-size:12px;color:#c4d9e7}
+.profile-wallet{padding-top:8px;border-top:1px solid rgba(222,242,255,.18)}
+.profile-wallet .coin{font-size:22px}
+.profile-wallet .coin:before{width:15px;height:15px}
+.profile-change{justify-self:start;color:#d5e8f3;font-size:12px;font-weight:700;text-decoration:underline;text-underline-offset:3px;opacity:.85}
+.profile-change:hover{opacity:1;color:#fff}
 
 /* λόμπι */
 #lobby:before{content:"";position:absolute;inset:0;background:rgba(6,20,32,.38)}
@@ -103,6 +117,7 @@ table{width:100%;border-collapse:collapse;font-weight:700;font-variant-numeric:t
 #box{width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 20px);overflow:auto;padding:20px 22px;touch-action:pan-y}
 #box dl{display:grid;grid-template-columns:1fr auto;gap:3px 20px;margin:0 0 16px;font-size:18px}#box dd{margin:0;font-weight:800;text-align:right}#box table{margin:0 0 16px}#box p{margin:0 0 14px}#box .big{font-size:24px;min-height:46px;padding:8px 24px}
 @media(max-width:620px) and (orientation:portrait){#guns{bottom:236px;width:66vw}#msg{top:55%}#fps{bottom:322px}#spd{top:160px}#use{right:20px;bottom:192px}#score{top:112px;max-width:70vw}.hero{top:44%}#tr{top:10px}}
+@media(max-width:620px) and (orientation:portrait){#profilePanel{top:82px;right:10px;transform:none;width:min(205px,54vw);padding:10px;gap:7px}.profile-name{font-size:25px}.profile-stats{gap:5px}.profile-stat{padding:6px 8px}.profile-stat b{font-size:21px}.profile-wallet .coin{font-size:19px}.profile-change{font-size:11px}}
 @media(max-width:800px) and (orientation:landscape){#guns{width:36vw}#slots{gap:3px}#score{padding:4px 10px;gap:8px}#lead{display:none}.chk{font-size:14px;min-height:29px}}
 @media(max-height:480px){#spd{top:50px}#spd b{font-size:32px}.bot{flex-wrap:nowrap;overflow-x:auto;right:0;padding-right:10px;touch-action:pan-x}.bot .btn{flex:none;padding:6px 12px;font-size:15px;white-space:nowrap}#msg{top:27%}#fps{bottom:82px}}
 @media(max-height:400px){#tl{width:88px}#slots button{height:48px}#slots img{height:28px}.hero{top:49%}.hero h1{font-size:52px}.hero p{margin:6px 0 10px;font-size:16px}.bot{bottom:8px}.card{padding:12px 16px;gap:7px}#gate h2{display:none}.card .btn.big{min-height:46px}#rcode{font-size:54px}.top{min-height:48px;inset:6px 6px auto}.mid{inset:58px 6px 6px}#stat{top:58px;padding:8px 12px}.bar{line-height:1.2}#tabs{bottom:106px}#row button{height:80px}#row img{height:42px}#fire2{bottom:154px}#feed{font-size:13px}}
@@ -116,6 +131,18 @@ table{width:100%;border-collapse:collapse;font-weight:700;font-variant-numeric:t
   <header class="top glass"><span id="mis"></span><span class="coin" data-coins></span></header>
   <div class="hero"><h1>Παγωμένη<br>Ζώνη</h1><p id="brief"></p>
     <div class="cta"><button class="btn big" id="toLobby" disabled>Φόρτωση…</button><button class="btn big alt" id="play" disabled>Παίξε</button></div></div>
+  <aside id="profilePanel" class="glass" aria-label="Προφίλ παίκτη">
+    <div class="profile-head"><span>ΠΡΟΦΙΛ ΠΑΙΚΤΗ</span><span class="profile-mark">●</span></div>
+    <strong id="profileName" class="profile-name">Παίκτης</strong>
+    <div class="profile-stats">
+      <div class="profile-stat"><b id="profileWins">0</b><span>Νίκες</span></div>
+      <div class="profile-stat"><b id="profileLosses">0</b><span>Ήττες</span></div>
+      <div class="profile-stat"><b id="profileKills">0</b><span>Εξοντώσεις</span></div>
+      <div class="profile-stat"><b id="profileGames">0</b><span>Αγώνες</span></div>
+    </div>
+    <div class="profile-wallet"><span>Νομίσματα</span><b id="profileCoins" class="coin">500</b></div>
+    <button id="profileChange" class="profile-change">Αλλαγή παίκτη</button>
+  </aside>
   <nav class="bot"><button class="btn" id="mapb"></button><button class="btn" id="toShop">Όπλα</button><button class="btn" id="toHelp">Χειρισμός</button><button class="btn" id="snd"></button><button class="btn" id="gfx"></button></nav>
 </section>
 
@@ -1372,7 +1399,7 @@ const MP = {
   begin() { if (!this.isHost()) return; this.endAt = performance.now() + MATCH_SEC * 1000; this.apply({ ...this.m, s: 'play', i: 1 + Math.floor(Math.random() * 1e8), g: this.m.t ? GOAL_T : this.m.b ? GOAL_B : GOAL, l: MATCH_SEC, sc: [0, 0] }); this.send(); },
   apply(m, join) {
     const key = m.s + m.i + m.p + (m.s === 'lobby' ? [m.t, m.b, m.sk] : ''); this.m = m; if (!this.ses || (key === this.seen && !join)) return; this.seen = key;
-    if (m.s === 'play') { this.k = this.d = 0; for (const p of [...this.peers.values()]) if (p.bot) { this.peers.delete(p.id); this.unmesh(p); } this.on = true; this.feed = []; $('feed').innerHTML = ''; useMap(m.p); this.spots(); startMatch(m.i % 3); } else if (m.s === 'end' && this.on) { this.on = false; const win = this.teams() ? m.sc[this.g] > m.sc[1 - this.g] : this.players()[0].me; const b = 60 + this.k * 15 + (win ? 150 : 0); S.coins += b; this.earn = b; save(); endView(); } else if (m.s === 'lobby') roomView();
+    if (m.s === 'play') { this.k = this.d = 0; for (const p of [...this.peers.values()]) if (p.bot) { this.peers.delete(p.id); this.unmesh(p); } this.on = true; this.feed = []; $('feed').innerHTML = ''; useMap(m.p); this.spots(); startMatch(m.i % 3); } else if (m.s === 'end' && this.on) { this.on = false; const draw = this.teams() && m.sc[this.g] === m.sc[1 - this.g], win = this.teams() ? m.sc[this.g] > m.sc[1 - this.g] : this.players()[0].me; const b = 60 + this.k * 15 + (win ? 150 : 0); S.coins += b; S.games++; if (win) S.wins++; else if (draw) S.draws++; else S.losses++; this.earn = b; save(); endView(); } else if (m.s === 'lobby') roomView();
   },
   spots() { if (this.items) this.items.forEach(i => scene.remove(i.g)); this.items = MAP.items.map(([x, z, k]) => { const g = pickMesh(k); g.pos.set(x, .4, z); scene.add(g); return { g, k, x, z, off: 0 }; }); },
   spawnPoint(g = this.g, self) { let b = null, bs = -1e9; for (let i = 0; i < 40; i++) { const c = reach[Math.floor(Math.random() * reach.length)], x = cellX(c), z = cellZ(c); const big = MAP.size > 100; let s = big ? 1e9 : 40; const all = self && !P.dead ? [{ id: 'me', s: { a: 1, x: P.p.x, z: P.p.z, g: this.g } }, ...this.peers.values()] : [...this.peers.values()]; for (const p of all) if (p.s.a && p.id !== self && !(this.teams() && p.s.g === g)) { const d = Math.hypot(p.s.x - x, p.s.z - z); s = Math.min(s, d + (d < 60 && los(V(x, 1.5, z), V(p.s.x, 1.5, p.s.z)) ? 0 : 9)); } if (big) s = -Math.abs(s - 46); s += Math.random() * 3; if (s > bs) { bs = s; b = [x, z]; } } return b; },
@@ -1382,7 +1409,7 @@ const MP = {
     const me = this.ses.id, self = !killer || killer === victim, a = this.name(killer), b = this.name(victim), ico = Object.hasOwn(WEAPONS, w) ? `<img alt="" src="${icons[w]}">` : w === 'veh' ? '<small>όχημα</small>' : '<small>έκρηξη</small>';
     this.line(self ? `${esc(b)} <small>έπεσε μόνος</small>` : `${esc(a)} ${ico}${head ? '<small>headshot</small>' : ''} ${esc(b)}`, killer === me || victim === me);
     if (!self && this.isHost()) { const kp = this.peers.get(killer), g = killer === me ? this.g : kp ? kp.s.g : -1; if (kp && kp.bot) kp.s.k++; if (this.teams() && g >= 0) this.m.sc = this.m.sc.map((v, i) => v + (i === g)); }
-    if (killer === me && victim !== me) { this.k++; const c = head ? 35 : 20; S.coins += c; save(); streakUp(head, w === 'nade', w === 'veh'); hud(); }
+    if (killer === me && victim !== me) { this.k++; S.totalKills++; const c = head ? 35 : 20; S.coins += c; save(); streakUp(head, w === 'nade', w === 'veh'); hud(); }
   },
   note(n, t) { this.line(`${esc(n)} <small>${t}</small>`); },
   line(h, me) { const li = document.createElement('li'); li.innerHTML = h; if (me) li.className = 'me'; const f = $('feed'); f.append(li); while (f.children.length > 5) f.firstChild.remove(); setTimeout(() => li.remove(), 6000); },
@@ -1478,10 +1505,35 @@ const $ = i => document.getElementById(i), angle = a => Math.atan2(Math.sin(a), 
 
 /* ---------- αποθήκευση ---------- */
 const KEY = 'pagomeni-zoni-1';
-let S = { coins: 500, own: ['ar', 'pi', 'smg0'], slots: ['ar', 'smg0'], mission: 1, opt: { aim: true, fire: false, pick: true }, snd: true, nick: '', gfx: 0, res: 0, sharp: 1, fps: 0, mt: 1, mb: 8, msk: 1, map: 'depot', v: 4 };
-function load(d) { if (d && d.own && d.slots) { S = { ...S, ...d, opt: { ...S.opt, ...d.opt }, v: 4 }; if (d.v !== 4) S.map = 'depot'; } if (!S.nick) S.nick = 'Παίκτης ' + Math.floor(rnd(10, 99)); }
+const profileKey = name => `${KEY}:player:${encodeURIComponent(String(name || '').trim().toLocaleLowerCase('el'))}`;
+const freshPlayer = (nick = '') => ({ coins: 500, own: ['ar', 'pi', 'smg0'], slots: ['ar', 'smg0'], mission: 1, opt: { aim: true, fire: false, pick: true }, snd: true, nick, gfx: 0, res: 0, sharp: 1, fps: 0, mt: 1, mb: 8, msk: 1, map: 'depot', v: 4, wins: 0, losses: 0, draws: 0, games: 0, totalKills: 0 });
+const validPlayer = d => !!d && Array.isArray(d.own) && Array.isArray(d.slots);
+let S = freshPlayer();
+function load(d) {
+  if (validPlayer(d)) { S = { ...freshPlayer(), ...d, opt: { ...freshPlayer().opt, ...d.opt }, v: 4 }; if (d.v !== 4) S.map = 'depot'; }
+  if (!S.nick) S.nick = 'Παίκτης ' + Math.floor(rnd(10, 99));
+  try { const p = JSON.parse(localStorage.getItem(profileKey(S.nick))); if (validPlayer(p)) S = { ...freshPlayer(S.nick), ...p, nick: S.nick, opt: { ...freshPlayer().opt, ...p.opt }, v: 4 }; } catch (e) { /* ιδιωτική περιήγηση */ }
+  for (const k of ['wins', 'losses', 'draws', 'games', 'totalKills']) S[k] = Math.max(0, Number(S[k]) || 0);
+}
 try { load(JSON.parse(localStorage.getItem(KEY))); } catch (e) { load(); }
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ιδιωτική περιήγηση */ } };
+function profile() {
+  if (!$('profileName')) return;
+  $('profileName').textContent = S.nick || 'Παίκτης';
+  $('profileWins').textContent = S.wins || 0; $('profileLosses').textContent = S.losses || 0;
+  $('profileKills').textContent = S.totalKills || 0; $('profileGames').textContent = S.games || 0;
+  $('profileCoins').textContent = (S.coins || 0).toLocaleString('el-GR');
+}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); if (S.nick) localStorage.setItem(profileKey(S.nick), JSON.stringify(S)); } catch (e) { /* ιδιωτική περιήγηση */ } profile(); };
+function activateProfile(name) {
+  const nick = cleanName(name) || S.nick;
+  if (nick === S.nick) { save(); return; }
+  save(); let d = null;
+  try { d = JSON.parse(localStorage.getItem(profileKey(nick))); } catch (e) { /* ιδιωτική περιήγηση */ }
+  S = validPlayer(d) ? { ...freshPlayer(nick), ...d, nick, opt: { ...freshPlayer().opt, ...d.opt }, v: 4 } : freshPlayer(nick);
+  save();
+}
+addEventListener('pagehide', save); addEventListener('beforeunload', save);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') save(); });
 
 /* ---------- κατάσταση ---------- */
 let st = 'menu', P = null, slots = [], cur = 0, en = [], nades = [], picks = [], kills = 0, target = 12, heads = 0, shots = 0, hits = 0, earn = 0, spawnT = 0, flowT = 0, time = 0, msgT = 0, streak = 0, streakT = 0, hitT = 0, hitH = false, dirT = 0, dirA = 0, shake = 0, locked = false;
@@ -1509,13 +1561,13 @@ function go(s) {
 function lock() { if (touch() || !$('c').requestPointerLock) return; try { const p = $('c').requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (e) { /* ο χειρισμός δουλεύει και χωρίς κλείδωμα */ } }
 function say(t, s = 1.6) { $('msg').textContent = t; msgT = s; }
 const coins = () => document.querySelectorAll('[data-coins]').forEach(e => e.textContent = S.coins);
-function menu() { coins(); $('mis').textContent = `Αποστολή ${S.mission} · ${MAPS[S.map].themes[(S.mission - 1) % 3].n}`; $('mapb').textContent = 'Χάρτης: ' + MAPS[S.map].n; $('brief').textContent = `Πολέμησε άλλους παίκτες ζωντανά ή εξόντωσε ${goalOf(S.mission)} εχθρούς στην αποστολή σου.`; $('snd').textContent = S.snd ? 'Ήχος: ναι' : 'Ήχος: όχι'; $('gfx').textContent = 'Γραφικά: ' + RES[S.res][0]; }
+function menu() { coins(); profile(); $('mis').textContent = `Αποστολή ${S.mission} · ${MAPS[S.map].themes[(S.mission - 1) % 3].n}`; $('mapb').textContent = 'Χάρτης: ' + MAPS[S.map].n; $('brief').textContent = `Πολέμησε άλλους παίκτες ζωντανά ή εξόντωσε ${goalOf(S.mission)} εχθρούς στην αποστολή σου.`; $('snd').textContent = S.snd ? 'Ήχος: ναι' : 'Ήχος: όχι'; $('gfx').textContent = 'Γραφικά: ' + RES[S.res][0]; }
 
 /* λόμπι */
 function lobby(msg = '', err = false) { go('lobby'); $('gate').hidden = false; $('room').hidden = true; $('nick').value = S.nick; $('lmsg').textContent = msg; $('lmsg').className = err ? 'err' : ''; busy(false); }
 function busy(b) { for (const i of ['quick', 'create', 'bots', 'join', 'code']) $(i).disabled = b; }
 let entering = 0;
-async function enterRoom(how, code) { S.nick = cleanName($('nick').value) || S.nick; $('nick').value = S.nick; save(); Snd.start(); busy(true); const t = ++entering; $('lmsg').className = ''; $('lmsg').textContent = 'Σύνδεση…'; MP.close(); try { await MP.enter(how, code); if (t !== entering) MP.close(); } catch (e) { if (t !== entering) return; MP.close(); lobby(e instanceof NetError ? e.message : 'Η σύνδεση απέτυχε. Δοκίμασε ξανά.', true); } }
+async function enterRoom(how, code) { activateProfile($('nick').value); $('nick').value = S.nick; Snd.start(); busy(true); const t = ++entering; $('lmsg').className = ''; $('lmsg').textContent = 'Σύνδεση…'; MP.close(); try { await MP.enter(how, code); if (t !== entering) MP.close(); } catch (e) { if (t !== entering) return; MP.close(); lobby(e instanceof NetError ? e.message : 'Η σύνδεση απέτυχε. Δοκίμασε ξανά.', true); } }
 function roomView() {
   if (!MP.ses) return; if (st !== 'room') go('room'); $('gate').hidden = true; $('room').hidden = false; const solo = MP.net.kind === 'solo', T = MP.teams(), M = MP.m || { b: 0, sk: 1 }; $('rcode').textContent = solo ? 'Με bots' : MP.ses.code; $('rcode').className = solo ? 'solo' : ''; $('rlab').hidden = $('copy').hidden = solo; const h = MP.hostId(), L = MP.players(), host = MP.isHost(); $('plist').innerHTML = L.map(p => `<li style="--pc:${p.c}">${esc(p.n)}<small>${[T && SIDE[p.g], p.me && 'εσύ', p.id === h && 'αρχηγός'].filter(Boolean).join(', ')}</small></li>`).join('');
   $('rtype').textContent = T ? 'Ομάδες' : 'Όλοι εναντίον όλων'; $('rbots').textContent = M.b ? `Bots: έως ${M.b} συνολικά` : 'Χωρίς bots'; $('rskill').textContent = 'Bots: ' + SKILL[M.sk].n.toLowerCase(); $('rskill').hidden = !M.b; $('rteam').hidden = !T; $('rteam').textContent = 'Πήγαινε στους ' + SIDE_A[1 - MP.g]; for (const i of ['rtype', 'rbots', 'rskill']) $(i).disabled = !host; $('begin').hidden = !host; const mp = MAPS[(MP.m && MP.m.p) || S.map]; $('rmap').textContent = 'Χάρτης: ' + mp.n; $('rmap').disabled = !host; if (MAP !== mp) { useMap(mp.id); setTheme(0); } $('rmsg').textContent = solo ? 'Διάλεξε και πάτα Έναρξη. Δεν χρειάζεται internet.' : host ? (L.length < 2 ? 'Δώσε τον κωδικό στους φίλους σου. Μπορούν να μπουν και μετά την έναρξη.' : `${L.length} παίκτες στο δωμάτιο. Ξεκίνα όποτε θέλεις.`) : 'Ο αρχηγός θα ξεκινήσει τη μάχη.';
@@ -1524,7 +1576,7 @@ function endView() { go('end'); const L = MP.players(), host = MP.isHost(), sc =
 function pause() { if (st !== 'play') return; go('pause'); $('box').innerHTML = `<h2>Παύση</h2>${MP.on ? MP.table() + '<p>Η μάχη συνεχίζεται όσο είσαι εδώ.' + (MP.net.kind === 'solo' ? '' : ' Κωδικός δωματίου: ' + MP.ses.code) + '</p>' : ''}<div class="r"><button class="btn big" data-a="resume">Συνέχεια</button>${MP.on ? '' : '<button class="btn" data-a="start">Από την αρχή</button>'}<button class="btn" data-a="gfx">Γραφικά</button><button class="btn" data-a="menu">${MP.on ? 'Έξοδος' : 'Μενού'}</button></div>`; }
 function help() { go('help'); $('box').innerHTML = '<h2>Χειρισμός</h2><dl><dt>Κίνηση</dt><dd>WASD ή μοχλός</dd><dt>Τρέξιμο</dt><dd>Shift ή μοχλός τέρμα</dd><dt>Στόχευση</dt><dd>Ποντίκι, βελάκια ή σύρσιμο</dd><dt>Πυρ</dt><dd>Αριστερό κλικ ή κουμπί</dd><dt>Σκόπευση</dt><dd>Δεξί κλικ ή Q</dd><dt>Γέμισμα</dt><dd>R</dd><dt>Χειροβομβίδα</dt><dd>G</dd><dt>Σκύψιμο</dt><dd>C</dd><dt>Αλλαγή όπλου</dt><dd>1, 2, 3 ή ροδέλα</dd><dt>Όπλο από το έδαφος</dt><dd>F ή Auto pickup</dd><dt>Βαθμολογία</dt><dd>Tab ή άγγιγμα στο ρολόι</dd><dt>Όχημα: μπες ή βγες</dt><dd>F ή κουμπί</dd><dt>Παύση</dt><dd>Esc ή P</dd></dl><div class="r"><button class="btn big" data-a="menu">Εντάξει</button></div>'; }
 function finish(w) {
-  P.win = 0; if (w) { const b = 150 + S.mission * 50; earn += b; S.coins += b; S.mission++; save(); } go(w ? 'win' : 'lose');
+  P.win = 0; S.games++; if (w) { S.wins++; const b = 150 + S.mission * 50; earn += b; S.coins += b; S.mission++; } else S.losses++; save(); go(w ? 'win' : 'lose');
   $('box').innerHTML = `<h2>${w ? 'Αποστολή εξετελέσθη' : 'Έπεσες στη μάχη'}</h2><dl><dt>Εξοντώσεις</dt><dd>${kills} / ${target}</dd><dt>Headshots</dt><dd>${heads}</dd><dt>Ευστοχία</dt><dd>${shots ? Math.min(100, Math.round(hits / shots * 100)) : 0}%</dd><dt>Χρόνος</dt><dd>${Math.floor(time / 60)}:${String(Math.floor(time % 60)).padStart(2, '0')}</dd><dt>Κέρδισες</dt><dd class="coin">${earn}</dd></dl><div class="r"><button class="btn big" data-a="start">${w ? 'Επόμενη' : 'Ξανά'}</button><button class="btn" data-a="shop">Όπλα</button><button class="btn" data-a="menu">Μενού</button></div>`;
   if (w) [523, 659, 784, 1046].forEach((f, i) => Snd.tone(.2, .3, f, f, 'triangle', i * .12)); else Snd.tone(.3, .9, 300, 70, 'sawtooth');
 }
@@ -1542,6 +1594,7 @@ $('row').onclick = e => { const b = e.target.closest('[data-g]'); if (b) { const
 $('tabs').onclick = e => { if (e.target.dataset.s) { tab = +e.target.dataset.s; selG = S.slots[tab]; shop(); } };
 $('buy').onclick = () => { Snd.start(); if (!S.own.includes(selG)) { if (S.coins < WEAPONS[selG].p) return; S.coins -= WEAPONS[selG].p; S.own.push(selG); Snd.tone(.2, .2, 700, 1400, 'triangle'); } const o = 1 - tab; if (S.slots[o] === selG) S.slots[o] = S.slots[tab]; S.slots[tab] = selG; save(); shop(); };
 $('play').onclick = start; $('toShop').onclick = () => go('shop'); $('toHelp').onclick = help; $('back').onclick = () => go('menu'); $('pz').onclick = pause; $('toLobby').onclick = () => { Snd.start(); lobby(); };
+$('profileChange').onclick = () => lobby();
 $('lback').onclick = $('rleave').onclick = () => { entering++; const r = st === 'room'; MP.close(); r ? lobby() : go('menu'); };
 $('quick').onclick = () => enterRoom('quick'); $('create').onclick = () => enterRoom('create'); $('bots').onclick = () => { if (!S.mb) S.mb = 8; enterRoom('solo'); };
 const setM = (k, v, sk) => { if (!MP.isHost() || !MP.m) return; S[sk] = v; save(); MP.m = { ...MP.m, [k]: v }; MP.send(); roomView(); };
@@ -1578,7 +1631,7 @@ function streakUp(head, nade, veh) { if (head) heads++; streak = streakT > 0 ? s
 function medal(t) { $('mt').textContent = t; const m = $('medal'); m.classList.remove('go'); void m.offsetWidth; m.classList.add('go'); }
 function hurtE(e, d, head, nade, w = 'nade') {
   if (e.dead) return; if (e.net) { MP.event('h', e.net.id, Math.round(d), 0, w); mark(false); return; } e.hp -= d; e.flinch = .18; e.alert = 1; mark(head); if (e.hp > 0) return;
-  e.dead = .001; e.fall = Math.random() < .5 ? 1 : -1; kills++; const c = head ? 35 : 20; earn += c; S.coins += c; save(); streakUp(head, nade, w === 'veh'); const r = Math.random(), k = P.hp < 50 && r < .5 ? 'hp' : r < .22 ? 'hp' : r < .55 ? 'am' : null; if (k) { const g = pickMesh(k); g.pos.copy(e.g.pos); scene.add(g); picks.push({ g, k, t: 0 }); } hud(); if (kills >= target) P.win = 1.4;
+  e.dead = .001; e.fall = Math.random() < .5 ? 1 : -1; kills++; S.totalKills++; const c = head ? 35 : 20; earn += c; S.coins += c; save(); streakUp(head, nade, w === 'veh'); const r = Math.random(), k = P.hp < 50 && r < .5 ? 'hp' : r < .22 ? 'hp' : r < .55 ? 'am' : null; if (k) { const g = pickMesh(k); g.pos.copy(e.g.pos); scene.add(g); picks.push({ g, k, t: 0 }); } hud(); if (kills >= target) P.win = 1.4;
 }
 function hurtP(d, from, by) {
   if (P.hp <= 0 || P.win || P.dead) return; P.hp = Math.max(0, P.hp - d); P.hurt = 0; shake = .25; Snd.noise(.25, .12, 700, 120); if (from) { dirA = Math.atan2(from.x - P.p.x, -(from.z - P.p.z)) + P.yaw; dirT = 1; } hud(); if (P.hp > 0) return;
@@ -1703,4 +1756,5 @@ function boot(d) { if (booted) return; booted = true; if (d) load(d); setTimeout
 const hot = window.claude && window.claude.hot; if (hot && hot.snapshot) hot.snapshot(() => S); if (hot && hot.ready) { hot.ready(boot); setTimeout(boot, 2500); } else boot(hot && hot.data);
 </script>
 </body></html>
+
 
